@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SCADA 3D — Biorrefinería Oleícola Loja (TFG UGR)</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Three.js r128 + OrbitControls -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+  <!-- SheetJS para importación y exportación Excel -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+  <!-- Chart.js para gráficos de proceso -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <style>
+    :root {
+      --bg-app: #090e1a;
+      --bg-panel: rgba(15, 23, 42, 0.94);
+      --border-subtle: rgba(148, 163, 184, 0.2);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-app);
+      color: #f8fafc;
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+      user-select: none;
+    }
+
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.5); }
+    ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.55); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.8); }
+
+    .kpi-card {
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.82), rgba(15, 23, 42, 0.94));
+      border: 1px solid var(--border-subtle);
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+    .kpi-card:hover {
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.25); }
+    }
+    .live-dot {
+      animation: pulseDot 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    #dropOverlay {
+      backdrop-filter: blur(6px);
+      transition: opacity 0.2s ease;
+    }
+  </style>
+</head>
+<body class="flex flex-col h-screen w-screen overflow-hidden bg-slate-950 text-slate-100">
+
+  <!-- OVERLAY DRAG & DROP EXCEL -->
+  <div id="dropOverlay" class="fixed inset-0 z-50 bg-slate-950/85 hidden items-center justify-center pointer-events-none">
+    <div class="border-2 border-dashed border-emerald-400 rounded-2xl p-10 bg-slate-900/95 text-center max-w-md shadow-2xl">
+      <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-400">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+        </svg>
+      </div>
+      <h2 class="text-lg font-bold text-white">Suelta aquí tu libro Excel de Balances (.xlsx)</h2>
+      <p class="text-xs text-slate-400 mt-1">Se actualizarán automáticamente las corrientes y caudales del gemelo digital.</p>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed top-16 right-4 z-50 hidden max-w-sm rounded-xl border border-emerald-500/40 bg-slate-900/95 px-4 py-3 shadow-2xl">
+    <div class="flex items-start gap-2.5">
+      <span id="toastDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 mt-1 shrink-0"></span>
+      <div>
+        <div id="toastTitle" class="text-xs font-bold text-white">Notificación</div>
+        <div id="toastMsg" class="text-[11px] text-slate-300 mt-0.5"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. HEADER SUPERIOR HMI -->
+  <header class="bg-slate-900/95 border-b border-slate-800 px-3 py-2 flex flex-wrap items-center justify-between gap-2 shrink-0 z-30">
+    <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2 px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/35">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 live-dot"></span>
+        <span class="text-[11px] font-bold tracking-wider text-emerald-300 uppercase">SCADA 3D</span>
+      </div>
+      <div>
+        <h1 class="text-sm sm:text-base font-bold text-white leading-tight">
+          Biorrefinería Oleícola (Enzimática + Organosolv) — P.I. San Isidro, Loja
+        </h1>
+        <p class="text-[11px] text-slate-400 leading-tight">
+          TFG Ingeniería Química (UGR) · Cap. Nominal: 120.000 t b.s./año (17,30 t/h · 289 d/año) · Parcela 24.637 m²
+        </p>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <!-- Selector de Campaña Estacional -->
+      <div class="flex items-center gap-1.5 bg-slate-950/90 border border-slate-700/80 rounded-lg px-2 py-1">
+        <span class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Campaña:</span>
+        <select id="campaignSelect" class="bg-transparent text-xs font-semibold text-sky-300 focus:outline-none cursor-pointer">
+          <option value="nominal" class="bg-slate-900">Mix Nominal Anual (B-5 Adaptado)</option>
+          <option value="almazara" class="bg-slate-900">Campaña Almazara (Nov–Feb: Hueso + Hoja)</option>
+          <option value="poda" class="bg-slate-900">Campaña Poda (Mar–Oct: Madera + Hueso)</option>
+        </select>
+      </div>
+
+      <!-- Botón Cargar Excel -->
+      <label class="px-2.5 py-1.5 rounded-lg bg-sky-600/20 hover:bg-sky-600/35 border border-sky-500/40 text-sky-300 text-xs font-semibold cursor-pointer transition flex items-center gap-1.5">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+        </svg>
+        Cargar Balances (.xlsx)
+        <input id="excelInput" type="file" accept=".xlsx,.xls,.csv" class="hidden" />
+      </label>
+
+      <!-- Botón Exportar Plantilla Excel -->
+      <button id="exportTemplateBtn" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-semibold cursor-pointer transition flex items-center gap-1.5">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+        </svg>
+        Plantilla .xlsx
+      </button>
+    </div>
+  </header>
+
+  <!-- 2. CINTA DE 8 KPIs -->
+  <section id="kpiRibbon" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2 px-3 py-2 bg-slate-950/90 border-b border-slate-800/90 shrink-0 z-20"></section>
+
+  <!-- 3. ÁREA CENTRAL: NAV ÁREAS + VIEWPORT 3D + PANEL DIAGNÓSTICO -->
+  <div class="flex-1 flex min-h-0 relative overflow-hidden">
+
+    <!-- PANEL IZQUIERDO RÁPIDO DE ÁREAS Y VISTAS -->
+    <aside class="w-56 bg-slate-900/90 border-r border-slate-800 p-2.5 flex flex-col gap-2 shrink-0 overflow-y-auto hidden md:flex z-20">
+      <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-1">Áreas de Proceso</div>
+      <div id="areaNavList" class="flex flex-col gap-1.5"></div>
+
+      <div class="border-t border-slate-800 my-1"></div>
+      <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-1">Vistas de Cámara</div>
+      <div class="grid grid-cols-2 gap-1.5">
+        <button data-cam="overview" class="cam-btn px-2 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-[11px] font-medium text-slate-200 border border-slate-700 cursor-pointer">Isométrica</button>
+        <button data-cam="top" class="cam-btn px-2 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-[11px] font-medium text-slate-200 border border-slate-700 cursor-pointer">Planta 2D</button>
+        <button data-cam="reactors" class="cam-btn px-2 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-[11px] font-medium text-slate-200 border border-slate-700 cursor-pointer">Reactores</button>
+        <button data-cam="distillation" class="cam-btn px-2 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-[11px] font-medium text-slate-200 border border-slate-700 cursor-pointer">Destilación</button>
+      </div>
+
+      <div class="border-t border-slate-800 my-1"></div>
+      <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-1">Código de Líneas</div>
+      <div class="text-[11px] space-y-1 px-1 text-slate-300">
+        <div class="flex items-center gap-2"><span class="w-3 h-1.5 rounded bg-amber-400 inline-block"></span> Biomasa / Slurry</div>
+        <div class="flex items-center gap-2"><span class="w-3 h-1.5 rounded bg-sky-400 inline-block"></span> Hidrolizado C5 / Agua</div>
+        <div class="flex items-center gap-2"><span class="w-3 h-1.5 rounded bg-violet-400 inline-block"></span> Licor Organosolv</div>
+        <div class="flex items-center gap-2"><span class="w-3 h-1.5 rounded bg-emerald-400 inline-block"></span> Caldo / Bioetanol</div>
+        <div class="flex items-center gap-2"><span class="w-3 h-1.5 rounded bg-rose-400 inline-block"></span> Vapor / Energía</div>
+        <div class="flex items-center gap-2"><span class="w-3 h-1.5 rounded bg-cyan-300 inline-block"></span> Vinazas / Biogás</div>
+      </div>
+    </aside>
+
+    <!-- VIEWPORT 3D -->
+    <main class="flex-1 relative min-w-0 bg-slate-950">
+      <div id="viewport3d" class="w-full h-full"></div>
+
+      <!-- Indicador flotante superior izquierdo en el 3D -->
+      <div class="absolute top-3 left-3 pointer-events-none bg-slate-900/80 border border-slate-700/70 rounded-lg px-3 py-1.5 backdrop-blur-sm">
+        <div class="text-[11px] font-semibold text-slate-200">Parcela P.I. San Isidro · Ref. 0032503VG0103C0000QR</div>
+        <div class="text-[10px] text-slate-400">Arrastra para rotar · Rueda para zoom · Clic en un equipo para inspeccionar</div>
+      </div>
+
+      <!-- Etiqueta tooltip al hacer hover -->
+      <div id="hoverTooltip" class="hidden absolute pointer-events-none z-20 px-2.5 py-1.5 rounded-lg bg-slate-900/95 border border-sky-400/50 text-xs shadow-xl">
+        <div id="tooltipTag" class="font-mono-tech font-bold text-sky-300"></div>
+        <div id="tooltipName" class="text-[11px] text-slate-200"></div>
+      </div>
+    </main>
+
+    <!-- PANEL LATERAL DERECHO: INSPECTOR DEL ÁREA/EQUIPO -->
+    <aside id="inspectorDrawer" class="w-80 lg:w-96 bg-slate-900/95 border-l border-slate-800 flex flex-col shrink-0 z-20 overflow-hidden">
+      <div class="px-3.5 py-2.5 border-b border-slate-800 flex items-center justify-between bg-slate-950/60">
+        <div>
+          <span id="drawerAreaCode" class="text-[10px] font-mono-tech font-bold uppercase tracking-wider text-sky-400">AREA-200</span>
+          <h3 id="drawerTitle" class="text-sm font-bold text-white leading-snug">Hidrólisis Ácida y Detoxificación</h3>
+        </div>
+        <span id="drawerStatusBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/35">
+          PRELIMINAR
+        </span>
+      </div>
+
+      <div id="drawerBody" class="flex-1 overflow-y-auto p-3.5 space-y-3 text-xs"></div>
+    </aside>
+  </div>
+
+  <!-- 4. PANEL INFERIOR PLEGABLE (TENDENCIAS / CORRIENTES / LAZOS P&ID) -->
+  <section id="bottomPanel" class="bg-slate-900/95 border-t border-slate-800 shrink-0 z-25 flex flex-col transition-all duration-200" style="height: 235px;">
+    <div class="px-3 py-1.5 border-b border-slate-800 flex items-center justify-between bg-slate-950/75">
+      <div class="flex items-center gap-1.5">
+        <button data-tab="tendencias" class="tab-btn px-3 py-1 rounded-lg text-xs font-semibold bg-sky-600/25 text-sky-300 border border-sky-500/40 cursor-pointer">
+          Tendencias y Rendimientos
+        </button>
+        <button data-tab="corrientes" class="tab-btn px-3 py-1 rounded-lg text-xs font-medium text-slate-400 hover:text-white cursor-pointer">
+          Tabla de Corrientes (Balances)
+        </button>
+        <button data-tab="lazos" class="tab-btn px-3 py-1 rounded-lg text-xs font-medium text-slate-400 hover:text-white cursor-pointer">
+          Lazos P&amp;ID (ISA-5.1)
+        </button>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="balanceStatusText" class="text-[11px] text-amber-300/90 hidden sm:inline">
+          Modo Maqueta Visual — Datos nominales preliminares listos para conectar balances definitivos
+        </span>
+        <button id="toggleBottomBtn" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300 border border-slate-700 cursor-pointer">
+          ▼ Plegar
+        </button>
+      </div>
+    </div>
+
+    <div class="flex-1 min-h-0 p-2.5 overflow-hidden">
+      <!-- TAB 1: GRÁFICOS -->
+      <div id="tab-tendencias" class="tab-pane grid grid-cols-1 md:grid-cols-3 gap-3 h-full">
+        <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-2.5 flex flex-col min-h-0">
+          <div class="text-[11px] font-semibold text-slate-300 mb-1">Aprovisionamiento Estacional de Biomasa (t b.s./mes)</div>
+          <div class="flex-1 min-h-0 relative"><canvas id="chartBiomasa"></canvas></div>
+        </div>
+        <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-2.5 flex flex-col min-h-0">
+          <div class="text-[11px] font-semibold text-slate-300 mb-1">Distribución Horaria de Productos (kg/h · Base Preliminar)</div>
+          <div class="flex-1 min-h-0 relative"><canvas id="chartProductos"></canvas></div>
+        </div>
+        <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-2.5 flex flex-col min-h-0">
+          <div class="text-[11px] font-semibold text-slate-300 mb-1">Perfil Térmico de Operación por Equipo (°C)</div>
+          <div class="flex-1 min-h-0 relative"><canvas id="chartTemperaturas"></canvas></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: TABLA DE CORRIENTES -->
+      <div id="tab-corrientes" class="tab-pane hidden h-full overflow-y-auto">
+        <table class="w-full text-left border-collapse text-[11px]">
+          <thead class="sticky top-0 bg-slate-950 text-slate-400 border-b border-slate-800">
+            <tr>
+              <th class="py-1.5 px-2">Corriente</th>
+              <th class="py-1.5 px-2">Origen</th>
+              <th class="py-1.5 px-2">Destino</th>
+              <th class="py-1.5 px-2 text-right">Caudal (kg/h)</th>
+              <th class="py-1.5 px-2 text-right">T (°C)</th>
+              <th class="py-1.5 px-2 text-right">P (bar)</th>
+              <th class="py-1.5 px-2">Fase</th>
+              <th class="py-1.5 px-2">Composición Principal</th>
+            </tr>
+          </thead>
+          <tbody id="streamsTableBody" class="divide-y divide-slate-800/70 font-mono-tech text-slate-200"></tbody>
+        </table>
+      </div>
+
+      <!-- TAB 3: LAZOS P&ID -->
+      <div id="tab-lazos" class="tab-pane hidden h-full overflow-y-auto">
+        <table class="w-full text-left border-collapse text-[11px]">
+          <thead class="sticky top-0 bg-slate-950 text-slate-400 border-b border-slate-800">
+            <tr>
+              <th class="py-1.5 px-2">Lazo ISA-5.1</th>
+              <th class="py-1.5 px-2">Equipo Asociado</th>
+              <th class="py-1.5 px-2">Variable Controlada</th>
+              <th class="py-1.5 px-2">Consigna (SP)</th>
+              <th class="py-1.5 px-2">Elemento Final</th>
+              <th class="py-1.5 px-2">Estado</th>
+            </tr>
+          </thead>
+          <tbody id="pidTableBody" class="divide-y divide-slate-800/70 font-mono-tech text-slate-200"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // =========================================================================
+    // 1. DATOS DE PROCESO Y BALANCES PRELIMINARES (EDITABLES O CARGABLES DESDE EXCEL)
+    // =========================================================================
+    const CAMPAIGNS = {
+      nominal: {
+        label: 'Mix Nominal Anual (B-5 Adaptado)',
+        feed_tph: 17.30,
+        feed_detail: 'Hueso 2,16 + Hoja 5,77 + Poda 9,37 t/h',
+        ethanol_kgh: 2658,
+        ethanol_tyr: 18435,
+        lignin_kgh: 1610,
+        r01_temp: 128.0,
+        r01_press: 2.5,
+        detox_eff: 94.2,
+        conv_c5: 73.0,
+        conv_c6: 86.8,
+        biogas_nm3h: 2180,
+        fertilizer_kgh: 520,
+        factor: 1.00
+      },
+      almazara: {
+        label: 'Campaña Almazara (Nov–Feb: Hueso + Hoja)',
+        feed_tph: 18.05,
+        feed_detail: 'Hueso B-1 (5,20 t/h) + Hoja B-2 (12,85 t/h)',
+        ethanol_kgh: 2490,
+        ethanol_tyr: 17270,
+        lignin_kgh: 1420,
+        r01_temp: 128.0,
+        r01_press: 2.5,
+        detox_eff: 92.8,
+        conv_c5: 72.5,
+        conv_c6: 85.4,
+        biogas_nm3h: 2340,
+        fertilizer_kgh: 545,
+        factor: 1.043
+      },
+      poda: {
+        label: 'Campaña Poda (Mar–Oct: Madera + Hueso)',
+        feed_tph: 16.92,
+        feed_detail: 'Madera Poda B-4 (14,10 t/h) + Hueso (2,82 t/h)',
+        ethanol_kgh: 2745,
+        ethanol_tyr: 19039,
+        lignin_kgh: 1735,
+        r01_temp: 130.0,
+        r01_press: 2.7,
+        detox_eff: 95.0,
+        conv_c5: 73.8,
+        conv_c6: 87.5,
+        biogas_nm3h: 2090,
+        fertilizer_kgh: 505,
+        factor: 0.978
+      }
+    };
+
+    const PROCESS_AREAS = {
+      'AREA-100': {
+        code: 'AREA-100',
+        name: 'Recepción, Silos y Acondicionamiento',
+        short: 'Silos y Molienda',
+        colorHex: 0xf59e0b,
+        badgeClass: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
+        summary: 'Recepción en báscula (120.000 t b.s./año), secado térmico hasta 8–10% de humedad, trituración (1–2 mm) y tamizado con recirculación de gruesos.',
+        equipment: [
+          { tag: 'SL-01..03', name: 'Silos de Hueso, Hoja y Poda', specs: '3 silos cilíndricos verticales · Cap. reguladora estacional' },
+          { tag: 'CT-01 / CT-02', name: 'Cintas Transportadoras', specs: 'Capacidad nominal 17,30 t b.s./h (+15% diseño)' },
+          { tag: 'S-01', name: 'Secador Rotativo de Biomasa', specs: 'Humedad campo 20–40% → 8–10% · Gases Q-01' },
+          { tag: 'T-01 / TR-01', name: 'Triturador y Tamiz Rotativo', specs: 'Granulometría objetivo 1,0–2,0 mm · Recirculación C-6' }
+        ],
+        conditions: [
+          { label: 'Caudal diseño sólido', value: '17,30 t b.s./h' },
+          { label: 'Tamaño partícula', value: '1,0 – 2,0 mm' },
+          { label: 'Temp. secador S-01', value: '95,0 °C' },
+          { label: 'Presión operación', value: '1,01 bar (Atm)' }
+        ],
+        loops: ['WIC-101 (Pesaje continuo báscula)', 'TIC-102 (Control gases secador S-01)']
+      },
+      'AREA-200': {
+        code: 'AREA-200',
+        name: 'Hidrólisis Ácida y Detoxificación',
+        short: 'Hidrólisis Ácida',
+        colorHex: 0x38bdf8,
+        badgeClass: 'bg-sky-500/20 text-sky-300 border-sky-500/40',
+        summary: 'Solubilización selectiva de hemicelulosa en medio ácido diluido (H₂SO₄), enfriamiento previo a filtración, separación de torta WIS y adsorción de inhibidores en carbón activo.',
+        equipment: [
+          { tag: 'R-01', name: 'Reactor de Hidrólisis Ácida', specs: '128 °C · 2,5 bar · t = 60 min · 10,5 g H₂SO₄ / 100 g b.s.' },
+          { tag: 'E-04', name: 'Intercambiador Slurry', specs: 'Enfriamiento 128 °C → 50 °C previo a filtro prensa' },
+          { tag: 'F-01', name: 'Filtro Prensa Automático', specs: 'Separación WIS (celulosa + lignina) y lavado 2:1' },
+          { tag: 'A-01', name: 'Columnas Carbón Activo', specs: 'Eliminación >90% furfural y >95% ác. acético' }
+        ],
+        conditions: [
+          { label: 'Temperatura R-01', value: '128,0 °C' },
+          { label: 'Presión R-01', value: '2,50 bar' },
+          { label: 'Relación S/L', value: '33% p/v (1:3)' },
+          { label: 'Xilosa prehidrolizado', value: '~70 g/L' }
+        ],
+        loops: ['TIC-201 (Vapor camisa R-01)', 'PIC-202 (Presión R-01)', 'TIC-204 (Salida E-04 a 50 °C)']
+      },
+      'AREA-300': {
+        code: 'AREA-300',
+        name: 'Fraccionamiento Organosolv y Lignina',
+        short: 'Organosolv',
+        colorHex: 0xa855f7,
+        badgeClass: 'bg-purple-500/20 text-purple-300 border-purple-500/40',
+        summary: 'Deslignificación de la torta sólida (WIS) con mezcla etanol/agua en reactor presurizado, expansión flash, filtración de pulpa celulósica y recuperación de lignina técnica por precipitación y centrifugación.',
+        equipment: [
+          { tag: 'R-02', name: 'Reactor Organosolv', specs: 'Mezcla etanol/agua (C-43) · Extracción de lignina' },
+          { tag: 'V-101', name: 'Separador Flash', specs: 'Despresurización controlada y recuperación parcial de vapores' },
+          { tag: 'F-02', name: 'Filtro de Pulpa Celulósica', specs: 'Sólido rico en celulosa (C-14) hacia hidrólisis enzimática' },
+          { tag: 'C-01', name: 'Centrífuga de Lignina', specs: 'Separación de lignina sólida precipitada (C-19)' }
+        ],
+        conditions: [
+          { label: 'Temperatura R-02', value: '185,0 °C' },
+          { label: 'Presión R-02', value: '16,0 bar' },
+          { label: 'Lignina recuperada', value: '1.610 kg/h' },
+          { label: 'Pureza lignina', value: '> 92% b.s.' }
+        ],
+        loops: ['TIC-301 (Temp. digestor R-02)', 'PIC-302 (Válvula expansión V-101)', 'LIC-304 (Nivel tanque precipitación)']
+      },
+      'AREA-400': {
+        code: 'AREA-400',
+        name: 'Hidrólisis Enzimática y Fermentación C5/C6',
+        short: 'Biorreactores',
+        colorHex: 0x10b981,
+        badgeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
+        summary: 'Conversión paralela de pentosas (xilosa en BF-01 con E. coli SL100) y hexosas (presacarificación R-03 con Cellic CTec2 + fermentación simultánea SSF en BF-02 con S. cerevisiae).',
+        equipment: [
+          { tag: 'BF-01', name: 'Fermentador de Pentosas', specs: 'E. coli SL100 · 37 °C · pH 6,5–7,0 · 96 h · 75,5 kg EtOH/t' },
+          { tag: 'R-03', name: 'Reactor Presacarificación', specs: 'Cellic CTec2 (40 FPU/g) · 50 °C · pH 4,8 (citrato) · 4 h' },
+          { tag: 'BF-02', name: 'Biorreactor SSF Hexosas', specs: 'S. cerevisiae "Ethanol Red" · 35 °C · 48 h · 86,8 kg EtOH/t' }
+        ],
+        conditions: [
+          { label: 'Temp. BF-01 / BF-02', value: '37,0 °C / 35,0 °C' },
+          { label: 'Temp. R-03 (Enzima)', value: '50,0 °C' },
+          { label: 'pH BF-01 / BF-02', value: '6,8 / 4,8' },
+          { label: 'Rendimiento global', value: '162,3 kg EtOH/t' }
+        ],
+        loops: ['TIC-401 / 402 (Camisas enfriamiento)', 'pHIC-403 (Dosificación NH₃/citrato)', 'FIC-405 (Dosificación Cellic CTec2)']
+      },
+      'AREA-500': {
+        code: 'AREA-500',
+        name: 'Destilación, Tamices Moleculares y Cristalización',
+        short: 'Destilación',
+        colorHex: 0x22c55e,
+        badgeClass: 'bg-green-500/20 text-green-300 border-green-500/40',
+        summary: 'Concentración del caldo hidroalcohólico en columna Z-01 hasta el azeótropo (~93% p/p), deshidratación por adsorción en tamices moleculares A-03A/B hasta 99,5% y cristalización de sulfato de amonio.',
+        equipment: [
+          { tag: 'Z-01', name: 'Columna de Rectificación', specs: 'Condensador E-01 · Acumulador TKR-01 · Hervidor E-05' },
+          { tag: 'A-03A / A-03B', name: 'Tamices Moleculares Zeolita', specs: 'Lechos alternados PSA · Bioetanol anhidro 99,5% p/p' },
+          { tag: 'D-01 / M-01', name: 'Divisor Recirculación Etanol', specs: 'Retorno de etanol (C-41) hacia reactor Organosolv R-02' },
+          { tag: 'TN-01 / CR-01', name: 'Neutralización y Cristalizador', specs: 'H₂SO₄ + 2 NH₃ → (NH₄)₂SO₄ fertilizante sólido' }
+        ],
+        conditions: [
+          { label: 'Pureza producto final', value: '99,5% p/p' },
+          { label: 'Temp. cabeza / fondo Z-01', value: '78,4 °C / 104,5 °C' },
+          { label: 'Bioetanol neto', value: '2.658 kg/h' },
+          { label: 'Sulfato de amonio', value: '520 kg/h' }
+        ],
+        loops: ['TIC-501 (Perfil platos Z-01)', 'LIC-502 (Nivel acumulador TKR-01)', 'AIC-504 (Analizador humedad 99,5%)']
+      },
+      'AREA-600': {
+        code: 'AREA-600',
+        name: 'Digestión Anaerobia y Cogeneración',
+        short: 'Biogás y Caldera',
+        colorHex: 0x06b6d4,
+        badgeClass: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40',
+        summary: 'Tratamiento anaerobio de vinazas y efluentes líquidos (DA-01), purificación de biogás en columna A-02 y generación combinada de vapor HP/LP y electricidad en caldera Q-01 quemando lignina residual, furfural y biometano.',
+        equipment: [
+          { tag: 'DA-01', name: 'Digestor Anaerobio Mesófilo', specs: '37 °C · Conversión DQO de vinazas en biogás (CH₄ + CO₂)' },
+          { tag: 'CF-01', name: 'Deshidratador Centrífugo', specs: 'Separación de lodos digestato para biofertilizante (C-26)' },
+          { tag: 'A-02', name: 'Absorción / Desorción Biogás', specs: 'Separación de CO₂ (C-30) y corriente rica en CH₄ (C-31)' },
+          { tag: 'Q-01', name: 'Caldera de Cogeneración', specs: 'Vapor HP (40 bar, 250 °C) y LP (3 bar, 135 °C)' }
+        ],
+        conditions: [
+          { label: 'Caudal biogás', value: '2.180 Nm³/h' },
+          { label: 'Vapor HP Q-01', value: '40,0 bar / 250 °C' },
+          { label: 'Vapor LP proceso', value: '3,0 bar / 135 °C' },
+          { label: 'Temp. digestor DA-01', value: '37,0 °C' }
+        ],
+        loops: ['TIC-601 (Temperatura digestor DA-01)', 'PIC-602 (Colector vapor HP 40 bar)', 'QIC-603 (Analizador CH₄/CO₂)']
+      }
+    };
+
+    // Corrientes preliminares representativas del PFD (contexto_proyecto.md)
+    let PROCESS_STREAMS_DATA = [
+      { id: 'C-01', origin: 'Báscula / Silos', dest: 'CT-01 / S-01', mass_kgh: 21450, temp: 22.0, press: 1.01, phase: 'Sólido húmedo', comp: 'Biomasa olivar mix B-5 (~19% humedad media)' },
+      { id: 'C-04', origin: 'TR-01', dest: 'R-01', mass_kgh: 17300, temp: 45.0, press: 1.01, phase: 'Sólido seco', comp: 'Biomasa molida 1–2 mm (Base seca nominal)' },
+      { id: 'C-05', origin: 'Tanque H₂SO₄', dest: 'R-01', mass_kgh: 51900, temp: 30.0, press: 2.80, phase: 'Líquido', comp: 'Disolución ácida H₂SO₄ (Relación 1:3)' },
+      { id: 'C-07', origin: 'R-01 → E-04', dest: 'F-01', mass_kgh: 69200, temp: 50.0, press: 1.20, phase: 'Suspensión', comp: 'Xilosa (~70 g/L) + Glucosa + WIS insoluble' },
+      { id: 'C-08', origin: 'F-01 (Torta)', dest: 'R-02', mass_kgh: 10850, temp: 45.0, press: 1.01, phase: 'Sólido húmedo', comp: 'WIS rico en Celulosa (48%) y Lignina (52%)' },
+      { id: 'C-09', origin: 'F-01 (Filtrado)', dest: 'A-01', mass_kgh: 58350, temp: 48.0, press: 1.50, phase: 'Líquido', comp: 'Prehidrolizado C5 + furfural + ác. acético' },
+      { id: 'C-12', origin: 'V-101 / F-02', dest: 'Precipitación / C-01', mass_kgh: 14200, temp: 75.0, press: 1.20, phase: 'Líquido', comp: 'Licor negro Organosolv (etanol/agua + lignina)' },
+      { id: 'C-14', origin: 'F-02 (Pulpa)', dest: 'R-03', mass_kgh: 8100, temp: 50.0, press: 1.01, phase: 'Suspensión', comp: 'Pulpa celulósica deslignificada (>82% glucano)' },
+      { id: 'C-19', origin: 'C-01', dest: 'Ensacado / Q-01', mass_kgh: 1610, temp: 35.0, press: 1.01, phase: 'Sólido', comp: 'Lignina técnica pura Organosolv (>92% b.s.)' },
+      { id: 'C-20', origin: 'CR-01', dest: 'Almacén Producto', mass_kgh: 520, temp: 40.0, press: 1.01, phase: 'Sólido cristal.', comp: 'Sulfato de amonio (NH₄)₂SO₄ fertilizante' },
+      { id: 'C-27', origin: 'DA-01', dest: 'A-02', mass_kgh: 2485, temp: 37.0, press: 1.15, phase: 'Gas', comp: 'Biogás bruto (~62% CH₄, 38% CO₂)' },
+      { id: 'C-34', origin: 'Z-01 (Cabeza)', dest: 'A-03A/B', mass_kgh: 6950, temp: 78.4, press: 1.05, phase: 'Líquido/Vapor', comp: 'Etanol azeotrópico (~93% p/p)' },
+      { id: 'C-39', origin: 'Z-01 (Fondos)', dest: 'TN-01 / DA-01', mass_kgh: 61400, temp: 104.5, press: 1.20, phase: 'Líquido', comp: 'Vinazas acuosas residuales + sales solubles' },
+      { id: 'C-40', origin: 'A-03A/B → D-01', dest: 'Tanque Bioetanol', mass_kgh: 2658, temp: 32.0, press: 1.01, phase: 'Líquido', comp: 'Bioetanol carburante anhidro (99,5% p/p)' },
+      { id: 'C-41', origin: 'D-01', dest: 'M-01 → R-02', mass_kgh: 4100, temp: 32.0, press: 1.40, phase: 'Líquido', comp: 'Etanol recirculado a proceso Organosolv' }
+    ];
+
+    const PID_LOOPS_DATA = [
+      { tag: 'TIC-201', equip: 'R-01 (Hidrólisis Ácida)', variable: 'Temperatura reactor', sp: '128,0 °C', valve: 'TV-201 (Vapor LP 3 bar)', status: 'AUTO' },
+      { tag: 'PIC-202', equip: 'R-01 (Hidrólisis Ácida)', variable: 'Presión operación', sp: '2,50 bar', valve: 'PV-202 (Venteo / Inerte)', status: 'AUTO' },
+      { tag: 'TIC-204', equip: 'E-04 (Enfriador Slurry)', variable: 'Temp. salida a filtro F-01', sp: '50,0 °C', valve: 'TV-204 (Agua refrigeración)', status: 'AUTO' },
+      { tag: 'TIC-301', equip: 'R-02 (Organosolv)', variable: 'Temperatura extracción', sp: '185,0 °C', valve: 'TV-301 (Vapor HP 40 bar)', status: 'AUTO' },
+      { tag: 'TIC-401', equip: 'BF-01 (Pentosas)', variable: 'Temperatura cultivo E. coli', sp: '37,0 °C', valve: 'TV-401 (Agua enfriamiento)', status: 'AUTO' },
+      { tag: 'pHIC-403', equip: 'BF-02 (SSF Hexosas)', variable: 'pH tampón citrato', sp: '4,80 pH', valve: 'pHV-403 (Dosif. álcali)', status: 'AUTO' },
+      { tag: 'TIC-501', equip: 'Z-01 (Rectificación)', variable: 'Temp. plato control', sp: '82,5 °C', valve: 'TV-501 (Vapor hervidor E-05)', status: 'AUTO' },
+      { tag: 'AIC-504', equip: 'A-03A/B (Tamices)', variable: 'Pureza bioetanol anhidro', sp: '≥ 99,5% p/p', valve: 'XV-504A/B (Cambio ciclo PSA)', status: 'AUTO' }
+    ];
+
+    let state = {
+      campaign: 'nominal',
+      selectedArea: 'AREA-200',
+      bottomCollapsed: false,
+      balancesLoadedFromExcel: false
+    };
+
+    // =========================================================================
+    // 2. RENDERIZADO DE UI (KPIs, NAV, INSPECTOR, TABLAS)
+    // =========================================================================
+    function showToast(title, msg, isSuccess = true) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastTitle').textContent = title;
+      document.getElementById('toastMsg').textContent = msg;
+      document.getElementById('toastDot').className = `w-2.5 h-2.5 rounded-full mt-1 shrink-0 ${isSuccess ? 'bg-emerald-400' : 'bg-amber-400'}`;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 4500);
+    }
+
+    function renderKPIRibbon() {
+      const c = CAMPAIGNS[state.campaign];
+      const badgeLabel = state.balancesLoadedFromExcel ? 'EXCEL VINCULADO' : 'MAQUETA VISUAL';
+      const badgeColor = state.balancesLoadedFromExcel ? 'text-emerald-300 border-emerald-500/40 bg-emerald-500/15' : 'text-amber-300 border-amber-500/40 bg-amber-500/15';
+
+      const kpis = [
+        { title: 'Alimentación Biomasa', val: `${c.feed_tph.toFixed(2)} t/h`, sub: c.feed_detail, accent: 'text-amber-300' },
+        { title: 'Bioetanol (99,5%)', val: `${c.ethanol_kgh.toLocaleString('es-ES')} kg/h`, sub: `${c.ethanol_tyr.toLocaleString('es-ES')} t/año est.`, accent: 'text-emerald-300' },
+        { title: 'Lignina Organosolv', val: `${c.lignin_kgh.toLocaleString('es-ES')} kg/h`, sub: 'Precipitación + C-01', accent: 'text-purple-300' },
+        { title: 'Reactor R-01 (T / P)', val: `${c.r01_temp.toFixed(1)} °C`, sub: `Presión: ${c.r01_press.toFixed(1)} bar`, accent: 'text-sky-300' },
+        { title: 'Detoxificación A-01', val: `${c.detox_eff.toFixed(1)} %`, sub: 'Retención inhibidores', accent: 'text-sky-300' },
+        { title: 'Rend. C5 / C6 (SSF)', val: `${c.conv_c5.toFixed(1)}% / ${c.conv_c6.toFixed(1)}%`, sub: 'BF-01 + BF-02', accent: 'text-emerald-300' },
+        { title: 'Biogás / Fertilizante', val: `${c.biogas_nm3h.toLocaleString('es-ES')} Nm³/h`, sub: `${c.fertilizer_kgh} kg/h (NH₄)₂SO₄`, accent: 'text-cyan-300' },
+        { title: 'Estado de Balances', val: badgeLabel, sub: 'Clic o arrastra .xlsx', accent: 'text-amber-300', isBadge: true, badgeColor }
+      ];
+
+      document.getElementById('kpiRibbon').innerHTML = kpis.map(k => `
+        <div class="kpi-card rounded-lg px-2.5 py-1.5 flex flex-col justify-between">
+          <div class="text-[10px] text-slate-400 font-medium truncate">${k.title}</div>
+          ${k.isBadge
+            ? `<div class="mt-1"><span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold border ${k.badgeColor}">${k.val}</span></div>`
+            : `<div class="font-mono-tech text-sm font-bold ${k.accent} leading-tight mt-0.5">${k.val}</div>`
+          }
+          <div class="text-[10px] text-slate-400 truncate mt-0.5">${k.sub}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderAreaNav() {
+      const container = document.getElementById('areaNavList');
+      container.innerHTML = Object.values(PROCESS_AREAS).map(a => {
+        const active = state.selectedArea === a.code;
+        return `
+          <button onclick="selectArea('${a.code}')" class="w-full text-left px-2.5 py-2 rounded-lg border transition cursor-pointer ${
+            active
+              ? 'bg-sky-600/20 border-sky-400/60 text-white shadow'
+              : 'bg-slate-950/60 border-slate-800 text-slate-300 hover:bg-slate-800/80'
+          }">
+            <div class="flex items-center justify-between">
+              <span class="font-mono-tech text-[10px] font-bold text-sky-400">${a.code}</span>
+              <span class="w-2 h-2 rounded-full" style="background-color:#${a.colorHex.toString(16).padStart(6, '0')}"></span>
+            </div>
+            <div class="text-xs font-semibold truncate mt-0.5">${a.short}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderInspector() {
+      const area = PROCESS_AREAS[state.selectedArea];
+      const camp = CAMPAIGNS[state.campaign];
+      if (!area) return;
+
+      document.getElementById('drawerAreaCode').textContent = area.code;
+      document.getElementById('drawerTitle').textContent = area.name;
+
+      const badge = document.getElementById('drawerStatusBadge');
+      badge.textContent = state.balancesLoadedFromExcel ? 'EXCEL ACTIVO' : 'PRELIMINAR';
+      badge.className = state.balancesLoadedFromExcel
+        ? 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+        : 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/35';
+
+      document.getElementById('drawerBody').innerHTML = `
+        <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Descripción de Unidad</div>
+          <p class="text-[11px] text-slate-300 leading-relaxed">${area.summary}</p>
+        </div>
+
+        <div>
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Parámetros Operativos (${camp.label.split(' ')[1] || 'Nominal'})</div>
+          <div class="grid grid-cols-2 gap-2">
+            ${area.conditions.map(cond => `
+              <div class="bg-slate-950/75 border border-slate-800 rounded-lg p-2">
+                <div class="text-[10px] text-slate-400">${cond.label}</div>
+                <div class="font-mono-tech text-xs font-bold text-sky-300 mt-0.5">${cond.value}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div>
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Equipos Principales del Área</div>
+          <div class="space-y-1.5">
+            ${area.equipment.map(eq => `
+              <div class="bg-slate-950/70 border border-slate-800 rounded-lg px-2.5 py-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono-tech text-[11px] font-bold text-emerald-300">${eq.tag}</span>
+                  <span class="text-[11px] font-semibold text-white">${eq.name}</span>
+                </div>
+                <div class="text-[10px] text-slate-400 mt-0.5">${eq.specs}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div>
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Lazos P&amp;ID Asociados</div>
+          <div class="space-y-1">
+            ${area.loops.map(l => `
+              <div class="px-2.5 py-1.5 rounded bg-slate-950/60 border border-slate-800 font-mono-tech text-[11px] text-cyan-300">• ${l}</div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTables() {
+      const f = state.balancesLoadedFromExcel ? 1.0 : CAMPAIGNS[state.campaign].factor;
+      document.getElementById('streamsTableBody').innerHTML = PROCESS_STREAMS_DATA.map(s => `
+        <tr class="hover:bg-slate-800/40">
+          <td class="py-1.5 px-2 font-bold text-sky-300">${s.id}</td>
+          <td class="py-1.5 px-2 font-sans text-slate-300">${s.origin}</td>
+          <td class="py-1.5 px-2 font-sans text-slate-300">${s.dest}</td>
+          <td class="py-1.5 px-2 text-right font-bold text-emerald-300">${Math.round(s.mass_kgh * f).toLocaleString('es-ES')}</td>
+          <td class="py-1.5 px-2 text-right">${Number(s.temp).toFixed(1)}</td>
+          <td class="py-1.5 px-2 text-right">${Number(s.press).toFixed(2)}</td>
+          <td class="py-1.5 px-2 font-sans text-slate-400">${s.phase}</td>
+          <td class="py-1.5 px-2 font-sans text-slate-300">${s.comp}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('pidTableBody').innerHTML = PID_LOOPS_DATA.map(l => `
+        <tr class="hover:bg-slate-800/40">
+          <td class="py-1.5 px-2 font-bold text-sky-300">${l.tag}</td>
+          <td class="py-1.5 px-2 font-sans">${l.equip}</td>
+          <td class="py-1.5 px-2 font-sans text-slate-300">${l.variable}</td>
+          <td class="py-1.5 px-2 font-bold text-emerald-300">${l.sp}</td>
+          <td class="py-1.5 px-2 font-sans text-slate-300">${l.valve}</td>
+          <td class="py-1.5 px-2"><span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px]">${l.status}</span></td>
+        </tr>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 3. GRÁFICOS CON CHART.JS
+    // =========================================================================
+    let chartBiomasa, chartProductos, chartTemperaturas;
+
+    function initCharts() {
+      const commonOpts = {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { labels: { color: '#cbd5e1', font: { size: 10 }, boxWidth: 10 } }
+        },
+        scales: {
+          x: { ticks: { color: '#94a3b8', font: { size: 9 } }, grid: { color: 'rgba(148,163,184,0.1)' } },
+          y: { ticks: { color: '#94a3b8', font: { size: 9 } }, grid: { color: 'rgba(148,163,184,0.1)' } }
+        }
+      };
+
+      chartBiomasa = new Chart(document.getElementById('chartBiomasa'), {
+        type: 'bar',
+        data: {
+          labels: ['Nov–Feb (Almazara)', 'Mar–Oct (Poda)', 'Media Mensual'],
+          datasets: [
+            { label: 'Hueso B-1', data: [1875, 1071, 1250], backgroundColor: '#f59e0b' },
+            { label: 'Hoja B-2', data: [8500, 750, 3333], backgroundColor: '#10b981' },
+            { label: 'Poda B-4', data: [1200, 7525, 5417], backgroundColor: '#38bdf8' }
+          ]
+        },
+        options: { ...commonOpts, scales: { ...commonOpts.scales, x: { ...commonOpts.scales.x, stacked: true }, y: { ...commonOpts.scales.y, stacked: true } } }
+      });
+
+      chartProductos = new Chart(document.getElementById('chartProductos'), {
+        type: 'bar',
+        data: {
+          labels: ['Bioetanol 99,5%', 'Lignina Técnica', '(NH₄)₂SO₄', 'Biogás (kg/h eq.)'],
+          datasets: [{
+            label: 'Flujo (kg/h)',
+            data: [2658, 1610, 520, 1744],
+            backgroundColor: ['#10b981', '#a855f7', '#38bdf8', '#06b6d4'],
+            borderRadius: 4
+          }]
+        },
+        options: { ...commonOpts, plugins: { legend: { display: false } } }
+      });
+
+      chartTemperaturas = new Chart(document.getElementById('chartTemperaturas'), {
+        type: 'line',
+        data: {
+          labels: ['S-01', 'R-01', 'E-04', 'R-02', 'R-03', 'BF-01', 'BF-02', 'Z-01'],
+          datasets: [{
+            label: 'T (°C)',
+            data: [95, 128, 50, 185, 50, 37, 35, 78.4],
+            borderColor: '#f43f5e',
+            backgroundColor: 'rgba(244,63,94,0.18)',
+            fill: true,
+            tension: 0.3,
+            pointRadius: 3
+          }]
+        },
+        options: { ...commonOpts, plugins: { legend: { display: false } } }
+      });
+    }
+
+    function updateChartsForCampaign() {
+      const c = CAMPAIGNS[state.campaign];
+      chartProductos.data.datasets[0].data = [c.ethanol_kgh, c.lignin_kgh, c.fertilizer_kgh, Math.round(c.biogas_nm3h * 0.8)];
+      chartProductos.update();
+      chartTemperaturas.data.datasets[0].data[1] = c.r01_temp;
+      chartTemperaturas.update();
+    }
+
+    // =========================================================================
+    // 4. ESCENA 3D CON THREE.JS + RAYCASTING
+    // =========================================================================
+    let scene, camera, renderer, controls, raycaster, mouse;
+    const interactiveMeshes = [];
+    const areaHighlights = {};
+
+    function addInteractiveMesh(mesh, areaCode, label) {
+      mesh.userData = { areaCode, label };
+      interactiveMeshes.push(mesh);
+      return mesh;
+    }
+
+    function buildPipe(parent, pts, radius, colorHex) {
+      const mat = new THREE.MeshStandardMaterial({ color: colorHex, metalness: 0.55, roughness: 0.35 });
+      for (let i = 0; i < pts.length - 1; i++) {
+        const a = new THREE.Vector3(...pts[i]);
+        const b = new THREE.Vector3(...pts[i + 1]);
+        const dir = new THREE.Vector3().subVectors(b, a);
+        const len = dir.length();
+        if (len < 0.01) continue;
+        const geo = new THREE.CylinderGeometry(radius, radius, len, 12);
+        const pipe = new THREE.Mesh(geo, mat);
+        pipe.position.copy(a).add(b).multiplyScalar(0.5);
+        pipe.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
+        pipe.castShadow = true;
+        parent.add(pipe);
+      }
+    }
+
+    function createTank(x, z, r, h, color, areaCode, label, hasDome = true) {
+      const g = new THREE.Group();
+      const mat = new THREE.MeshStandardMaterial({ color, metalness: 0.6, roughness: 0.35 });
+      const body = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 24), mat);
+      body.position.y = h / 2;
+      body.castShadow = true;
+      body.receiveShadow = true;
+      addInteractiveMesh(body, areaCode, label);
+      g.add(body);
+
+      if (hasDome) {
+        const dome = new THREE.Mesh(new THREE.SphereGeometry(r, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), mat);
+        dome.position.y = h;
+        addInteractiveMesh(dome, areaCode, label);
+        g.add(dome);
+      }
+
+      // Soporte inferior / falda
+      const skirt = new THREE.Mesh(
+        new THREE.CylinderGeometry(r * 1.04, r * 1.08, 0.35, 24),
+        new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.5, roughness: 0.6 })
+      );
+      skirt.position.y = 0.175;
+      g.add(skirt);
+
+      g.position.set(x, 0, z);
+      scene.add(g);
+      return g;
+    }
+
+    function createBoxUnit(x, y, z, w, h, d, color, areaCode, label) {
+      const mat = new THREE.MeshStandardMaterial({ color, metalness: 0.5, roughness: 0.45 });
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+      mesh.position.set(x, y + h / 2, z);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      addInteractiveMesh(mesh, areaCode, label);
+      scene.add(mesh);
+      return mesh;
+    }
+
+    function addAreaPad(x, z, w, d, borderHex, areaCode) {
+      const pad = new THREE.Mesh(
+        new THREE.BoxGeometry(w, 0.14, d),
+        new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.85, metalness: 0.1 })
+      );
+      pad.position.set(x, 0.07, z);
+      pad.receiveShadow = true;
+      addInteractiveMesh(pad, areaCode, PROCESS_AREAS[areaCode].name);
+      scene.add(pad);
+
+      const edges = new THREE.EdgesGeometry(new THREE.BoxGeometry(w, 0.16, d));
+      const lineMat = new THREE.LineBasicMaterial({ color: borderHex, transparent: true, opacity: 0.65 });
+      const border = new THREE.LineSegments(edges, lineMat);
+      border.position.copy(pad.position);
+      scene.add(border);
+      areaHighlights[areaCode] = { border, baseColor: borderHex };
+    }
+
+    function init3DScene() {
+      const container = document.getElementById('viewport3d');
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x090e1a);
+      scene.fog = new THREE.FogExp2(0x090e1a, 0.0085);
+
+      camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 250);
+      camera.position.set(34, 25, 36);
+
+      renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      container.appendChild(renderer.domElement);
+
+      controls = new THREE.OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.06;
+      controls.maxPolarAngle = Math.PI / 2.08;
+      controls.minDistance = 12;
+      controls.maxDistance = 85;
+      controls.target.set(0, 2.5, 0);
+
+      // Iluminación
+      scene.add(new THREE.AmbientLight(0xcbd5e1, 0.65));
+      const dirLight = new THREE.DirectionalLight(0xffffff, 1.05);
+      dirLight.position.set(28, 42, 24);
+      dirLight.castShadow = true;
+      dirLight.shadow.mapSize.set(2048, 2048);
+      scene.add(dirLight);
+      const fillLight = new THREE.DirectionalLight(0x38bdf8, 0.35);
+      fillLight.position.set(-25, 18, -20);
+      scene.add(fillLight);
+
+      // Parcela P.I. San Isidro y rejilla técnica
+      const ground = new THREE.Mesh(
+        new THREE.PlaneGeometry(70, 48),
+        new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.92 })
+      );
+      ground.rotation.x = -Math.PI / 2;
+      ground.receiveShadow = true;
+      scene.add(ground);
+      const grid = new THREE.GridHelper(70, 35, 0x334155, 0x1e293b);
+      grid.position.y = 0.02;
+      scene.add(grid);
+
+      // Construcción de las 6 ÁREAS
+      // 1) AREA-100: Silos y Acondicionamiento (Izquierda Norte)
+      addAreaPad(-18, -7, 15, 14, 0xf59e0b, 'AREA-100');
+      createTank(-22, -10.5, 1.7, 7.5, 0xd97706, 'AREA-100', 'SL-01 Silo Hueso');
+      createTank(-17.5, -10.5, 1.7, 7.5, 0xd97706, 'AREA-100', 'SL-02 Silo Hoja');
+      createTank(-13, -10.5, 1.7, 7.5, 0xb45309, 'AREA-100', 'SL-03 Silo Poda');
+      // Secador rotativo horizontal S-01
+      const s01 = new THREE.Mesh(
+        new THREE.CylinderGeometry(1.1, 1.1, 6.2, 20),
+        new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.65, roughness: 0.35 })
+      );
+      s01.rotation.z = Math.PI / 2;
+      s01.position.set(-18.5, 1.4, -4.5);
+      addInteractiveMesh(s01, 'AREA-100', 'S-01 Secador Rotativo');
+      scene.add(s01);
+      createBoxUnit(-13.2, 0.14, -4.5, 2.4, 2.2, 2.4, 0xf59e0b, 'AREA-100', 'T-01 / TR-01 Molienda y Tamiz');
+
+      // 2) AREA-200: Hidrólisis Ácida y Detoxificación (Centro Norte)
+      addAreaPad(-2, -7, 13, 14, 0x38bdf8, 'AREA-200');
+      createTank(-5.5, -9.5, 1.45, 5.4, 0x0284c7, 'AREA-200', 'R-01 Reactor Hidrólisis Ácida');
+      // Intercambiador E-04 horizontal
+      const e04 = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.65, 0.65, 3.6, 16),
+        new THREE.MeshStandardMaterial({ color: 0x38bdf8, metalness: 0.7, roughness: 0.28 })
+      );
+      e04.rotation.z = Math.PI / 2;
+      e04.position.set(-1.5, 1.2, -9.5);
+      addInteractiveMesh(e04, 'AREA-200', 'E-04 Intercambiador Slurry');
+      scene.add(e04);
+      createBoxUnit(-3.5, 0.14, -4.2, 4.2, 2.0, 2.2, 0x0369a1, 'AREA-200', 'F-01 Filtro Prensa');
+      createTank(1.6, -5.2, 0.85, 5.0, 0x0ea5e9, 'AREA-200', 'A-01 Columna Carbón Activo A');
+      createTank(3.4, -5.2, 0.85, 5.0, 0x0ea5e9, 'AREA-200', 'A-01 Columna Carbón Activo B');
+
+      // 3) AREA-300: Organosolv y Lignina (Izquierda Sur)
+      addAreaPad(-18, 9, 15, 13, 0xa855f7, 'AREA-300');
+      createTank(-21.5, 8.5, 1.5, 5.8, 0x9333ea, 'AREA-300', 'R-02 Reactor Organosolv');
+      createTank(-17.0, 8.5, 1.15, 4.6, 0x7e22ce, 'AREA-300', 'V-101 Separador Flash');
+      createBoxUnit(-13.0, 0.14, 7.0, 3.0, 1.9, 2.2, 0x6b21a8, 'AREA-300', 'F-02 Filtro Pulpa');
+      createTank(-13.5, 12.0, 1.25, 3.2, 0xc084fc, 'AREA-300', 'C-01 Precipitación / Centrífuga Lignina', false);
+
+      // 4) AREA-400: Hidrólisis Enzimática y Fermentación C5/C6 (Centro Sur)
+      addAreaPad(-2, 9, 13, 13, 0x10b981, 'AREA-400');
+      createTank(-5.8, 7.2, 1.4, 5.2, 0x059669, 'AREA-400', 'R-03 Presacarificación Enzimática');
+      createTank(-1.8, 7.2, 1.65, 6.4, 0x10b981, 'AREA-400', 'BF-01 Fermentador Pentosas (E. coli)');
+      createTank(2.2, 7.2, 1.65, 6.4, 0x34d399, 'AREA-400', 'BF-02 Biorreactor SSF (S. cerevisiae)');
+      createBoxUnit(-1.8, 0.14, 12.5, 6.2, 1.8, 2.2, 0x047857, 'AREA-400', 'Estación Bombeo y Dosificación Enzimas');
+
+      // 5) AREA-500: Destilación, Tamices y Cristalizador (Derecha Norte)
+      addAreaPad(15, -7, 15, 14, 0x22c55e, 'AREA-500');
+      createTank(11.5, -8.5, 1.15, 11.5, 0x16a34a, 'AREA-500', 'Z-01 Columna de Rectificación');
+      createTank(14.5, -10.2, 0.7, 3.2, 0x4ade80, 'AREA-500', 'TKR-01 / E-01 Acumulador Reflujo');
+      createTank(17.5, -6.2, 0.9, 5.6, 0x15803d, 'AREA-500', 'A-03A Tamiz Molecular Zeolita');
+      createTank(19.8, -6.2, 0.9, 5.6, 0x15803d, 'AREA-500', 'A-03B Tamiz Molecular Zeolita');
+      createTank(13.5, -3.5, 1.4, 4.2, 0x38bdf8, 'AREA-500', 'CR-01 Cristalizador (NH₄)₂SO₄');
+      createBoxUnit(19.0, 0.14, -10.8, 3.6, 2.4, 2.8, 0x166534, 'AREA-500', 'Almacenamiento Bioetanol 99,5%');
+
+      // 6) AREA-600: Digestión Anaerobia y Cogeneración (Derecha Sur)
+      addAreaPad(15, 9, 15, 13, 0x06b6d4, 'AREA-600');
+      createTank(12.2, 9.0, 2.6, 4.4, 0x0891b2, 'AREA-600', 'DA-01 Digestor Anaerobio (Cúpula)');
+      createTank(16.8, 6.5, 0.85, 6.0, 0x06b6d4, 'AREA-600', 'A-02 Absorción/Lavado Biogás');
+      createBoxUnit(18.5, 0.14, 11.2, 4.8, 3.4, 3.8, 0xe11d48, 'AREA-600', 'Q-01 Caldera de Cogeneración HP/LP');
+      // Chimenea caldera Q-01
+      createTank(20.0, 11.2, 0.48, 12.2, 0x64748b, 'AREA-600', 'Chimenea Caldera Q-01', false);
+
+      // Tuberías principales de interconexión (codificadas por color)
+      const pipesGroup = new THREE.Group();
+      // Biomasa acondicionada AREA-100 -> AREA-200 (Ámbar)
+      buildPipe(pipesGroup, [[-13, 2.2, -4.5], [-8.5, 2.2, -4.5], [-5.5, 4.8, -9.5]], 0.16, 0xf59e0b);
+      // Prehidrolizado C5 AREA-200 -> BF-01 AREA-400 (Azul)
+      buildPipe(pipesGroup, [[3.4, 3.5, -5.2], [5.5, 3.5, -1.0], [-1.8, 3.5, 7.2]], 0.14, 0x38bdf8);
+      // Torta WIS F-01 AREA-200 -> R-02 AREA-300 (Ámbar)
+      buildPipe(pipesGroup, [[-3.5, 1.5, -4.2], [-9.0, 1.5, 1.5], [-21.5, 4.5, 8.5]], 0.15, 0xf59e0b);
+      // Pulpa celulósica AREA-300 -> R-03 AREA-400 (Morado)
+      buildPipe(pipesGroup, [[-13.0, 1.8, 7.0], [-5.8, 3.8, 7.2]], 0.15, 0xa855f7);
+      // Caldo alcohólico AREA-400 -> Z-01 AREA-500 (Verde)
+      buildPipe(pipesGroup, [[2.2, 4.2, 7.2], [7.5, 4.2, 1.5], [11.5, 5.2, -8.5]], 0.16, 0x10b981);
+      // Recirculación etanol Z-01/D-01 -> R-02 (Morado)
+      buildPipe(pipesGroup, [[17.5, 2.2, -6.2], [7.0, 0.8, 1.0], [-21.5, 0.8, 8.5]], 0.11, 0xa855f7);
+      // Vinazas Z-01 -> DA-01 AREA-600 (Cian)
+      buildPipe(pipesGroup, [[11.5, 1.0, -8.5], [12.2, 1.0, 9.0]], 0.16, 0x06b6d4);
+      // Vapor HP Q-01 -> Z-01 & R-02 (Rojo)
+      buildPipe(pipesGroup, [[18.5, 3.6, 11.2], [9.0, 3.6, 2.0], [11.5, 2.4, -8.5]], 0.14, 0xf43f5e);
+      scene.add(pipesGroup);
+
+      // Raycasting para hover y selección
+      raycaster = new THREE.Raycaster();
+      mouse = new THREE.Vector2();
+
+      renderer.domElement.addEventListener('pointermove', onPointerMove);
+      renderer.domElement.addEventListener('click', onPointerClick);
+      window.addEventListener('resize', onWindowResize);
+
+      updateAreaHighlights();
+      animate();
+    }
+
+    function updateAreaHighlights() {
+      Object.entries(areaHighlights).forEach(([code, obj]) => {
+        const isSel = code === state.selectedArea;
+        obj.border.material.color.setHex(isSel ? 0x38bdf8 : obj.baseColor);
+        obj.border.material.opacity = isSel ? 1.0 : 0.45;
+      });
+    }
+
+    function selectArea(areaCode) {
+      state.selectedArea = areaCode;
+      renderAreaNav();
+      renderInspector();
+      updateAreaHighlights();
+    }
+    window.selectArea = selectArea;
+
+    function getHit(event) {
+      const rect = renderer.domElement.getBoundingClientRect();
+      mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+      mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(mouse, camera);
+      const hits = raycaster.intersectObjects(interactiveMeshes, false);
+      return hits.length > 0 ? hits[0] : null;
+    }
+
+    function onPointerMove(event) {
+      const hit = getHit(event);
+      const tooltip = document.getElementById('hoverTooltip');
+      if (hit && hit.object.userData.areaCode) {
+        renderer.domElement.style.cursor = 'pointer';
+        document.getElementById('tooltipTag').textContent = hit.object.userData.areaCode;
+        document.getElementById('tooltipName').textContent = hit.object.userData.label;
+        const rect = renderer.domElement.getBoundingClientRect();
+        tooltip.style.left = `${event.clientX - rect.left + 14}px`;
+        tooltip.style.top = `${event.clientY - rect.top + 14}px`;
+        tooltip.classList.remove('hidden');
+      } else {
+        renderer.domElement.style.cursor = 'grab';
+        tooltip.classList.add('hidden');
+      }
+    }
+
+    function onPointerClick(event) {
+      const hit = getHit(event);
+      if (hit && hit.object.userData.areaCode) {
+        selectArea(hit.object.userData.areaCode);
+      }
+    }
+
+    function onWindowResize() {
+      const container = document.getElementById('viewport3d');
+      if (!container || container.clientWidth === 0) return;
+      camera.aspect = container.clientWidth / container.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(container.clientWidth, container.clientHeight);
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      controls.update();
+      renderer.render(scene, camera);
+    }
+
+    // =========================================================================
+    // 5. IMPORTACIÓN / EXPORTACIÓN DE BALANCES EXCEL (SHEETJS)
+    // =========================================================================
+    function exportTemplateExcel() {
+      const ws = XLSX.utils.json_to_sheet(PROCESS_STREAMS_DATA.map(s => ({
+        Corriente: s.id,
+        Origen: s.origin,
+        Destino: s.dest,
+        Caudal_kgh: s.mass_kgh,
+        Temp_C: s.temp,
+        Presion_bar: s.press,
+        Fase: s.phase,
+        Composicion_Principal: s.comp
+      })));
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'Balances_Corrientes');
+      XLSX.writeFile(wb, 'Plantilla_Balances_Biorrefineria_TFG.xlsx');
+      showToast('Plantilla exportada', 'Rellena tus caudales definitivos y vuelve a cargarla en el SCADA.');
+    }
+
+    function handleExcelFile(file) {
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const wb = XLSX.read(new Uint8Array(e.target.result), { type: 'array' });
+          const sheet = wb.Sheets[wb.SheetNames[0]];
+          const rows = XLSX.utils.sheet_to_json(sheet);
+          if (!rows.length) throw new Error('La hoja Excel está vacía.');
+
+          const parsed = rows.map((r, i) => ({
+            id: r.Corriente || r.ID || `C-${i + 1}`,
+            origin: r.Origen || '—',
+            dest: r.Destino || '—',
+            mass_kgh: Number(r.Caudal_kgh ?? r['Caudal (kg/h)'] ?? 0),
+            temp: Number(r.Temp_C ?? r['T (°C)'] ?? 25),
+            press: Number(r.Presion_bar ?? r['P (bar)'] ?? 1.01),
+            phase: r.Fase || 'Líquido',
+            comp: r.Composicion_Principal || r.Composicion || '—'
+          }));
+
+          PROCESS_STREAMS_DATA = parsed;
+          state.balancesLoadedFromExcel = true;
+          renderKPIRibbon();
+          renderInspector();
+          renderTables();
+          document.getElementById('balanceStatusText').textContent = `Archivo vinculado: ${file.name} (${parsed.length} corrientes cargadas)`;
+          document.getElementById('balanceStatusText').className = 'text-[11px] text-emerald-400 font-semibold hidden sm:inline';
+          showToast('Balances cargados correctamente', `Se importaron ${parsed.length} corrientes desde ${file.name}.`);
+        } catch (err) {
+          showToast('Error al leer Excel', err.message, false);
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    // =========================================================================
+    // 6. EVENTOS DE INTERFAZ
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      renderKPIRibbon();
+      renderAreaNav();
+      renderInspector();
+      renderTables();
+      initCharts();
+      init3DScene();
+
+      document.getElementById('campaignSelect').addEventListener('change', e => {
+        state.campaign = e.target.value;
+        renderKPIRibbon();
+        renderInspector();
+        renderTables();
+        updateChartsForCampaign();
+      });
+
+      document.getElementById('exportTemplateBtn').addEventListener('click', exportTemplateExcel);
+
+      document.getElementById('excelInput').addEventListener('change', e => {
+        if (e.target.files[0]) handleExcelFile(e.target.files[0]);
+      });
+
+      // Drag and drop sobre toda la ventana
+      const overlay = document.getElementById('dropOverlay');
+      window.addEventListener('dragover', e => { e.preventDefault(); overlay.classList.remove('hidden'); overlay.classList.add('flex'); });
+      window.addEventListener('dragleave', e => { if (e.relatedTarget === null) { overlay.classList.add('hidden'); overlay.classList.remove('flex'); } });
+      window.addEventListener('drop', e => {
+        e.preventDefault();
+        overlay.classList.add('hidden');
+        overlay.classList.remove('flex');
+        if (e.dataTransfer.files[0]) handleExcelFile(e.dataTransfer.files[0]);
+      });
+
+      // Vistas rápidas de cámara
+      const camPresets = {
+        overview: { pos: [34, 25, 36], target: [0, 2.5, 0] },
+        top: { pos: [0, 48, 0.1], target: [0, 0, 0] },
+        reactors: { pos: [-12, 13, 24], target: [-6, 2.5, 2] },
+        distillation: { pos: [32, 16, 6], target: [15, 4.5, 0] }
+      };
+      document.querySelectorAll('.cam-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const preset = camPresets[btn.dataset.cam];
+          if (!preset) return;
+          camera.position.set(...preset.pos);
+          controls.target.set(...preset.target);
+          controls.update();
+        });
+      });
+
+      // Pestañas inferiores
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.tab;
+          document.querySelectorAll('.tab-btn').forEach(b => {
+            b.className = b === btn
+              ? 'tab-btn px-3 py-1 rounded-lg text-xs font-semibold bg-sky-600/25 text-sky-300 border border-sky-500/40 cursor-pointer'
+              : 'tab-btn px-3 py-1 rounded-lg text-xs font-medium text-slate-400 hover:text-white cursor-pointer';
+          });
+          document.querySelectorAll('.tab-pane').forEach(p => {
+            p.classList.toggle('hidden', p.id !== `tab-${target}`);
+          });
+        });
+      });
+
+      // Plegar / desplegar panel inferior
+      document.getElementById('toggleBottomBtn').addEventListener('click', () => {
+        const panel = document.getElementById('bottomPanel');
+        state.bottomCollapsed = !state.bottomCollapsed;
+        panel.style.height = state.bottomCollapsed ? '38px' : '235px';
+        document.getElementById('toggleBottomBtn').textContent = state.bottomCollapsed ? '▲ Desplegar' : '▼ Plegar';
+        setTimeout(onWindowResize, 220);
+      });
+    });
+  </script>
+</body>
+</html>
