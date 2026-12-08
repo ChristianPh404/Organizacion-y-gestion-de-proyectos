@@ -1,0 +1,7 @@
+_MODEL
+FILEDIA 0
+_-INSERT "F:\universidad\4º\proyectos\Organizacion y gestion de proyectos\Planos_DWG\bloques_iso10628_pretratamiento.dxf" 0,-250,0 1 1 0
+_EXPLODE _L
+FILEDIA 1
+_ZOOM _E
+_QSAVE

@@ -1,0 +1,86 @@
+{
+  "00_INDICE_SEGUNDO_CEREBRO.md": {
+    "mtime": 1795966728.829305,
+    "seen": 1795966881.377262,
+    "ast_hash": "28ce32f61143e69ecd10e5d3ad6b126e",
+    "semantic_hash": ""
+  },
+  "01_Mercado_y_Capacidad.md": {
+    "mtime": 1795966687.9376898,
+    "seen": 1795966881.377262,
+    "ast_hash": "24991e0fe3f78cc812740ace88ed4818",
+    "semantic_hash": ""
+  },
+  "02_Localizacion_y_Parcela_Loja.md": {
+    "mtime": 1795544908.9753525,
+    "seen": 1795965912.3760624,
+    "ast_hash": "86f87d0c15b34d2de03e67e3ac681451",
+    "semantic_hash": ""
+  },
+  "03_Ingenieria_Proceso_y_Balances.md": {
+    "mtime": 1795544912.3046632,
+    "seen": 1795965912.3760624,
+    "ast_hash": "bb51e455a036b5e5453ff9646bab70d0",
+    "semantic_hash": ""
+  },
+  "04_Planos_AutoCAD_y_Modificaciones.md": {
+    "mtime": 1795545714.4369543,
+    "seen": 1795965912.3760624,
+    "ast_hash": "b5a264ce2588c2bd89f42a6883238135",
+    "semantic_hash": ""
+  },
+  "05_SCADA_3D_y_Bibliografia.md": {
+    "mtime": 1795545054.5306683,
+    "seen": 1795965912.3760624,
+    "ast_hash": "7816c7ac2839461f7f885c49832f0c9f",
+    "semantic_hash": ""
+  },
+  "06_Hoja_Ruta_y_Pendientes.md": {
+    "mtime": 1795545057.451553,
+    "seen": 1795965912.3760624,
+    "ast_hash": "c9189d9d421af780e3242eb315047e02",
+    "semantic_hash": ""
+  },
+  "07_PUNTO_DE_CONTROL.md": {
+    "mtime": 1795624524.35237,
+    "seen": 1795965912.3760624,
+    "ast_hash": "67f29f87c169ec839aadc563e7e7c2cd",
+    "semantic_hash": ""
+  },
+  "08_Biblioteca_y_Fuentes_Externas.md": {
+    "mtime": 1795965263.6295688,
+    "seen": 1795965912.3760624,
+    "ast_hash": "185b27168be9cdbec4cc85d749377945",
+    "semantic_hash": ""
+  },
+  "09_Motor_Calculo_Python_y_Bases_Datos.md": {
+    "mtime": 1795965266.2888906,
+    "seen": 1795965912.3760624,
+    "ast_hash": "5fae74f75751fb096975273f96c3b738",
+    "semantic_hash": ""
+  },
+  "10_Ingesta_Seminario2_y_Reactores.md": {
+    "mtime": 1795965843.8466253,
+    "seen": 1795965912.3760624,
+    "ast_hash": "e033b71a4618278b55218b93655a378e",
+    "semantic_hash": ""
+  },
+  "SCHEMA.md": {
+    "mtime": 1795966690.4162652,
+    "seen": 1795966881.377262,
+    "ast_hash": "f44cc05df23ab891ac9cd50167e6c0d2",
+    "semantic_hash": ""
+  },
+  "index.md": {
+    "mtime": 1795965846.4925754,
+    "seen": 1795965912.3760624,
+    "ast_hash": "df011d84af31b74d0e728f9e55c638c3",
+    "semantic_hash": ""
+  },
+  "log.md": {
+    "mtime": 1795966731.309304,
+    "seen": 1795966881.377262,
+    "ast_hash": "33f3462d05d0cfa0183b540961edcb42",
+    "semantic_hash": ""
+  }
+}

@@ -1,0 +1,406 @@
+\documentclass{report}
+
+\input{preamble} % Configuración y paquetes de diseño
+\input{macros}
+\input{letterfonts}
+
+\usepackage{booktabs}
+\usepackage{adjustbox}
+\usepackage{caption}
+\usepackage{multirow}
+\usepackage{float}
+\newcommand{\euro}{\texteuro}
+
+\addto\captionsspanish{
+  \renewcommand{\contentsname}{Índice}
+}
+
+\graphicspath{ {./} }
+
+\title{
+    \includegraphics[width=0.32\textwidth]{escudo.png}\\[1.4cm]
+    {\LARGE\textbf{Seminario de Elaboración de Presupuestos}}\\[0.9em]
+    {\Large\textbf{Ejercicios de Cálculo de Precios Descompuestos, Mediciones y Presupuesto (Ejercicios 1 a 4)}}\\[1.4em]
+    {\large\textit{Asignatura: Organización y Gestión de Proyectos --- Curso Académico 2026/2027}}
+}
+\author{\Large\textbf{Christian Pérez Hita}\\[0.5em] \large Grado en Ingeniería Química \\ \large Facultad de Ciencias --- Universidad de Granada (UGR)}
+\date{Noviembre de 2026}
+
+\begin{document}
+\spanishdeactivate{.<>}
+\maketitle
+\newpage
+
+\tableofcontents
+\newpage
+
+%=============================================================================
+\chapter{Ejercicio 1: Cálculo de Precio Unitario de una Unidad de Obra}
+
+\section{Enunciado}
+Se pretende calcular el \textbf{precio unitario descompuesto} de la unidad de obra denominada \textit{``$\text{m}^2$ Demolición de firme o pavimento existente''}, a partir de los siguientes datos conocidos del tajo:
+\begin{itemize}
+    \item El jefe del tajo es un \textbf{capataz} que está al mando de \textbf{dos tajos similares}.
+    \item El equipo de demolición está formado por una \textbf{excavadora hidráulica sobre ruedas} y un \textbf{martillo demoledor hidráulico} con un \textbf{peón especialista}.
+    \item El equipo de carga y transporte se compone de una \textbf{pala cargadora sobre ruedas} y \textbf{tres camiones con caja basculante $6\times 6$}.
+    \item Ambos equipos se encuentran en el tajo de forma permanente durante una jornada de trabajo de \textbf{8 horas}, obteniéndose al final de la jornada una producción de \textbf{$1.000\text{ m}^2$}.
+    \item Los costes indirectos suponen un \textbf{6\%} sobre el coste directo.
+\end{itemize}
+
+Los precios simples de mano de obra y maquinaria son:
+\begin{itemize}
+    \item Capataz: $21{,}32\text{ \euro/h}$.
+    \item Peón especialista: $19{,}97\text{ \euro/h}$.
+    \item Excavadora hidráulica sobre ruedas: $82{,}70\text{ \euro/h}$.
+    \item Martillo demoledor hidráulico: $7{,}74\text{ \euro/h}$.
+    \item Cargadora sobre ruedas: $74{,}48\text{ \euro/h}$.
+    \item Camión con caja basculante $6\times 6$: $87{,}45\text{ \euro/h}$.
+\end{itemize}
+
+\section{Resolución Paso a Paso}
+
+\subsection{Determinación de los rendimientos (repercusiones horarias por $\text{m}^2$)}
+Dado que en una jornada de $8\text{ h}$ el tajo ejecuta $1.000\text{ m}^2$ de demolición, el rendimiento horario global del tajo es:
+\begin{equation}
+    R_{\text{tajo}} = \frac{1.000\text{ m}^2}{8\text{ h}} = 125\text{ m}^2/\text{h}
+\end{equation}
+Por consiguiente, la repercusión horaria por cada metro cuadrado ejecutado de cada recurso se obtiene dividiendo las horas dedicadas al tajo en una jornada entre los $1.000\text{ m}^2$ producidos:
+\begin{itemize}
+    \item \textbf{Capataz (compartido entre 2 tajos similares $\to$ $50\%$ de dedicación, $4\text{ h/jornada}$):}
+          \begin{equation*}
+              q_{\text{cap}} = \frac{0{,}5 \times 8\text{ h}}{1.000\text{ m}^2} = 0{,}004\text{ h/m}^2
+          \end{equation*}
+    \item \textbf{Peón especialista, excavadora hidráulica, martillo demoledor y pala cargadora (1 unidad permanente, $8\text{ h/jornada}$ cada uno):}
+          \begin{equation*}
+              q_{\text{unit}} = \frac{1 \times 8\text{ h}}{1.000\text{ m}^2} = 0{,}008\text{ h/m}^2
+          \end{equation*}
+    \item \textbf{Camiones con caja basculante $6\times 6$ (3 unidades permanentes, $3 \times 8 = 24\text{ h/jornada}$):}
+          \begin{equation*}
+              q_{\text{cam}} = \frac{3 \times 8\text{ h}}{1.000\text{ m}^2} = 0{,}024\text{ h/m}^2
+          \end{equation*}
+\end{itemize}
+
+\subsection{Cuadro de Precio Unitario Descompuesto}
+En la Tabla~\ref{tab:ej1_descompuesto} se presenta la descomposición completa de la unidad de obra, manteniendo la precisión completa en las sumas internas para evitar errores de acumulación:
+
+\begin{table}[H]
+    \centering
+    \caption{Precio unitario descompuesto de la unidad de obra ``$\text{m}^2$ Demolición de firme o pavimento existente''.}
+    \label{tab:ej1_descompuesto}
+    \adjustbox{max width=\textwidth}{%
+        \renewcommand{\arraystretch}{1.24}
+        \setlength{\tabcolsep}{7pt}
+        \small
+        \begin{tabular}{@{}llrrr@{}}
+            \toprule
+            \textbf{Concepto / Recurso} & \textbf{Ud.} & \textbf{\shortstack[r]{Cantidad\\(ud/$\text{m}^2$)}} & \textbf{\shortstack[r]{Precio Simple\\(\euro/ud)}} & \textbf{\shortstack[r]{Importe\\(\euro/$\text{m}^2$)}} \\
+            \midrule
+            Capataz (dedicación $50\%$) & h & 0,004 & 21,32 & 0,0853 \\
+            Peón especialista & h & 0,008 & 19,97 & 0,1598 \\
+            Excavadora hidráulica sobre ruedas & h & 0,008 & 82,70 & 0,6616 \\
+            Martillo demoledor hidráulico & h & 0,008 & 7,74 & 0,0619 \\
+            Pala cargadora sobre ruedas & h & 0,008 & 74,48 & 0,5958 \\
+            Camión con caja basculante $6\times 6$ (3 ud) & h & 0,024 & 87,45 & 2,0988 \\
+            \midrule
+            \textbf{Total Costes Directos (CD)} & & & & \textbf{3,6632} \\
+            Costes Indirectos ($6{,}00\%$ s/ CD) & \% & 6,00\% & 3,6632 & 0,2198 \\
+            \midrule
+            \textbf{PRECIO UNITARIO TOTAL} & \textbf{$\text{m}^2$} & & & \textbf{3,88 \euro/$\text{m}^2$} \\
+            \bottomrule
+        \end{tabular}%
+    }
+\end{table}
+
+\nt{El valor exacto obtenido sin redondeos intermedios es $3{,}6632 + 0{,}2198 = \mathbf{3{,}8830\text{ \euro/m}^2 \approx 3{,}88\text{ \euro/m}^2}$. Si se aplicase el redondeo a dos decimales línea a línea típico de programas de mediciones (Presto), la suma de costes directos sería $0{,}09 + 0{,}16 + 0{,}66 + 0{,}06 + 0{,}60 + 2{,}10 = 3{,}67\text{ \euro/m}^2$ y, con el $6\%$ de costes indirectos ($0{,}22\text{ \euro/m}^2$), el total resultaría $3{,}89\text{ \euro/m}^2$.}
+
+%=============================================================================
+\chapter{Ejercicio 2: Precio Descompuesto Inverso (Colector PVC 630 mm)}
+
+\section{Enunciado}
+A partir del precio descompuesto de la partida \texttt{TAS00000025} (\textit{``ml Colector circular PVC 630 mm, con junta tórica, monocapa color teja SN-6, serie saneamiento, colocado''}) recogido en la Tabla~\ref{tab:ej2_datos}, se pide determinar los siguientes datos indicando siempre sus unidades:
+\begin{enumerate}[label=\alph*)]
+    \item Precio simple del peón ordinario.
+    \item Rendimiento de la retroexcavadora.
+    \item Producción de la retroexcavadora en una jornada de trabajo ($8\text{ horas}$).
+    \item Número de peones ordinarios que necesita la retroexcavadora para conseguir la anterior producción.
+    \item Si se van a colocar $1.600\text{ m}$ de colector, número de días necesarios con dos retroexcavadoras trabajando simultáneamente.
+    \item Número de peones necesarios para conseguir la producción del apartado anterior.
+\end{enumerate}
+
+\begin{table}[H]
+    \centering
+    \caption{Descompuesto de partida \texttt{TAS00000025} (Colector circular PVC 630 mm, unidad: ml).}
+    \label{tab:ej2_datos}
+    \adjustbox{max width=\textwidth}{%
+        \renewcommand{\arraystretch}{1.24}
+        \setlength{\tabcolsep}{7pt}
+        \small
+        \begin{tabular}{@{}lllrrr@{}}
+            \toprule
+            \textbf{Código} & \textbf{Descripción} & \textbf{Ud.} & \textbf{Cantidad} & \textbf{Precio (\euro)} & \textbf{Importe (\euro)} \\
+            \midrule
+            \texttt{MT000035} & Tubo PVC de 630 mm, p.p. junta & ml & 1,000 & 69,43 & 69,43 \\
+            \texttt{MO000005} & Peón ordinario & h & 0,200 & 12,28 & 2,46 \\
+            \texttt{MQ000035} & Retroexcavadora & h & 0,100 & 22,54 & 2,25 \\
+            \texttt{\%0115}   & Medios auxiliares ($3{,}00\%$) & \% & 0,741 & 3,00 & 2,22 \\
+            \midrule
+            \multicolumn{5}{@{}l}{\textbf{Suma la partida (Costes Directos)}} & \textbf{76,36} \\
+            \multicolumn{4}{@{}l}{Costes indirectos} & 6,00\% & 4,58 \\
+            \midrule
+            \multicolumn{5}{@{}l}{\textbf{TOTAL PARTIDA (\euro/ml)}} & \textbf{80,94} \\
+            \bottomrule
+        \end{tabular}%
+    }
+\end{table}
+
+\section{Resolución}
+\begin{enumerate}[label=\alph*)]
+    \item \textbf{Precio simple del peón ordinario:} Se lee directamente en la columna de precio elemental de la línea \texttt{MO000005}:
+          \begin{equation*}
+              P_{\text{peón}} = \mathbf{12{,}28\text{ \euro/h}}
+          \end{equation*}
+
+    \item \textbf{Rendimiento de la retroexcavadora:} En el cuadro figura una repercusión de $0{,}100\text{ h/ml}$ (horas de máquina por cada metro lineal ejecutado). El rendimiento productivo (su inverso) es:
+          \begin{equation*}
+              R_{\text{retro}} = \frac{1}{0{,}100\text{ h/ml}} = \mathbf{10\text{ ml/h}} \qquad (\text{repercusión: } 0{,}100\text{ h/ml})
+          \end{equation*}
+
+    \item \textbf{Producción de una retroexcavadora en una jornada de 8 horas:}
+          \begin{equation*}
+              \text{Producción}_{\text{jornada}} = 10\text{ ml/h} \times 8\text{ h/día} = \mathbf{80\text{ ml/día}}
+          \end{equation*}
+
+    \item \textbf{Número de peones ordinarios necesarios para apoyar a una retroexcavadora:}
+          Para ejecutar $80\text{ ml/día}$, la demanda diaria de mano de obra es $80\text{ ml/día} \times 0{,}200\text{ h/ml} = 16\text{ h/día}$. Dividiendo entre la jornada de $8\text{ h/día}$ (o directamente por la relación de repercusiones $0{,}200 / 0{,}100$):
+          \begin{equation*}
+              N_{\text{peones, 1 retro}} = \frac{16\text{ h/día}}{8\text{ h/(peón}\cdot\text{día)}} = \mathbf{2\text{ peones ordinarios}}
+          \end{equation*}
+
+    \item \textbf{Días necesarios para ejecutar $1.600\text{ m}$ con dos retroexcavadoras simultáneas:}
+          Dos retroexcavadoras trabajando en paralelo producen $2 \times 80 = 160\text{ ml/día}$:
+          \begin{equation*}
+              t_{\text{ejecución}} = \frac{1.600\text{ ml}}{160\text{ ml/día}} = \mathbf{10\text{ días laborables}}
+          \end{equation*}
+
+    \item \textbf{Número de peones necesarios para la producción con dos retroexcavadoras:}
+          Manteniendo la proporción de $2\text{ peones}$ por cada retroexcavadora:
+          \begin{equation*}
+              N_{\text{peones, 2 retros}} = 2 \times 2 = \mathbf{4\text{ peones ordinarios}}
+          \end{equation*}
+          \textit{Comprobación:} $1.600\text{ ml} \times 0{,}200\text{ h/ml} = 320\text{ h totales}$; repartidas en $10\text{ días} \times 8\text{ h/día} = 80\text{ h/peón}$, se precisan $320 / 80 = 4\text{ peones}$.
+\end{enumerate}
+
+%=============================================================================
+\chapter{Ejercicio 3: Precio Descompuesto Inverso (Sistema de Filtración de Gases)}
+
+\section{Enunciado}
+Del precio descompuesto de la partida \texttt{C01.1.5V} (\textit{``Ud Sistema de filtración de gases compuesto por electrofiltro por placas $< 30\text{ mg/Nm}^3$, totalmente instalado''}, Tabla~\ref{tab:ej3_datos}), obtener los siguientes datos indicando siempre las unidades:
+\begin{enumerate}[label=\alph*)]
+    \item Precio simple del oficial 1.ª fontanero.
+    \item Rendimiento de la grúa autopropulsada.
+    \item ¿Cuántos sistemas se pueden montar en la instalación en $30\text{ días laborables}$ si se dispone de $5\text{ ayudantes}$ y $5\text{ oficiales}$ en plantilla?
+    \item ¿Cuántas horas de grúa se requerirán para llevar a cabo la instalación anterior?
+\end{enumerate}
+
+\begin{table}[H]
+    \centering
+    \caption{Descompuesto de partida \texttt{C01.1.5V} (Sistema de filtración de gases con electrofiltro, unidad: Ud).}
+    \label{tab:ej3_datos}
+    \adjustbox{max width=\textwidth}{%
+        \renewcommand{\arraystretch}{1.24}
+        \setlength{\tabcolsep}{7pt}
+        \small
+        \begin{tabular}{@{}lllrrr@{}}
+            \toprule
+            \textbf{Código} & \textbf{Descripción} & \textbf{Ud.} & \textbf{Cantidad} & \textbf{Precio (\euro)} & \textbf{Importe (\euro)} \\
+            \midrule
+            \texttt{Subterm\_EF} & Electrofiltro más soporte & ud & 1,00 & 170.253,14 & 170.253,14 \\
+            \texttt{mq07gte010h} & Grúa autopropulsada & h & 8,00 & 132,00 & 1.056,00 \\
+            \texttt{mo008}       & Oficial 1.ª fontanero & h & 100,00 & 20,48 & 2.048,00 \\
+            \texttt{mo103}       & Ayudante calefactor & h & 100,00 & 18,88 & 1.888,00 \\
+            \texttt{\%0200}      & Costes indirectos ($3{,}00\%$) & \% & 1.752,45 & 3,00 & 5.257,35 \\
+            \midrule
+            \multicolumn{5}{@{}l}{\textbf{COSTE UNITARIO TOTAL (\euro/Ud)}} & \textbf{180.502,49} \\
+            \bottomrule
+        \end{tabular}%
+    }
+\end{table}
+
+\section{Resolución}
+\begin{enumerate}[label=\alph*)]
+    \item \textbf{Precio simple del oficial 1.ª fontanero:} Leído en la línea \texttt{mo008}:
+          \begin{equation*}
+              P_{\text{oficial}} = \mathbf{20{,}48\text{ \euro/h}}
+          \end{equation*}
+
+    \item \textbf{Rendimiento de la grúa autopropulsada:} La repercusión por unidad instalada es de $8{,}00\text{ h/ud}$ (una jornada completa de $8\text{ h}$ por sistema). Expresado como rendimiento horario:
+          \begin{equation*}
+              R_{\text{grúa}} = \frac{1}{8{,}00\text{ h/ud}} = \mathbf{0{,}125\text{ ud/h}} \qquad (\text{equivalente a } \mathbf{1\text{ ud/jornada de } 8\text{ h}})
+          \end{equation*}
+
+    \item \textbf{Número de sistemas que pueden montarse en 30 días laborables con 5 oficiales y 5 ayudantes:}
+          Considerando la jornada laboral estándar de $8\text{ h/día}$, la disponibilidad de mano de obra en 30 días es:
+          \begin{align*}
+              H_{\text{oficiales}} &= 5\text{ oficiales} \times 30\text{ días} \times 8\text{ h/día} = 1.200\text{ h} \\
+              H_{\text{ayudantes}} &= 5\text{ ayudantes} \times 30\text{ días} \times 8\text{ h/día} = 1.200\text{ h}
+          \end{align*}
+          Como cada sistema requiere $100{,}00\text{ h}$ de oficial y $100{,}00\text{ h}$ de ayudante, ambos recursos están perfectamente equilibrados y permiten montar:
+          \begin{equation*}
+              N_{\text{sistemas}} = \frac{1.200\text{ h}}{100{,}00\text{ h/ud}} = \mathbf{12\text{ sistemas (ud)}}
+          \end{equation*}
+
+    \item \textbf{Horas de grúa necesarias para la instalación de los 12 sistemas:}
+          \begin{equation*}
+              H_{\text{grúa}} = 12\text{ ud} \times 8{,}00\text{ h/ud} = \mathbf{96\text{ horas de grúa}} \qquad (12\text{ jornadas de } 8\text{ h})
+          \end{equation*}
+\end{enumerate}
+
+%=============================================================================
+\chapter{Ejercicio 4: Precio Descompuesto y Presupuesto de Red PCI}
+
+\section{Enunciado}
+Se desea calcular los precios descompuestos de dos unidades de obra de tuberías de acero totalmente instaladas y elaborar el presupuesto completo (PEM y PEC) de una red de tuberías de Protección Contra Incendios (PCI):
+\begin{itemize}
+    \item \textbf{Tubería Tipo A (DIN 2440 clase negra de $3''$):} Un tramo de $10\text{ m}$ y otro de $15\text{ m}$ (total $25\text{ m}$). Por cada metro instalado incluye $0{,}20\text{ ud}$ de codos ($40\text{ \euro/ud}$), $0{,}40\text{ ud}$ de manguitos ($40\text{ \euro/ud}$), $0{,}20\text{ ud}$ de tes ($50\text{ \euro/ud}$), $1{,}00\text{ m}$ de tubería ($70\text{ \euro/m}$, con sujeción, imprimación y esmalte incluidos), $0{,}25\text{ h}$ de oficial 1.ª fontanero ($18\text{ \euro/h}$) y $0{,}25\text{ h}$ de ayudante fontanero ($15\text{ \euro/h}$).
+    \item \textbf{Tubería Tipo B (DIN 2440 clase negra de $2\,1/2''$):} Dos tramos de $20\text{ m}$ cada uno (total $40\text{ m}$). Por cada metro instalado incluye $0{,}20\text{ ud}$ de codos ($30\text{ \euro/ud}$), $0{,}40\text{ ud}$ de manguitos ($23\text{ \euro/ud}$), $0{,}20\text{ ud}$ de tes ($40\text{ \euro/ud}$), $1{,}00\text{ m}$ de tubería ($50\text{ \euro/m}$), $0{,}25\text{ h}$ de oficial 1.ª fontanero ($18\text{ \euro/h}$) y $0{,}25\text{ h}$ de ayudante fontanero ($15\text{ \euro/h}$).
+    \item \textbf{Condiciones generales del presupuesto:} Costes indirectos $3\%$; Capítulo de Seguridad y Salud: $600{,}00\text{ \euro}$; Capítulo de Gestión de Residuos (RCD): $300{,}00\text{ \euro}$; Gastos Generales: $13\%$; Beneficio Industrial: $6\%$; IVA aplicable: $21\%$.
+\end{itemize}
+
+\section{Cálculo de los Precios Unitarios Descompuestos}
+
+\begin{table}[H]
+    \centering
+    \caption{Precio descompuesto de la Unidad 1.1: Tubería de acero DIN 2440 clase negra de $3''$ (Tipo A).}
+    \label{tab:ej4_tubA}
+    \adjustbox{max width=\textwidth}{%
+        \renewcommand{\arraystretch}{1.24}
+        \setlength{\tabcolsep}{7pt}
+        \small
+        \begin{tabular}{@{}llrrr@{}}
+            \toprule
+            \textbf{Concepto / Recurso} & \textbf{Ud.} & \textbf{Cantidad} & \textbf{\shortstack[r]{Precio Simple\\(\euro/ud)}} & \textbf{\shortstack[r]{Importe\\(\euro/m)}} \\
+            \midrule
+            Tubería acero DIN 2440 $3''$ (i/ sujeción, imprimación y esmalte) & m & 1,00 & 70,00 & 70,00 \\
+            Codo de acero $3''$ & ud & 0,20 & 40,00 & 8,00 \\
+            Manguito de acero $3''$ & ud & 0,40 & 40,00 & 16,00 \\
+            Te de acero $3''$ & ud & 0,20 & 50,00 & 10,00 \\
+            Oficial 1.ª fontanero & h & 0,25 & 18,00 & 4,50 \\
+            Ayudante fontanero & h & 0,25 & 15,00 & 3,75 \\
+            \midrule
+            \textbf{Total Costes Directos (CD)} & & & & \textbf{112,25} \\
+            Costes Indirectos ($3{,}00\%$ s/ CD) & \% & 3,00\% & 112,25 & 3,37 \\
+            \midrule
+            \textbf{PRECIO UNITARIO TUBERÍA TIPO A ($3''$)} & \textbf{m} & & & \textbf{115,62 \euro/m} \\
+            \bottomrule
+        \end{tabular}%
+    }
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Precio descompuesto de la Unidad 1.2: Tubería de acero DIN 2440 clase negra de $2\,1/2''$ (Tipo B).}
+    \label{tab:ej4_tubB}
+    \adjustbox{max width=\textwidth}{%
+        \renewcommand{\arraystretch}{1.24}
+        \setlength{\tabcolsep}{7pt}
+        \small
+        \begin{tabular}{@{}llrrr@{}}
+            \toprule
+            \textbf{Concepto / Recurso} & \textbf{Ud.} & \textbf{Cantidad} & \textbf{\shortstack[r]{Precio Simple\\(\euro/ud)}} & \textbf{\shortstack[r]{Importe\\(\euro/m)}} \\
+            \midrule
+            Tubería acero DIN 2440 $2\,1/2''$ (i/ sujeción, imprimación y esmalte) & m & 1,00 & 50,00 & 50,00 \\
+            Codo de acero $2\,1/2''$ & ud & 0,20 & 30,00 & 6,00 \\
+            Manguito de acero $2\,1/2''$ & ud & 0,40 & 23,00 & 9,20 \\
+            Te de acero $2\,1/2''$ & ud & 0,20 & 40,00 & 8,00 \\
+            Oficial 1.ª fontanero & h & 0,25 & 18,00 & 4,50 \\
+            Ayudante fontanero & h & 0,25 & 15,00 & 3,75 \\
+            \midrule
+            \textbf{Total Costes Directos (CD)} & & & & \textbf{81,45} \\
+            Costes Indirectos ($3{,}00\%$ s/ CD) & \% & 3,00\% & 81,45 & 2,44 \\
+            \midrule
+            \textbf{PRECIO UNITARIO TUBERÍA TIPO B ($2\,1/2''$)} & \textbf{m} & & & \textbf{83,89 \euro/m} \\
+            \bottomrule
+        \end{tabular}%
+    }
+\end{table}
+
+\section{Mediciones y Presupuesto Parcial del Capítulo 1}
+
+\begin{table}[H]
+    \centering
+    \caption{Estado de mediciones y presupuesto parcial del Capítulo 1 (Red de Tuberías PCI).}
+    \label{tab:ej4_mediciones}
+    \adjustbox{max width=\textwidth}{%
+        \renewcommand{\arraystretch}{1.24}
+        \setlength{\tabcolsep}{7pt}
+        \small
+        \begin{tabular}{@{}lllrrrr@{}}
+            \toprule
+            \textbf{Partida} & \textbf{Descripción} & \textbf{Ud.} & \textbf{\shortstack[r]{Desglose\\tramos}} & \textbf{\shortstack[r]{Medición\\total}} & \textbf{\shortstack[r]{Precio\\(\euro/ud)}} & \textbf{\shortstack[r]{Importe\\(\euro)}} \\
+            \midrule
+            1.1 & Tubería acero DIN 2440 $3''$ (Tipo A) & m & $10 + 15$ & 25,00 & 115,62 & 2.890,50 \\
+            1.2 & Tubería acero DIN 2440 $2\,1/2''$ (Tipo B) & m & $2 \times 20$ & 40,00 & 83,89 & 3.355,60 \\
+            \midrule
+            \multicolumn{6}{@{}l}{\textbf{TOTAL CAPÍTULO 1 --- RED DE TUBERÍAS PCI}} & \textbf{6.246,10 \euro} \\
+            \bottomrule
+        \end{tabular}%
+    }
+\end{table}
+
+\section{Resumen General del Presupuesto (PEM y PEC / PBL)}
+
+\begin{table}[H]
+    \centering
+    \caption{Resumen general del presupuesto de la obra de Protección Contra Incendios.}
+    \label{tab:ej4_resumen}
+    \adjustbox{max width=0.92\textwidth}{%
+        \renewcommand{\arraystretch}{1.26}
+        \setlength{\tabcolsep}{8pt}
+        \small
+        \begin{tabular}{@{}llr@{}}
+            \toprule
+            \textbf{Capítulo / Concepto} & \textbf{Base / Observaciones} & \textbf{Importe (\euro)} \\
+            \midrule
+            Capítulo 1. Red de Tuberías de Protección Contra Incendios & Medición parcial ($25\text{ m} + 40\text{ m}$) & 6.246,10 \\
+            Capítulo 2. Seguridad y Salud & Partida alzada & 600,00 \\
+            Capítulo 3. Gestión de Residuos (RCD) & Partida alzada & 300,00 \\
+            \midrule
+            \textbf{PRESUPUESTO DE EJECUCIÓN MATERIAL (PEM)} & $\sum \text{Capítulos } 1\text{ a } 3$ & \textbf{7.146,10} \\
+            \midrule
+            Gastos Generales ($13{,}00\%$) & $0{,}13 \times 7.146{,}10$ & 928,99 \\
+            Beneficio Industrial ($6{,}00\%$) & $0{,}06 \times 7.146{,}10$ & 428,77 \\
+            \midrule
+            \textbf{PRESUPUESTO DE EJECUCIÓN POR CONTRATA (PEC sin IVA)} & $\text{PEM} + \text{GG} + \text{BI}$ & \textbf{8.503,86} \\
+            \midrule
+            Impuesto sobre el Valor Añadido (IVA $21{,}00\%$) & $0{,}21 \times 8.503{,}86$ & 1.785,81 \\
+            \midrule
+            \textbf{PRESUPUESTO BASE DE LICITACIÓN (PEC con IVA)} & $\text{PEC sin IVA} + \text{IVA}$ & \textbf{10.289,67} \\
+            \bottomrule
+        \end{tabular}%
+    }
+\end{table}
+
+%=============================================================================
+\chapter*{Declaración sobre el Uso de Inteligencia Artificial Generativa}
+\addcontentsline{toc}{chapter}{Declaración sobre el Uso de Inteligencia Artificial Generativa}
+
+En cumplimiento de las directrices de integridad académica y transparencia de la Universidad de Granada (UGR) para la elaboración de trabajos técnicos y prácticas de grado, el autor declara el uso de herramientas de Inteligencia Artificial Generativa (\textit{Gemini} de Google) exclusivamente como asistente de apoyo durante la fase final de edición y revisión del presente documento de ejercicios.
+
+El planteamiento metodológico, los fundamentos de valoración presupuestaria y la elaboración de los cálculos han sido supervisados y realizados por el autor. La asistencia de esta herramienta se ha limitado estrictamente a:
+\begin{enumerate}
+    \item \textbf{Estética y maquetación del documento:} Estructuración visual homogénea de las tablas de precios descompuestos, mediciones y resúmenes de presupuesto.
+    \item \textbf{Auditoría y comprobación de cálculos:} Verificación aritmética de los rendimientos horarios, importes parciales, costes indirectos, PEM, gastos generales, beneficio industrial e IVA para evitar errores de transcripción o redondeo.
+    \item \textbf{Revisión ortotipográfica y de estilo:} Pulido de la redacción técnica para asegurar la claridad expositiva del entregable.
+\end{enumerate}
+
+El autor asume la plena responsabilidad sobre la exactitud, originalidad y rigor académico del contenido final de esta entrega.
+
+\vspace{4.5em}
+\noindent\begin{tabular*}{\linewidth}{@{}l @{\extracolsep{\fill}} r@{}}
+\textbf{Firma del Estudiante:} & \textbf{Fecha:} 20/11/2026 \\[2.8em]
+\hline
+\rule{0pt}{1.4em}Christian Pérez Hita & \\
+DNI: 49559419P &
+\end{tabular*}
+
+\end{document}

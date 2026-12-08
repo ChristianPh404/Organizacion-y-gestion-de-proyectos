@@ -1,0 +1,344 @@
+\documentclass{report}
+
+\input{preamble} % Configuración y paquetes de diseño
+\input{macros}
+\input{letterfonts}
+
+\usepackage{booktabs}
+\usepackage{adjustbox}
+\usepackage{caption}
+\usepackage{multirow}
+\usepackage{float}
+\usepackage{pdflscape}
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta, calc, babel}
+
+\newcommand{\euro}{\texteuro}
+
+\addto\captionsspanish{
+  \renewcommand{\contentsname}{Índice}
+}
+
+\graphicspath{ {./} }
+
+\title{
+    \includegraphics[width=0.32\textwidth]{escudo.png}\\[1.2cm]
+    {\LARGE\textbf{Biorrefinería Oleícola por Vía Enzimática y Organosolv}}\\[0.9em]
+    {\Large\textbf{Documento nº 3: Estudio de Implantación y Distribución en Planta (Metodología SLP)}}\\[1.3em]
+    {\large\textit{Asignatura: Organización y Gestión de Proyectos --- Curso Académico 2026/2027}}
+}
+\author{\Large\textbf{Christian Pérez Hita}\\[0.5em] \large Grado en Ingeniería Química \\ \large Facultad de Ciencias --- Universidad de Granada (UGR)}
+\date{Noviembre de 2026}
+
+\begin{document}
+\spanishdeactivate{.<>}
+\maketitle
+\newpage
+
+\tableofcontents
+\newpage
+
+%=============================================================================
+\chapter{Objeto y Bases de Diseño del Estudio de Implantación}
+
+\section{Objeto del Estudio}
+El presente documento desarrolla el \textbf{Estudio de Implantación y Distribución en Planta (\textit{Layout})} de la biorrefinería oleícola multibiomasa proyectada en el Trabajo de Fin de Grado, aplicando de forma sistemática la metodología \textbf{SLP (\textit{Systematic Layout Planning})} de Richard Muther y John D. Wheeler conforme a las directrices del Seminario de Implantación de la asignatura \textit{Organización y Gestión de Proyectos} \cite{seminario_imp, muther}.
+
+De acuerdo con los requerimientos del seminario, se elaboran de forma completa y coherente los cuatro entregables técnicos exigidos:
+\begin{enumerate}
+    \item \textbf{Matriz de Actividades} (identificación desglosada de las 13 actividades de la planta, códigos de proximidad y justificaciones técnicas).
+    \item \textbf{Diagrama de Interrelación de Actividades} (representación topológica sin escala con simbología geométrica representativa elegida para identificar cada actividad y rellenos diferenciados).
+    \item \textbf{Diagrama de Interrelación de Espacios} (representación proporcional a las superficies trazada sobre el contorno real resaltado de la parcela catastral).
+    \item \textbf{Plano de Implantación Preliminar} de la planta industrial completa sobre la parcela real seleccionada, incorporando orientación geográfica (norte de planta), accesos peatonales y rodados, pasos de cebra, aceras, zonas ajardinadas, viales interiores de doble carril ($\ge 5\text{ m}$), zona de espera/aparcamiento de camiones, muelles de carga, vías de evacuación, equipos principales identificados (con dimensionamiento orientativo), escala gráfica y cuadro de superficies.
+\end{enumerate}
+
+\section{Vinculación con el Estudio de Mercado y Localización}
+El diseño espacial parte de las bases cuantitativas cerradas en los documentos previos del TFG:
+\begin{itemize}
+    \item \textbf{Capacidad nominal (Escenario B-5 adaptado):} $120.000\text{ t b.s./año}$ ($17{,}30\text{ t b.s./h}$ en $6.936\text{ h/año}$, equivalentes a $289\text{ días}$ de operación en tres turnos), integrada por $15.000\text{ t b.s./año}$ de hueso de aceituna (B-1), $40.000\text{ t b.s./año}$ de hoja de olivo (B-2) y $65.000\text{ t b.s./año}$ de madera de poda (B-4). En base húmeda comercial ingresan $147.554\text{ t/año}$ ($22\text{--}28$ camiones bañera diarios).
+    \item \textbf{Emplazamiento y parcela seleccionada:} Polígono Industrial San Isidro (Loja, Granada), Calle Almendro (Vial C) nº~1, parcela catastral \texttt{0032503VG0103C0000QR} con una superficie neta de $\mathbf{24.637{,}2\text{ m}^2}$ y geometría poligonal en arco/U abierta, frente a un programa de necesidades de $24.500\text{ m}^2$ ($+137{,}2\text{ m}^2$ de reserva perimetral).
+    \item \textbf{Condicionantes urbanísticos y ambientales (PGOU de Loja):} Ocupación máxima sobre parcela del $70{,}0\%$ (ocupación proyectada: $56{,}0\%$, $13.800\text{ m}^2$), retranqueo mínimo de $8\text{ m}$ a viales y $5\text{ m}$ a linderos, dotación mínima de $85\text{ plazas}$ de aparcamiento (incluyendo reserva para movilidad reducida y motocicletas en el desarrollo definitivo del TFG), viales interiores de doble sentido de al menos $5\text{ m}$ de anchura y vientos dominantes de componente \textbf{Oeste--Suroeste (O--SO)}.
+\end{itemize}
+
+%=============================================================================
+\chapter{Tipo de Distribución y Programa de Superficies}
+
+\section{Elección del Tipo de Distribución, Accesos y Ubicación del Laboratorio}
+Al tratarse de una biorrefinería química de operación continua ($6.936\text{ h/año}$) con caudales másicos elevados y secuencia tecnológica lineal, se adopta una \textbf{distribución por producto adaptada al contorno en arco/U de la parcela}, complementada con áreas funcionales diferenciadas para mantenimiento electromecánico, control analítico, servicios auxiliares, depuración EDARI y servicios al personal:
+
+\begin{itemize}
+    \item \textbf{Acceso peatonal, vehículos ligeros y circulación segura (zona superior-derecha):} El personal y las visitas ingresan por el vial perimetral superior-derecho a través de una caseta de control peatonal y paso de cebra hacia las aceras perimetrales, el Punto de Reunión de Emergencia (\texttt{P.R.E.}) y el Aparcamiento de $85\text{ plazas}$ (Área~13), comunicados directamente mediante pasos de peatones con el Centro Administrativo (Área~12) y el bloque de Vestuarios, Comedor y Enfermería (Área~11).
+    \item \textbf{Ubicación estratégica de fácil acceso del Laboratorio y Sala de Control (Área~10):} El edificio de Laboratorio (HPLC, GC y microbiología) y Sala de Control DCS se sitúa en primera línea sobre la avenida central, justo en la transición entre la zona social/acceso ligero y el extremo derecho de la Nave de Proceso (Área~4). Esta orientación garantiza un acceso inmediato tanto peatonal desde vestuarios y aparcamiento (mediante acera y pasos de cebra) como rodado desde las básculas (Área~1) y los muelles de expedición (Área~7) para la recepción rápida de muestras comerciales, gases técnicos y emisión de certificados de calidad.
+    \item \textbf{Taller de Mantenimiento Electromecánico (Área~5):} Se ubica adosado al frente sur de la Nave de Proceso (Área~4) con portón directo a la arteria viaria principal, facilitando la intervención rápida de carretillas y equipos de izado en los reactores, centrífugas y línea mecánica.
+    \item \textbf{Tráfico pesado segregado (Calle Almendro) y aislamiento ATEX/EDARI:} Los camiones bañera y cisternas operan por los dos portones izquierdos sobre Calle Almendro hacia las básculas puente (Área~1) y el Parque de Biomasas (Área~2), mientras que la expedición dispone de salida directa y acceso de emergencia en el flanco inferior-derecho (Área~7). El área ATEX de destilación y tanques APQ-1 (Área~6), la EDARI (Área~8) y la central de cogeneración (Área~9) quedan confinadas en el brazo inferior-izquierdo a máxima distancia ($>220\text{--}300\text{ m}$) de las zonas administrativas y sociales.
+\end{itemize}
+
+\section{Cálculo Desglosado de Superficies por Actividades}
+En la Tabla~\ref{tab:superficies_areas} se consolidan las superficies requeridas por las \textbf{13 actividades} identificadas en la planta, conservando exactamente el balance global de $24.500\text{ m}^2$ sobre la parcela real de $24.637{,}2\text{ m}^2$:
+
+\begin{table}[H]
+    \centering
+    \caption{Programa desglosado de las 13 actividades sobre la parcela catastral de Loja ($24.637{,}2\text{ m}^2$).}
+    \label{tab:superficies_areas}
+    \adjustbox{max width=\textwidth}{%
+        \renewcommand{\arraystretch}{1.20}
+        \setlength{\tabcolsep}{5.5pt}
+        \small
+        \begin{tabular}{@{}cllrr@{}}
+            \toprule
+            \textbf{ID} & \textbf{Actividad / Área Funcional} & \textbf{Tipología SLP} & \textbf{\shortstack[r]{Superficie\\($\text{m}^2$)}} & \textbf{\shortstack[r]{Peso\\(\%)}} \\
+            \midrule
+            1  & Vigilancia de Accesos, Recepción y Básculas Puente & Vigilancia / Pesaje & 800 & 3,25\% \\
+            2  & Parque de Biomasas y Silos MP (B-1, B-2, B-4) & Depósitos Materia Prima & 4.800 & 19,48\% \\
+            3  & Nave de Preparación Mecánica (\texttt{SR-01, M-01}) & Proceso Mecánico & 1.600 & 6,49\% \\
+            4  & Nave de Proceso Químico y Biológico (\texttt{R-01..BF-02, CF-01}) & Proceso Principal & 4.800 & 19,48\% \\
+            5  & Taller de Mantenimiento Electromecánico y Repuestos & Servicio Técnico / Taller & 400 & 1,62\% \\
+            6  & Tren de Destilación (\texttt{Z-01, E-05, A-03A/B}) y Tanques APQ & Proceso / Depósitos ATEX & 1.600 & 6,49\% \\
+            7  & Almacén de Lignina, Biofertilizante y Muelles de Carga & Almacén Prod. Final / Muelles & 3.600 & 14,61\% \\
+            8  & Planta de Tratamiento de Efluentes (EDARI) y Biogás (\texttt{DA-01}) & Tratamiento de Efluentes & 2.300 & 9,34\% \\
+            9  & Generación Térmica, Cogeneración (\texttt{Q-01}) y Servicios Aux. & Servicios Auxiliares & 1.800 & 7,31\% \\
+            10 & Laboratorio de Control de Calidad y Sala de Control DCS & Laboratorio y Sala Control & 1.100 & 4,46\% \\
+            11 & Vestuarios, Taquillas, Comedor y Enfermería & Servicios Sociales / Higiene & 350 & 1,42\% \\
+            12 & Centro Administrativo, Dirección e Ingeniería & Centro Administrativo & 450 & 1,83\% \\
+            13 & Aparcamiento de Turismos y Visitas ($85\text{ plazas}$) & Aparcamientos & 900 & 3,65\% \\
+            \midrule
+            \multicolumn{3}{@{}l}{\textbf{Subtotal Superficie Asignada a Actividades (Programa de Necesidades)}} & \textbf{24.500,0} & \textbf{99,44\%} \\
+            \multicolumn{3}{@{}l}{Reserva Perimetral y Holgura de Parcela (Ref. \texttt{0032503VG0103C0000QR})} & 137,2 & 0,56\% \\
+            \midrule
+            \multicolumn{3}{@{}l}{\textbf{SUPERFICIE TOTAL DE PARCELA INDUSTRIAL (LOJA)}} & \textbf{24.637,2} & \textbf{100,00\%} \\
+            \bottomrule
+        \end{tabular}%
+    }
+\end{table}
+
+\nt{De los $24.637{,}2\text{ m}^2$ totales de parcela, la huella neta edificada e industrial es de $13.800\text{ m}^2$ ($56{,}0\% < 70{,}0\%$ máximo del PGOU), destinando los restantes $10.837{,}2\text{ m}^2$ ($44{,}0\%$) a viales interiores pavimentados de doble carril, aceras con pasos de cebra, zonas verdes perimetrales y retranqueos.}
+
+%=============================================================================
+\chapter{Entregable 1: Matriz de Actividades (Método de Muther)}
+
+\section{Códigos de Proximidad y Justificación}
+Siguiendo el estándar de la metodología SLP \cite{muther, meyers}, cada par de actividades $(i, j)$ se evalúa mediante un \textbf{código alfabético de conveniencia} y un \textbf{código numérico de justificación} (Tabla~\ref{tab:codigos_muther}):
+
+\begin{table}[H]
+    \centering
+    \caption{Escala normalizada de relaciones de conveniencia y códigos numéricos de justificación (SLP).}
+    \label{tab:codigos_muther}
+    \adjustbox{max width=\textwidth}{%
+        \renewcommand{\arraystretch}{1.22}
+        \setlength{\tabcolsep}{7pt}
+        \small
+        \begin{tabular}{@{}clcl@{}}
+            \toprule
+            \textbf{Letra} & \textbf{Grado de Proximidad} & \textbf{Código} & \textbf{Justificación Técnica de la Relación} \\
+            \midrule
+            \textbf{A} & Absolutamente necesario & \textbf{1} & Flujo masivo directo de materia o tubería crítica de proceso. \\
+            \textbf{E} & Especialmente importante & \textbf{2} & Intercambio energético directo (vapor, biogás, refrigeración). \\
+            \textbf{I} & Importante & \textbf{3} & Flujo frecuente de personal, muestreo analítico, control o mantenimiento. \\
+            \textbf{O} & Ordinario / Deseable & \textbf{4} & Conveniencia logística, paso peatonal o gestión documental. \\
+            \textbf{U} & Sin importancia & \textbf{5} & Riesgo ATEX / inflamabilidad (Reglamento APQ RD 656/2017 \cite{apq}). \\
+            \textbf{X} & Indeseable & \textbf{6} & Polvo orgánico en suspensión, ruidos, olores o tráfico pesado. \\
+            \bottomrule
+        \end{tabular}%
+    }
+\end{table}
+
+\section{Matriz de Interrelación de las 13 Actividades}
+En la Tabla~\ref{tab:matriz_actividades} se presenta la Matriz de Actividades completa para las 13 áreas funcionales de la biorrefinería:
+
+\begin{table}[H]
+    \centering
+    \caption{Matriz de Interrelación de las 13 Actividades de la Biorrefinería Oleícola (Conveniencia / Justificación).}
+    \label{tab:matriz_actividades}
+    \adjustbox{max width=\textwidth}{%
+        \renewcommand{\arraystretch}{1.24}
+        \setlength{\tabcolsep}{3.0pt}
+        \footnotesize
+        \begin{tabular}{@{}lccccccccccccc@{}}
+            \toprule
+            \textbf{Actividad} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} & \textbf{10} & \textbf{11} & \textbf{12} & \textbf{13} \\
+            \midrule
+            1. Vigilancia y Básculas        & --- & \textbf{A/1} & U & U & U & U & \textbf{E/4} & U & U & O/3 & U & O/4 & I/4 \\
+            2. Parque Biomasas y Silos      & & --- & \textbf{A/1} & U & O/3 & \textbf{X/5} & U & U & I/2 & \textbf{X/6} & \textbf{X/6} & \textbf{X/6} & \textbf{X/6} \\
+            3. Preparación Mecánica         & & & --- & \textbf{A/1} & I/3 & \textbf{X/5} & U & U & I/2 & \textbf{X/6} & \textbf{X/6} & \textbf{X/6} & \textbf{X/6} \\
+            4. Proceso Químico-Biológico    & & & & --- & \textbf{E/3} & \textbf{A/1} & I/1 & \textbf{A/1} & \textbf{E/2} & I/3 & O/3 & U & U \\
+            5. Taller de Mantenimiento      & & & & & --- & O/3 & I/4 & O/3 & I/3 & O/3 & I/3 & U & U \\
+            6. Destilación y APQ (ATEX)     & & & & & & --- & U & \textbf{E/1} & \textbf{E/2} & I/3 & \textbf{X/5} & \textbf{X/5} & \textbf{X/5} \\
+            7. Almacén Lignina y Muelles Carga & & & & & & & --- & U & U & I/3 & O/4 & O/4 & U \\
+            8. Planta EDARI y Biogás        & & & & & & & & --- & \textbf{A/2} & O/3 & \textbf{X/6} & \textbf{X/6} & \textbf{X/6} \\
+            9. Cogeneración y Serv. Aux.    & & & & & & & & & --- & I/3 & U & U & U \\
+            10. Laboratorio y Zona Control  & & & & & & & & & & --- & \textbf{E/3} & I/3 & O/4 \\
+            11. Vestuarios y Enfermería     & & & & & & & & & & & --- & I/3 & \textbf{E/4} \\
+            12. Centro Administrativo       & & & & & & & & & & & & --- & I/4 \\
+            13. Aparcamiento (85 plazas)    & & & & & & & & & & & & & --- \\
+            \bottomrule
+        \end{tabular}%
+    }
+\end{table}
+
+Como complemento a la Tabla~\ref{tab:matriz_actividades}, la Figura~\ref{fig:triangular} muestra la misma información en formato de \textbf{diagrama relacional triangular}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figuras/diagrama_triangular_actividades.pdf}
+    \caption{Diagrama relacional triangular de las 13 actividades (letra de proximidad / código de justificación), elaborado a partir de la Tabla~\ref{tab:matriz_actividades}. Fuente: Elaboración propia.}
+    \label{fig:triangular}
+\end{figure}
+
+%=============================================================================
+\chapter{Entregable 2: Diagrama de Interrelación de Actividades}
+
+A partir de las relaciones codificadas en la Tabla~\ref{tab:matriz_actividades}, se construye el \textbf{Diagrama de Interrelación de Actividades} (Figura~\ref{fig:diagrama_ia}). Cada una de las 13 actividades y los accesos emplea un símbolo geométrico representativo elegido para identificar la actividad y con relleno diferenciado (círculo para silos de materia prima, doble rectángulo continuo para proceso, rectángulo con bandas discontinuas para taller de mantenimiento, almacén achaflanado para expedición y muelles de carga, paralelogramo para EDARI y servicios auxiliares, trapecio para laboratorio/zona de control, perfil inclinado para vestuarios/enfermería, doble marco para centro administrativo, hexágono para aparcamiento, doble barra vertical para vigilancia/básculas y rombos para los accesos), asegurando que la totalidad de las líneas alcancen exactamente el contorno de cada símbolo sin atravesar bloques.
+
+\clearpage
+\pdfpagewidth=420mm
+\pdfpageheight=297mm
+\newgeometry{textwidth=39.6cm, textheight=27.0cm, left=1.2cm, top=1.2cm}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth, height=0.86\textheight, keepaspectratio]{figuras/diagrama_actividades_parcela.pdf}
+    \caption{Diagrama de Interrelación de Actividades de la Biorrefinería Oleícola (formato A3 apaisado). Fuente: Elaboración propia mediante AutoCAD.}
+    \label{fig:diagrama_ia}
+\end{figure}
+\clearpage
+\pdfpagewidth=210mm
+\pdfpageheight=297mm
+\restoregeometry
+
+%=============================================================================
+\chapter{Entregable 3: Diagrama de Interrelación de Espacios}
+
+Representando las 13 actividades a escala proporcional a las superficies de la Tabla~\ref{tab:superficies_areas} sobre el \textbf{contorno real resaltado en trazo continuo rojo grueso} de la parcela catastral (\texttt{0032503VG0103C0000QR}, $24.637{,}2\text{ m}^2$) y conservando los haces de líneas de preferencia de Muther, se obtiene el \textbf{Diagrama de Interrelación de Espacios} (Figura~\ref{fig:diagrama_ie}).
+
+\clearpage
+\pdfpagewidth=420mm
+\pdfpageheight=297mm
+\newgeometry{textwidth=39.6cm, textheight=27.0cm, left=1.2cm, top=1.2cm}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth, height=0.86\textheight, keepaspectratio]{figuras/diagrama_espacios_parcela.pdf}
+    \caption{Diagrama de Interrelación de Espacios (formato A3 apaisado). Fuente: Elaboración propia mediante AutoCAD.}
+    \label{fig:diagrama_ie}
+\end{figure}
+\clearpage
+\pdfpagewidth=210mm
+\pdfpageheight=297mm
+\restoregeometry
+
+%=============================================================================
+\chapter{Entregable 4: Plano de Implantación Preliminar y Directrices}
+
+\section{Plano de Implantación General sobre la Parcela Real de Loja}
+Integrando el límite catastral exacto de la parcela ($24.637{,}2\text{ m}^2$), la orientación geográfica (\textbf{norte de planta}), la red de viales interiores de doble carril ($\ge 5\text{ m}$), las aceras peatonales, los \textbf{seis pasos de cebra} en los cruces de personal, las \textbf{vías de evacuación} hacia el Punto de Reunión de Emergencia (\texttt{P.R.E.}) y la salida de emergencia, la zona de espera/aparcamiento de camiones junto a los muelles de carga, las franjas ajardinadas perimetrales, la ubicación accesible del Laboratorio y Sala de Control en primera línea viaria, el Taller de Mantenimiento junto al proceso, la implantación orientativa de equipos y la escala gráfica real, se obtiene el \textbf{Plano de Implantación General} (Figura~\ref{fig:plano_implantacion}) en formato \textbf{A3 apaisado} para facilitar su lectura conjunta.
+
+\clearpage
+\pdfpagewidth=420mm
+\pdfpageheight=297mm
+\newgeometry{textwidth=39.6cm, textheight=27.0cm, left=1.2cm, top=1.2cm}
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+        \node[anchor=south west, inner sep=0] (plano) at (0,0) {%
+            \includegraphics[width=0.98\textwidth, height=0.86\textheight, keepaspectratio]{figuras/plano_implantacion_parcela.pdf}%
+        };
+        \begin{scope}[x={(plano.south east)}, y={(plano.north west)}]
+            % --- Símbolo de Norte Geográfico / Norte de Planta (arriba izquierda, zona despejada) ---
+            \draw[thick, fill=black!85] (0.065,0.895) -- (0.056,0.850) -- (0.065,0.862) -- cycle;
+            \draw[thick, fill=white] (0.065,0.895) -- (0.074,0.850) -- (0.065,0.862) -- cycle;
+            \node[font=\small\bfseries\sffamily] at (0.065,0.913) {N};
+            \node[font=\scriptsize\sffamily, text=black!75] at (0.065,0.835) {Norte de planta};
+
+            % --- Zona de espera / aparcamiento de camiones (zona central despejada junto al vial) ---
+            \draw[thick, dashed, orange!85!black, fill=orange!10, rounded corners=2pt] (0.43,0.48) rectangle (0.55,0.54);
+            \node[font=\scriptsize\bfseries\sffamily, align=center, text=orange!70!black] at (0.49,0.51) {Espera / Aparc. Camiones\\(Báscula y Muelles)};
+
+            % --- Vías de comunicación y evacuación (flechas verdes discontinuas hacia P.R.E. y salida emergencia) ---
+            \draw[-{Stealth[length=2.8mm]}, thick, dashed, green!55!black] (0.48,0.625) -- (0.68,0.655) -- (0.76,0.775);
+            \draw[-{Stealth[length=2.8mm]}, thick, dashed, green!55!black] (0.70,0.635) -- (0.835,0.575);
+
+            % --- Leyenda complementaria de ordenación exterior ---
+            \node[draw=black!60, fill=white, rounded corners=2pt, inner sep=4pt, align=left, font=\scriptsize\sffamily, anchor=south] at (0.50,0.255) {%
+                \textbf{Ordenación exterior y criterios TFG:}\;
+                \textcolor{green!55!black}{\textbf{- - $\rightarrow$}} Vías de evacuación hacia \texttt{P.R.E.} / Salida emergencia \quad|\quad
+                \textcolor{orange!80!black}{\textbf{$\square$}} Espera de camiones (báscula y muelles)\\
+                Viales de doble sentido $\ge 5\text{ m}$; dotación de aparcamiento ($85\text{ pl.}$, PMR y motos) y tamaño de equipos orientativos hasta cierre de balances en TFG.%
+            };
+        \end{scope}
+    \end{tikzpicture}
+    \caption{Plano de Implantación Preliminar en formato A3 apaisado con indicación de norte de planta, espera de camiones y vías de evacuación. Fuente: Elaboración propia mediante AutoCAD.}
+    \label{fig:plano_implantacion}
+\end{figure}
+\clearpage
+\pdfpagewidth=210mm
+\pdfpageheight=297mm
+\restoregeometry
+
+\section{Directrices de Circulación Peatonal y Rodada, Seguridad y Accesibilidad}
+La ordenación proyectada en la Figura~\ref{fig:plano_implantacion} garantiza:
+\begin{enumerate}
+    \item \textbf{Itinerarios peatonales seguros con pasos de cebra y aceras:} Desde el acceso peatonal y el aparcamiento (Área~13) en el extremo superior-derecho se despliega una red continua de aceras y seis pasos de cebra señalizados que conectan sin riesgo hacia el Centro Administrativo (Área~12), los Vestuarios y Enfermería (Área~11), el Laboratorio y Sala de Control (Área~10), la Nave de Proceso (Área~4) y el Almacén de Expedición (Área~7), además del Punto de Reunión de Emergencia (\texttt{P.R.E.}).
+    \item \textbf{Accesibilidad óptima al Laboratorio y al Taller de Mantenimiento:} El Laboratorio (Área~10) da fachada directa al vial principal interior y a la acera peatonal del acceso ligero, permitiendo tanto el tránsito inmediato de analistas y muestras de recepción/expedición como el suministro externo de reactivos. Asimismo, el Taller de Mantenimiento (Área~5) dispone de acceso rodado directo junto al núcleo de proceso.
+    \item \textbf{Segregación estricta de camiones y aislamiento ATEX/EDARI a sotavento:} Los camiones pesados operan exclusivamente por Calle Almendro (Área~1 $\to$ Área~2) y por el portón de expedición/emergencia derecho (Área~7), mientras que la zona ATEX (Área~6), la EDARI (Área~8) y la cogeneración (Área~9) quedan aisladas en el brazo inferior-izquierdo a sotavento de los vientos dominantes (O--SO).
+\end{enumerate}
+
+%=============================================================================
+\chapter*{Declaración sobre el Uso de Inteligencia Artificial Generativa}
+\addcontentsline{toc}{chapter}{Declaración sobre el Uso de Inteligencia Artificial Generativa}
+
+En cumplimiento de las directrices de integridad académica y transparencia de la Universidad de Granada (UGR) para la elaboración de trabajos técnicos y memorias de grado, el autor declara el uso de herramientas de Inteligencia Artificial Generativa (\textit{Gemini} de Google) exclusivamente como asistente de apoyo durante la fase final de edición y revisión del presente Estudio de Implantación.
+
+El planteamiento metodológico SLP, la selección de actividades funcionales, la definición de equipos del proceso y la justificación de las relaciones de proximidad han sido supervisados y realizados por el autor. La asistencia de esta herramienta se ha limitado estrictamente a:
+\begin{enumerate}
+    \item \textbf{Estética y maquetación del documento:} Estructuración visual homogénea de las tablas, diagramas de interrelación y plano de implantación preliminar siguiendo el estándar del TFG.
+    \item \textbf{Auditoría y comprobación de coherencia:} Verificación cruzada del balance de superficies ($24.500\text{ m}^2$ en 13 actividades sobre la parcela de $24.637{,}2\text{ m}^2$), cumplimiento de parámetros urbanísticos del PGOU de Loja y encaje geométrico sobre la parcela catastral real.
+    \item \textbf{Revisión ortotipográfica y de estilo:} Pulido de la redacción técnica para garantizar la claridad expositiva del documento.
+\end{enumerate}
+
+El autor asume la plena responsabilidad sobre la exactitud, originalidad y rigor académico del contenido final de esta memoria.
+
+\vspace{4.5em}
+\noindent\begin{tabular*}{\linewidth}{@{}l @{\extracolsep{\fill}} r@{}}
+\textbf{Firma del Estudiante:} & \textbf{Fecha:} 24/11/2026 \\[2.8em]
+\hline
+\rule{0pt}{1.4em}Christian Pérez Hita & \\
+DNI: 49559419P &
+\end{tabular*}
+\begin{thebibliography}{9}
+\addcontentsline{toc}{chapter}{Bibliografía}
+
+\bibitem{seminario_imp}
+Departamento de Ingeniería Química (2026).
+\textit{Seminario: Estudio de Implantación y Distribución en Planta}.
+Asignatura: Organización y Gestión de Proyectos, Grado en Ingeniería Química, Universidad de Granada.
+
+\bibitem{muther}
+Muther, R. y Wheeler, J. D. (1994).
+\textit{Simplified Systematic Layout Planning}.
+Management \& Industrial Research Publications.
+
+\bibitem{meyers}
+Meyers, F. E. y Stephens, M. P. (2005).
+\textit{Manufacturing Facilities Design and Material Handling}
+(3.ª ed.). Pearson Prentice Hall.
+
+\bibitem{apq}
+Ministerio de Economía, Industria y Competitividad (2017).
+\textit{Real Decreto 656/2017, de 23 de junio, por el que se aprueba el Reglamento de Almacenamiento de Productos Químicos (APQ) y sus Instrucciones Técnicas Complementarias}.
+BOE núm. 176.
+
+\bibitem{romero2022}
+Romero-García, J. M. et al. (2022).
+\textit{Ethanol production from olive stones using different process strategies}.
+Energy, Elsevier.
+
+\bibitem{google_gemini}
+Google DeepMind (2026).
+\textit{Gemini} [Modelo de inteligencia artificial multimodal].
+Asistente en estética documental, verificación de coherencia espacial y revisión de estilo técnico.
+Disponible en: \url{https://gemini.google.com}.
+
+\end{thebibliography}
+
+
+
+
+\end{document}

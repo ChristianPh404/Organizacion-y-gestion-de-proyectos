@@ -1,0 +1,1822 @@
+{
+  "directed": false,
+  "multigraph": false,
+  "graph": {
+    "schema_version": 1,
+    "graphify_version": "0.9.123"
+  },
+  "nodes": [
+    {
+      "id": "cap_1",
+      "label": "1. Justificación",
+      "community": 0,
+      "file_type": "document",
+      "norm_label": "1. justificacion",
+      "source_file": "01_Mercado_y_Capacidad.md"
+    },
+    {
+      "id": "cap_3",
+      "label": "3. Tamaño del Proyecto (Mercado)",
+      "community": 0,
+      "file_type": "document",
+      "norm_label": "3. tamano del proyecto (mercado)",
+      "source_file": "01_Mercado_y_Capacidad.md"
+    },
+    {
+      "id": "cap_4",
+      "label": "4. Localización (Granada -> Loja)",
+      "community": 0,
+      "file_type": "document",
+      "norm_label": "4. localizacion (granada -> loja)",
+      "source_file": "02_Localizacion_y_Parcela_Loja.md"
+    },
+    {
+      "id": "cap_5_5",
+      "label": "5.5 Implantación y Distribución (SLP)",
+      "community": 0,
+      "file_type": "document",
+      "norm_label": "5.5 implantacion y distribucion (slp)",
+      "source_file": "02_Localizacion_y_Parcela_Loja.md"
+    },
+    {
+      "id": "hub_params",
+      "label": "HUB: Parámetros Iniciales (Mercado, Localización, Implantación)",
+      "community": 0,
+      "file_type": "document",
+      "norm_label": "hub: parametros iniciales (mercado, localizacion, implantacion)",
+      "source_file": "11_Datos_Maestros_Mercado_Localizacion_Implantacion.md"
+    },
+    {
+      "id": "p_base",
+      "label": "Base Operativa: 120.000 t b.s./año | 6.936 h/año | 17,30 t/h",
+      "community": 0,
+      "file_type": "document",
+      "norm_label": "base operativa: 120.000 t b.s./ano | 6.936 h/ano | 17,30 t/h",
+      "source_file": "11_Datos_Maestros_Mercado_Localizacion_Implantacion.md"
+    },
+    {
+      "id": "p_camp",
+      "label": "Campañas: 867h B-1 | 2.312h B-2 | 3.757h B-4 | Stock 53.081 t",
+      "community": 0,
+      "file_type": "document",
+      "norm_label": "campanas: 867h b-1 | 2.312h b-2 | 3.757h b-4 | stock 53.081 t",
+      "source_file": "11_Datos_Maestros_Mercado_Localizacion_Implantacion.md"
+    },
+    {
+      "id": "p_comp",
+      "label": "Composición Doble Base (Aspen vs Bruta: Hueso/Hoja/Madera)",
+      "community": 0,
+      "file_type": "document",
+      "norm_label": "composicion doble base (aspen vs bruta: hueso/hoja/madera)",
+      "source_file": "11_Datos_Maestros_Mercado_Localizacion_Implantacion.md"
+    },
+    {
+      "id": "p_loc",
+      "label": "Localización: Granada 8,97 | Loja Brown-Gibson 0,3592 (24.637,2 m²)",
+      "community": 0,
+      "file_type": "document",
+      "norm_label": "localizacion: granada 8,97 | loja brown-gibson 0,3592 (24.637,2 m2)",
+      "source_file": "11_Datos_Maestros_Mercado_Localizacion_Implantacion.md"
+    },
+    {
+      "id": "p_mkt",
+      "label": "Mercado: CNA 225 kt (6,96%) | Jackson/Massey | 1.200 $/t | 28,13 M€/año",
+      "community": 0,
+      "file_type": "document",
+      "norm_label": "mercado: cna 225 kt (6,96%) | jackson/massey | 1.200 $/t | 28,13 m€/ano",
+      "source_file": "11_Datos_Maestros_Mercado_Localizacion_Implantacion.md"
+    },
+    {
+      "id": "p_qmax",
+      "label": "Caudales Punta Q_máx (2.523 kg/h Etanol | 2.414 Lignina | 119,4 t/h Vapor)",
+      "community": 0,
+      "file_type": "document",
+      "norm_label": "caudales punta q_max (2.523 kg/h etanol | 2.414 lignina | 119,4 t/h vapor)",
+      "source_file": "11_Datos_Maestros_Mercado_Localizacion_Implantacion.md"
+    },
+    {
+      "id": "p_slp",
+      "label": "Implantación: 13 Áreas SLP (24.500 m²) | 56% PGOU | 17 Empleados",
+      "community": 0,
+      "file_type": "document",
+      "norm_label": "implantacion: 13 areas slp (24.500 m2) | 56% pgou | 17 empleados",
+      "source_file": "11_Datos_Maestros_Mercado_Localizacion_Implantacion.md"
+    },
+    {
+      "id": "pl_imp",
+      "label": "Plano Implantación Parcela (auxiliares -> 13 áreas SLP)",
+      "community": 0,
+      "file_type": "document",
+      "norm_label": "plano implantacion parcela (auxiliares -> 13 areas slp)",
+      "source_file": "04_Planos_AutoCAD_y_Modificaciones.md"
+    },
+    {
+      "id": "wiki_01_Mercado_y_Capacidad",
+      "label": "Wiki: 01_Mercado_y_Capacidad",
+      "community": 0,
+      "file_type": "document",
+      "norm_label": "wiki: 01_mercado_y_capacidad",
+      "source_file": "01_Mercado_y_Capacidad.md"
+    },
+    {
+      "id": "wiki_02_Localizacion_y_Parcela_Loja",
+      "label": "Wiki: 02_Localizacion_y_Parcela_Loja",
+      "community": 0,
+      "file_type": "document",
+      "norm_label": "wiki: 02_localizacion_y_parcela_loja",
+      "source_file": "02_Localizacion_y_Parcela_Loja.md"
+    },
+    {
+      "id": "wiki_11_Datos_Maestros_Mercado_Localizacion_Implantacion",
+      "label": "Wiki: 11_Datos_Maestros_Mercado_Localizacion_Implantacion",
+      "community": 0,
+      "file_type": "document",
+      "norm_label": "wiki: 11_datos_maestros_mercado_localizacion_implantacion",
+      "source_file": "11_Datos_Maestros_Mercado_Localizacion_Implantacion.md"
+    },
+    {
+      "id": "cap_2",
+      "label": "2. Objeto y Alcance",
+      "community": 1,
+      "file_type": "document",
+      "norm_label": "2. objeto y alcance",
+      "source_file": "00_INDICE_SEGUNDO_CEREBRO.md"
+    },
+    {
+      "id": "cap_6",
+      "label": "6. Planificación de Tareas",
+      "community": 1,
+      "file_type": "document",
+      "norm_label": "6. planificacion de tareas",
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "id": "t3_gen",
+      "label": "Pliego Condiciones Generales y Facultativas",
+      "community": 1,
+      "file_type": "document",
+      "norm_label": "pliego condiciones generales y facultativas",
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "id": "t3_tec",
+      "label": "Pliego Prescripciones Técnicas Particulares",
+      "community": 1,
+      "file_type": "document",
+      "norm_label": "pliego prescripciones tecnicas particulares",
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "id": "t4_med",
+      "label": "Cuadro de Precios, Mediciones y Resumen Presupuesto",
+      "community": 1,
+      "file_type": "document",
+      "norm_label": "cuadro de precios, mediciones y resumen presupuesto",
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "id": "t5_eia",
+      "label": "Estudio de Impacto Ambiental (GICA/AAI, Loja, PVA)",
+      "community": 1,
+      "file_type": "document",
+      "norm_label": "estudio de impacto ambiental (gica/aai, loja, pva)",
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "id": "tfg_root",
+      "label": "TFG Biorrefinería Oleícola (5 Tomos)",
+      "community": 1,
+      "file_type": "document",
+      "norm_label": "tfg biorrefineria oleicola (5 tomos)",
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "id": "tomo_1",
+      "label": "TOMO I: Memoria y Anexos",
+      "community": 1,
+      "file_type": "document",
+      "norm_label": "tomo i: memoria y anexos",
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "id": "tomo_3",
+      "label": "TOMO III: Pliego de Condiciones",
+      "community": 1,
+      "file_type": "document",
+      "norm_label": "tomo iii: pliego de condiciones",
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "id": "tomo_4",
+      "label": "TOMO IV: Presupuestos y Economía",
+      "community": 1,
+      "file_type": "document",
+      "norm_label": "tomo iv: presupuestos y economia",
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "id": "tomo_5",
+      "label": "TOMO V: Seguridad y Salud + EIA",
+      "community": 1,
+      "file_type": "document",
+      "norm_label": "tomo v: seguridad y salud + eia",
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "id": "wiki_00_INDICE_SEGUNDO_CEREBRO",
+      "label": "Wiki: 00_INDICE_SEGUNDO_CEREBRO",
+      "community": 1,
+      "file_type": "document",
+      "norm_label": "wiki: 00_indice_segundo_cerebro",
+      "source_file": "00_INDICE_SEGUNDO_CEREBRO.md"
+    },
+    {
+      "id": "wiki_06_Hoja_Ruta_y_Pendientes",
+      "label": "Wiki: 06_Hoja_Ruta_y_Pendientes",
+      "community": 1,
+      "file_type": "document",
+      "norm_label": "wiki: 06_hoja_ruta_y_pendientes",
+      "source_file": "06_Hoja_Ruta_y_Pendientes.md"
+    },
+    {
+      "id": "wiki_07_PUNTO_DE_CONTROL",
+      "label": "Wiki: 07_PUNTO_DE_CONTROL",
+      "community": 1,
+      "file_type": "document",
+      "norm_label": "wiki: 07_punto_de_control",
+      "source_file": "07_PUNTO_DE_CONTROL.md"
+    },
+    {
+      "id": "wiki_14_Estructura_Maestra_5_Tomos_TFG",
+      "label": "Wiki: 14_Estructura_Maestra_5_Tomos_TFG",
+      "community": 1,
+      "file_type": "document",
+      "norm_label": "wiki: 14_estructura_maestra_5_tomos_tfg",
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "id": "anx_7_1",
+      "label": "7.1 Anexo Balances de Materia y Energía",
+      "community": 2,
+      "file_type": "document",
+      "norm_label": "7.1 anexo balances de materia y energia",
+      "source_file": "12_Lista_Maestra_Corrientes_y_Componentes.md"
+    },
+    {
+      "id": "c_props",
+      "label": "Propiedades ATEX/APQ y Materiales (Hastelloy C-276, AISI 316L)",
+      "community": 2,
+      "file_type": "document",
+      "norm_label": "propiedades atex/apq y materiales (hastelloy c-276, aisi 316l)",
+      "source_file": "12_Lista_Maestra_Corrientes_y_Componentes.md"
+    },
+    {
+      "id": "c_sec1",
+      "label": "Corrientes 01-04, 06: Acondicionamiento (S-01, M-01, T-01)",
+      "community": 2,
+      "file_type": "document",
+      "norm_label": "corrientes 01-04, 06: acondicionamiento (s-01, m-01, t-01)",
+      "source_file": "12_Lista_Maestra_Corrientes_y_Componentes.md"
+    },
+    {
+      "id": "c_sec2",
+      "label": "Corrientes 05, 07-10, 20, 22, 32-33, 44-46: Hidrólisis Ácida y C5",
+      "community": 2,
+      "file_type": "document",
+      "norm_label": "corrientes 05, 07-10, 20, 22, 32-33, 44-46: hidrolisis acida y c5",
+      "source_file": "12_Lista_Maestra_Corrientes_y_Componentes.md"
+    },
+    {
+      "id": "c_sec3",
+      "label": "Corrientes 11-13, 16, 18-19, 21, 43: Organosolv y Lignina Pura",
+      "community": 2,
+      "file_type": "document",
+      "norm_label": "corrientes 11-13, 16, 18-19, 21, 43: organosolv y lignina pura",
+      "source_file": "12_Lista_Maestra_Corrientes_y_Componentes.md"
+    },
+    {
+      "id": "c_sec4",
+      "label": "Corrientes 14-15, 37-39: Presacarificación Enzimática y SSF C6",
+      "community": 2,
+      "file_type": "document",
+      "norm_label": "corrientes 14-15, 37-39: presacarificacion enzimatica y ssf c6",
+      "source_file": "12_Lista_Maestra_Corrientes_y_Componentes.md"
+    },
+    {
+      "id": "c_sec5",
+      "label": "Corrientes 34-36, 40-42: Destilación, Furfural y Deshidratación 3Å",
+      "community": 2,
+      "file_type": "document",
+      "norm_label": "corrientes 34-36, 40-42: destilacion, furfural y deshidratacion 3a",
+      "source_file": "12_Lista_Maestra_Corrientes_y_Componentes.md"
+    },
+    {
+      "id": "c_sec6",
+      "label": "Corrientes 25-31, 44w: Digestión Anaerobia, Biogás y CO2",
+      "community": 2,
+      "file_type": "document",
+      "norm_label": "corrientes 25-31, 44w: digestion anaerobia, biogas y co2",
+      "source_file": "12_Lista_Maestra_Corrientes_y_Componentes.md"
+    },
+    {
+      "id": "cap_5_3",
+      "label": "5.3 Balances de Materia y Energía",
+      "community": 2,
+      "file_type": "document",
+      "norm_label": "5.3 balances de materia y energia",
+      "source_file": "12_Lista_Maestra_Corrientes_y_Componentes.md"
+    },
+    {
+      "id": "hub_corrientes",
+      "label": "HUB: Corrientes y Componentes (01..46)",
+      "community": 2,
+      "file_type": "document",
+      "norm_label": "hub: corrientes y componentes (01..46)",
+      "source_file": "12_Lista_Maestra_Corrientes_y_Componentes.md"
+    },
+    {
+      "id": "t5_ess",
+      "label": "Estudio de Seguridad y Salud (FDS, HAZOP, APQ/ATEX)",
+      "community": 2,
+      "file_type": "document",
+      "norm_label": "estudio de seguridad y salud (fds, hazop, apq/atex)",
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "id": "wiki_12_Lista_Maestra_Corrientes_y_Componentes",
+      "label": "Wiki: 12_Lista_Maestra_Corrientes_y_Componentes",
+      "community": 2,
+      "file_type": "document",
+      "norm_label": "wiki: 12_lista_maestra_corrientes_y_componentes",
+      "source_file": "12_Lista_Maestra_Corrientes_y_Componentes.md"
+    },
+    {
+      "id": "anx_7_2",
+      "label": "7.2 Anexo Diseño de Equipos",
+      "community": 3,
+      "file_type": "document",
+      "norm_label": "7.2 anexo diseno de equipos",
+      "source_file": "13_Formulario_Ecuaciones_de_Diseno.md"
+    },
+    {
+      "id": "cap_5_4",
+      "label": "5.4 Diseño de Equipos",
+      "community": 3,
+      "file_type": "document",
+      "norm_label": "5.4 diseno de equipos",
+      "source_file": "13_Formulario_Ecuaciones_de_Diseno.md"
+    },
+    {
+      "id": "d_asme",
+      "label": "Ecuaciones Mecánicas: ASME VIII Div. 1 (Espesores y Corrosión)",
+      "community": 3,
+      "file_type": "document",
+      "norm_label": "ecuaciones mecanicas: asme viii div. 1 (espesores y corrosion)",
+      "source_file": "13_Formulario_Ecuaciones_de_Diseno.md"
+    },
+    {
+      "id": "d_calor",
+      "label": "Ecuaciones Calor y Secado: U·A·Ft·dTlm, Dittus-Boelter, Rankine 3MW",
+      "community": 3,
+      "file_type": "document",
+      "norm_label": "ecuaciones calor y secado: u·a·ft·dtlm, dittus-boelter, rankine 3mw",
+      "source_file": "13_Formulario_Ecuaciones_de_Diseno.md"
+    },
+    {
+      "id": "d_econ",
+      "label": "Ecuaciones Economía (OGP/Turton): Williams, CEPCI, C_BM, COM_d, VAN/TIR",
+      "community": 3,
+      "file_type": "document",
+      "norm_label": "ecuaciones economia (ogp/turton): williams, cepci, c_bm, com_d, van/tir",
+      "source_file": "13_Formulario_Ecuaciones_de_Diseno.md"
+    },
+    {
+      "id": "d_reac",
+      "label": "Ecuaciones Reactores: CSTR, N-CSTR, PFR, Chrastil, RSM, Monod, UASB",
+      "community": 3,
+      "file_type": "document",
+      "norm_label": "ecuaciones reactores: cstr, n-cstr, pfr, chrastil, rsm, monod, uasb",
+      "source_file": "13_Formulario_Ecuaciones_de_Diseno.md"
+    },
+    {
+      "id": "d_sep",
+      "label": "Ecuaciones Separación: Rachford-Rice, Sigma, Fenske-Underwood, PSA",
+      "community": 3,
+      "file_type": "document",
+      "norm_label": "ecuaciones separacion: rachford-rice, sigma, fenske-underwood, psa",
+      "source_file": "13_Formulario_Ecuaciones_de_Diseno.md"
+    },
+    {
+      "id": "hub_diseno",
+      "label": "HUB: Diseño de Equipos y Ecuaciones",
+      "community": 3,
+      "file_type": "document",
+      "norm_label": "hub: diseno de equipos y ecuaciones",
+      "source_file": "13_Formulario_Ecuaciones_de_Diseno.md"
+    },
+    {
+      "id": "t4_just",
+      "label": "Justificación de Precios (Smith + CEPCI + Turton C_BM)",
+      "community": 3,
+      "file_type": "document",
+      "norm_label": "justificacion de precios (smith + cepci + turton c_bm)",
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "id": "wiki_10_Ingesta_Seminario2_y_Reactores",
+      "label": "Wiki: 10_Ingesta_Seminario2_y_Reactores",
+      "community": 3,
+      "file_type": "document",
+      "norm_label": "wiki: 10_ingesta_seminario2_y_reactores",
+      "source_file": "10_Ingesta_Seminario2_y_Reactores.md"
+    },
+    {
+      "id": "wiki_13_Formulario_Ecuaciones_de_Diseno",
+      "label": "Wiki: 13_Formulario_Ecuaciones_de_Diseno",
+      "community": 3,
+      "file_type": "document",
+      "norm_label": "wiki: 13_formulario_ecuaciones_de_diseno",
+      "source_file": "13_Formulario_Ecuaciones_de_Diseno.md"
+    },
+    {
+      "id": "cap_5",
+      "label": "5. Estudio Técnico del Proceso",
+      "community": 4,
+      "file_type": "document",
+      "norm_label": "5. estudio tecnico del proceso",
+      "source_file": "03_Ingenieria_Proceso_y_Balances.md"
+    },
+    {
+      "id": "cap_5_1",
+      "label": "5.1 Descripción del Proceso",
+      "community": 4,
+      "file_type": "document",
+      "norm_label": "5.1 descripcion del proceso",
+      "source_file": "03_Ingenieria_Proceso_y_Balances.md"
+    },
+    {
+      "id": "cap_5_10",
+      "label": "5.10 Servicios Auxiliares (Vapor 3MW / Q-01)",
+      "community": 4,
+      "file_type": "document",
+      "norm_label": "5.10 servicios auxiliares (vapor 3mw / q-01)",
+      "source_file": "11_Datos_Maestros_Mercado_Localizacion_Implantacion.md"
+    },
+    {
+      "id": "cap_5_6",
+      "label": "5.6 Instalaciones de la Planta",
+      "community": 4,
+      "file_type": "document",
+      "norm_label": "5.6 instalaciones de la planta",
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "id": "cap_5_8",
+      "label": "5.8 Instrumentación y Control (ISA-5.1 / SCADA)",
+      "community": 4,
+      "file_type": "document",
+      "norm_label": "5.8 instrumentacion y control (isa-5.1 / scada)",
+      "source_file": "05_SCADA_3D_y_Bibliografia.md"
+    },
+    {
+      "id": "cap_5_9",
+      "label": "5.9 Abastecimiento y Saneamiento (EDARI)",
+      "community": 4,
+      "file_type": "document",
+      "norm_label": "5.9 abastecimiento y saneamiento (edari)",
+      "source_file": "11_Datos_Maestros_Mercado_Localizacion_Implantacion.md"
+    },
+    {
+      "id": "cap_bib",
+      "label": "Bibliografía y Fuentes",
+      "community": 4,
+      "file_type": "document",
+      "norm_label": "bibliografia y fuentes",
+      "source_file": "08_Biblioteca_y_Fuentes_Externas.md"
+    },
+    {
+      "id": "pl_pid",
+      "label": "Plano P&D (P&ID + Lazos ISA-5.1)",
+      "community": 4,
+      "file_type": "document",
+      "norm_label": "plano p&d (p&id + lazos isa-5.1)",
+      "source_file": "04_Planos_AutoCAD_y_Modificaciones.md"
+    },
+    {
+      "id": "wiki_03_Ingenieria_Proceso_y_Balances",
+      "label": "Wiki: 03_Ingenieria_Proceso_y_Balances",
+      "community": 4,
+      "file_type": "document",
+      "norm_label": "wiki: 03_ingenieria_proceso_y_balances",
+      "source_file": "03_Ingenieria_Proceso_y_Balances.md"
+    },
+    {
+      "id": "wiki_05_SCADA_3D_y_Bibliografia",
+      "label": "Wiki: 05_SCADA_3D_y_Bibliografia",
+      "community": 4,
+      "file_type": "document",
+      "norm_label": "wiki: 05_scada_3d_y_bibliografia",
+      "source_file": "05_SCADA_3D_y_Bibliografia.md"
+    },
+    {
+      "id": "wiki_08_Biblioteca_y_Fuentes_Externas",
+      "label": "Wiki: 08_Biblioteca_y_Fuentes_Externas",
+      "community": 4,
+      "file_type": "document",
+      "norm_label": "wiki: 08_biblioteca_y_fuentes_externas",
+      "source_file": "08_Biblioteca_y_Fuentes_Externas.md"
+    },
+    {
+      "id": "hub_python",
+      "label": "HUB: Motor de Cálculo Python (Tuberías y Bombas)",
+      "community": 5,
+      "file_type": "code",
+      "norm_label": "hub: motor de calculo python (tuberias y bombas)",
+      "source_file": "09_Motor_Calculo_Python_y_Bases_Datos.md"
+    },
+    {
+      "id": "py_bomb",
+      "label": "modelo_bomba.py + digitalizacion_bombas.py (Curvas y NPSH)",
+      "community": 5,
+      "file_type": "code",
+      "norm_label": "modelo_bomba.py + digitalizacion_bombas.py (curvas y npsh)",
+      "source_file": "09_Motor_Calculo_Python_y_Bases_Datos.md"
+    },
+    {
+      "id": "py_calc",
+      "label": "Calculo.py (Tuberías líquidos: Darcy-Colebrook + Brent)",
+      "community": 5,
+      "file_type": "code",
+      "norm_label": "calculo.py (tuberias liquidos: darcy-colebrook + brent)",
+      "source_file": "09_Motor_Calculo_Python_y_Bases_Datos.md"
+    },
+    {
+      "id": "py_db",
+      "label": "Bases SQLite (tfg.db, vapor.db, tuberias.db, bombas.db)",
+      "community": 5,
+      "file_type": "code",
+      "norm_label": "bases sqlite (tfg.db, vapor.db, tuberias.db, bombas.db)",
+      "source_file": "09_Motor_Calculo_Python_y_Bases_Datos.md"
+    },
+    {
+      "id": "py_gas",
+      "label": "Calculo_gas.py (Tuberías gas compresible: Biogás / CO2)",
+      "community": 5,
+      "file_type": "code",
+      "norm_label": "calculo_gas.py (tuberias gas compresible: biogas / co2)",
+      "source_file": "09_Motor_Calculo_Python_y_Bases_Datos.md"
+    },
+    {
+      "id": "py_vap",
+      "label": "Calculo_vapor.py (Vapor saturado/sobrecalentado 1D/2D)",
+      "community": 5,
+      "file_type": "code",
+      "norm_label": "calculo_vapor.py (vapor saturado/sobrecalentado 1d/2d)",
+      "source_file": "09_Motor_Calculo_Python_y_Bases_Datos.md"
+    },
+    {
+      "id": "cap_5_7",
+      "label": "5.7 Tuberías, Bombas, Compresores y Cintas",
+      "community": 5,
+      "file_type": "document",
+      "norm_label": "5.7 tuberias, bombas, compresores y cintas",
+      "source_file": "09_Motor_Calculo_Python_y_Bases_Datos.md"
+    },
+    {
+      "id": "d_hidra",
+      "label": "Ecuaciones Hidráulica: Bernoulli, Darcy-Colebrook, Gas Compresible, NPSH",
+      "community": 5,
+      "file_type": "document",
+      "norm_label": "ecuaciones hidraulica: bernoulli, darcy-colebrook, gas compresible, npsh",
+      "source_file": "13_Formulario_Ecuaciones_de_Diseno.md"
+    },
+    {
+      "id": "wiki_09_Motor_Calculo_Python_y_Bases_Datos",
+      "label": "Wiki: 09_Motor_Calculo_Python_y_Bases_Datos",
+      "community": 5,
+      "file_type": "document",
+      "norm_label": "wiki: 09_motor_calculo_python_y_bases_datos",
+      "source_file": "09_Motor_Calculo_Python_y_Bases_Datos.md"
+    },
+    {
+      "id": "cap_5_2",
+      "label": "5.2 Diagrama de Bloques (D_bloques)",
+      "community": 6,
+      "file_type": "document",
+      "norm_label": "5.2 diagrama de bloques (d_bloques)",
+      "source_file": "04_Planos_AutoCAD_y_Modificaciones.md"
+    },
+    {
+      "id": "pl_dbloq",
+      "label": "Plano D_bloques (ACC-01..09 aplicado)",
+      "community": 6,
+      "file_type": "document",
+      "norm_label": "plano d_bloques (acc-01..09 aplicado)",
+      "source_file": "04_Planos_AutoCAD_y_Modificaciones.md"
+    },
+    {
+      "id": "pl_mpre",
+      "label": "Plano MPRE -> Flujo (PFD definitivo)",
+      "community": 6,
+      "file_type": "document",
+      "norm_label": "plano mpre -> flujo (pfd definitivo)",
+      "source_file": "04_Planos_AutoCAD_y_Modificaciones.md"
+    },
+    {
+      "id": "pl_sit",
+      "label": "Planos Situación y Emplazamiento (Loja)",
+      "community": 6,
+      "file_type": "document",
+      "norm_label": "planos situacion y emplazamiento (loja)",
+      "source_file": "04_Planos_AutoCAD_y_Modificaciones.md"
+    },
+    {
+      "id": "tomo_2",
+      "label": "TOMO II: Planos (CAD)",
+      "community": 6,
+      "file_type": "document",
+      "norm_label": "tomo ii: planos (cad)",
+      "source_file": "04_Planos_AutoCAD_y_Modificaciones.md"
+    },
+    {
+      "id": "wiki_04_Planos_AutoCAD_y_Modificaciones",
+      "label": "Wiki: 04_Planos_AutoCAD_y_Modificaciones",
+      "community": 6,
+      "file_type": "document",
+      "norm_label": "wiki: 04_planos_autocad_y_modificaciones",
+      "source_file": "04_Planos_AutoCAD_y_Modificaciones.md"
+    },
+    {
+      "id": "anx_7_3",
+      "label": "7.3 Anexo Instalaciones (CT 3.500 kVA / ATEX)",
+      "community": 7,
+      "file_type": "document",
+      "norm_label": "7.3 anexo instalaciones (ct 3.500 kva / atex)",
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "id": "anx_7_4",
+      "label": "7.4 Anexo Tuberías y Bombas (Python)",
+      "community": 7,
+      "file_type": "document",
+      "norm_label": "7.4 anexo tuberias y bombas (python)",
+      "source_file": "09_Motor_Calculo_Python_y_Bases_Datos.md"
+    },
+    {
+      "id": "anx_7_5",
+      "label": "7.5 Anexo Abastecimiento y Saneamiento",
+      "community": 7,
+      "file_type": "document",
+      "norm_label": "7.5 anexo abastecimiento y saneamiento",
+      "source_file": "11_Datos_Maestros_Mercado_Localizacion_Implantacion.md"
+    },
+    {
+      "id": "anx_7_6",
+      "label": "7.6 Anexo Servicios Auxiliares",
+      "community": 7,
+      "file_type": "document",
+      "norm_label": "7.6 anexo servicios auxiliares",
+      "source_file": "11_Datos_Maestros_Mercado_Localizacion_Implantacion.md"
+    },
+    {
+      "id": "cap_7",
+      "label": "7. Anexos de Cálculo (7.1..7.6)",
+      "community": 7,
+      "file_type": "document",
+      "norm_label": "7. anexos de calculo (7.1..7.6)",
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "id": "wiki_15_Proceso_Paso_a_Paso_Equipos_Corrientes_y_Ecuaciones",
+      "label": "Wiki: 15_Proceso_Paso_a_Paso_Equipos_Corrientes_y_Ecuaciones",
+      "community": 1,
+      "file_type": "document",
+      "norm_label": "wiki: 15_proceso_paso_a_paso_equipos_corrientes_y_ecuaciones",
+      "source_file": "15_Proceso_Paso_a_Paso_Equipos_Corrientes_y_Ecuaciones.md"
+    }
+  ],
+  "links": [
+    {
+      "source": "t4_just",
+      "target": "d_econ",
+      "relation": "applies",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "source": "hub_python",
+      "target": "cap_5_7",
+      "relation": "computes",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "source": "cap_5",
+      "target": "cap_5_5",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "02_Localizacion_y_Parcela_Loja.md"
+    },
+    {
+      "source": "cap_5",
+      "target": "cap_5_1",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "03_Ingenieria_Proceso_y_Balances.md"
+    },
+    {
+      "source": "cap_5",
+      "target": "cap_5_2",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "04_Planos_AutoCAD_y_Modificaciones.md"
+    },
+    {
+      "source": "cap_5",
+      "target": "cap_5_8",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "05_SCADA_3D_y_Bibliografia.md"
+    },
+    {
+      "source": "cap_5",
+      "target": "cap_5_7",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "09_Motor_Calculo_Python_y_Bases_Datos.md"
+    },
+    {
+      "source": "cap_5",
+      "target": "cap_5_10",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "11_Datos_Maestros_Mercado_Localizacion_Implantacion.md"
+    },
+    {
+      "source": "cap_5",
+      "target": "cap_5_9",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "11_Datos_Maestros_Mercado_Localizacion_Implantacion.md"
+    },
+    {
+      "source": "cap_5",
+      "target": "cap_5_3",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "12_Lista_Maestra_Corrientes_y_Componentes.md"
+    },
+    {
+      "source": "cap_5",
+      "target": "cap_5_4",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "13_Formulario_Ecuaciones_de_Diseno.md"
+    },
+    {
+      "source": "cap_5",
+      "target": "cap_5_6",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "source": "cap_7",
+      "target": "anx_7_4",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "09_Motor_Calculo_Python_y_Bases_Datos.md"
+    },
+    {
+      "source": "cap_7",
+      "target": "anx_7_5",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "11_Datos_Maestros_Mercado_Localizacion_Implantacion.md"
+    },
+    {
+      "source": "cap_7",
+      "target": "anx_7_6",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "11_Datos_Maestros_Mercado_Localizacion_Implantacion.md"
+    },
+    {
+      "source": "cap_7",
+      "target": "anx_7_1",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "12_Lista_Maestra_Corrientes_y_Componentes.md"
+    },
+    {
+      "source": "cap_7",
+      "target": "anx_7_2",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "13_Formulario_Ecuaciones_de_Diseno.md"
+    },
+    {
+      "source": "cap_7",
+      "target": "anx_7_3",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "source": "hub_corrientes",
+      "target": "c_props",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "12_Lista_Maestra_Corrientes_y_Componentes.md"
+    },
+    {
+      "source": "hub_corrientes",
+      "target": "c_sec1",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "12_Lista_Maestra_Corrientes_y_Componentes.md"
+    },
+    {
+      "source": "hub_corrientes",
+      "target": "c_sec2",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "12_Lista_Maestra_Corrientes_y_Componentes.md"
+    },
+    {
+      "source": "hub_corrientes",
+      "target": "c_sec3",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "12_Lista_Maestra_Corrientes_y_Componentes.md"
+    },
+    {
+      "source": "hub_corrientes",
+      "target": "c_sec4",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "12_Lista_Maestra_Corrientes_y_Componentes.md"
+    },
+    {
+      "source": "hub_corrientes",
+      "target": "c_sec5",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "12_Lista_Maestra_Corrientes_y_Componentes.md"
+    },
+    {
+      "source": "hub_corrientes",
+      "target": "c_sec6",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "12_Lista_Maestra_Corrientes_y_Componentes.md"
+    },
+    {
+      "source": "hub_diseno",
+      "target": "d_asme",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "13_Formulario_Ecuaciones_de_Diseno.md"
+    },
+    {
+      "source": "hub_diseno",
+      "target": "d_calor",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "13_Formulario_Ecuaciones_de_Diseno.md"
+    },
+    {
+      "source": "hub_diseno",
+      "target": "d_econ",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "13_Formulario_Ecuaciones_de_Diseno.md"
+    },
+    {
+      "source": "hub_diseno",
+      "target": "d_hidra",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "13_Formulario_Ecuaciones_de_Diseno.md"
+    },
+    {
+      "source": "hub_diseno",
+      "target": "d_reac",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "13_Formulario_Ecuaciones_de_Diseno.md"
+    },
+    {
+      "source": "hub_diseno",
+      "target": "d_sep",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "13_Formulario_Ecuaciones_de_Diseno.md"
+    },
+    {
+      "source": "tfg_root",
+      "target": "tomo_2",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "04_Planos_AutoCAD_y_Modificaciones.md"
+    },
+    {
+      "source": "tfg_root",
+      "target": "tomo_1",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "source": "tfg_root",
+      "target": "tomo_3",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "source": "tfg_root",
+      "target": "tomo_4",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "source": "tfg_root",
+      "target": "tomo_5",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "source": "tomo_1",
+      "target": "cap_2",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "00_INDICE_SEGUNDO_CEREBRO.md"
+    },
+    {
+      "source": "tomo_1",
+      "target": "cap_1",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "01_Mercado_y_Capacidad.md"
+    },
+    {
+      "source": "tomo_1",
+      "target": "cap_3",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "01_Mercado_y_Capacidad.md"
+    },
+    {
+      "source": "tomo_1",
+      "target": "cap_4",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "02_Localizacion_y_Parcela_Loja.md"
+    },
+    {
+      "source": "tomo_1",
+      "target": "cap_5",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "03_Ingenieria_Proceso_y_Balances.md"
+    },
+    {
+      "source": "tomo_1",
+      "target": "cap_bib",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "08_Biblioteca_y_Fuentes_Externas.md"
+    },
+    {
+      "source": "tomo_1",
+      "target": "cap_6",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "source": "tomo_1",
+      "target": "cap_7",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "source": "tomo_2",
+      "target": "pl_dbloq",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "04_Planos_AutoCAD_y_Modificaciones.md"
+    },
+    {
+      "source": "tomo_2",
+      "target": "pl_imp",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "04_Planos_AutoCAD_y_Modificaciones.md"
+    },
+    {
+      "source": "tomo_2",
+      "target": "pl_mpre",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "04_Planos_AutoCAD_y_Modificaciones.md"
+    },
+    {
+      "source": "tomo_2",
+      "target": "pl_pid",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "04_Planos_AutoCAD_y_Modificaciones.md"
+    },
+    {
+      "source": "tomo_2",
+      "target": "pl_sit",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "04_Planos_AutoCAD_y_Modificaciones.md"
+    },
+    {
+      "source": "tomo_3",
+      "target": "t3_gen",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "source": "tomo_3",
+      "target": "t3_tec",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "source": "tomo_4",
+      "target": "t4_just",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "source": "tomo_4",
+      "target": "t4_med",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "source": "tomo_5",
+      "target": "t5_eia",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "source": "tomo_5",
+      "target": "t5_ess",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "source": "hub_params",
+      "target": "p_base",
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "11_Datos_Maestros_Mercado_Localizacion_Implantacion.md"
+    },
+    {
+      "source": "hub_params",
+      "target": "p_camp",
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "11_Datos_Maestros_Mercado_Localizacion_Implantacion.md"
+    },
+    {
+      "source": "hub_params",
+      "target": "p_comp",
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "11_Datos_Maestros_Mercado_Localizacion_Implantacion.md"
+    },
+    {
+      "source": "hub_params",
+      "target": "p_loc",
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "11_Datos_Maestros_Mercado_Localizacion_Implantacion.md"
+    },
+    {
+      "source": "hub_params",
+      "target": "p_mkt",
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "11_Datos_Maestros_Mercado_Localizacion_Implantacion.md"
+    },
+    {
+      "source": "hub_params",
+      "target": "p_qmax",
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "11_Datos_Maestros_Mercado_Localizacion_Implantacion.md"
+    },
+    {
+      "source": "hub_params",
+      "target": "p_slp",
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "11_Datos_Maestros_Mercado_Localizacion_Implantacion.md"
+    },
+    {
+      "source": "hub_diseno",
+      "target": "anx_7_2",
+      "relation": "designs",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "source": "hub_diseno",
+      "target": "cap_5_4",
+      "relation": "designs",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "source": "hub_diseno",
+      "target": "cap_5_7",
+      "relation": "designs",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "source": "hub_diseno",
+      "target": "tomo_4",
+      "relation": "designs",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "source": "wiki_00_INDICE_SEGUNDO_CEREBRO",
+      "target": "cap_2",
+      "relation": "documents",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "00_INDICE_SEGUNDO_CEREBRO.md"
+    },
+    {
+      "source": "wiki_00_INDICE_SEGUNDO_CEREBRO",
+      "target": "tfg_root",
+      "relation": "documents",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "00_INDICE_SEGUNDO_CEREBRO.md"
+    },
+    {
+      "source": "wiki_01_Mercado_y_Capacidad",
+      "target": "cap_1",
+      "relation": "documents",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "01_Mercado_y_Capacidad.md"
+    },
+    {
+      "source": "wiki_01_Mercado_y_Capacidad",
+      "target": "cap_3",
+      "relation": "documents",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "01_Mercado_y_Capacidad.md"
+    },
+    {
+      "source": "wiki_01_Mercado_y_Capacidad",
+      "target": "hub_params",
+      "relation": "documents",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "01_Mercado_y_Capacidad.md"
+    },
+    {
+      "source": "wiki_02_Localizacion_y_Parcela_Loja",
+      "target": "cap_4",
+      "relation": "documents",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "02_Localizacion_y_Parcela_Loja.md"
+    },
+    {
+      "source": "wiki_02_Localizacion_y_Parcela_Loja",
+      "target": "cap_5_5",
+      "relation": "documents",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "02_Localizacion_y_Parcela_Loja.md"
+    },
+    {
+      "source": "wiki_02_Localizacion_y_Parcela_Loja",
+      "target": "hub_params",
+      "relation": "documents",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "02_Localizacion_y_Parcela_Loja.md"
+    },
+    {
+      "source": "wiki_03_Ingenieria_Proceso_y_Balances",
+      "target": "cap_5_1",
+      "relation": "documents",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "03_Ingenieria_Proceso_y_Balances.md"
+    },
+    {
+      "source": "wiki_03_Ingenieria_Proceso_y_Balances",
+      "target": "cap_5_8",
+      "relation": "documents",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "03_Ingenieria_Proceso_y_Balances.md"
+    },
+    {
+      "source": "wiki_03_Ingenieria_Proceso_y_Balances",
+      "target": "hub_diseno",
+      "relation": "documents",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "03_Ingenieria_Proceso_y_Balances.md"
+    },
+    {
+      "source": "wiki_04_Planos_AutoCAD_y_Modificaciones",
+      "target": "cap_5_2",
+      "relation": "documents",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "04_Planos_AutoCAD_y_Modificaciones.md"
+    },
+    {
+      "source": "wiki_04_Planos_AutoCAD_y_Modificaciones",
+      "target": "tomo_2",
+      "relation": "documents",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "04_Planos_AutoCAD_y_Modificaciones.md"
+    },
+    {
+      "source": "wiki_05_SCADA_3D_y_Bibliografia",
+      "target": "cap_5_8",
+      "relation": "documents",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "05_SCADA_3D_y_Bibliografia.md"
+    },
+    {
+      "source": "wiki_05_SCADA_3D_y_Bibliografia",
+      "target": "cap_bib",
+      "relation": "documents",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "05_SCADA_3D_y_Bibliografia.md"
+    },
+    {
+      "source": "wiki_06_Hoja_Ruta_y_Pendientes",
+      "target": "cap_6",
+      "relation": "documents",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "06_Hoja_Ruta_y_Pendientes.md"
+    },
+    {
+      "source": "wiki_06_Hoja_Ruta_y_Pendientes",
+      "target": "tfg_root",
+      "relation": "documents",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "06_Hoja_Ruta_y_Pendientes.md"
+    },
+    {
+      "source": "wiki_07_PUNTO_DE_CONTROL",
+      "target": "tfg_root",
+      "relation": "documents",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "07_PUNTO_DE_CONTROL.md"
+    },
+    {
+      "source": "wiki_08_Biblioteca_y_Fuentes_Externas",
+      "target": "cap_bib",
+      "relation": "documents",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "08_Biblioteca_y_Fuentes_Externas.md"
+    },
+    {
+      "source": "wiki_08_Biblioteca_y_Fuentes_Externas",
+      "target": "hub_diseno",
+      "relation": "documents",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "08_Biblioteca_y_Fuentes_Externas.md"
+    },
+    {
+      "source": "wiki_09_Motor_Calculo_Python_y_Bases_Datos",
+      "target": "cap_5_7",
+      "relation": "documents",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "09_Motor_Calculo_Python_y_Bases_Datos.md"
+    },
+    {
+      "source": "wiki_09_Motor_Calculo_Python_y_Bases_Datos",
+      "target": "hub_python",
+      "relation": "documents",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "09_Motor_Calculo_Python_y_Bases_Datos.md"
+    },
+    {
+      "source": "wiki_10_Ingesta_Seminario2_y_Reactores",
+      "target": "cap_5_4",
+      "relation": "documents",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "10_Ingesta_Seminario2_y_Reactores.md"
+    },
+    {
+      "source": "wiki_10_Ingesta_Seminario2_y_Reactores",
+      "target": "d_reac",
+      "relation": "documents",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "10_Ingesta_Seminario2_y_Reactores.md"
+    },
+    {
+      "source": "wiki_10_Ingesta_Seminario2_y_Reactores",
+      "target": "hub_diseno",
+      "relation": "documents",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "10_Ingesta_Seminario2_y_Reactores.md"
+    },
+    {
+      "source": "wiki_11_Datos_Maestros_Mercado_Localizacion_Implantacion",
+      "target": "cap_3",
+      "relation": "documents",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "11_Datos_Maestros_Mercado_Localizacion_Implantacion.md"
+    },
+    {
+      "source": "wiki_11_Datos_Maestros_Mercado_Localizacion_Implantacion",
+      "target": "cap_4",
+      "relation": "documents",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "11_Datos_Maestros_Mercado_Localizacion_Implantacion.md"
+    },
+    {
+      "source": "wiki_11_Datos_Maestros_Mercado_Localizacion_Implantacion",
+      "target": "cap_5_5",
+      "relation": "documents",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "11_Datos_Maestros_Mercado_Localizacion_Implantacion.md"
+    },
+    {
+      "source": "wiki_11_Datos_Maestros_Mercado_Localizacion_Implantacion",
+      "target": "hub_params",
+      "relation": "documents",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "11_Datos_Maestros_Mercado_Localizacion_Implantacion.md"
+    },
+    {
+      "source": "wiki_12_Lista_Maestra_Corrientes_y_Componentes",
+      "target": "anx_7_1",
+      "relation": "documents",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "12_Lista_Maestra_Corrientes_y_Componentes.md"
+    },
+    {
+      "source": "wiki_12_Lista_Maestra_Corrientes_y_Componentes",
+      "target": "cap_5_3",
+      "relation": "documents",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "12_Lista_Maestra_Corrientes_y_Componentes.md"
+    },
+    {
+      "source": "wiki_12_Lista_Maestra_Corrientes_y_Componentes",
+      "target": "hub_corrientes",
+      "relation": "documents",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "12_Lista_Maestra_Corrientes_y_Componentes.md"
+    },
+    {
+      "source": "wiki_13_Formulario_Ecuaciones_de_Diseno",
+      "target": "anx_7_2",
+      "relation": "documents",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "13_Formulario_Ecuaciones_de_Diseno.md"
+    },
+    {
+      "source": "wiki_13_Formulario_Ecuaciones_de_Diseno",
+      "target": "cap_5_4",
+      "relation": "documents",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "13_Formulario_Ecuaciones_de_Diseno.md"
+    },
+    {
+      "source": "wiki_13_Formulario_Ecuaciones_de_Diseno",
+      "target": "hub_diseno",
+      "relation": "documents",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "13_Formulario_Ecuaciones_de_Diseno.md"
+    },
+    {
+      "source": "wiki_14_Estructura_Maestra_5_Tomos_TFG",
+      "target": "tfg_root",
+      "relation": "documents",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "source": "wiki_14_Estructura_Maestra_5_Tomos_TFG",
+      "target": "tomo_1",
+      "relation": "documents",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "source": "wiki_14_Estructura_Maestra_5_Tomos_TFG",
+      "target": "tomo_2",
+      "relation": "documents",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "source": "wiki_14_Estructura_Maestra_5_Tomos_TFG",
+      "target": "tomo_3",
+      "relation": "documents",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "source": "wiki_14_Estructura_Maestra_5_Tomos_TFG",
+      "target": "tomo_4",
+      "relation": "documents",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "source": "wiki_14_Estructura_Maestra_5_Tomos_TFG",
+      "target": "tomo_5",
+      "relation": "documents",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "source": "hub_params",
+      "target": "cap_3",
+      "relation": "feeds",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "source": "hub_params",
+      "target": "cap_4",
+      "relation": "feeds",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "source": "hub_params",
+      "target": "cap_5_10",
+      "relation": "feeds",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "source": "hub_params",
+      "target": "cap_5_5",
+      "relation": "feeds",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "source": "hub_params",
+      "target": "cap_5_9",
+      "relation": "feeds",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "source": "hub_python",
+      "target": "anx_7_4",
+      "relation": "generates",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "source": "tfg_root",
+      "target": "hub_corrientes",
+      "relation": "hub_reference",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "source": "tfg_root",
+      "target": "hub_diseno",
+      "relation": "hub_reference",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "source": "tfg_root",
+      "target": "hub_params",
+      "relation": "hub_reference",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "source": "tfg_root",
+      "target": "hub_python",
+      "relation": "hub_reference",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "source": "pl_dbloq",
+      "target": "cap_5_2",
+      "relation": "illustrates",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "source": "pl_imp",
+      "target": "cap_5_5",
+      "relation": "illustrates",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "source": "pl_pid",
+      "target": "cap_5_8",
+      "relation": "illustrates",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "source": "hub_python",
+      "target": "d_hidra",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "source": "pl_mpre",
+      "target": "hub_corrientes",
+      "relation": "maps_streams",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "source": "hub_python",
+      "target": "py_bomb",
+      "relation": "module",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "09_Motor_Calculo_Python_y_Bases_Datos.md"
+    },
+    {
+      "source": "hub_python",
+      "target": "py_calc",
+      "relation": "module",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "09_Motor_Calculo_Python_y_Bases_Datos.md"
+    },
+    {
+      "source": "hub_python",
+      "target": "py_db",
+      "relation": "module",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "09_Motor_Calculo_Python_y_Bases_Datos.md"
+    },
+    {
+      "source": "hub_python",
+      "target": "py_gas",
+      "relation": "module",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "09_Motor_Calculo_Python_y_Bases_Datos.md"
+    },
+    {
+      "source": "hub_python",
+      "target": "py_vap",
+      "relation": "module",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "09_Motor_Calculo_Python_y_Bases_Datos.md"
+    },
+    {
+      "source": "hub_corrientes",
+      "target": "anx_7_1",
+      "relation": "supports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "source": "hub_corrientes",
+      "target": "cap_5_1",
+      "relation": "supports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "source": "hub_corrientes",
+      "target": "cap_5_2",
+      "relation": "supports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "source": "hub_corrientes",
+      "target": "cap_5_3",
+      "relation": "supports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "source": "hub_corrientes",
+      "target": "tomo_5",
+      "relation": "supports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "source": "t5_ess",
+      "target": "c_props",
+      "relation": "uses_fds",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "14_Estructura_Maestra_5_Tomos_TFG.md"
+    },
+    {
+      "source": "wiki_15_Proceso_Paso_a_Paso_Equipos_Corrientes_y_Ecuaciones",
+      "target": "tfg_root",
+      "relation": "documents",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "15_Proceso_Paso_a_Paso_Equipos_Corrientes_y_Ecuaciones.md"
+    },
+    {
+      "source": "wiki_15_Proceso_Paso_a_Paso_Equipos_Corrientes_y_Ecuaciones",
+      "target": "hub_corrientes",
+      "relation": "documents",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "15_Proceso_Paso_a_Paso_Equipos_Corrientes_y_Ecuaciones.md"
+    },
+    {
+      "source": "wiki_15_Proceso_Paso_a_Paso_Equipos_Corrientes_y_Ecuaciones",
+      "target": "hub_diseno",
+      "relation": "documents",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "15_Proceso_Paso_a_Paso_Equipos_Corrientes_y_Ecuaciones.md"
+    },
+    {
+      "source": "wiki_15_Proceso_Paso_a_Paso_Equipos_Corrientes_y_Ecuaciones",
+      "target": "wiki_03_Ingenieria_Proceso_y_Balances",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "15_Proceso_Paso_a_Paso_Equipos_Corrientes_y_Ecuaciones.md"
+    },
+    {
+      "source": "wiki_15_Proceso_Paso_a_Paso_Equipos_Corrientes_y_Ecuaciones",
+      "target": "wiki_04_Planos_AutoCAD_y_Modificaciones",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "15_Proceso_Paso_a_Paso_Equipos_Corrientes_y_Ecuaciones.md"
+    },
+    {
+      "source": "wiki_15_Proceso_Paso_a_Paso_Equipos_Corrientes_y_Ecuaciones",
+      "target": "wiki_12_Lista_Maestra_Corrientes_y_Componentes",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "15_Proceso_Paso_a_Paso_Equipos_Corrientes_y_Ecuaciones.md"
+    },
+    {
+      "source": "wiki_15_Proceso_Paso_a_Paso_Equipos_Corrientes_y_Ecuaciones",
+      "target": "wiki_13_Formulario_Ecuaciones_de_Diseno",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "15_Proceso_Paso_a_Paso_Equipos_Corrientes_y_Ecuaciones.md"
+    }
+  ],
+  "hyperedges": [],
+  "built_at_commit": "c33796c9b64655e1f0413807afeefb671960e1cc"
+}
