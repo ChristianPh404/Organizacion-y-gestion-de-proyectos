@@ -1,0 +1,10 @@
+{
+  "name": "tutor-proyectos",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Tutor interactivo tipo test (100 preguntas) para Organización y Gestión de Proyectos (4º IQ - UGR)",
+  "scripts": {
+    "build": "node build_bundle.js",
+    "test": "node tests/verify_proyectos.js"
+  }
+}

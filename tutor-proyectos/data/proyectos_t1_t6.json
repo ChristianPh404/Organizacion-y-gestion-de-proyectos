@@ -1,0 +1,1178 @@
+[
+  {
+    "id": "p_t1_01",
+    "topic": "Tema 1: Organización y Empresa",
+    "source": "Recopilación T1",
+    "q": "En la estructura de una empresa, ¿qué se considera un elemento PASIVO?",
+    "options": [
+      "La organización de la empresa y las ideas",
+      "El capital humano y los directivos",
+      "Los elementos técnicos (bienes materiales) y financieros",
+      "Todas las anteriores son correctas"
+    ],
+    "answer": 2,
+    "exp": "Los elementos pasivos de la empresa son los recursos materiales/técnicos (maquinaria, edificios, materias primas) y financieros (capital); los elementos activos son las personas (capital humano)."
+  },
+  {
+    "id": "p_t1_02",
+    "topic": "Tema 1: Organización y Empresa",
+    "source": "Recopilación T1",
+    "q": "¿Cuál es el factor determinante en la organización de una empresa?",
+    "options": [
+      "Únicamente el capital humano (elementos activos)",
+      "Únicamente los elementos técnicos (pasivos)",
+      "La relación y coordinación entre los elementos activos y pasivos",
+      "Exclusivamente los activos financieros"
+    ],
+    "answer": 2,
+    "exp": "La organización de la empresa establece las relaciones y la coordinación eficaz entre los elementos activos (personas) y los elementos pasivos (medios técnicos y financieros)."
+  },
+  {
+    "id": "p_t1_03",
+    "topic": "Tema 1: Organización y Empresa",
+    "source": "Recopilación T1",
+    "q": "De las siguientes categorías, ¿cuál NO corresponde a una forma habitual de clasificación general de las empresas en el temario?",
+    "options": [
+      "Según la actividad económica (sector primario, secundario, terciario)",
+      "Según su ámbito de actuación (local, regional, nacional, multinacional)",
+      "Según su forma jurídica (individual, societaria)",
+      "Según su localización geográfica puntual"
+    ],
+    "answer": 3,
+    "exp": "Las clasificaciones estándar son por actividad económica, dimensión, ámbito de actuación, forma jurídica y titularidad del capital (no por localización puntual)."
+  },
+  {
+    "id": "p_t1_04",
+    "topic": "Tema 1: Organización y Empresa",
+    "source": "Recopilación T1",
+    "q": "Según su dimensión (criterio europeo de número de trabajadores), una MICROEMPRESA tiene:",
+    "options": [
+      "Menos de 10 trabajadores",
+      "Entre 10 y 49 trabajadores",
+      "Entre 50 y 249 trabajadores",
+      "250 o más trabajadores"
+    ],
+    "answer": 0,
+    "exp": "Clasificación por plantilla: Microempresa (<10), Pequeña (10–49), Mediana (50–249) y Gran empresa (≥250 trabajadores)."
+  },
+  {
+    "id": "p_t1_05",
+    "topic": "Tema 1: Organización y Empresa",
+    "source": "Recopilación T1",
+    "q": "Según su dimensión, ¿a partir de qué número de empleados se clasifica una GRAN EMPRESA?",
+    "options": [
+      "Más de 50 empleados",
+      "Más de 100 empleados",
+      "Más de 250 empleados (o ≥ 250)",
+      "Más de 500 empleados"
+    ],
+    "answer": 2,
+    "exp": "Una gran empresa es aquella que cuenta con 250 o más trabajadores (más de 250 en la formulación del temario); hasta 249 se consideran PYMEs."
+  },
+  {
+    "id": "p_t1_06",
+    "topic": "Tema 1: Organización y Empresa",
+    "source": "Recopilación T1",
+    "q": "¿Cómo se clasifican las empresas según su FORMA JURÍDICA?",
+    "options": [
+      "Empresas individuales y empresas societarias (sociedades)",
+      "Empresas privadas, públicas, mixtas y sociales",
+      "Nacionales, regionales, locales y multinacionales",
+      "Extractivas, transformadoras y de servicios"
+    ],
+    "answer": 0,
+    "exp": "Según la forma jurídica se distinguen empresas individuales (autónomos) y societarias. Privadas/públicas/mixtas corresponde a titularidad del capital; locales/nacionales a ámbito de actuación."
+  },
+  {
+    "id": "p_t1_07",
+    "topic": "Tema 1: Organización y Empresa",
+    "source": "Recopilación T1",
+    "q": "¿Cómo se clasifican las empresas según la TITULARIDAD DEL CAPITAL?",
+    "options": [
+      "Empresas individuales y societarias",
+      "Empresas privadas, públicas, mixtas y sociales",
+      "Locales, regionales, nacionales y multinacionales",
+      "Microempresas, pequeñas, medianas y grandes"
+    ],
+    "answer": 1,
+    "exp": "Según quién aporta y controla el capital social, las empresas son privadas, públicas, mixtas o de economía social."
+  },
+  {
+    "id": "p_t1_08",
+    "topic": "Tema 1: Organización y Empresa",
+    "source": "Recopilación T1",
+    "q": "¿Cuáles son las principales categorías de sociedades en el ordenamiento español?",
+    "options": [
+      "Únicamente públicas y privadas",
+      "Únicamente civiles y comerciales",
+      "Sociedades civiles, comunidades de bienes y sociedades mercantiles (S.A., S.L., etc.)",
+      "Únicamente cooperativas y fundaciones"
+    ],
+    "answer": 2,
+    "exp": "Las formas asociativas más comunes comprenden las sociedades civiles, las comunidades de bienes y las sociedades mercantiles (anónimas, limitadas, colectivas, comanditarias, etc.)."
+  },
+  {
+    "id": "p_t1_09",
+    "topic": "Tema 1: Organización y Empresa",
+    "source": "Recopilación T1",
+    "q": "¿Cuáles son las cuatro áreas funcionales básicas de una empresa?",
+    "options": [
+      "Producción, financiación y servicios internos",
+      "Producción, servicios sociales, marketing y finanzas",
+      "Producción, finanzas, marketing y servicios internos (RR.HH./administración)",
+      "Únicamente producción y ventas"
+    ],
+    "answer": 2,
+    "exp": "Las áreas funcionales clásicas son Producción/Operaciones, Finanzas, Marketing/Comercial y Servicios Internos (RR.HH., administración, I+D)."
+  },
+  {
+    "id": "p_t1_10",
+    "topic": "Tema 1: Organización y Empresa",
+    "source": "Recopilación T1",
+    "q": "En una estructura organizativa de tipo MATRICIAL:",
+    "options": [
+      "Existe una unidad de mando absoluta donde cada empleado responde ante un único jefe",
+      "Se combinan especialistas de diferentes departamentos funcionales para proyectos específicos (doble jerarquía: jefe funcional y jefe de proyecto)",
+      "La comunicación es exclusivamente vertical descendente y rígida",
+      "Es la estructura ideal únicamente para microempresas con un solo producto"
+    ],
+    "answer": 1,
+    "exp": "La organización matricial cruza departamentos funcionales con equipos de proyecto, generando doble dependencia jerárquica (director funcional + director de proyecto)."
+  },
+  {
+    "id": "p_t1_11",
+    "topic": "Tema 1: Organización y Empresa",
+    "source": "Recopilación T1",
+    "q": "¿Cómo conviene dividir una empresa que requiere un alto grado de especialización técnica por tareas?",
+    "options": [
+      "División mixta",
+      "División por productos",
+      "División funcional",
+      "División por zonas geográficas"
+    ],
+    "answer": 2,
+    "exp": "La departamentalización funcional agrupa a los especialistas por área (producción, ingeniería, finanzas, marketing), maximizando la especialización."
+  },
+  {
+    "id": "p_t1_12",
+    "topic": "Tema 1: Organización y Empresa",
+    "source": "Recopilación T1",
+    "q": "La representación gráfica de la estructura formal de una organización y sus relaciones jerárquicas se recoge en:",
+    "options": [
+      "Un diagrama de flujo de proceso",
+      "Un plano de implantación",
+      "Un diagrama de Gantt",
+      "Un organigrama"
+    ],
+    "answer": 3,
+    "exp": "El organigrama representa gráficamente los órganos, puestos, niveles jerárquicos y canales formales de comunicación de la empresa."
+  },
+  {
+    "id": "p_t1_13",
+    "topic": "Tema 1: Organización y Empresa",
+    "source": "Recopilación T1",
+    "q": "¿Qué nivel organizativo adopta las decisiones ESTRATÉGICAS a largo plazo (p. ej., abrir una nueva fábrica o firmar un acuerdo internacional)?",
+    "options": [
+      "El nivel ejecutivo (intermedio)",
+      "El nivel operativo",
+      "El nivel administrativo auxiliar",
+      "El nivel directivo (alta dirección)"
+    ],
+    "answer": 3,
+    "exp": "Nivel directivo = decisiones estratégicas a largo plazo; nivel ejecutivo = decisiones tácticas/intermedias (compras, I+D, etiquetado, ventas); nivel operativo = tareas diarias concretas (impagos, orden de tareas)."
+  },
+  {
+    "id": "p_t1_14",
+    "topic": "Tema 1: Organización y Empresa",
+    "source": "Recopilación T1",
+    "q": "¿Cuál de las siguientes tareas corresponde al nivel EJECUTIVO (gestión intermedia y táctica)?",
+    "options": [
+      "Renovar la gestión de compras, definir el etiquetado, redactar un proyecto de I+D y planificar cómo vender el producto",
+      "Gestionar impagos diarios y establecer el orden inmediato de tareas en taller",
+      "Decidir la apertura de una nueva fábrica en otro continente",
+      "Ninguna de las anteriores"
+    ],
+    "answer": 0,
+    "exp": "El nivel ejecutivo traduce la estrategia de la alta dirección en planes tácticos concretos por departamento."
+  },
+  {
+    "id": "p_t1_15",
+    "topic": "Tema 1: Organización y Empresa",
+    "source": "Recopilación T1",
+    "q": "¿Cómo se clasifican los procesos de producción según la SECUENCIA DE ACTIVIDADES?",
+    "options": [
+      "Monoetapa, bietapa y multietapa",
+      "Centralizados o descentralizados",
+      "Continuos o discontinuos",
+      "Simples o múltiples"
+    ],
+    "answer": 0,
+    "exp": "Secuencia de actividades → monoetapa/bietapa/multietapa; nivel de integración → centralizado/descentralizado; rendimiento temporal → continuo/discontinuo; gama de productos → simple/múltiple."
+  },
+  {
+    "id": "p_t1_16",
+    "topic": "Tema 1: Organización y Empresa",
+    "source": "Recopilación T1",
+    "q": "¿Cómo se clasifican los procesos de producción según el RENDIMIENTO TEMPORAL?",
+    "options": [
+      "Monoetapa, bietapa o multietapa",
+      "Centralizado o descentralizado",
+      "Proceso continuo o discontinuo (intermitente/por lotes)",
+      "Producción simple o múltiple"
+    ],
+    "answer": 2,
+    "exp": "Según la continuidad temporal, los procesos son continuos (flujo ininterrumpido 24/7) o discontinuos/intermitentes (por lotes o bajo pedido)."
+  },
+  {
+    "id": "p_t1_17",
+    "topic": "Tema 1: Organización y Empresa",
+    "source": "Recopilación T1",
+    "q": "Según la gama de productos, una empresa que produce un único tipo de acero o un único tipo de azúcar siempre con el mismo proceso realiza:",
+    "options": [
+      "Producción múltiple independiente",
+      "Producción simple",
+      "Producción conjunta",
+      "Producción alternativa"
+    ],
+    "answer": 1,
+    "exp": "La producción simple obtiene un solo producto homogéneo con un único proceso; la producción múltiple obtiene varios productos distintos."
+  },
+  {
+    "id": "p_t1_18",
+    "topic": "Tema 1: Organización y Empresa",
+    "source": "Recopilación T1",
+    "q": "En la función de dirección de la empresa, ¿en qué consiste CONTROLAR?",
+    "options": [
+      "Planificar objetivos futuros a largo plazo",
+      "Ejecutar tareas operativas directamente",
+      "Verificar los resultados obtenidos, compararlos con lo previsto y corregir desviaciones",
+      "Establecer el organigrama inicial"
+    ],
+    "answer": 2,
+    "exp": "Controlar implica medir resultados reales, contrastarlos con los estándares/objetivos planificados y aplicar medidas correctoras."
+  },
+  {
+    "id": "p_t1_19",
+    "topic": "Tema 1: Organización y Empresa",
+    "source": "Recopilación T1",
+    "q": "Un organigrama que representa la jerarquía de arriba hacia abajo se denomina:",
+    "options": [
+      "Horizontal",
+      "Vertical",
+      "Circular",
+      "Matricial"
+    ],
+    "answer": 1,
+    "exp": "En el organigrama vertical los niveles de mayor autoridad se sitúan en la parte superior y la jerarquía desciende hacia abajo."
+  },
+  {
+    "id": "p_t1_20",
+    "topic": "Tema 1: Organización y Empresa",
+    "source": "Recopilación T1",
+    "q": "En la clasificación de proyectos según la naturaleza de su objeto, un proyecto de construcción de un puente es un proyecto de:",
+    "options": [
+      "Objeto material múltiple",
+      "Objeto material único",
+      "Objeto inmaterial múltiple",
+      "Objeto inmaterial único"
+    ],
+    "answer": 1,
+    "exp": "Un puente es un bien físico irrepetible (objeto material único). Productos industriales en serie → material múltiple; estudio/caso práctico → inmaterial único; videojuegos/software comercial → inmaterial múltiple."
+  },
+  {
+    "id": "p_t1_21",
+    "topic": "Tema 1: Organización y Empresa",
+    "source": "Recopilación T1",
+    "q": "En la clasificación según el objeto del proyecto, un proyecto de creación de videojuegos comerciales y un proyecto de elaboración de un estudio técnico son, respectivamente:",
+    "options": [
+      "Objeto material múltiple y objeto material único",
+      "Objeto inmaterial múltiple y objeto inmaterial único",
+      "Ambos de objeto inmaterial único",
+      "Objeto inmaterial único y objeto material único"
+    ],
+    "answer": 1,
+    "exp": "Los videojuegos (software distribuible a muchos usuarios) son objeto inmaterial múltiple; un estudio o informe técnico concreto es objeto inmaterial único."
+  },
+  {
+    "id": "p_t1_22",
+    "topic": "Tema 1: Organización y Empresa",
+    "source": "Recopilación T1",
+    "q": "Para diseñar el sistema de control de calidad en una empresa industrial debemos definir fundamentalmente:",
+    "options": [
+      "Únicamente los costes fijos indirectos",
+      "Únicamente la forma jurídica de la sociedad",
+      "Indicadores, parámetros y estándares de seguimiento",
+      "Exclusivamente el organigrama circular"
+    ],
+    "answer": 2,
+    "exp": "El control de calidad requiere indicadores medibles, parámetros de control y estándares/tolerancias frente a los cuales verificar la conformidad."
+  },
+  {
+    "id": "p_t1_23",
+    "topic": "Tema 1: Organización y Empresa",
+    "source": "Recopilación T1",
+    "q": "En la terminología empresarial del temario, el término «comercial» se refiere estrictamente a:",
+    "options": [
+      "Ventas y compras de materias primas",
+      "Producción y ventas",
+      "Exclusivamente a las actividades de ventas",
+      "Únicamente a logística de almacén"
+    ],
+    "answer": 2,
+    "exp": "En la asignatura se distingue aprovisionamiento/compras de la función comercial propiamente dicha, referida exclusivamente a las ventas."
+  },
+  {
+    "id": "p_t2_01",
+    "topic": "Tema 2: Introducción al Proyecto",
+    "source": "Recopilación T2",
+    "q": "Según la norma UNE 157001, ¿cuál es la definición de Proyecto?",
+    "options": [
+      "Conjunto de actividades recurrentes y permanentes para mantener la producción",
+      "Documento legal que únicamente contiene el presupuesto y el pliego de condiciones",
+      "Proceso único consistente en un conjunto de actividades coordinadas y controladas, con fechas de inicio y fin, para lograr un objetivo conforme a requisitos específicos",
+      "Un plano aislado de una instalación industrial"
+    ],
+    "answer": 2,
+    "exp": "La UNE 157001 define el proyecto como un proceso único, temporal (inicio y fin definidos) y controlado para alcanzar un objetivo con restricciones de tiempo, coste y recursos."
+  },
+  {
+    "id": "p_t2_02",
+    "topic": "Tema 2: Introducción al Proyecto",
+    "source": "Recopilación T2",
+    "q": "¿Cuál de los siguientes documentos técnicos tiene carácter de RECOMENDACIÓN y no es de obligado cumplimiento legal por sí mismo?",
+    "options": [
+      "Código Técnico de la Edificación (CTE)",
+      "Reglamento Electrotécnico para Baja Tensión (REBT)",
+      "Normas Tecnológicas / Técnicas Industriales (NTI/NTE)",
+      "Ley de Prevención de Riesgos Laborales"
+    ],
+    "answer": 2,
+    "exp": "Las Leyes, Reales Decretos y Reglamentos (CTE, REBT, LPRL) son obligatorios. Las normas tecnológicas/técnicas (NTI, UNE no citadas como obligatorias en reglamento) son recomendaciones voluntarias."
+  },
+  {
+    "id": "p_t2_03",
+    "topic": "Tema 2: Introducción al Proyecto",
+    "source": "Recopilación T2",
+    "q": "¿Quiénes son los cinco agentes implicados en el desarrollo de un proyecto según el temario?",
+    "options": [
+      "Únicamente el ingeniero y el cliente",
+      "El promotor, el proyectista y el contratista",
+      "El promotor, el proyectista, el contratista, los beneficiarios y la organización",
+      "Únicamente las entidades de derecho público"
+    ],
+    "answer": 2,
+    "exp": "Los cinco agentes del proyecto son: Promotor (empresario/cliente), Proyectista (redactor/director técnico), Contratista (ejecutor), Beneficiarios (usuarios/sociedad) y Organización."
+  },
+  {
+    "id": "p_t2_04",
+    "topic": "Tema 2: Introducción al Proyecto",
+    "source": "Recopilación T2",
+    "q": "En el desarrollo de un proyecto, ¿qué papel desempeña cada agente principal?",
+    "options": [
+      "El promotor ejecuta la obra, el contratista la diseña y el proyectista la financia",
+      "El promotor es el empresario/impulsor, el proyectista formula/diseña el proyecto y el contratista ejecuta la obra",
+      "El contratista es siempre el propietario del proyecto",
+      "El proyectista nunca puede dirigir la obra"
+    ],
+    "answer": 1,
+    "exp": "Promotor = empresario (público o privado) que impulsa y financia; Proyectista = técnico que redacta el proyecto; Contratista = empresa constructora que ejecuta la obra."
+  },
+  {
+    "id": "p_t2_05",
+    "topic": "Tema 2: Introducción al Proyecto",
+    "source": "Recopilación T2 / Examen Ene 2018",
+    "q": "¿Qué tipo de responsabilidad asume la Dirección Facultativa (y el Ingeniero Químico que redacta y firma un proyecto)?",
+    "options": [
+      "Únicamente responsabilidad civil",
+      "Únicamente responsabilidad técnica",
+      "Responsabilidad técnica, civil y penal",
+      "Ninguna, porque el visado colegial transfiere toda la responsabilidad al Colegio"
+    ],
+    "answer": 2,
+    "exp": "El técnico firmante y la dirección facultativa asumen responsabilidad técnica (colegial/deontológica), civil (daños y perjuicios) y penal (delitos por imprudencia grave o seguridad). El visado solo acredita identidad, habilitación y corrección formal."
+  },
+  {
+    "id": "p_t2_06",
+    "topic": "Tema 2: Introducción al Proyecto",
+    "source": "Recopilación T2",
+    "q": "Según la norma UNE 157001, si el autor del proyecto NO especifica un orden de prelación distinto, ¿cuál es el orden de prioridad entre los documentos en caso de discrepancia?",
+    "options": [
+      "Memoria > Planos > Pliego de condiciones > Presupuesto",
+      "Planos > Pliego de condiciones > Presupuesto > Memoria",
+      "Presupuesto > Memoria > Planos > Pliego de condiciones",
+      "Pliego de condiciones > Memoria > Planos > Presupuesto"
+    ],
+    "answer": 1,
+    "exp": "Orden por defecto en UNE 157001: 1.º Planos, 2.º Pliego de Condiciones, 3.º Presupuesto y 4.º Memoria (siempre que no se establezca otro orden expreso en el propio proyecto)."
+  },
+  {
+    "id": "p_t2_07",
+    "topic": "Tema 2: Introducción al Proyecto",
+    "source": "Recopilación T2 / Examen Ene 2018",
+    "q": "¿Qué documentos de un proyecto técnico tienen carácter VINCULANTE (contractual) entre las partes?",
+    "options": [
+      "Únicamente la Memoria y los Anexos",
+      "Planos, Pliego de Condiciones y Presupuesto",
+      "Únicamente el estudio de mercado y la memoria descriptiva",
+      "Ningún documento del proyecto es vinculante"
+    ],
+    "answer": 1,
+    "exp": "La Memoria y sus Anexos tienen carácter informativo/justificativo, mientras que Planos, Pliego de Condiciones y Presupuesto tienen carácter vinculante/contractual."
+  },
+  {
+    "id": "p_t2_08",
+    "topic": "Tema 2: Introducción al Proyecto",
+    "source": "Recopilación T2",
+    "q": "¿Cuál es la desviación admisible habitual del presupuesto en un Proyecto de Ejecución Material frente a un Estudio de Viabilidad?",
+    "options": [
+      "± 5% en ejecución material (frente a ± 15–20% en estudios de viabilidad)",
+      "± 30% en ejecución material y ± 5% en viabilidad",
+      "± 50% en ambos casos",
+      "0% exacta en estudios de viabilidad"
+    ],
+    "answer": 0,
+    "exp": "El proyecto de ejecución requiere un presupuesto preciso (error admisible ≤ 5%), mientras que en estudios previos/viabilidad se admiten desviaciones del 15–20%."
+  },
+  {
+    "id": "p_t2_09",
+    "topic": "Tema 2: Introducción al Proyecto",
+    "source": "Recopilación T2",
+    "q": "¿Cuál es la secuencia correcta de fases en el desarrollo de un proyecto industrial?",
+    "options": [
+      "Construcción → Ingeniería básica → Estudios de viabilidad → Puesta en marcha",
+      "Estudios de viabilidad → Ingeniería (diseño) básica → Ingeniería de detalle → Construcción → Puesta en marcha",
+      "Memoria → Planos → Pliego → Presupuesto",
+      "Licitación → Estudio de mercado → Puesta en marcha"
+    ],
+    "answer": 1,
+    "exp": "El ciclo técnico de un proyecto de planta química sigue: Estudios de viabilidad → Diseño/Ingeniería básica → Ingeniería de detalle → Compras y Construcción → Puesta en marcha."
+  },
+  {
+    "id": "p_t2_10",
+    "topic": "Tema 2: Introducción al Proyecto",
+    "source": "Recopilación T2",
+    "q": "¿Cuál de las siguientes actividades corresponde a la INGENIERÍA DE DETALLE y NO a la ingeniería básica?",
+    "options": [
+      "Identificación de materias primas y productos finales",
+      "Determinación de la ubicación geográfica y diagrama de flujo preliminar",
+      "Desarrollo detallado de planos de construcción, isométricos de tuberías y obra civil",
+      "Estimación preliminar de costes de inversión"
+    ],
+    "answer": 2,
+    "exp": "La ingeniería básica define el proceso, PFD, balances, localización y estimación preliminar. La ingeniería de detalle produce planos constructivos, isométricos de tuberías, especificaciones finales y mediciones."
+  },
+  {
+    "id": "p_t2_11",
+    "topic": "Tema 2: Introducción al Proyecto",
+    "source": "Recopilación T2",
+    "q": "¿Qué relación existe entre patentes, licencias y know-how?",
+    "options": [
+      "Las patentes protegen invenciones técnicas otorgando exclusividad temporal, mientras que las licencias conceden el derecho de uso de una tecnología existente",
+      "Las licencias sirven para compartir patentes de forma gratuita y obligatoria",
+      "Patente y licencia son términos exactamente sinónimos",
+      "El know-how consiste exclusivamente en registrar marcas comerciales"
+    ],
+    "answer": 0,
+    "exp": "La patente otorga derechos exclusivos de explotación sobre una invención; la licencia autoriza a un tercero a usar dicha tecnología bajo condiciones/royalties; el know-how es el saber hacer técnico no patentado."
+  },
+  {
+    "id": "p_t2_12",
+    "topic": "Tema 2: Introducción al Proyecto",
+    "source": "Recopilación T2",
+    "q": "En un proyecto de I+D+i desarrollado en una empresa, ¿quién redacta el proyecto y quién realiza su certificación oficial para deducciones fiscales?",
+    "options": [
+      "Lo redacta ENAC y lo certifica la propia empresa",
+      "Lo redacta el proyectista del departamento de I+D+i y lo certifica una entidad certificadora acreditada por ENAC",
+      "Lo redacta y certifica directamente el Ayuntamiento",
+      "Lo redacta el contratista de obra civil"
+    ],
+    "answer": 1,
+    "exp": "La empresa (proyectista de I+D+i) redacta la memoria técnico-económica; una certificadora acreditada por ENAC evalúa y certifica si califica como I+D o Innovación Tecnológica (RD 1432/2003 / Ley IS)."
+  },
+  {
+    "id": "p_t2_13",
+    "topic": "Tema 2: Introducción al Proyecto",
+    "source": "Examen Ene 2018 (Recopilación)",
+    "q": "¿Qué es el VISADO colegial de un proyecto técnico?",
+    "options": [
+      "La aprobación técnica exhaustiva de todos los cálculos por parte del Colegio Profesional",
+      "El acto administrativo del Colegio Profesional que acredita la identidad del autor, su habilitación profesional y la corrección formal del documento, sin valorar el contenido técnico",
+      "La licencia municipal de obras",
+      "El documento que sustituye a la firma del ingeniero"
+    ],
+    "answer": 1,
+    "exp": "El visado colegial verifica identidad, titulación/habilitación del firmante y corrección formal documental; la responsabilidad del contenido técnico recae en el proyectista mediante su firma."
+  },
+  {
+    "id": "p_t2_14",
+    "topic": "Tema 2: Introducción al Proyecto",
+    "source": "Recopilación T2",
+    "q": "¿Qué horizonte temporal de previsión se adopta habitualmente al realizar un estudio económico-financiero de una planta industrial?",
+    "options": [
+      "1 año",
+      "3 años",
+      "10 años",
+      "50 años"
+    ],
+    "answer": 2,
+    "exp": "En los estudios económico-financieros de plantas químicas/industriales del temario se adopta típicamente un horizonte de evaluación de 10 años."
+  },
+  {
+    "id": "p_t2_15",
+    "topic": "Tema 2: Introducción al Proyecto",
+    "source": "Recopilación T2",
+    "q": "¿Qué documentos del proyecto se consideran «estudios con entidad propia» (que a menudo requieren tramitación o aprobación ante organismos específicos)?",
+    "options": [
+      "Pliego de condiciones y presupuesto",
+      "Estudio de Impacto Ambiental (EsIA), Estudio de Seguridad y Salud (ESS) y Estudio de Gestión de RCD (EGRCD)",
+      "Únicamente los planos de alzado",
+      "Únicamente la portada y el índice"
+    ],
+    "answer": 1,
+    "exp": "Los estudios con entidad propia son el ESS, el EsIA y el EGRCD; se incluyen según exigencias legislativas y requerimientos del promotor."
+  },
+  {
+    "id": "p_t2_16",
+    "topic": "Tema 2: Introducción al Proyecto",
+    "source": "Recopilación T2 / T14 (Errata Wuolah corregida)",
+    "q": "[Corregida — Contradicción en Wuolah] ¿A quién corresponde la APROBACIÓN de cualquier modificación del proyecto durante la ejecución de la obra?",
+    "options": [
+      "Al contratista de forma unilateral",
+      "Al promotor (propiedad / órgano de contratación), previo informe/propuesta técnica de la dirección facultativa",
+      "Exclusivamente al proyectista sin consultar al promotor",
+      "A los operarios de obra"
+    ],
+    "answer": 1,
+    "exp": "AVISO ERRATA WUOLAH: En T2 P45 aparecía subrayado 'El proyectista', mientras que en T14 P2 y P6 aparecía 'El promotor'. La dirección facultativa/proyectista propone y justifica técnicamente el modificado, pero quien APRUEBA la modificación contractual y presupuestaria es el PROMOTOR."
+  },
+  {
+    "id": "p_t3_01",
+    "topic": "Tema 3: Estudios Previos y Viabilidad",
+    "source": "Recopilación T3",
+    "q": "Respecto a la capacidad de producción de una planta, ¿cómo se define la TASA DE UTILIZACIÓN?",
+    "options": [
+      "Capacidad real / Capacidad de diseño",
+      "Capacidad de diseño / Capacidad real",
+      "Capacidad de diseño / Capacidad efectiva",
+      "Capacidad efectiva / Capacidad del sistema"
+    ],
+    "answer": 0,
+    "exp": "Tasa de utilización = Capacidad real / Capacidad de diseño (mide qué fracción de la capacidad máxima teórica se está empleando realmente)."
+  },
+  {
+    "id": "p_t3_02",
+    "topic": "Tema 3: Estudios Previos y Viabilidad",
+    "source": "Recopilación T3",
+    "q": "¿En qué fase del proyecto se define el «Qué hacer» y se analizan diversas alternativas descartando las inviables?",
+    "options": [
+      "Ingeniería de detalle",
+      "Fase de construcción",
+      "Estudios previos o Anteproyecto (estudio de viabilidad)",
+      "Fase de cierre y desmantelamiento"
+    ],
+    "answer": 2,
+    "exp": "En los estudios previos / viabilidad se evalúan alternativas de mercado, localización y proceso para descartar las opciones técnica o económicamente inviables."
+  },
+  {
+    "id": "p_t3_03",
+    "topic": "Tema 3: Estudios Previos y Viabilidad",
+    "source": "Recopilación T3",
+    "q": "En el Método de Brown y Gibson para seleccionar la localización de una planta industrial:",
+    "options": [
+      "Solo se consideran costes objetivos cuantificables",
+      "Se combinan factores críticos, Factores Objetivos (FO) cuantificables y Factores Subjetivos (FS) ponderados para obtener una medida de preferencia",
+      "Siempre gana el emplazamiento con el terreno más barato",
+      "Es un método puramente cualitativo sin cálculos matemáticos"
+    ],
+    "answer": 1,
+    "exp": "Brown y Gibson es un método mixto: descarta emplazamientos que incumplen factores críticos y combina índices FO (costes) y FS (cualitativos ponderados) mediante M_i = k·FO_i + (1−k)·FS_i."
+  },
+  {
+    "id": "p_t3_04",
+    "topic": "Tema 3: Estudios Previos y Viabilidad",
+    "source": "Recopilación T3",
+    "q": "Las plantas que producen productos químicos a granel (grandes cantidades y bajo coste unitario) deben localizarse preferiblemente cerca de:",
+    "options": [
+      "Los puntos de venta al por menor",
+      "La fuente de materia prima principal",
+      "El centro geográfico exacto del país",
+      "Zonas exclusivamente residenciales"
+    ],
+    "answer": 1,
+    "exp": "Cuando se manejan grandes tonelajes de bajo valor añadido, el transporte de la materia prima suele ser el coste dominante, por lo que la planta se orienta hacia las materias primas."
+  },
+  {
+    "id": "p_t3_05",
+    "topic": "Tema 3: Estudios Previos y Viabilidad",
+    "source": "Recopilación T3 (Errata Wuolah aclarada)",
+    "q": "[Aclarada] ¿En qué parte del estudio de viabilidad se decide técnicamente dónde ubicar físicamente la unidad de producción analizando alternativas logísticas y de cercanía al cliente?",
+    "options": [
+      "En el pliego de condiciones administrativas",
+      "En el estudio técnico de alternativas (estudio de localización)",
+      "En los anexos de seguridad y salud",
+      "En el presupuesto de tesorería"
+    ],
+    "answer": 1,
+    "exp": "Aunque el estudio de mercado aproxima el área de demanda, la selección concreta del emplazamiento (localización física óptima) forma parte del estudio técnico (junto con el proceso y el tamaño)."
+  },
+  {
+    "id": "p_t3_06",
+    "topic": "Tema 3: Estudios Previos y Viabilidad",
+    "source": "Recopilación T3",
+    "q": "¿De qué factores depende el tamaño (capacidad) de un proyecto industrial?",
+    "options": [
+      "Únicamente del precio del terreno",
+      "Del mercado (demanda), disponibilidad de insumos, localización y tecnología disponible",
+      "Exclusivamente del número de directivos",
+      "Únicamente del tipo de organigrama"
+    ],
+    "answer": 1,
+    "exp": "El tamaño óptimo depende de la demanda del mercado, la disponibilidad de materias primas/insumos, la tecnología (economías de escala) y la localización."
+  },
+  {
+    "id": "p_t3_07",
+    "topic": "Tema 3: Estudios Previos y Viabilidad",
+    "source": "Recopilación T3",
+    "q": "¿En qué grandes apartados se estructura un Estudio de Viabilidad completo?",
+    "options": [
+      "Únicamente estudio económico y financiero",
+      "Antecedentes, estudio de mercado, estudio técnico y estudio económico-financiero",
+      "Únicamente planos y mediciones",
+      "Únicamente estudio de seguridad y salud"
+    ],
+    "answer": 1,
+    "exp": "Un estudio de viabilidad integra: Antecedentes, Estudio de Mercado (qué y cuánto vender), Estudio Técnico (dónde y cómo producir) y Estudio Económico-Financiero (rentabilidad y financiación)."
+  },
+  {
+    "id": "p_t3_08",
+    "topic": "Tema 3: Estudios Previos y Viabilidad",
+    "source": "Recopilación T3",
+    "q": "En una planta industrial, la distribución en la que los equipos y servicios se agrupan según sus características funcionales se denomina:",
+    "options": [
+      "Distribución por proceso (funcional)",
+      "Distribución por producto (en línea)",
+      "Distribución en posición fija",
+      "Distribución especular"
+    ],
+    "answer": 0,
+    "exp": "Distribución por proceso = agrupa máquinas/servicios similares por función; por producto = en secuencia lineal del producto (incluye distribución en peine); posición fija = producto inmóvil (p. ej. barcos/puentes)."
+  },
+  {
+    "id": "p_t3_09",
+    "topic": "Tema 3: Estudios Previos y Viabilidad",
+    "source": "Recopilación T3",
+    "q": "¿De qué tipo de distribución en planta es característica la «distribución en peine»?",
+    "options": [
+      "Distribución por posición fija",
+      "Distribución por proceso",
+      "Distribución por producto",
+      "Distribución por proyecto singular"
+    ],
+    "answer": 2,
+    "exp": "La distribución en peine es una variante de la distribución por producto que facilita futuras ampliaciones en paralelo a lo largo de un corredor principal."
+  },
+  {
+    "id": "p_t3_10",
+    "topic": "Tema 3: Estudios Previos y Viabilidad",
+    "source": "Recopilación T3",
+    "q": "Según las normas de espacio para determinar la superficie mínima por equipo en planta:",
+    "options": [
+      "Se dejan más de 45 cm libres por tres de sus lados y más de 60 cm en el lado donde se sitúa el operador",
+      "Bastan menos de 20 cm en todos sus lados",
+      "Los equipos deben estar pegados sin separación entre sí",
+      "Solo se deja espacio en el techo"
+    ],
+    "answer": 0,
+    "exp": "Reglas prácticas de implantación: >45 cm en tres lados, >60 cm en el lado del operador, separación mínima entre equipos 1 m (0,75 m si realizan la misma función) y 30 m entre líneas de producción."
+  },
+  {
+    "id": "p_t3_11",
+    "topic": "Tema 3: Estudios Previos y Viabilidad",
+    "source": "Recopilación T3 / T6",
+    "q": "¿Cuál es la diferencia entre Capacidad de Diseño, Capacidad Efectiva y Capacidad Real?",
+    "options": [
+      "Diseño = máxima teórica; Efectiva = máxima alcanzable trabajando de forma integrada (sistema humano+técnico); Real = producción efectiva lograda considerando contingencias reales",
+      "Las tres son exactamente iguales en cualquier planta",
+      "La capacidad real siempre es superior a la capacidad de diseño",
+      "La capacidad efectiva no tiene en cuenta al factor humano"
+    ],
+    "answer": 0,
+    "exp": "Siempre se cumple: Capacidad real ≤ Capacidad efectiva ≤ Capacidad de diseño (máxima teórica)."
+  },
+  {
+    "id": "p_t3_12",
+    "topic": "Tema 3: Estudios Previos y Viabilidad",
+    "source": "Recopilación T3 / T6",
+    "q": "¿Qué métodos clásicos se emplean para el cálculo de la capacidad óptima de una planta?",
+    "options": [
+      "Método de Lange, modelo de máxima utilidad y determinación de la masa crítica",
+      "Método de Brown y Gibson exclusivamente",
+      "Método de Pasquill-Gifford",
+      "Únicamente el cálculo del VAN"
+    ],
+    "answer": 0,
+    "exp": "Los tres métodos clásicos del temario para tamaño/capacidad óptima son: Método de Lange (mínimo coste total), modelo de máxima utilidad y masa crítica."
+  },
+  {
+    "id": "p_t3_13",
+    "topic": "Tema 3: Estudios Previos y Viabilidad",
+    "source": "Recopilación T3 / T6",
+    "q": "¿Qué técnicas gráficas y matriciales se utilizan para la IMPLANTACIÓN (lay-out) de una planta?",
+    "options": [
+      "Matriz de actividades",
+      "Diagrama de interacción de actividades",
+      "Diagrama de interacción de espacios",
+      "Todas las anteriores son correctas"
+    ],
+    "answer": 3,
+    "exp": "El método SLP (Systematic Layout Planning) utiliza sucesivamente la matriz de relaciones/actividades, el diagrama de interacción de actividades y el diagrama de espacios."
+  },
+  {
+    "id": "p_t3_14",
+    "topic": "Tema 3: Estudios Previos y Viabilidad",
+    "source": "Recopilación T3 / Examen Ene 2018",
+    "q": "¿En qué consiste el «dimensionamiento» de una planta frente a su «implantación»?",
+    "options": [
+      "Dimensionamiento = establecer dimensiones principales de equipos y espacios; Implantación = distribución física de esos espacios/equipos en el terreno (lay-out)",
+      "Ambos términos significan exactamente lo mismo",
+      "Implantación consiste en redactar el presupuesto",
+      "Dimensionamiento consiste únicamente en elegir el municipio"
+    ],
+    "answer": 0,
+    "exp": "Primero se dimensionan equipos y áreas necesarias; después se realiza la implantación (lay-out) distribuyendo físicamente las áreas y equipos en la parcela."
+  },
+  {
+    "id": "p_t4_01",
+    "topic": "Tema 4: Evaluación Económica",
+    "source": "Recopilación T4",
+    "q": "¿Cuándo es rentable un proyecto de inversión según el criterio de la Tasa Interna de Retorno (TIR)?",
+    "options": [
+      "Cuando TIR = 0",
+      "Cuando TIR > k (superior a la tasa de actualización/descuento del dinero)",
+      "Cuando TIR < k",
+      "Cuando TIR es negativa"
+    ],
+    "answer": 1,
+    "exp": "Un proyecto crea valor si su rentabilidad interna (TIR) supera el coste de oportunidad del capital o tasa de descuento k (TIR > k ⇔ VAN > 0)."
+  },
+  {
+    "id": "p_t4_02",
+    "topic": "Tema 4: Evaluación Económica",
+    "source": "Recopilación T4",
+    "q": "Si un proyecto presenta un Valor Actual Neto (VAN) igual a cero (VAN = 0):",
+    "options": [
+      "El proyecto pierde toda la inversión inicial",
+      "El proyecto es extraordinariamente rentable",
+      "Su rentabilidad coincide exactamente con la tasa de descuento utilizada (TIR = k)",
+      "Los flujos de caja son negativos todos los años"
+    ],
+    "answer": 2,
+    "exp": "Por definición, la TIR es la tasa de actualización que anula el VAN; por tanto, VAN = 0 implica exactamente TIR = k (proyecto indiferente)."
+  },
+  {
+    "id": "p_t4_03",
+    "topic": "Tema 4: Evaluación Económica",
+    "source": "Recopilación T4",
+    "q": "¿Cuál de las siguientes afirmaciones define correctamente el Valor Actual Neto (VAN)?",
+    "options": [
+      "La diferencia entre el valor actualizado de los flujos de caja netos futuros y el desembolso inicial",
+      "El número de años necesarios para recuperar la inversión sin actualizar",
+      "El cociente entre costes fijos y costes variables",
+      "El beneficio contable del primer mes de operación"
+    ],
+    "answer": 0,
+    "exp": "VAN = −I₀ + Σ [FC_t / (1 + k)^t]. Depende directamente de la tasa de descuento k."
+  },
+  {
+    "id": "p_t4_04",
+    "topic": "Tema 4: Evaluación Económica",
+    "source": "Recopilación T4",
+    "q": "¿Cómo se define el Flujo Neto de Caja (Cash-Flow) de un proyecto?",
+    "options": [
+      "El volumen total de deuda bancaria",
+      "La diferencia entre los fondos generados (cobros) y las inversiones/pagos realizados en cada año a lo largo de la vida útil del proyecto",
+      "Únicamente los gastos de amortización contable",
+      "El precio unitario de venta del producto"
+    ],
+    "answer": 1,
+    "exp": "El flujo neto de caja (Cash-Flow) mide la liquidez real generada por el proyecto año a año (saldo disponible para remunerar a los accionistas y atender la deuda)."
+  },
+  {
+    "id": "p_t4_05",
+    "topic": "Tema 4: Evaluación Económica",
+    "source": "Recopilación T4",
+    "q": "¿Qué distingue a los métodos DINÁMICOS de selección de inversiones (VAN, TIR) frente a los métodos ESTÁTICOS (Pay-back simple, flujo neto total)?",
+    "options": [
+      "Los métodos dinámicos tienen en cuenta el valor temporal del dinero (actualización/descuento de flujos), mientras que los estáticos no",
+      "Los métodos estáticos siempre dan rentabilidades más exactas",
+      "Los métodos dinámicos ignoran la inversión inicial",
+      "No existe ninguna diferencia entre ambos"
+    ],
+    "answer": 0,
+    "exp": "Los métodos dinámicos actualizan los flujos de caja al momento inicial mediante la tasa k; los estáticos suman flujos de distintos años sin actualizarlos."
+  },
+  {
+    "id": "p_t4_06",
+    "topic": "Tema 4: Evaluación Económica",
+    "source": "Recopilación T4 (Errata siglas Wuolah corregida)",
+    "q": "[Corregida] ¿Qué significan las siglas MCDM en el análisis sistemático de decisiones complejas?",
+    "options": [
+      "Multiple Criteria Decision Making (Toma de Decisiones Multicriterio)",
+      "Maximum Cost Direct Management",
+      "Minimum Capital Discount Method",
+      "Model of Commercial Demand Market"
+    ],
+    "answer": 0,
+    "exp": "AVISO ERRATA WUOLAH: En el PDF aparecía escrito 'multiple criteria decisión market', pero el acrónimo correcto es MCDM = Multiple Criteria Decision Making."
+  },
+  {
+    "id": "p_t4_07",
+    "topic": "Tema 4: Evaluación Económica",
+    "source": "Recopilación T4",
+    "q": "¿Cuáles son los cuatro componentes fundamentales de un problema de decisión multicriterio (MCDM)?",
+    "options": [
+      "Estrategia, marketing, ventas y tesorería",
+      "Criterios de decisión, alternativas, pesos (importancia relativa) y matriz de valoración",
+      "VAN, TIR, Pay-back y amortización",
+      "Planos, memoria, pliego y presupuesto"
+    ],
+    "answer": 1,
+    "exp": "Todo problema MCDM se formula mediante: alternativas posibles, criterios de evaluación, pesos asignados a cada criterio y matriz de valoración."
+  },
+  {
+    "id": "p_t4_08",
+    "topic": "Tema 4: Evaluación Económica",
+    "source": "Recopilación T4",
+    "q": "¿Cómo se denomina la variación que experimenta el coste total como consecuencia de incrementar la producción en una unidad adicional?",
+    "options": [
+      "Coste fijo",
+      "Coste hundido",
+      "Coste medio",
+      "Coste marginal"
+    ],
+    "answer": 3,
+    "exp": "El coste marginal es la derivada del coste total respecto a la cantidad producida (ΔCT / ΔQ para una unidad adicional)."
+  },
+  {
+    "id": "p_t4_09",
+    "topic": "Tema 4: Evaluación Económica",
+    "source": "Recopilación T4",
+    "q": "¿Qué elementos componen un Estudio de Mercado completo?",
+    "options": [
+      "Únicamente oferta y demanda",
+      "Análisis de la oferta, la demanda, los precios y la comercialización",
+      "Únicamente el cálculo del VAN",
+      "Únicamente el diseño de equipos"
+    ],
+    "answer": 1,
+    "exp": "El estudio de mercado analiza la demanda, la oferta (producto, sector y competencia), los precios y los canales de comercialización."
+  },
+  {
+    "id": "p_t4_10",
+    "topic": "Tema 4: Evaluación Económica",
+    "source": "Recopilación T4",
+    "q": "¿Cuáles son los principales documentos/métodos basados en los estados financieros para evaluar un proyecto?",
+    "options": [
+      "La cuenta de pérdidas y ganancias y el presupuesto de tesorería",
+      "El diagrama de bloques y el P&ID",
+      "El organigrama y el pliego de condiciones",
+      "Únicamente el periodo de recuperación simple"
+    ],
+    "answer": 0,
+    "exp": "Los estados financieros previsionales clave son la Cuenta de Pérdidas y Ganancias (rentabilidad económica/contable) y el Presupuesto de Tesorería (liquidez/cash-flow)."
+  },
+  {
+    "id": "p_t5_01",
+    "topic": "Tema 5: Ingeniería de Proyectos",
+    "source": "Recopilación T5",
+    "q": "¿Qué documento de ingeniería muestra con detalle la disposición de equipos, tuberías, válvulas, lazos de control e instrumentación?",
+    "options": [
+      "Diagrama de bloques (BFD)",
+      "Diagrama de flujo de proceso (PFD / DFP)",
+      "Diagrama de tuberías e instrumentación (P&ID / DPI)",
+      "Organigrama de planta"
+    ],
+    "answer": 2,
+    "exp": "El P&ID (o DPI) incluye todas las tuberías (diámetros, materiales), válvulas, instrumentación y sistemas de seguridad, a diferencia del PFD (DFP) que solo muestra equipos y corrientes principales."
+  },
+  {
+    "id": "p_t5_02",
+    "topic": "Tema 5: Ingeniería de Proyectos",
+    "source": "Recopilación T5",
+    "q": "En un Diagrama de Flujo de Proceso (PFD), ¿cómo se dibujan las líneas de corriente y cómo se numeran?",
+    "options": [
+      "Todas del mismo grosor y numeradas de derecha a izquierda",
+      "Líneas más gruesas para las corrientes principales y más finas para las secundarias; numeradas de arriba abajo y de izquierda a derecha",
+      "En color rojo discontinuo y sin numeración",
+      "Numeradas de abajo arriba y de derecha a izquierda"
+    ],
+    "answer": 1,
+    "exp": "Convención estándar en PFD: trazo más grueso en corrientes principales, más fino en auxiliares/secundarias, y numeración ordenada de izquierda a derecha y de arriba hacia abajo."
+  },
+  {
+    "id": "p_t5_03",
+    "topic": "Tema 5: Ingeniería de Proyectos",
+    "source": "Recopilación T5",
+    "q": "¿Cómo se codifican los equipos en un Diagrama de Flujo de Proceso (PFD)?",
+    "options": [
+      "Mediante un código puramente numérico sin letras",
+      "Mediante una letra (o prefijo que indica el tipo de equipo: R, E, P, T...) seguida de varios dígitos",
+      "Mediante un dígito seguido de varias letras",
+      "Con el nombre comercial completo del fabricante"
+    ],
+    "answer": 1,
+    "exp": "La codificación normalizada usa una o dos letras identificativas del tipo de equipo (p. ej., R-101 reactor, E-201 intercambiador, P-102 bomba) seguidas de dígitos de área y número correlativo."
+  },
+  {
+    "id": "p_t5_04",
+    "topic": "Tema 5: Ingeniería de Proyectos",
+    "source": "Recopilación T5",
+    "q": "¿Cómo se representan los tamaños de los equipos en un Diagrama de Flujo de Proceso (PFD)?",
+    "options": [
+      "Siempre a escala real exacta 1:100",
+      "Manteniendo proporción visual relativa (más grandes los equipos mayores y más pequeños los menores), pero NO dibujados a escala",
+      "Todos exactamente del mismo tamaño",
+      "Mediante círculos idénticos numerados"
+    ],
+    "answer": 1,
+    "exp": "Un PFD no es un plano a escala; los equipos se dibujan con tamaño relativo orientativo para facilitar la comprensión visual del proceso."
+  },
+  {
+    "id": "p_t5_05",
+    "topic": "Tema 5: Ingeniería de Proyectos",
+    "source": "Recopilación T5",
+    "q": "¿Qué normativas recogen la simbología estándar de los equipos en diagramas de flujo de proceso?",
+    "options": [
+      "ISO 14000 exclusivamente",
+      "ISO 10628 y BS 1553",
+      "RD 1627/1997",
+      "Ley 9/2017 de Contratos"
+    ],
+    "answer": 1,
+    "exp": "La simbología de diagramas de flujo de plantas químicas y de proceso se normaliza en la norma internacional ISO 10628 y la británica BS 1553."
+  },
+  {
+    "id": "p_t5_06",
+    "topic": "Tema 5: Ingeniería de Proyectos",
+    "source": "Recopilación T5 (Errata Wuolah corregida)",
+    "q": "[Corregida — Errata Wuolah] Según la normativa de dibujo técnico (UNE 1035 / ISO 7200), ¿dónde debe situarse el cajetín (cuadro de rotulación) en un plano técnico o diagrama?",
+    "options": [
+      "En el ángulo superior izquierdo",
+      "En el ángulo inferior DERECHO (para que quede visible al plegar el plano en formato A4)",
+      "En el centro exacto del plano",
+      "En el ángulo inferior izquierdo"
+    ],
+    "answer": 1,
+    "exp": "AVISO ERRATA WUOLAH: En T3 P21 y T5 P14 de Wuolah aparecía subrayado 'inferior izquierda'. La norma UNE 1035 / ISO 7200 establece que el cuadro de rotulación (cajetín) va SIEMPRE en el ángulo INFERIOR DERECHO del plano."
+  },
+  {
+    "id": "p_t5_07",
+    "topic": "Tema 5: Ingeniería de Proyectos",
+    "source": "Recopilación T5",
+    "q": "En relación con el diseño de un reactor químico industrial, señale la afirmación correcta:",
+    "options": [
+      "Se compra directamente por catálogo estándar sin diseño específico",
+      "Su diseño corresponde a una entidad certificadora ENAC",
+      "Se diseña a medida («tailor-made») como equipo especial adaptado al proceso particular",
+      "No requiere hoja de especificaciones"
+    ],
+    "answer": 2,
+    "exp": "Reactores, columnas de destilación e intercambiadores de calor se diseñan a medida (tailor-made), mientras que bombas, compresores, filtros o centrífugas suelen seleccionarse de catálogo (equipos de marca registrada)."
+  },
+  {
+    "id": "p_t5_08",
+    "topic": "Tema 5: Ingeniería de Proyectos",
+    "source": "Recopilación T5",
+    "q": "¿Qué cuatro bloques de índole componen habitualmente un Pliego de Condiciones completo?",
+    "options": [
+      "Índole técnica, facultativa, económica y legal",
+      "Índole social, comercial, política y fiscal",
+      "Únicamente índole técnica",
+      "Únicamente presupuestos y mediciones"
+    ],
+    "answer": 0,
+    "exp": "El Pliego de Condiciones integra disposiciones de índole técnica (materiales y ejecución), facultativa (dirección de obra), económica (medición y abono) y legal/administrativa."
+  },
+  {
+    "id": "p_t5_09",
+    "topic": "Tema 5: Ingeniería de Proyectos",
+    "source": "Recopilación T5",
+    "q": "¿Cuál es la diferencia fundamental entre un Diagrama de Bloques (BFD) y un Diagrama de Flujo de Proceso (PFD)?",
+    "options": [
+      "Ambos contienen exactamente la misma información",
+      "En el PFD aparecen símbolos simplificados de equipos, corrientes numeradas y condiciones de proceso (T, P, caudales), aportando mucho más detalle que el diagrama de bloques",
+      "El diagrama de bloques es más detallado que el PFD",
+      "El PFD muestra únicamente la situación geográfica de la parcela"
+    ],
+    "answer": 1,
+    "exp": "El diagrama de bloques representa etapas mediante rectángulos y flechas generales; el PFD detalla equipos, códigos, corrientes, balances de materia/energía y condiciones operativas."
+  },
+  {
+    "id": "p_t6_01",
+    "topic": "Tema 6: Proyecto Técnico y Memoria",
+    "source": "Recopilación T6",
+    "q": "Según la norma UNE 157001, ¿dónde deben incluirse los cálculos detallados de dimensionamiento de equipos, estructuras e instalaciones?",
+    "options": [
+      "En la Memoria Descriptiva",
+      "En los Anexos a la Memoria",
+      "En el Pliego de Condiciones",
+      "En el Presupuesto"
+    ],
+    "answer": 1,
+    "exp": "La Memoria Descriptiva expone de forma clara el objeto, antecedentes, normativa y descripción de la solución; los cálculos detallados y hojas de especificación van en los Anexos a la Memoria."
+  },
+  {
+    "id": "p_t6_02",
+    "topic": "Tema 6: Proyecto Técnico y Memoria",
+    "source": "Recopilación T6",
+    "q": "En el diseño de equipos mediante hojas de especificación, ¿qué parte debe cumplimentar el Ingeniero Químico proyectista?",
+    "options": [
+      "La parte técnica (condiciones de proceso, caudales, presiones, temperaturas, materiales y prestaciones requeridas)",
+      "Exclusivamente los datos comerciales y el precio de venta del fabricante",
+      "Únicamente el nombre del equipo",
+      "No interviene en las hojas de especificación"
+    ],
+    "answer": 0,
+    "exp": "El proyectista cumplimenta los datos técnicos y requisitos de proceso en la hoja de especificación; el suministrador/fabricante completa posteriormente los datos mecánicos/comerciales de su oferta."
+  },
+  {
+    "id": "p_t6_03",
+    "topic": "Tema 6: Proyecto Técnico y Memoria",
+    "source": "Recopilación T6",
+    "q": "¿En qué documento del proyecto se recogen las disposiciones legales y normas aplicadas?",
+    "options": [
+      "En el presupuesto",
+      "En la Memoria (apartado específico de Normativa / Disposiciones legales)",
+      "En el estudio de mercado",
+      "Exclusivamente en los planos"
+    ],
+    "answer": 1,
+    "exp": "La norma UNE 157001 establece que la relación de leyes, reglamentos y normas técnicas aplicables se incluye en la Memoria."
+  },
+  {
+    "id": "p_t6_04",
+    "topic": "Tema 6: Proyecto Técnico y Memoria",
+    "source": "Recopilación T6",
+    "q": "¿Qué es un IMBORNAL en las instalaciones hidráulicas de una planta industrial?",
+    "options": [
+      "Un elemento de captación y evacuación de agua pluvial",
+      "Una bomba centrífuga de agua residual",
+      "Una válvula reductora de presión de agua potable",
+      "Un depósito de agua contraincendios"
+    ],
+    "answer": 0,
+    "exp": "El imbornal (sumidero con rejilla y sifón/arenero) recoge las aguas pluviales de viales y cubiertas hacia la red de saneamiento pluvial."
+  },
+  {
+    "id": "p_t6_05",
+    "topic": "Tema 6: Proyecto Técnico y Memoria",
+    "source": "Recopilación T6",
+    "q": "¿Cuál es el factor determinante para decidir si la red de saneamiento de una planta industrial debe ser SEPARATIVA?",
+    "options": [
+      "El color de las tuberías",
+      "El grado y naturaleza de la contaminación de las aguas residuales (para separar pluviales limpias de aguas fecales/industriales)",
+      "La altura de las naves",
+      "El número de trabajadores administrativos"
+    ],
+    "answer": 1,
+    "exp": "La red separativa evita mezclar aguas pluviales limpias con vertidos industriales o fecales contaminados, reduciendo el caudal a depurar y evitando diluciones/desbordamientos."
+  },
+  {
+    "id": "p_t6_06",
+    "topic": "Tema 6: Proyecto Técnico y Memoria",
+    "source": "Recopilación T6 (Errata Wuolah aclarada)",
+    "q": "[Aclarada — Confusión en Wuolah P22/P23] ¿Cuál es el factor determinante en el diseño hidráulico de una red de SANEAMIENTO (por gravedad) frente a una red de ABASTECIMIENTO (a presión)?",
+    "options": [
+      "En saneamiento: la pendiente / pérdida de carga por gravedad; en abastecimiento: el diámetro de conducción (para asegurar caudal y presión)",
+      "En ambas únicamente el color del tubo",
+      "En saneamiento siempre se trabaja a 10 bar de presión",
+      "En abastecimiento el flujo es siempre por gravedad en lámina libre"
+    ],
+    "answer": 0,
+    "exp": "En el PDF de Wuolah P22 y P23 repetían 'saneamiento' por error de copia. Saneamiento (gravedad) → pendiente/caída de presión y velocidad de autolimpieza; Abastecimiento (presión) → diámetro de tubería tras calcular caudal de cálculo (con coeficiente de simultaneidad)."
+  },
+  {
+    "id": "p_t6_07",
+    "topic": "Tema 6: Proyecto Técnico y Memoria",
+    "source": "Recopilación T6",
+    "q": "¿Bajo qué normativa y con qué autonomía mínima debe diseñarse el alumbrado de emergencia en España?",
+    "options": [
+      "REBT (RD 842/2002, ITC-BT-28) y autonomía mínima de 1 hora",
+      "CTE únicamente y autonomía mínima de 10 minutos",
+      "Reglamento de Alta Tensión y autonomía mínima de 15 minutos",
+      "No tiene tiempo mínimo regulado"
+    ],
+    "answer": 0,
+    "exp": "La ITC-BT-28 del REBT (RD 842/2002) regula el alumbrado de emergencia (evacuación, ambiente/antipánico y zonas de alto riesgo) exigiendo un funcionamiento mínimo de 1 hora."
+  },
+  {
+    "id": "p_t6_08",
+    "topic": "Tema 6: Proyecto Técnico y Memoria",
+    "source": "Recopilación T6",
+    "q": "Para usos industriales generales de fuerza en una planta química en España, la tensión eléctrica habitual en Baja Tensión es:",
+    "options": [
+      "Sistemas trifásicos de 400 V (y 230 V monofásico)",
+      "Corriente continua de 24 V exclusivamente",
+      "Alta tensión de 125.000 V en cada motor pequeño",
+      "Sistemas monofásicos de 110 V"
+    ],
+    "answer": 0,
+    "exp": "En España, la Baja Tensión industrial trifásica normalizada es 400 V entre fases (230 V fase-neutro). Baja Tensión llega hasta 1.000 V en CA; Alta Tensión es > 1.000 V en CA."
+  },
+  {
+    "id": "p_t6_09",
+    "topic": "Tema 6: Proyecto Técnico y Memoria",
+    "source": "Recopilación T6",
+    "q": "Según el REBT (RD 842/2002), ¿qué dos criterios técnicos son críticos para el cálculo de la sección de los conductores eléctricos?",
+    "options": [
+      "El color del aislante y la altura del techo",
+      "La caída de tensión máxima admisible y la intensidad máxima admisible (calentamiento)",
+      "Únicamente la longitud del cable",
+      "Únicamente el tipo de luminaria"
+    ],
+    "answer": 1,
+    "exp": "Todo conductor en Baja Tensión se dimensiona verificando ambos criterios: intensidad máxima admisible (criterio térmico) y caída de tensión máxima permitida (además de cortocircuito)."
+  },
+  {
+    "id": "p_t6_10",
+    "topic": "Tema 6: Proyecto Técnico y Memoria",
+    "source": "Recopilación T6",
+    "q": "¿Cuáles son los elementos básicos de PROTECCIÓN eléctrica en una instalación industrial frente a sobrecargas, cortocircuitos y contactos indirectos?",
+    "options": [
+      "Interruptor magnetotérmico, interruptor diferencial y puesta a tierra",
+      "Únicamente tomas de corriente y estructuras metálicas",
+      "Únicamente bombillas fluorescentes",
+      "Únicamente fusibles de iluminación"
+    ],
+    "answer": 0,
+    "exp": "Magnetotérmico (protege frente a sobrecargas y cortocircuitos), diferencial + puesta a tierra (protegen a las personas frente a contactos indirectos/derivaciones). Las tomas de corriente, bombas y estructuras metálicas son elementos que SE CONECTAN a tierra."
+  },
+  {
+    "id": "p_t6_11",
+    "topic": "Tema 6: Proyecto Técnico y Memoria",
+    "source": "Recopilación T6",
+    "q": "¿Qué equipos químicos suelen adquirirse de catálogo («marca registrada») frente a los que se diseñan a medida?",
+    "options": [
+      "De catálogo: bombas, compresores, filtros, centrífugas y secadores; a medida: reactores, columnas de destilación e intercambiadores de calor",
+      "Todos los reactores se compran de catálogo sin cálculos",
+      "Las bombas nunca existen prefabricadas",
+      "Solo las tuberías se compran de catálogo"
+    ],
+    "answer": 0,
+    "exp": "Los equipos de impulsión/separación mecánica estándar se seleccionan de catálogo de fabricantes; los equipos térmicos/reacción principales se diseñan específicamente para el proceso."
+  },
+  {
+    "id": "p_t6_12",
+    "topic": "Tema 6: Proyecto Técnico y Memoria",
+    "source": "Recopilación T6",
+    "q": "¿Cómo se denominan los «márgenes de diseño» aplicados sobre los cálculos nominales de un equipo para absorber incertidumbres y picos?",
+    "options": [
+      "Subdimensionamiento",
+      "Sobredimensionamiento (factores de seguridad/diseño)",
+      "Implantación",
+      "Amortización"
+    ],
+    "answer": 1,
+    "exp": "Los márgenes de diseño (factores de sobredimensionamiento, típicamente 10–20%) garantizan que el equipo opere con seguridad ante fluctuaciones de caudal o ensuciamiento."
+  }
+]

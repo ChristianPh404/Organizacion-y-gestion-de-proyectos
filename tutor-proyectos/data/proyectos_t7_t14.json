@@ -1,0 +1,660 @@
+[
+  {
+    "id": "p_t7_01",
+    "topic": "Tema 7: Los Planos",
+    "source": "Recopilación T7",
+    "q": "¿Qué indica la «cota» en un plano técnico?",
+    "options": [
+      "Exclusivamente la altura de un punto respecto al nivel del mar",
+      "Cualquier medida real de dimensionamiento (longitud, diámetro, radio, ángulo o altura) reflejada numéricamente en el plano",
+      "El nombre de la calle donde se sitúa la parcela",
+      "El peso en toneladas de la maquinaria"
+    ],
+    "answer": 1,
+    "exp": "La cota expresa el valor real de una magnitud geométrica en el plano, independientemente de la escala de dibujo."
+  },
+  {
+    "id": "p_t7_02",
+    "topic": "Tema 7: Los Planos",
+    "source": "Recopilación T7",
+    "q": "¿Qué documento del proyecto es habitualmente el ÚNICO que llega directamente a pie de obra (taller/operarios) y además tiene carácter vinculante?",
+    "options": [
+      "El Presupuesto detallado",
+      "Los Planos",
+      "La Memoria Descriptiva",
+      "El Estudio de Mercado"
+    ],
+    "answer": 1,
+    "exp": "Los planos son vinculantes (máxima prelación por defecto en UNE 157001) y constituyen el documento gráfico operativo que llega a pie de obra, por lo que deben ser completos, claros e inequívocos."
+  },
+  {
+    "id": "p_t7_03",
+    "topic": "Tema 7: Los Planos",
+    "source": "Recopilación T7",
+    "q": "¿Qué indica la ESCALA de un plano (por ejemplo, 1:50)?",
+    "options": [
+      "La relación entre la dimensión de un elemento dibujado en el plano y su dimensión real (E = D_plano / D_real)",
+      "El número de copias que deben imprimirse",
+      "El peso específico del papel",
+      "La altura mínima del edificio"
+    ],
+    "answer": 0,
+    "exp": "La escala es la razón adimensional entre la medida representada en el dibujo y la medida real del objeto (en 1:50, 1 cm en el plano equivale a 50 cm en la realidad)."
+  },
+  {
+    "id": "p_t7_04",
+    "topic": "Tema 7: Los Planos",
+    "source": "Recopilación T7 (Errata Wuolah aclarada)",
+    "q": "[Aclarada — Norma UNE-EN ISO 5455] Para elaborar los planos de una planta industrial, ¿qué escalas deben emplearse y cuál es la serie normalizada de reducción?",
+    "options": [
+      "Escalas normalizadas (UNE-EN ISO 5455): series 1:2, 1:5 y 1:10 multiplicadas por potencias de 10 (1:20, 1:50, 1:100, 1:200, 1:500...)",
+      "Cualquier escala arbitraria como 1:37 o 1:73",
+      "Exclusivamente escala 1:1",
+      "Solo múltiplos de 3"
+    ],
+    "answer": 0,
+    "exp": "La norma UNE-EN ISO 5455 fija las escalas normalizadas de reducción en las series 1:2, 1:5 y 1:10 (× 10ⁿ). (Nota: en Wuolah T7 P6 aparecían 1:250 y 1:125, que solo se usan excepcionalmente fuera de la serie ISO básica)."
+  },
+  {
+    "id": "p_t7_05",
+    "topic": "Tema 7: Los Planos",
+    "source": "Recopilación T7 (Errata Wuolah corregida)",
+    "q": "[Corregida — Errata Wuolah T7 P7] ¿Qué tipo de plano representa las instalaciones eléctricas de potencia (cuadros, líneas de alimentación a motores y maquinaria) de una planta?",
+    "options": [
+      "Plano de localización geográfica",
+      "Plano de fuerza (instalación eléctrica)",
+      "Plano topográfico municipal",
+      "Diagrama de bloques"
+    ],
+    "answer": 1,
+    "exp": "AVISO ERRATA WUOLAH: En T7 P7 el enunciado hablaba de instalaciones eléctricas y Wuolah marcó 'De localización'. El plano de localización sitúa la parcela en el municipio; las líneas de potencia eléctrica van en el plano de fuerza (eléctrico)."
+  },
+  {
+    "id": "p_t7_06",
+    "topic": "Tema 7: Los Planos",
+    "source": "Recopilación T7",
+    "q": "¿Qué representa un Plano de IMPLANTACIÓN (Lay-out) de una planta industrial?",
+    "options": [
+      "La distribución en planta de los distintos edificios, naves, tanques, zonas de proceso, viales, accesos, aparcamiento, oficinas y laboratorios dentro de la parcela",
+      "Únicamente el esquema unifilar del cuadro eléctrico",
+      "La lista de precios descompuestos",
+      "El organigrama de directivos"
+    ],
+    "answer": 0,
+    "exp": "El plano de implantación muestra la organización espacial de todas las áreas y edificaciones de la industria dentro del solar."
+  },
+  {
+    "id": "p_t7_07",
+    "topic": "Tema 7: Los Planos",
+    "source": "Recopilación T7",
+    "q": "De los siguientes documentos técnicos, ¿cuál tiene carácter de RECOMENDACIÓN (no obligatorio por ley)?",
+    "options": [
+      "Código Técnico de la Edificación (CTE)",
+      "Reglamento Electrotécnico para Baja Tensión (REBT)",
+      "Normas Tecnológicas Industriales / de Edificación (NTI / NTE)",
+      "Reglamento de Instalaciones de Protección Contra Incendios (RIPCI)"
+    ],
+    "answer": 2,
+    "exp": "CTE, REBT y RIPCI son reglamentos de obligado cumplimiento aprobados por Real Decreto; las NTI/NTE son normas de carácter orientativo/recomendación."
+  },
+  {
+    "id": "p_t7_08",
+    "topic": "Tema 7: Los Planos",
+    "source": "UNE 157001 / Temario T7",
+    "q": "¿Cómo deben plegarse los planos de formato superior al A4 (A3, A2, A1, A0) para su encuadernación en un proyecto técnico?",
+    "options": [
+      "Al formato A4 dejando siempre visible el cuadro de rotulación (cajetín) en la portada del plano plegado",
+      "Enrollados en tubo sin doblar en ningún caso",
+      "Doblados en tamaño A5 ocultando el cajetín",
+      "Sin ningún criterio normalizado"
+    ],
+    "answer": 0,
+    "exp": "Según la norma UNE 1027, los planos se pliegan en acordeón a tamaño A4 (210 × 297 mm) dejando el cajetín (ángulo inferior derecho) visible en la cara frontal."
+  },
+  {
+    "id": "p_t8_01",
+    "topic": "Tema 8: Pliego de Condiciones",
+    "source": "Recopilación T8",
+    "q": "¿Cuál es la función principal del Pliego de Condiciones dentro de un proyecto técnico?",
+    "options": [
+      "Representar gráficamente las cotas de la nave",
+      "Establecer las condiciones materiales, técnicas, facultativas, económicas y legales/administrativas que rigen la ejecución del proyecto",
+      "Sustituir completamente al presupuesto",
+      "Recoger únicamente el currículum del proyectista"
+    ],
+    "answer": 1,
+    "exp": "El Pliego de Condiciones regula cómo debe ejecutarse la obra, qué calidades se exigen, cómo se miden y abonan las unidades y qué obligaciones contractuales tiene cada parte."
+  },
+  {
+    "id": "p_t8_02",
+    "topic": "Tema 8: Pliego de Condiciones",
+    "source": "Recopilación T8",
+    "q": "Según la norma UNE 157001, respecto a las especificaciones de materiales y elementos constitutivos, ¿qué debe incluir el Pliego de Condiciones?",
+    "options": [
+      "Únicamente el precio de mercado del día de redacción",
+      "Un listado completo de materiales/equipos, las calidades mínimas exigidas y las pruebas/ensayos de recepción a que deben someterse",
+      "El nombre comercial exclusivo de un único proveedor obligado",
+      "Solo la fianza bancaria del fabricante"
+    ],
+    "answer": 1,
+    "exp": "La UNE 157001 exige definir en el Pliego de Condiciones las características técnicas, calidades mínimas, normas aplicables y ensayos de control/recepción de materiales y equipos."
+  },
+  {
+    "id": "p_t8_03",
+    "topic": "Tema 8: Pliego de Condiciones",
+    "source": "Recopilación T8 / T14 (Errata Wuolah corregida)",
+    "q": "[Corregida — Contradicción Wuolah T8 P3 vs T14 P3] En relación con el Pliego de Condiciones en proyectos de obra pública (Ley 9/2017 LCSP) frente a obra privada:",
+    "options": [
+      "El proyecto de obra pública siempre incluye el Pliego de Prescripciones Técnicas Particulares (PPTP), mientras que el Pliego de Cláusulas Administrativas Particulares (PCAP) lo redacta la Administración aparte",
+      "El Pliego de Cláusulas Administrativas es siempre obligatorio dentro del proyecto redactado por el ingeniero en obra pública",
+      "El Pliego de Condiciones no tiene valor contractual ni influye en el coste",
+      "En obra privada está prohibido incluir condiciones económicas"
+    ],
+    "answer": 0,
+    "exp": "AVISO ERRATA WUOLAH: T8 P3 marcaba 'Todas' (afirmando que siempre incluye pliego administrativo independientemente de si es público o privado), contradiciendo a T14 P3 y al Art. 233 LCSP: en obra pública el proyecto contiene el PPTP, no el PCAP."
+  },
+  {
+    "id": "p_t8_04",
+    "topic": "Tema 8: Pliego de Condiciones",
+    "source": "Recopilación T8",
+    "q": "Respecto al impacto del Pliego de Condiciones sobre el proyecto, señale la afirmación correcta:",
+    "options": [
+      "Establece las condiciones de cómo debe ejecutarse la obra",
+      "Es un documento contractualmente vinculante",
+      "Tiene una influencia muy importante en el coste final (al fijar calidades, tolerancias, ensayos y plazos)",
+      "Todas las anteriores son correctas"
+    ],
+    "answer": 3,
+    "exp": "El Pliego de Condiciones es vinculante, define el estándar técnico de ejecución y repercute decisivamente en el precio de las ofertas y el coste final."
+  },
+  {
+    "id": "p_t9_01",
+    "topic": "Tema 9: Mediciones y Presupuesto",
+    "source": "Recopilación T9",
+    "q": "¿Cómo se obtiene habitualmente el Presupuesto de Ejecución por Contrata (PEC, sin IVA) a partir del Presupuesto de Ejecución Material (PEM) en proyectos de obra pública en España?",
+    "options": [
+      "Sumando solo el 21% de IVA al PEM",
+      "Sumando al PEM los Gastos Generales (habitualmente 13%) y el Beneficio Industrial (6%), es decir, PEC = PEM × 1,19",
+      "Restando los gastos de seguridad y salud al PEM",
+      "Multiplicando el PEM por 0,80"
+    ],
+    "answer": 1,
+    "exp": "En contratación pública española (RGLCAP Art. 131): PEC (sin IVA) = PEM + 13% Gastos Generales + 6% Beneficio Industrial = 1,19 × PEM. Al añadir el 21% de IVA se obtiene el Presupuesto Base de Licitación (PBL)."
+  },
+  {
+    "id": "p_t9_02",
+    "topic": "Tema 9: Mediciones y Presupuesto",
+    "source": "Recopilación T9",
+    "q": "¿Cómo debe figurar el capítulo de Seguridad y Salud (y el de Gestión de Residuos RCD) dentro del presupuesto del proyecto?",
+    "options": [
+      "Repartido de forma oculta dentro de los precios unitarios de la maquinaria",
+      "Como un capítulo independiente dentro del Presupuesto de Ejecución Material (PEM)",
+      "No se valora económicamente, es solo informativo",
+      "Solo se incluye si el presupuesto supera el millón de euros"
+    ],
+    "answer": 1,
+    "exp": "Tanto el RD 1627/1997 (Seguridad y Salud) como el RD 105/2008 (RCD) exigen expresamente que sus presupuestos aparezcan como capítulos independientes dentro del PEM del proyecto."
+  },
+  {
+    "id": "p_t9_03",
+    "topic": "Tema 9: Mediciones y Presupuesto",
+    "source": "Examen Ene 2018 / T9",
+    "q": "¿Qué cuatro apartados o documentos clásicos integran el Presupuesto de un proyecto técnico según la UNE 157001?",
+    "options": [
+      "Mediciones, Cuadro de Precios 1 (unitarios en letra y cifra), Cuadro de Precios 2 (descompuestos) y Presupuestos parciales / Resumen general",
+      "Únicamente una cifra global estimada al final de la memoria",
+      "Únicamente los planos de alzado",
+      "Únicamente las facturas de compra posteriores a la obra"
+    ],
+    "answer": 0,
+    "exp": "El documento Presupuesto se estructura en: Mediciones, Cuadro de Precios Unitarios (simples/en letra y número), Cuadro de Precios Descompuestos, Presupuestos Parciales por capítulos y Presupuesto General."
+  },
+  {
+    "id": "p_t9_04",
+    "topic": "Tema 9: Mediciones y Presupuesto",
+    "source": "Temario T9 (UNE 157001)",
+    "q": "En el Cuadro de Precios Unitarios, si existe discrepancia entre el precio escrito en CIFRA y el precio escrito en LETRA, ¿cuál prevalece legalmente?",
+    "options": [
+      "El escrito en cifra",
+      "El escrito en letra",
+      "La media aritmética de ambos",
+      "Se anula automáticamente el contrato"
+    ],
+    "answer": 1,
+    "exp": "Por criterio contractual consolidado y UNE 157001, en caso de discordancia entre el importe en letra y en número del Cuadro de Precios 1, prevalece siempre el precio escrito en LETRA."
+  },
+  {
+    "id": "p_t9_05",
+    "topic": "Tema 9: Mediciones y Presupuesto",
+    "source": "Temario T9",
+    "q": "¿Qué es una «partida alzada» en el presupuesto de un proyecto?",
+    "options": [
+      "Una unidad de obra cuya medición exacta es muy difícil o imposible de detallar a priori y se valora globalmente por un importe conjunto (a justificar o de abono íntegro)",
+      "Un descuento del 10% sobre el IVA",
+      "El beneficio industrial del contratista",
+      "Una multa por retraso en la obra"
+    ],
+    "answer": 0,
+    "exp": "Las partidas alzadas deben utilizarse con carácter excepcional para trabajos difíciles de descomponer en unidades de obra convencionales."
+  },
+  {
+    "id": "p_t9_06",
+    "topic": "Tema 9: Mediciones y Presupuesto",
+    "source": "Temario T9",
+    "q": "¿Qué diferencia existe entre una «certificación de obra» y el presupuesto del proyecto?",
+    "options": [
+      "El presupuesto es una estimación previa contractual; la certificación de obra acredita periódicamente (habitualmente cada mes) la obra realmente ejecutada para proceder a su abono",
+      "Son exactamente el mismo documento",
+      "La certificación la emite el contratista sin firma de la dirección facultativa",
+      "La certificación solo se emite antes de empezar la obra"
+    ],
+    "answer": 0,
+    "exp": "Las certificaciones mensuales, expedidas por la Dirección Facultativa tras medir lo ejecutado, sirven de base para el pago a cuenta al contratista."
+  },
+  {
+    "id": "p_t10_01",
+    "topic": "Tema 10: Seguridad y Salud (RD 1627/1997)",
+    "source": "Recopilación T10",
+    "q": "Según el RD 1627/1997 (Art. 4), es obligatorio incluir en el proyecto un Estudio de Seguridad y Salud COMPLETO (y no meramente básico) cuando se cumpla alguno de los siguientes supuestos:",
+    "options": [
+      "Que el presupuesto de ejecución por contrata sea igual o superior a 450.759,08 € (75 millones de pesetas)",
+      "Que la duración estimada sea superior a 30 días laborables, empleándose en algún momento a más de 20 trabajadores simultáneamente",
+      "Que el volumen de mano de obra estimada (suma de días de trabajo de todos los trabajadores) sea superior a 500, o se trate de obras de túneles, galerías, conducciones subterráneas y presas",
+      "Todas las anteriores son supuestos que obligan a redactar un Estudio de Seguridad y Salud completo"
+    ],
+    "answer": 3,
+    "exp": "Basta con que se cumpla UNO cualquiera de esos 4 umbrales del Art. 4 del RD 1627/1997 para que el ESS completo sea obligatorio; si no se cumple ninguno, se redacta un Estudio Básico de Seguridad y Salud (EBSS)."
+  },
+  {
+    "id": "p_t10_02",
+    "topic": "Tema 10: Seguridad y Salud (RD 1627/1997)",
+    "source": "Recopilación T10",
+    "q": "Según el RD 1627/1997, ¿quién elabora el Plan de Seguridad y Salud en el trabajo (PSS) y quién lo aprueba antes del inicio de la obra?",
+    "options": [
+      "Lo elabora el promotor y lo aprueba el contratista",
+      "Lo elabora cada contratista (en aplicación del ESS/EBSS) y lo aprueba el Coordinador de Seguridad y Salud en fase de ejecución (o la Dirección Facultativa si no es necesario coordinador)",
+      "Lo elabora el Ayuntamiento y lo aprueba el proyectista",
+      "Lo elabora el Colegio Profesional"
+    ],
+    "answer": 1,
+    "exp": "El PSS es elaborado por el CONTRATISTA adaptando el ESS/EBSS a sus propios medios y procedimientos, y debe ser aprobado por el Coordinador en fase de ejecución (en obra pública, por la Administración previo informe del coordinador)."
+  },
+  {
+    "id": "p_t10_03",
+    "topic": "Tema 10: Seguridad y Salud (RD 1627/1997)",
+    "source": "Recopilación T10",
+    "q": "Según el RD 1627/1997, ¿qué documentos mínimos debe contener un Estudio de Seguridad y Salud COMPLETO?",
+    "options": [
+      "Únicamente una memoria de 2 páginas",
+      "Memoria descriptiva, Pliego de condiciones particulares, Planos, Mediciones y Presupuesto",
+      "Únicamente el presupuesto sin planos ni pliego",
+      "Únicamente el listado de teléfonos de emergencia"
+    ],
+    "answer": 1,
+    "exp": "El ESS completo replica la estructura documental de un proyecto: Memoria, Pliego de condiciones particulares, Planos, Mediciones y Presupuesto (que se incorpora como capítulo propio al PEM)."
+  },
+  {
+    "id": "p_t10_04",
+    "topic": "Tema 10: Seguridad y Salud (RD 1627/1997)",
+    "source": "Recopilación T10",
+    "q": "Respecto al Plan de Seguridad y Salud (PSS) y su relación económica con el Estudio de Seguridad y Salud (ESS):",
+    "options": [
+      "El PSS puede reducir libremente el presupuesto previsto en el ESS para abaratar la obra",
+      "El PSS nunca puede modificarse aunque cambien los procesos constructivos durante la obra",
+      "El PSS NO puede implicar disminución de los niveles de protección ni del importe total económico previsto en el ESS, y puede modificarse durante la obra con aprobación del coordinador",
+      "El PSS no tiene carácter contractual"
+    ],
+    "answer": 2,
+    "exp": "El Art. 7 del RD 1627/1997 prohíbe que las alternativas del PSS disminuyan los niveles de protección o el importe total del ESS; además, el PSS aprobado es contractual y debe actualizarse si cambia la ejecución."
+  },
+  {
+    "id": "p_t10_05",
+    "topic": "Tema 10: Seguridad y Salud (RD 1627/1997)",
+    "source": "Recopilación T10",
+    "q": "En el proyecto de obras de construcción, respecto al capítulo de Seguridad y Salud:",
+    "options": [
+      "El PEC no incluye el presupuesto de seguridad y salud",
+      "El capítulo de seguridad y salud no aparece en el PEM",
+      "El capítulo de seguridad y salud aparecerá de principio a fin en el plan de obra",
+      "El ESS debe redactarlo obligatoriamente el mismo técnico que el resto del proyecto"
+    ],
+    "answer": 2,
+    "exp": "La seguridad y salud está presente durante toda la duración de la obra (de principio a fin del cronograma), forma parte del PEM/PEC y puede ser redactada por un técnico competente distinto designado por el promotor."
+  },
+  {
+    "id": "p_t10_06",
+    "topic": "Tema 10: Seguridad y Salud (RD 1627/1997)",
+    "source": "Recopilación T10",
+    "q": "Según el RD 1627/1997, ¿cuándo es obligatoria la inclusión de un Estudio de Seguridad y Salud (ya sea completo o básico)?",
+    "options": [
+      "En TODOS los proyectos de obras de construcción (completo si supera los umbrales del Art. 4, o básico en el resto de casos)",
+      "Únicamente en proyectos de promoción pública",
+      "Únicamente en proyectos de promoción privada",
+      "Solo en obras con más de 100 trabajadores"
+    ],
+    "answer": 0,
+    "exp": "Todo proyecto de obra de construcción requiere obligatoriamente bien un ESS completo o bien un Estudio Básico de Seguridad y Salud (EBSS)."
+  },
+  {
+    "id": "p_t10_07",
+    "topic": "Tema 10: Seguridad y Salud (RD 1627/1997)",
+    "source": "RD 1627/1997 (Temario T10)",
+    "q": "¿Cuándo está obligado el promotor a designar un Coordinador en materia de Seguridad y Salud durante la EJECUCIÓN de la obra?",
+    "options": [
+      "Siempre que en la ejecución de la obra intervenga más de una empresa, o una empresa y trabajadores autónomos, o diversos trabajadores autónomos",
+      "Únicamente si hay más de 50 empresas",
+      "Solo en obras públicas de más de 5 millones de euros",
+      "Nunca, es siempre voluntario"
+    ],
+    "answer": 0,
+    "exp": "Según el Art. 3.2 del RD 1627/1997, la concurrencia de más de una empresa (o empresa + autónomos) en la obra hace obligatoria la designación de un Coordinador de Seguridad y Salud en fase de ejecución."
+  },
+  {
+    "id": "p_t11_01",
+    "topic": "Tema 11: Gestión de RCD (RD 105/2008)",
+    "source": "Recopilación T11",
+    "q": "Según el RD 105/2008 sobre Residuos de Construcción y Demolición (RCD), ¿quién es el PRODUCTOR y quién es el POSEEDOR de los residuos?",
+    "options": [
+      "Productor = titular de la licencia urbanística o promotor de la obra; Poseedor = persona física o jurídica que tiene en su poder los RCD (constructor y subcontratistas)",
+      "Productor = constructor; Poseedor = Ayuntamiento",
+      "Productor y poseedor son siempre la misma persona sin distinción",
+      "Poseedor = titular de la licencia urbanística"
+    ],
+    "answer": 0,
+    "exp": "Distinción clave de examen (RD 105/2008 Art. 2): Productor = promotor/titular de la licencia (incluye el ESTUDIO de gestión de RCD en el proyecto); Poseedor = contratista/constructor que ejecuta la obra (elabora el PLAN de gestión de RCD)."
+  },
+  {
+    "id": "p_t11_02",
+    "topic": "Tema 11: Gestión de RCD (RD 105/2008)",
+    "source": "Recopilación T11",
+    "q": "¿Qué obligaciones establece el RD 105/2008 respecto al Estudio y al Plan de Gestión de RCD?",
+    "options": [
+      "El productor (promotor) incluye el Estudio de Gestión de RCD en el proyecto, y el poseedor (contratista) elabora el Plan de Gestión de RCD, que una vez aprobado por la Dirección Facultativa y aceptado por la propiedad pasa a ser documento contractual",
+      "El poseedor redacta el Estudio en fase de proyecto",
+      "El Estudio de Gestión de RCD solo se exige en obras públicas",
+      "El Plan de Gestión de RCD no tiene carácter contractual"
+    ],
+    "answer": 0,
+    "exp": "Productor → Estudio de Gestión de RCD (en el proyecto). Poseedor → Plan de Gestión de RCD (al inicio de obra, aprobado por Dirección Facultativa y aceptado por propiedad, con carácter contractual)."
+  },
+  {
+    "id": "p_t11_03",
+    "topic": "Tema 11: Gestión de RCD (RD 105/2008)",
+    "source": "Recopilación T11",
+    "q": "¿Qué contenidos mínimos debe incluir el Estudio de Gestión de RCD en el proyecto de construcción?",
+    "options": [
+      "Estimación de la cantidad de RCD (en toneladas y m³) codificados según la Lista Europea de Residuos (LER)",
+      "Medidas de prevención, operaciones de reutilización, valorización o eliminación y medidas de separación en obra",
+      "Planos de instalaciones de almacenamiento/separación, prescripciones técnicas y valoración del coste previsto (en capítulo independiente del PEM)",
+      "Todas las anteriores son correctas"
+    ],
+    "answer": 3,
+    "exp": "El Art. 4 del RD 105/2008 exige todos esos contenidos en el Estudio de Gestión de RCD, incluyendo su presupuesto en capítulo independiente del PEM."
+  },
+  {
+    "id": "p_t11_04",
+    "topic": "Tema 11: Gestión de RCD (RD 105/2008)",
+    "source": "Recopilación T11",
+    "q": "Según el RD 105/2008, ¿cómo se define «obra de construcción o demolición»?",
+    "options": [
+      "La actividad consistente en la construcción, rehabilitación, reparación, reforma o demolición de un bien inmueble",
+      "Únicamente la construcción de edificios nuevos de más de 5 plantas",
+      "Exclusivamente la demolición total de naves industriales",
+      "Únicamente obras civiles promovidas por el Estado"
+    ],
+    "answer": 0,
+    "exp": "Definición literal del Art. 2.c del RD 105/2008: construcción, rehabilitación, reparación, reforma o demolición de un bien inmueble."
+  },
+  {
+    "id": "p_t11_05",
+    "topic": "Tema 11: Gestión de RCD (RD 105/2008)",
+    "source": "RD 105/2008 / Ley 7/2022",
+    "q": "Según el RD 105/2008 (y reforzado por la Ley 7/2022), en una obra de construcción los RCD deben separarse obligatoriamente en fracciones (hormigón, ladrillos/cerámicos, metal, madera, vidrio, plástico, papel/cartón) cuando:",
+    "options": [
+      "Se superen los umbrales de generación establecidos por fracción (o en obras de demolición selectiva) para facilitar su reutilización y reciclado",
+      "Nunca es obligatorio separar RCD en obra",
+      "Solo cuando los residuos sean exclusivamente líquidos",
+      "Únicamente si la obra dura menos de 5 días"
+    ],
+    "answer": 0,
+    "exp": "El Art. 5.5 del RD 105/2008 fija umbrales en toneladas por fracción (80 t hormigón, 40 t ladrillos, 2 t metal, 1 t madera, 1 t vidrio, 0,5 t plástico, 0,5 t papel) y la Ley 7/2022 refuerza la clasificación en origen y demolición selectiva."
+  },
+  {
+    "id": "p_t12_01",
+    "topic": "Tema 12: Estudio Ambiental",
+    "source": "Recopilación T12",
+    "q": "¿Qué es y cuál es la finalidad de un Estudio de Impacto Ambiental (EsIA)?",
+    "options": [
+      "Un documento técnico elaborado por el promotor/proyectista que identifica, describe, predice, valora y propone medidas frente a los impactos ambientales de un proyecto",
+      "Un informe que se redacta una vez terminada la obra",
+      "Una tasa fiscal municipal",
+      "Un documento que sustituye al proyecto técnico"
+    ],
+    "answer": 0,
+    "exp": "El EsIA es el documento técnico previo que analiza el proyecto, sus alternativas, el inventario ambiental, los impactos previsibles, las medidas preventivas/correctoras y el Programa de Vigilancia Ambiental (PVA)."
+  },
+  {
+    "id": "p_t12_02",
+    "topic": "Tema 12: Estudio Ambiental",
+    "source": "Recopilación T12 / Examen Ene 2018 (Errata Wuolah corregida)",
+    "q": "[Corregida — Errata Wuolah Ene 2018 P7] ¿Es obligatorio realizar un Estudio de Impacto Ambiental (EsIA) en TODOS los proyectos?",
+    "options": [
+      "Sí, siempre es obligatorio en cualquier proyecto sin excepción",
+      "No, solo es obligatorio en proyectos (públicos, privados o mixtos) susceptibles de generar impactos ambientales significativos incluidos en los anexos de la Ley de Evaluación Ambiental (Ley 21/2013)",
+      "Nunca es obligatorio en proyectos privados",
+      "Solo es obligatorio si el presupuesto supera los 100 millones de euros"
+    ],
+    "answer": 1,
+    "exp": "AVISO ERRATA WUOLAH: En Examen Ene 2018 P7 Wuolah marcó 'Siempre'. Falso: según la Ley 21/2013 (y T6 P4), el EsIA solo se exige a proyectos incluidos en sus anexos o susceptibles de producir impactos ambientales significativos."
+  },
+  {
+    "id": "p_t12_03",
+    "topic": "Tema 12: Estudio Ambiental",
+    "source": "Recopilación T12",
+    "q": "En el procedimiento de Evaluación de Impacto Ambiental (EIA), ¿quién emite la «Declaración de Impacto Ambiental» (DIA)?",
+    "options": [
+      "El promotor del proyecto",
+      "El ingeniero proyectista",
+      "El órgano ambiental competente (la Administración)",
+      "El Colegio Profesional"
+    ],
+    "answer": 2,
+    "exp": "El promotor redacta el EsIA, pero la DIA (resolución administrativa que determina si el proyecto es ambientalmente viable y en qué condiciones) la emite el órgano ambiental de la Administración."
+  },
+  {
+    "id": "p_t12_04",
+    "topic": "Tema 12: Estudio Ambiental",
+    "source": "Recopilación T12",
+    "q": "¿Cuál de los siguientes contenidos NO es propio de un Estudio de Impacto Ambiental (EsIA)?",
+    "options": [
+      "Inventario ambiental del entorno",
+      "Medidas preventivas, correctoras y compensatorias",
+      "Cálculo del Presupuesto de Ejecución por Contrata (PEC) de la maquinaria de proceso",
+      "Programa de Vigilancia Ambiental (PVA)"
+    ],
+    "answer": 2,
+    "exp": "El EsIA incluye descripción del proyecto y alternativas, inventario ambiental, valoración de impactos, medidas preventivas/correctoras, PVA y documento de síntesis; el PEC de maquinaria pertenece al presupuesto del proyecto."
+  },
+  {
+    "id": "p_t12_05",
+    "topic": "Tema 12: Estudio Ambiental",
+    "source": "Recopilación T12",
+    "q": "¿Qué analiza la viabilidad TÉCNICA frente a la viabilidad ECONÓMICO-FINANCIERA de un proyecto?",
+    "options": [
+      "Viabilidad técnica = existencia de tecnología, conocimientos y medios para ejecutar el proceso; Económico-financiera = rentabilidad del capital invertido y capacidad de financiación",
+      "Ambas analizan exclusivamente el impacto ambiental",
+      "La viabilidad técnica calcula únicamente el TIR",
+      "La viabilidad financiera diseña los reactores"
+    ],
+    "answer": 0,
+    "exp": "Un proyecto debe superar simultáneamente la viabilidad comercial (mercado), técnica (ingeniería), legal/ambiental y económico-financiera (VAN/TIR y tesorería)."
+  },
+  {
+    "id": "p_t13_01",
+    "topic": "Tema 13: Actividad Profesional",
+    "source": "Recopilación T13",
+    "q": "¿Dónde residen las principales diferencias entre un contrato del sector PÚBLICO y un contrato PRIVADO?",
+    "options": [
+      "En la naturaleza jurídica del contrato",
+      "En la legislación que lo regula (Ley 9/2017 LCSP frente a Código Civil/Mercantil)",
+      "En el procedimiento de licitación y resolución de conflictos (jurisdicción contencioso-administrativa frente a civil)",
+      "Todas las anteriores son correctas"
+    ],
+    "answer": 3,
+    "exp": "Los contratos públicos se rigen por la LCSP (Ley 9/2017), siguen procedimientos tasados de concurrencia y sus conflictos se resuelven en vía administrativa/contencioso-administrativa."
+  },
+  {
+    "id": "p_t13_02",
+    "topic": "Tema 13: Actividad Profesional",
+    "source": "Recopilación T13 / T14",
+    "q": "En contratación pública (Ley 9/2017 LCSP), ¿en qué procedimiento la Administración adjudica el contrato tras consultar y negociar los términos con uno o varios candidatos elegidos?",
+    "options": [
+      "Procedimiento abierto",
+      "Procedimiento restringido",
+      "Procedimiento negociado (con o sin publicidad)",
+      "Concurso de proyectos"
+    ],
+    "answer": 2,
+    "exp": "En el procedimiento abierto puede presentar oferta cualquier empresario interesado; en el restringido solo los seleccionados previamente (sin negociación); en el negociado se negocian los términos del contrato con los candidatos."
+  },
+  {
+    "id": "p_t13_03",
+    "topic": "Tema 13: Actividad Profesional",
+    "source": "Examen Ene 2018 / T13",
+    "q": "¿Qué implica la FIRMA de un proyecto técnico por parte de un Ingeniero Químico?",
+    "options": [
+      "Es un mero trámite estético sin consecuencias jurídicas",
+      "Es el acto mediante el cual el profesional asume la autoría y la responsabilidad técnica, civil y penal del contenido del proyecto y de su conformidad normativa",
+      "Transfiere la responsabilidad al contratista",
+      "Solo certifica el precio de los equipos"
+    ],
+    "answer": 1,
+    "exp": "Mediante la firma, el técnico competente respalda legalmente la validez técnica y normativa del proyecto y asume la responsabilidad profesional correspondiente."
+  },
+  {
+    "id": "p_t13_04",
+    "topic": "Tema 13: Actividad Profesional",
+    "source": "Temario T13",
+    "q": "¿Cuál de los siguientes documentos técnicos puede redactar un Ingeniero Químico en su ejercicio profesional?",
+    "options": [
+      "Proyectos de plantas químicas, tratamiento de residuos y depuración de aguas",
+      "Informes técnicos, dictámenes y peritaciones judiciales",
+      "Estudios de viabilidad, seguridad industrial y proyectos de I+D+i",
+      "Todos los anteriores son documentos técnicos propios del ejercicio profesional"
+    ],
+    "answer": 3,
+    "exp": "El ejercicio profesional del Ingeniero Químico abarca proyectos de instalaciones/procesos, direcciones de obra, informes, peritaciones, auditorías y gestión de I+D+i."
+  },
+  {
+    "id": "p_t14_01",
+    "topic": "Tema 14: Gestión de Proyectos",
+    "source": "Recopilación T14",
+    "q": "Según la Ley 9/2017 de Contratos del Sector Público (Art. 233), ¿cuál de los siguientes documentos NO forma parte del contenido mínimo obligatorio del proyecto de obras redactado por el técnico?",
+    "options": [
+      "Una memoria descriptiva y justificativa",
+      "Los planos y el pliego de prescripciones técnicas particulares",
+      "El presupuesto y el estudio (o estudio básico) de seguridad y salud",
+      "El Pliego de Cláusulas Administrativas Particulares (PCAP)"
+    ],
+    "answer": 3,
+    "exp": "El PCAP (Pliego de Cláusulas Administrativas Particulares) lo elabora el órgano de contratación de la Administración para regir la licitación, no forma parte del proyecto de obras del Art. 233 LCSP."
+  },
+  {
+    "id": "p_t14_02",
+    "topic": "Tema 14: Gestión de Proyectos",
+    "source": "Recopilación T14 (Errata Wuolah T1 P18 corregida)",
+    "q": "[Corregida — Contradicción Wuolah T1 P18 vs T14 P4] Las actividades de programación, evaluación y control de proyectos se engloban dentro de:",
+    "options": [
+      "La actividad de planificación y gestión de proyectos",
+      "La actividad de marketing",
+      "La actividad de financiación bancaria",
+      "La actividad de producción repetitiva"
+    ],
+    "answer": 0,
+    "exp": "AVISO ERRATA WUOLAH: En T1 P18 se marcó 'actividad de producción', pero en T14 P4 se corrige acertadamente a 'actividad de planificación/gestión'."
+  },
+  {
+    "id": "p_t14_03",
+    "topic": "Tema 14: Gestión de Proyectos",
+    "source": "Temario T14 (PERT / CPM)",
+    "q": "En la programación de proyectos mediante redes PERT/CPM, ¿qué es el «camino crítico»?",
+    "options": [
+      "El camino más corto en duración desde el inicio hasta el fin del proyecto",
+      "La secuencia de actividades con holgura total nula (H_T = 0) cuya duración determina la duración mínima total del proyecto",
+      "El conjunto de tareas que pueden retrasarse indefinidamente sin afectar al plazo",
+      "El listado de actividades con menor coste"
+    ],
+    "answer": 1,
+    "exp": "Cualquier retraso en una actividad del camino crítico (holgura total = 0) retrasa directamente la fecha de finalización global del proyecto."
+  },
+  {
+    "id": "p_t14_04",
+    "topic": "Tema 14: Gestión de Proyectos",
+    "source": "Temario T14 (PERT / CPM)",
+    "q": "En el método PERT (Program Evaluation and Review Technique), ¿cómo se calcula el tiempo esperado (t_e) de una actividad a partir de las duraciones optimista (a), más probable (m) y pesimista (b)?",
+    "options": [
+      "t_e = (a + m + b) / 3",
+      "t_e = (a + 4m + b) / 6",
+      "t_e = (a + 2m + b) / 4",
+      "t_e = (b − a) / 6"
+    ],
+    "answer": 1,
+    "exp": "El PERT usa la distribución Beta: tiempo esperado t_e = (a + 4m + b)/6 y desviación típica σ = (b − a)/6."
+  },
+  {
+    "id": "p_t14_05",
+    "topic": "Tema 14: Gestión de Proyectos",
+    "source": "Temario T14 (Gantt / PERT)",
+    "q": "¿Cuál es la principal ventaja y la principal limitación de un Diagrama de Gantt frente a una red PERT/CPM?",
+    "options": [
+      "Ventaja: gran claridad visual del calendario y avance de tareas; Limitación: no muestra tan claramente las dependencias complejas ni el cálculo directo de holguras y camino crítico",
+      "El diagrama de Gantt no indica fechas ni duraciones",
+      "El método PERT no permite calcular la duración total del proyecto",
+      "Ambos son idénticos en formato gráfico"
+    ],
+    "answer": 0,
+    "exp": "El diagrama de Gantt es excelente para comunicar el cronograma y seguir el avance visual; PERT/CPM destaca en analizar interdependencias, holguras y camino crítico."
+  },
+  {
+    "id": "p_t14_06",
+    "topic": "Tema 14: Gestión de Proyectos",
+    "source": "Temario T14 (Gestión / PMBOK)",
+    "q": "¿Qué representa la «triple restricción» clásica de la gestión de proyectos?",
+    "options": [
+      "Alcance (calidad), tiempo (plazo) y coste (presupuesto)",
+      "Únicamente marketing, ventas y publicidad",
+      "Únicamente planos, firmas y visados",
+      "Seguridad, impuestos y localización"
+    ],
+    "answer": 0,
+    "exp": "Todo proyecto se gestiona equilibrando alcance/calidad, plazo y coste: alterar una de las tres restricciones suele impactar en las otras dos."
+  },
+  {
+    "id": "p_t14_07",
+    "topic": "Tema 14: Gestión de Proyectos",
+    "source": "Temario T14 (LCSP)",
+    "q": "En un contrato de obras públicas adjudicado por la Administración, ¿qué es la «recepción de la obra» y el «plazo de garantía»?",
+    "options": [
+      "La recepción es el acto formal de comprobación y entrega de la obra terminada al promotor, a partir del cual comienza a contar el plazo de garantía (mínimo 1 año en obra pública) para responder de defectos",
+      "La recepción se firma antes de comenzar la excavación",
+      "El plazo de garantía exime al contratista de toda responsabilidad",
+      "Solo existe en contratos privados"
+    ],
+    "answer": 0,
+    "exp": "Tras el acta de recepción positiva comienza el periodo de garantía (al menos 1 año según LCSP Art. 243), tras el cual se practica la liquidación final y devolución de la garantía definitiva."
+  },
+  {
+    "id": "p_t14_08",
+    "topic": "Tema 14: Gestión de Proyectos",
+    "source": "Temario T14 (Control de Proyectos)",
+    "q": "¿Qué mide la técnica del Valor Ganado (EVM — Earned Value Management) durante el seguimiento de un proyecto?",
+    "options": [
+      "Integra el alcance, el cronograma y el coste comparando Valor Planificado (PV), Valor Ganado (EV) y Coste Real (AC) para detectar desviaciones de plazo y presupuesto",
+      "Únicamente el número de planos impresos",
+      "Exclusivamente el IVA pagado",
+      "La tasa de utilización de un reactor químico"
+    ],
+    "answer": 0,
+    "exp": "EVM compara EV frente a PV (desviación de cronograma SV = EV − PV) y EV frente a AC (desviación de coste CV = EV − AC), permitiendo proyectar el coste y plazo finales."
+  }
+]
