@@ -1,0 +1,326 @@
+%==============================================================================
+% CAPÍTULO 5: ESTUDIO TÉCNICO DEL PROCESO
+%==============================================================================
+\chapter{Estudio Técnico del Proceso}
+
+\section{Descripción del Proceso Seleccionado}
+
+La biorrefinería opera bajo una arquitectura híbrida secuencial que combina acondicionamiento físico, hidrólisis ácida diluida de hemicelulosas, fraccionamiento Organosolv de la lignina, hidrólisis enzimática y fermentación simultánea (PSSF) de la celulosa, rectificación con deshidratación por tamices moleculares y cierre circular mediante digestión anaerobia y cogeneración \parencite{Jafari-Gohargan2026, Padilla-Rascon2022, RomeroGarcia2022}.
+
+Para garantizar el rigor de diseño sin inconsistencias entre la recepción de campo y los modelos cinéticos/termodinámicos, se adopta el \textbf{criterio de doble base química}:
+\begin{enumerate}
+    \item \textbf{Base seca bruta de campo} \parencite{MoranAlarcon2026, RomeroGarcia2022}: aplicada en recepción, almacenamiento, secado (\texttt{S-01}), molienda y purga de cenizas/inertes (Tabla~\ref{tab:doble_base_quimica}).
+    \item \textbf{Base estructural normalizada (Aspen Plus)} \parencite{Jafari-Gohargan2026}: aplicada en los balances estequiométricos y cinéticos de reactores (\texttt{R-01}, \texttt{R-02}, \texttt{R-03}, \texttt{BF-01}, \texttt{BF-02}).
+\end{enumerate}
+
+\begin{table}[H]
+    \centering
+    \caption{Caracterización composicional de las tres biomasas en doble base química (\% p/p en base seca).}
+    \label{tab:doble_base_quimica}
+    \adjustbox{max width=\textwidth}{%
+        \renewcommand{\arraystretch}{1.22}
+        \setlength{\tabcolsep}{4pt}
+        \footnotesize
+        \begin{tabular}{@{}l|cccc|ccccc@{}}
+            \toprule
+            \multirow{2}{*}{\textbf{Biomasa}} & \multicolumn{4}{c|}{\textbf{Base Estructural Reactiva (Aspen Plus)}} & \multicolumn{5}{c}{\textbf{Base Bruta de Campo (Recepción / Secado)}} \\
+            \cmidrule(lr){2-5} \cmidrule(l){6-10}
+             & \textbf{Glucano} & \textbf{Galact.} & \textbf{Xilano} & \textbf{Lignina} & \textbf{Celulosa} & \textbf{Hemicel.} & \textbf{Lignina} & \textbf{Extract.} & \textbf{Cenizas} \\
+            \midrule
+            \textbf{Hueso (\texttt{B-1})} & 38,27 & 9,84  & 23,36 & 28,53 & 20,9 & 26,0 & 35,6 & 6,3  & 0,6 \\
+            \textbf{Hoja (\texttt{B-2})}  & 53,00 & 20,64 & 8,34  & 18,02 & 11,8 & 4,5  & 19,3 & 38,8 & 3,7 \\
+            \textbf{Poda (\texttt{B-4})}  & 33,23 & 30,99 & 16,00 & 19,78 & 21,6 & 14,5 & 17,7 & 28,6 & 3,9 \\
+            \bottomrule
+        \end{tabular}%
+    }
+\end{table}
+
+El proceso se estructura en cinco etapas tecnológicas interconectadas:
+
+\subsection*{Etapa A: Acondicionamiento Físico de la Biomasa}
+La biomasa procedente de los silos y parque (\texttt{C-01}) entra a la unidad de limpieza y despedrado densimétrico-magnético \texttt{CL-01} (activa en hoja \texttt{B-2}, retirando \SI{576.7}{\kilo\gram/\hour} de piedras, tierra y metales), pasa por la astilladora primaria de tambor \texttt{AST-01} (madera de poda \texttt{B-4}) y entra al secadero rotatorio directo \texttt{S-01}, donde los gases de combustión de caldera reducen la humedad hasta el \SI{8.0}{\percent} de consigna (evaporando hasta \SI{10030}{\kilo\gram/\hour} en \texttt{B-2}). Posteriormente, los molinos secundarios de martillos (\texttt{ML-01A}) y cuchillas (\texttt{ML-01B}) junto con el tamiz rotativo \texttt{CRB-01} ajustan la granulometría a $1\text{--}2\;\text{mm}$, recirculando los gruesos para maximizar el área específica accesible en los reactores.
+
+\subsection*{Etapa B: Hidrólisis Ácida Diluida, Enfriamiento, Lavado y Detoxificación}
+La biomasa acondicionada (\SI{17301.04}{\kilo\gram\text{ b.s./h}}) se alimenta al reactor \texttt{R-01} a \SI{128}{\celsius}, \SI{2.5}{\bar}, \SI{60}{\minute} y relación sólido/líquido \SI{33}{\percent}~p/v con ácido sulfúrico diluido (\SI{160.2}{\kilo\gram/\hour}, dosis \SI{10.5}{\gram} \ce{H2SO4}/\SI{100}{\gram} b.s.), solubilizando $>85\%$ del xilano mediante hidrólisis ácida de primer orden \parencite{Saeman1945}:
+\begin{equation}
+    \ce{(C5H8O4)_n + n H2O ->[H2SO4, \; 128\,^\circ C] n C5H10O5} \qquad \text{(Xilano $\to$ Xilosa)}
+\end{equation}
+Como reacciones secundarias se generan inhibidores de fermentación (furfural por deshidratación de pentosas y ácido acético por hidrólisis de grupos acetilo). El \textit{slurry} pasa por el enfriador \texttt{E-04} ($128 \to \SI{50}{\celsius}$) para evitar flasheo violento a presión atmosférica y proteger las telas de polipropileno del filtro prensa de membrana \texttt{F-01}, donde se separa la torta sólida celulósica-lignínica (\texttt{WIS}, lavada con agua desmineralizada en relación $2:1$) del licor ácido C5.
+
+El licor prehidrolizado entra \textbf{directamente} en la columna de adsorción con carbón activo \texttt{A-01} (antes de neutralizar, evitando la precipitación de sales sobre el lecho) para retener $>90\%$ del furfural y $>95\%$ del ácido acético. Tras concentrar parcialmente en \texttt{EV-01}, se neutraliza con amoniaco anhidro hasta $\text{pH } 6{,}8$ en \texttt{TN-01} y se cristaliza sulfato de amonio fertilizante en \texttt{CR-01}:
+\begin{equation}
+    \ce{H2SO4 + 2 NH3 -> (NH4)2SO4} \qquad \text{(Sulfato de amonio fertilizante)}
+\end{equation}
+
+\subsection*{Etapa C: Fraccionamiento Organosolv y Fermentación Dual Separada (C5 / C6)}
+La torta sólida \texttt{WIS} se somete a deslignificación en el reactor Organosolv \texttt{R-02} (\SI{180}{\celsius}, \SI{18.0}{\bar}, \SI{60}{\minute}) con mezcla hidroalcohólica etanol/agua al \SI{60}{\percent}~p/p preparada en \texttt{MX-01}. Tras despresurizar en el tambor flash \texttt{V-101} (\SI{88}{\celsius}, \SI{1.2}{\bar}) y lavar la pulpa en el filtro \texttt{F-02}:
+\begin{itemize}
+    \item \textbf{Recuperación de lignina y disolvente:} el licor negro se diluye con agua fría en \texttt{G-01} para precipitar lignina técnica de alta pureza, recuperada por centrifugación en \texttt{C-01} (\SI{90}{\percent} b.s.), mientras el sobrenadante hidroalcohólico y los vapores flash se rectifican en la columna recuperadora de disolvente \texttt{Z-02} para recircular etanol al \SI{92}{\percent}~p/p a \texttt{MX-01}.
+    \item \textbf{Línea biológica C5 (\texttt{BF-01}):} el hidrolizado C5 detoxificado y neutralizado se fermenta con \textit{Escherichia coli} SL100 a \SI{37}{\celsius}, $\text{pH } 6{,}8$ y \SI{96}{\hour}:
+          \begin{equation}
+              \ce{3 C5H10O5 ->[\textit{E. coli} \; 37\,^\circ C] 5 C2H5OH + 5 CO2}
+          \end{equation}
+    \item \textbf{Línea biológica C6 (PSSF, \texttt{R-03} $\to$ \texttt{E-03} $\to$ \texttt{BF-02}):} la pulpa celulósica lavada se presacarifica con \textit{Cellic CTec2} en \texttt{R-03} a \SI{50}{\celsius} durante \SI{4}{\hour} ($\text{pH } 4{,}8$), se enfría en \texttt{E-03} hasta \SI{35}{\celsius} (salto térmico obligatorio para evitar la inactivación térmica de la levadura) y se fermenta simultáneamente en \texttt{BF-02} con \textit{Saccharomyces cerevisiae} Ethanol Red (\SI{35}{\celsius}, \SI{48}{\hour}):
+          \begin{equation}
+              \ce{(C6H10O5)_n + n H2O ->[\textit{Cellic CTec2}] n C6H12O6 ->[\textit{S. cerevisiae} \; 35\,^\circ C] 2n C2H5OH + 2n CO2}
+          \end{equation}
+\end{itemize}
+
+\subsection*{Etapa D: Clarificación, Rectificación y Deshidratación por Zeolitas}
+El caldo C6 fermentado se clarifica en el decanter centrífugo \texttt{CF-01} \textbf{antes} de la destilación para retirar la lignina residual insoluble hacia caldera \texttt{Q-01}, evitando el ensuciamiento de platos y hervidor. Ambos vinos (C5 y C6 clarificado), junto con las aguas alcohólicas recuperadas en el lavador de gases \texttt{SC-01} y en la regeneración PSA, alimentan la columna rectificadora \texttt{Z-01} ($1{,}0\;\text{atm}$, $T_{\text{cab}} = \SI{78.2}{\celsius}$, $T_{\text{fon}} = \SI{102.0}{\celsius}$), obteniendo etanol azeotrópico al \SI{93}{\percent}~p/p. Finalmente, dos columnas cíclicas de tamices moleculares de zeolita 3A (\texttt{A-03A/B}, ciclo PSA a \SI{3.0}{\bar} / vacío) rompen el azeótropo hasta alcanzar bioetanol 2G anhidro ($>99{,}5\%$~p/p, norma UNE-EN 15376).
+
+\subsection*{Etapa E: Digestión Anaerobia, Upgrading de Biogás y Cogeneración}
+Las vinazas de fondos de \texttt{Z-01} y los fondos acuosos de \texttt{Z-02} se enfrían en \texttt{E-06} hasta \SI{37}{\celsius} y alimentan el digestor anaerobio mesófilo UASB \texttt{DA-01}. El lodo digerido se deshidrata en \texttt{CF-02} como biofertilizante orgánico (retornando el agua clarificada a reutilización interna), mientras el biogás bruto ($\approx 60\%\;\ce{CH4}$, $40\%\;\ce{CO2}$) se depura en \texttt{A-02} (\textit{water scrubbing} a \SI{8}{\bar}), separando $\ce{CO2}$ biogénico y biometano ($>96\%\;\ce{CH4}$), que junto con la torta de lignina residual alimenta la caldera de cogeneración \texttt{Q-01} (\SI{25}{\bar} HP, turbina de contrapresión de \SI{3.0}{\mega\watt} y extracción LP a \SI{3.0}{\bar}).
+
+%------------------------------------------------------------------------------
+\section{Diagrama de Bloques del Proceso}
+
+La secuencia operativa completa de la biorrefinería corresponde al diagrama de bloques diseñado en AutoCAD (\texttt{D\_bloques} en \texttt{Fatima.dwg}), cuya versión constructiva a escala completa se entrega en el \textbf{Tomo~II (Planos)} junto con el Diagrama de Flujo de Proceso (\texttt{PFD}) y el Diagrama de Tuberías e Instrumentación (\texttt{P\&ID}). La Figura~\ref{fig:diagrama_bloques_cap5} incorpora directamente dicho diagrama de bloques oficial de la planta.
+
+\begin{figure}[H]
+    \centering
+    \IfFileExists{figuras/D_bloques.pdf}{%
+        \includegraphics[width=0.98\textwidth]{figuras/D_bloques.pdf}%
+    }{%
+        \begin{tikzpicture}
+            \node[draw=portadaoscuro, dashed, line width=1.0pt, fill=portadaacento!8, rounded corners=4pt,
+                  minimum width=0.94\textwidth, minimum height=5.8cm, align=center, font=\sffamily] {
+                {\normalsize\bfseries\color{portadaoscuro} DIAGRAMA DE BLOQUES DEL PROCESO (\texttt{D\_bloques} --- AutoCAD)}\\[8pt]
+                {\small\color{black!70} [Exportar la presentación \texttt{D\_bloques} de \texttt{Fatima.dwg} a \texttt{TOMO1/figuras/D\_bloques.pdf}]}\\[4pt]
+                {\footnotesize\color{black!55} Al guardar el archivo PDF en esa ruta y recompilar, la figura oficial se insertará automáticamente aquí.}
+            };
+        \end{tikzpicture}%
+    }
+    \caption{Diagrama de bloques del proceso de la biorrefinería oleícola (\texttt{D\_bloques}, AutoCAD). Fuente: Elaboración propia.}
+    \label{fig:diagrama_bloques_cap5}
+\end{figure}
+
+%------------------------------------------------------------------------------
+\section{Balances de Materia y Energía Globales y por Unidad}
+
+Los balances de materia y energía se han resuelto en régimen estacionario para las tres campañas estacionales (\texttt{B-1}, \texttt{B-2}, \texttt{B-4}) sobre la base horaria nominal constante de \SI{17301.04}{\kilo\gram\text{ b.s./h}} y estado de referencia $T_{\text{ref}} = \SI{25.0}{\celsius}$, $P_{\text{ref}} = \SI{1.0}{\bar}$. El desarrollo analítico detallado de cada una de las 32 unidades y la tabla completa de las 46 corrientes (\texttt{C-01} a \texttt{C-49}) se recogen íntegramente en el \textbf{Anexo~7.1}.
+
+La Tabla~\ref{tab:balance_global_cap5} presenta el balance global de entradas y salidas en la campaña envolvente de referencia (\texttt{B-2}, hoja de olivo al \SI{40}{\percent} de humedad), mientras que la Tabla~\ref{tab:sintesis_termica_cap5} resume la integración térmica por etapas.
+
+\begin{table}[H]
+    \centering
+    \caption{Balance de materia global de la planta en la campaña de referencia \texttt{B-2} (base $\SI{17301.04}{\kilo\gram\text{ b.s./h}}$).}
+    \label{tab:balance_global_cap5}
+    \adjustbox{max width=\textwidth}{%
+        \renewcommand{\arraystretch}{1.20}
+        \setlength{\tabcolsep}{6pt}
+        \small
+        \begin{tabular}{@{}lrlr@{}}
+            \toprule
+            \textbf{Corrientes de Entrada} & \textbf{Caudal (kg/h)} & \textbf{Corrientes de Salida / Producto} & \textbf{Caudal (kg/h)} \\
+            \midrule
+            Biomasa húmeda (\texttt{C-01}, \SI{40}{\percent} hum.) & 29.411,8 & Bioetanol 2G anhidro (\texttt{C-40}, $>99{,}5\%$) & 5.895,7\textsuperscript{a} \\
+            Ácido sulfúrico (\texttt{H2SO4})                       & 160,2    & Lignina técnica pura (\texttt{C-19}, \SI{90}{\percent} b.s.) & 1.302,5 \\
+            Amoniaco anhidro (\texttt{C-22})                       & 55,6     & Sulfato de amonio (\texttt{C-20})                  & 189,9 \\
+            Cóctel enzimático + tampón (\texttt{C-15})             & 179,0    & Torta residual a caldera (\texttt{C-39s})          & 7.424,1 \\
+            Carbón activo reposición (\texttt{C-45})               & 91,6     & Biofertilizante sólido (\texttt{C-26})             & 1.110,8 \\
+            Agua de proceso neta / reposición                      & 68.589,0 & \ce{CO2} biogénico (\texttt{C-30\_ferm + C-30\_bg}) & 6.801,5 \\
+            Agua evaporada / purgas internas cerradas              & ---      & Biometano a caldera (\texttt{C-31}, $>96\%\;\ce{CH4}$) & 630,1 \\
+             & & Impurezas, carbón agotado y agua evacuada (\texttt{S-01}, \texttt{CL-01}, \texttt{CF-02}) & 75.132,6 \\
+            \midrule
+            \textbf{Total Entradas} & \textbf{98.487,2} & \textbf{Total Salidas} & \textbf{98.487,2} \\
+            \bottomrule
+        \end{tabular}%
+    }
+    \vspace{2pt}
+    {\footnotesize \textsuperscript{a}Caudal horario punta en campaña \texttt{B-2} (mayor contenido en glucano, \SI{53.0}{\percent}); la media anual ponderada en \texttt{B-5*} equivale a \num{15672}~t/año (\SI{2259.5}{\kilo\gram/\hour}).}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Síntesis de demandas térmicas integradas de calefacción y refrigeración de la planta.}
+    \label{tab:sintesis_termica_cap5}
+    \adjustbox{max width=\textwidth}{%
+        \renewcommand{\arraystretch}{1.20}
+        \setlength{\tabcolsep}{6pt}
+        \small
+        \begin{tabular}{@{}llrr@{}}
+            \toprule
+            \textbf{Área / Equipos} & \textbf{Servicio Auxiliar} & \textbf{Caudal Servicio} & \textbf{Potencia $\dot{Q}$ (kW)} \\
+            \midrule
+            Secado (\texttt{S-01})                  & Gases de combustión \texttt{Q-01} & Evap. 10.030 kg/h & +7.849,5 \\
+            Hidrólisis (\texttt{R-01})              & Vapor LP (\SI{3.0}{\bar}) & 11.275,3 kg/h & +6.774,6 \\
+            Organosolv (\texttt{R-02})              & Vapor HP (\SI{25.0}{\bar}) & 18.585,7 kg/h & +9.504,5 \\
+            Destilación (\texttt{Z-02} y \texttt{Z-01}) & Vapor LP (\SI{3.0}{\bar}) & 62.314,0 kg/h & +37.440,4 \\
+            Enfriadores y fermentación (\texttt{E-04, E-03, E-06, BF, DA-01, A-03}) & Agua torre ($25 \to \SI{38}{\celsius}$) & 3.749.316 kg/h (total) & $-$23.643,9\textsuperscript{a} \\
+            \bottomrule
+        \end{tabular}%
+    }
+    \vspace{2pt}
+    {\footnotesize \textsuperscript{a}Incluye condensadores de cabeza de \texttt{Z-01} y \texttt{Z-02} en circuito cerrado hacia torre de refrigeración \texttt{CTW-01}.}
+\end{table}
+
+%------------------------------------------------------------------------------
+\section{Diseño y Selección de Equipos Principales}
+
+\subsection{Filosofía de Diseño Multicampaña, Modularidad y Flexibilidad Operativa}
+
+A diferencia de una planta química monoproducto en estado estacionario único, la biorrefinería opera secuencialmente a lo largo de \SI{6936}{h/a\text{\~{n}}o} (\num{289} días) en \textbf{tres campañas estacionales diferenciadas} (\texttt{B-1}: hueso de aceituna, \num{867}~h; \texttt{B-2}: hoja de olivo, \num{2312}~h; \texttt{B-4}: madera de poda, \num{3757}~h; con paradas técnicas programadas y vacaciones en agosto). Aunque el caudal seco a reactores permanece constante (\SI{17301.04}{\kilo\gram\text{ b.s./h}}), las cargas hidráulicas, evaporativas y composicionales varían notablemente entre campañas, por lo que el diseño de equipos se rige por tres principios complementarios \parencite{TowlerSinnott2022, Turton2018}:
+
+\begin{enumerate}
+    \item \textbf{Criterio de campaña gobernante (envolvente $Q_{\text{máx}}$):} cada equipo se dimensiona para la campaña más restrictiva que soporta —por ejemplo, \texttt{S-01}, \texttt{E-04}, \texttt{F-01} y \texttt{DA-01} quedan gobernados por la elevada humedad y flujo hidráulico de la hoja (\texttt{B-2}), \texttt{C-01} y \texttt{BF-01} por la riqueza en lignina y xilano del hueso (\texttt{B-1}), y \texttt{AST-01}/\texttt{ML-01}/\texttt{A-03A/B} por la madera de poda (\texttt{B-4})—, aplicando un factor de diseño estándar del $+\SI{15}{\percent}$ y el código ASME Sección VIII Div.~1 en recipientes a presión.
+    \item \textbf{Modularización en trenes paralelos y flexibilidad (\textit{turndown}):} cuando la demanda volumétrica o másica de una operación oscila significativamente entre campañas (por ejemplo, trabajando al \SI{100}{\percent} en la campaña gobernante frente al \SI{70}{\percent} o \SI{50}{\percent} en las campañas restantes), en lugar de instalar una única unidad rígida al \SI{100}{\percent} se adopta una \textbf{configuración modular en paralelo} (p. ej. dos unidades al \SI{55}{\percent} de la carga punta, $2 \times 55\%$, o baterías de reactores/columnas). Esta estrategia evita operar al límite máximo de capacidad en campaña punta y previene inestabilidades por bajo régimen (\textit{turndown}) en campañas de menor carga.
+    \item \textbf{Disponibilidad operativa, limpieza en línea (CIP) y redundancia ante fallo:} la segmentación modular permite aislar una unidad para limpieza CIP, regeneración de lechos o mantenimiento preventivo durante las campañas de menor demanda sin detener la planta, y garantiza la continuidad productiva ante una avería imprevista en campaña punta (manteniendo la planta en marcha a carga parcial, $\sim 50\text{--}55\%$, en lugar de sufrir una parada total), complementada con tanques pulmón y bombas críticas en configuración $1+1$ (\textit{stand-by}). Esta filosofía se materializa directamente en las baterías de molinos (\texttt{ML-01A/B}), biorreactores (\texttt{BF-01}, \texttt{BF-02}), columnas de adsorción (\texttt{A-01}) y tamices moleculares cíclicos (\texttt{A-03A/B}).
+\end{enumerate}
+
+\subsection{Cuadro Maestro de Equipos Principales}
+
+Las memorias de cálculo completas, el análisis de modularidad por unidad y las hojas de especificación se detallan en el \textbf{Anexo~7.2}. La Tabla~\ref{tab:resumen_equipos_cap5} recoge el inventario maestro de equipos críticos de proceso, su campaña gobernante, sus condiciones nominales de operación y los materiales constructivos seleccionados frente a corrosión ácida, abrasión y atmósferas explosivas.
+
+\begin{table}[H]
+    \centering
+    \caption{Cuadro maestro de equipos principales de proceso, condiciones de operación y materiales.}
+    \label{tab:resumen_equipos_cap5}
+    \adjustbox{max width=\textwidth}{%
+        \renewcommand{\arraystretch}{1.18}
+        \setlength{\tabcolsep}{4.5pt}
+        \footnotesize
+        \begin{tabular}{@{}lllll@{}}
+            \toprule
+            \textbf{Tag} & \textbf{Equipo} & \textbf{Campaña Gob.} & \textbf{Condiciones ($T$, $P$)} & \textbf{Material Constructivo} \\
+            \midrule
+            \texttt{CL-01}    & Despedradora densimétrica & \texttt{B-2} & \SI{25}{\celsius}, \SI{1.0}{\bar} & Acero al carbono / recubr. antidesgaste \\
+            \texttt{AST-01}   & Astilladora de tambor     & \texttt{B-4} & \SI{25}{\celsius}, \SI{1.0}{\bar} & Acero aleado / cuchillas Hardox \\
+            \texttt{S-01}     & Secadero rotatorio directo & \texttt{B-2} & $180 \to \SI{65}{\celsius}$, \SI{1.0}{\bar} & Acero al carbono / AISI 304 \\
+            \texttt{ML-01A/B} & Molinos martillos y cuchillas & \texttt{B-4} & \SI{40}{\celsius}, \SI{1.0}{\bar} & Acero antidesgaste (\SI{450}{\kilo\watt}) \\
+            \texttt{R-01}     & Reactor hidrólisis ácida  & \texttt{B-5*} & \SI{128}{\celsius}, \SI{2.5}{\bar} & AISI 316L / revestimiento Alloy 20 \\
+            \texttt{E-04}     & Enfriador de \textit{slurry} ácido & \texttt{B-2} & $128 \to \SI{50}{\celsius}$ & AISI 316L \\
+            \texttt{F-01}     & Filtro prensa de membrana & \texttt{B-2} & \SI{50}{\celsius}, \SI{6.0}{\bar} & Polipropileno virgen / acero revestido \\
+            \texttt{A-01}     & Columnas carbón activo    & \texttt{B-1} & \SI{45}{\celsius}, \SI{1.5}{\bar} & AISI 316L / PRFV \\
+            \texttt{TN-01 / CR-01} & Neutralización y cristalizador & \texttt{B-1} & $40 \to \SI{35}{\celsius}$, \SI{1.1}{\bar} & AISI 316L \\
+            \texttt{BF-01}    & Biorreactores C5 (\textit{E. coli}) & \texttt{B-1} & \SI{37}{\celsius}, \SI{1.1}{\bar} & AISI 316L sanitario \\
+            \texttt{R-02}     & Reactor Organosolv        & \texttt{B-5*} & \SI{180}{\celsius}, \SI{18.0}{\bar} & AISI 316L (ASME VIII) \\
+            \texttt{V-101 / F-02} & Tambor Flash y filtro pulpa & \texttt{B-2} & $88 \to \SI{85}{\celsius}$, \SI{1.2}{\bar} & AISI 316L \\
+            \texttt{G-01 / C-01} & Precipitación y centrífuga lignina & \texttt{B-1} & \SI{40}{\celsius}, \SI{1.5}{\bar} & Acero inoxidable Dúplex \\
+            \texttt{Z-02}     & Columna recuperación etanol & \texttt{B-2} & $78 \to \SI{98}{\celsius}$, \SI{1.2}{\bar} & AISI 304 / 316L \\
+            \texttt{R-03 / E-03 / BF-02} & Presacarificación y SSF C6 & \texttt{B-2} & $50 \to \SI{35}{\celsius}$, \SI{1.3}{\bar} & AISI 316L pulido ($R_a < 0{,}8\;\mu\text{m}$) \\
+            \texttt{CF-01}    & Decanter clarificador pre-\texttt{Z-01} & \texttt{B-2} & \SI{35}{\celsius}, \SI{1.5}{\bar} & Acero inoxidable Dúplex \\
+            \texttt{Z-01}     & Columna rectificadora bioetanol & \texttt{B-2} & $78{,}2 \to \SI{102}{\celsius}$, $1{,}0\;\text{atm}$ & AISI 304 / 316L \\
+            \texttt{A-03A/B}  & Tamices moleculares zeolita 3A & \texttt{B-4} & \SI{115}{\celsius}, \SI{3.0}{\bar} / vacío & Acero al carbono (ATEX) \\
+            \texttt{DA-01 / CF-02} & Digestor UASB y deshidratadora & \texttt{B-2} & \SI{37}{\celsius}, \SI{1.2}{\bar} & Hormigón epóxico / AISI 316L \\
+            \texttt{A-02}     & \textit{Water scrubbing} biogás & \texttt{B-2} & \SI{25}{\celsius}, \SI{8.0}{\bar} & AISI 316L \\
+            \texttt{Q-01}     & Caldera cogeneración + turbina & \texttt{B-2} & \SI{224}{\celsius}, \SI{25.0}{\bar} & Acero calderero / refractario \\
+            \bottomrule
+        \end{tabular}%
+    }
+\end{table}
+
+%------------------------------------------------------------------------------
+\section{Implantación y Distribución de Equipos e Instalaciones en Planta}
+
+La distribución en planta se ha desarrollado sobre la parcela catastral de Loja (\texttt{0032503VG0103C0000QR}, \SI{24637.2}{\square\metre}) mediante la metodología \textbf{SLP (\textit{Systematic Layout Planning})} de \textcite{MeyersStephens2005}, adoptando una \textbf{distribución por producto adaptada a la geometría en arco/U de la parcela}.
+
+Los criterios constructivos, urbanísticos (PGOU de Loja, \textcite{AytoLoja2009_Memoria}) y de seguridad (Reglamento APQ RD~656/2017 y zonas ATEX) que gobiernan la implantación son:
+\begin{itemize}
+    \item \textbf{Ocupación y retranqueos:} huella edificada e industrial neta de \SI{13800}{\square\metre} (\SI{56.0}{\percent} de ocupación, inferior al límite máximo del \SI{70.0}{\percent}), respetando retranqueos de \SI{8.0}{\metre} a viales públicos y \SI{5.0}{\metre} a linderos.
+    \item \textbf{Separación funcional entre Sala de Control (Área~10) y Laboratorio (Área~11):} siguiendo la práctica industrial en plantas químicas con zonas clasificadas ATEX, la \textbf{Sala de Control Central (DCS/SCADA)} se diseña como recinto independiente protegido y sobrepresionado con acceso directo a Proceso (Área~4) y Destilación (Área~6), mientras que el \textbf{Laboratorio de Control de Calidad e I+D} (HPLC, GC y microbiología) se emplaza en un edificio limpio separado de vibraciones, polvo y zonas explosivas, con acceso rápido desde Oficinas, Básculas y Muelles de Expedición.
+    \item \textbf{Distancias reglamentarias APQ y ATEX:} conforme al RD~656/2017, la separación mínima entre recipientes de almacenamiento de líquidos inflamables y reactivos es de $0{,}5\,D$ (mínimo \SI{1.5}{\metre}, o \SI{1.0}{\metre} para depósitos $< \SI{50}{\cubic\metre}$). La zona ATEX (\texttt{Z-01}, \texttt{A-03A/B} y parque de tanques) se ubica a sotavento de los vientos dominantes (\textbf{O--SO}) y a $>220\text{--}300\;\text{m}$ de oficinas y vestuarios.
+    \item \textbf{Segregación de flujos y accesibilidad:} tráfico pesado confinado al frente de Calle Almendro (básculas y parque de biomasas) y muelles de expedición; tráfico ligero y acceso peatonal independientes con \num{85} plazas de aparcamiento, aceras, seis pasos de cebra y Punto de Reunión de Emergencia (\texttt{P.R.E.}).
+\end{itemize}
+
+La Tabla~\ref{tab:superficies_cap5} detalla el programa de necesidades actualizado en \textbf{14 actividades funcionales} (\SI{24500.0}{\square\metre} más \SI{137.2}{\square\metre} de reserva perimetral).
+
+\begin{table}[H]
+    \centering
+    \caption{Programa de superficies de las 14 actividades funcionales sobre la parcela de Loja (\SI{24637.2}{\square\metre}).}
+    \label{tab:superficies_cap5}
+    \adjustbox{max width=\textwidth}{%
+        \renewcommand{\arraystretch}{1.18}
+        \setlength{\tabcolsep}{5.2pt}
+        \small
+        \begin{tabular}{@{}cllrr@{}}
+            \toprule
+            \textbf{ID} & \textbf{Actividad / Área Funcional} & \textbf{Tipología SLP} & \textbf{\shortstack[r]{Superficie\\($\text{m}^2$)}} & \textbf{\shortstack[r]{Peso\\(\%)}} \\
+            \midrule
+            1  & Vigilancia de Accesos, Recepción y Básculas Puente & Vigilancia / Pesaje & 800 & 3,25\% \\
+            2  & Parque de Biomasas y Silos MP (\texttt{B-1, B-2, B-4}) & Depósitos Materia Prima & 4.800 & 19,48\% \\
+            3  & Nave de Preparación Mecánica (\texttt{CL-01, AST-01, S-01, ML-01}) & Proceso Mecánico & 1.600 & 6,49\% \\
+            4  & Nave de Proceso Químico y Biológico (\texttt{R-01..BF-02, CF-01}) & Proceso Principal & 4.800 & 19,48\% \\
+            5  & Taller de Mantenimiento Electromecánico y Repuestos & Servicio Técnico / Taller & 400 & 1,62\% \\
+            6  & Tren de Destilación (\texttt{Z-01, Z-02, A-03A/B}) y Tanques APQ & Proceso / Depósitos ATEX & 1.600 & 6,49\% \\
+            7  & Almacén de Lignina, Biofertilizante y Muelles de Carga & Almacén Prod. Final / Muelles & 3.600 & 14,61\% \\
+            8  & Planta de Tratamiento de Efluentes (EDARI) y Biogás (\texttt{DA-01}) & Tratamiento de Efluentes & 2.300 & 9,34\% \\
+            9  & Generación Térmica, Cogeneración (\texttt{Q-01}) y Servicios Aux. & Servicios Auxiliares & 1.800 & 7,31\% \\
+            10 & Sala de Control Central (DCS / SCADA) & Control de Proceso & 400 & 1,62\% \\
+            11 & Laboratorio de Control de Calidad e I+D & Laboratorio Analítico & 700 & 2,84\% \\
+            12 & Vestuarios, Taquillas, Comedor y Enfermería & Servicios Sociales / Higiene & 350 & 1,42\% \\
+            13 & Centro Administrativo, Dirección e Ingeniería & Centro Administrativo & 450 & 1,83\% \\
+            14 & Aparcamiento de Turismos y Visitas ($85\text{ plazas}$) & Aparcamientos & 900 & 3,65\% \\
+            \midrule
+            \multicolumn{3}{@{}l}{\textbf{Subtotal Superficie Asignada a Actividades}} & \textbf{24.500,0} & \textbf{99,44\%} \\
+            \multicolumn{3}{@{}l}{Reserva Perimetral y Holgura de Parcela (\texttt{0032503VG0103C0000QR})} & 137,2 & 0,56\% \\
+            \midrule
+            \multicolumn{3}{@{}l}{\textbf{SUPERFICIE TOTAL DE PARCELA INDUSTRIAL (LOJA)}} & \textbf{24.637,2} & \textbf{100,00\%} \\
+            \bottomrule
+        \end{tabular}%
+    }
+\end{table}
+
+\subsection{Matriz de actividades}
+
+Cada par de actividades $(i, j)$ se evalúa mediante un código alfabético de conveniencia (\textbf{A}: absolutamente necesario; \textbf{E}: especialmente importante; \textbf{I}: importante; \textbf{O}: ordinario; \textbf{U}: sin importancia; \textbf{X}: indeseable) y un código numérico de justificación (\textbf{1}: flujo masivo directo; \textbf{2}: intercambio energético; \textbf{3}: flujo de personal/control; \textbf{4}: conveniencia logística; \textbf{5}: riesgo ATEX/APQ; \textbf{6}: polvo, ruidos u olores). La Tabla~\ref{tab:matriz_actividades_cap5} y la Figura~\ref{fig:triangular_cap5} muestran la matriz completa de las 14 actividades con la segregación de Sala de Control y Laboratorio.
+
+\begin{table}[H]
+    \centering
+    \caption{Matriz de Interrelación de las 14 Actividades de la Biorrefinería Oleícola (Conveniencia / Justificación).}
+    \label{tab:matriz_actividades_cap5}
+    \adjustbox{max width=\textwidth}{%
+        \renewcommand{\arraystretch}{1.22}
+        \setlength{\tabcolsep}{2.6pt}
+        \footnotesize
+        \begin{tabular}{@{}lcccccccccccccc@{}}
+            \toprule
+            \textbf{Actividad} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} & \textbf{10} & \textbf{11} & \textbf{12} & \textbf{13} & \textbf{14} \\
+            \midrule
+            1. Vigilancia y Básculas        & --- & \textbf{A/1} & U & U & U & U & \textbf{E/4} & U & U & U & I/3 & U & O/4 & I/4 \\
+            2. Parque Biomasas y Silos      & & --- & \textbf{A/1} & U & O/3 & \textbf{X/5} & U & U & I/2 & \textbf{X/6} & \textbf{X/6} & \textbf{X/6} & \textbf{X/6} & \textbf{X/6} \\
+            3. Preparación Mecánica         & & & --- & \textbf{A/1} & I/3 & \textbf{X/5} & U & U & I/2 & O/3 & \textbf{X/6} & \textbf{X/6} & \textbf{X/6} & \textbf{X/6} \\
+            4. Proceso Químico-Biológico    & & & & --- & \textbf{E/3} & \textbf{A/1} & I/1 & \textbf{A/1} & \textbf{E/2} & \textbf{A/3} & I/3 & O/3 & U & U \\
+            5. Taller de Mantenimiento      & & & & & --- & O/3 & I/4 & O/3 & I/3 & I/3 & O/3 & I/3 & U & U \\
+            6. Destilación y APQ (ATEX)     & & & & & & --- & U & \textbf{E/1} & \textbf{E/2} & \textbf{E/3} & O/3 & \textbf{X/5} & \textbf{X/5} & \textbf{X/5} \\
+            7. Almacén Lignina y Muelles    & & & & & & & --- & U & U & U & I/3 & O/4 & O/4 & U \\
+            8. Planta EDARI y Biogás        & & & & & & & & --- & \textbf{A/2} & I/3 & \textbf{X/6} & \textbf{X/6} & \textbf{X/6} & \textbf{X/6} \\
+            9. Cogeneración y Serv. Aux.    & & & & & & & & & --- & I/3 & U & U & U & U \\
+            10. Sala de Control (DCS/SCADA) & & & & & & & & & & --- & I/3 & I/3 & O/4 & U \\
+            11. Laboratorio Calidad e I+D   & & & & & & & & & & & --- & \textbf{E/3} & \textbf{E/4} & O/4 \\
+            12. Vestuarios y Enfermería     & & & & & & & & & & & & --- & I/3 & \textbf{E/4} \\
+            13. Centro Administrativo       & & & & & & & & & & & & & --- & I/4 \\
+            14. Aparcamiento (85 plazas)    & & & & & & & & & & & & & & --- \\
+            \bottomrule
+        \end{tabular}%
+    }
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{figuras/diagrama_triangular_14_actividades.pdf}
+    \caption{Diagrama relacional triangular de las 14 actividades funcionales con separación de Sala de Control (10) y Laboratorio (11). Fuente: Elaboración propia.}
+    \label{fig:triangular_cap5}
+\end{figure}
+
+\subsection{Diagrama de interrelación de actividades}
+
+A partir de las relaciones codificadas en la Tabla~\ref{tab:matriz_actividades_cap5}, el \textbf{Diagrama de Interrelación de Actividades} (Figura~\ref{fig:diagrama_ia_cap5}) representa mediante haces de líneas normalizados la intensidad de cercanía requerida entre las áreas funcionales de la biorrefinería.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{diagrama_actividades_parcela.pdf}
+    \caption{Diagrama de Interrelación de Actividades de la Biorrefinería Oleícola (base preliminar de 13 áreas; la segregación de Sala de Control y Laboratorio se refleja en la actualización del plano en Tomo~II). Fuente: Elaboración propia.}
+    \label{fig:diagrama_ia_cap5}
+\end{figure}
+
+\subsection{Diagrama de interrelación de espacios}
+
+Escalando cada bloque funcional proporcionalmente a su superficie asignada en la Tabla~\ref{tab:superficies_cap5} sobre el contorno real de la parcela catastral de Loja (\SI{24637.2}{\square\metre}), se obtiene el \textbf{Diagrama de Interrelación de Espacios} (Figura~\ref{fig:diagrama_ie_cap5}). Los planos constructivos definitivos de implantación general, viales y distribución detallada de equipos se entregan en el \textbf{Tomo~II (Planos)}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{diagrama_espacios_parcela.pdf}
+    \caption{Diagrama de Interrelación de Espacios sobre el contorno catastral de la parcela de Loja. Fuente: Elaboración propia.}
+    \label{fig:diagrama_ie_cap5}
+\end{figure}

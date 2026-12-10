@@ -40,3 +40,8 @@
   - `TIC-501`, `PIC-501` y analizador `AI` ($\text{CH}_4/\text{CO}_2$) en digestor `DA-01` + sistema `BMS` en caldera `Q-01`.
 - [ ] Añadir válvulas de seguridad por sobrepresión (`PSV`) en equipos presurizados (`R-01`, `R-02`, `V-101`, `A-03A/B`, `Q-01`) y bombas centrífugas/tornillo duplicadas (`A/B` en *stand-by*) en puntos críticos de trasiego de *slurry*.
 - [ ] Completar el DNI real en la línea de firma de la *Declaración de Uso de IA Generativa* antes de generar el PDF definitivo de entrega en PRADO.
+
+---
+
+## 3. Feedback Docente OGP y Futuras Implementaciones
+- Consultar la ficha específica [16_Futuras_Mejoras_y_Feedback_Docente.md](16_Futuras_Mejoras_y_Feedback_Docente.md) (comentarios oficiales de Mercado, Localización e Implantación, mejoras de planos Tomo II y skills opcionales de defensa/revisión final).

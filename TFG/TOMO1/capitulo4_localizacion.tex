@@ -1,0 +1,148 @@
+%==============================================================================
+% CAPÍTULO 4: LOCALIZACIÓN
+%==============================================================================
+\chapter{Localización}
+
+\section{Macrolocalización Territorial}
+
+La selección de la comarca y provincia óptima se ha fundamentado mediante la triangulación de bases de datos empresariales (\textbf{SABI}, \textcite{SABI2026}), balances oleícolas oficiales (\textbf{AICA}, \textcite{AICA2026}; \textbf{MAPA}, \textcite{MAPA2025}) y el censo de plantas consumidoras de biomasa (\textbf{AVEBIOM}, \textcite{AVEBIOM2026}; \textbf{MIEA}, \textcite{AAE2026}), formulando el \textbf{Índice de Presión Competitiva sobre la Biomasa (Ratio SABI)}:
+\begin{equation}
+    \text{Ratio SABI} = \frac{\sum \text{Ingresos de Explotación Almazaras (M€)}}{\text{Número de Plantas Competidoras (Orujeras y Combustión en } R \le \SI{50}{\kilo\metre}\text{)}}
+\end{equation}
+
+La Tabla~\ref{tab:sabi_ratio_cap4} demuestra que el \textbf{Poniente Granadino (Loja / Montefrío)} obtiene el mayor Ratio SABI (\textbf{\num{128.47}~M€/competidor}), combinando elevada masa crítica de almazaras (\num{385.4}~M€ en \num{42} almazaras) con mínima presión competitiva (\num{3} instalaciones competidoras y solo \SI{137.1}{\mega\watt} térmicos instalados en Granada, frente a \SI{414.1}{\mega\watt} en Córdoba y \SI{497.1}{\mega\watt} en Jaén).
+
+\begin{table}[H]
+    \centering
+    \caption{Análisis cuantitativo de oportunidad y presión competitiva comarcal sobre la biomasa (SABI y AICA).}
+    \label{tab:sabi_ratio_cap4}
+    \adjustbox{max width=\textwidth}{%
+        \renewcommand{\arraystretch}{1.22}
+        \setlength{\tabcolsep}{4.5pt}
+        \small
+        \begin{tabular}{@{}llcccc@{}}
+            \toprule
+            \textbf{Comarca Oleícola} & \textbf{Provincia} & \textbf{\shortstack{Ingresos SABI\\(M€)}} & \textbf{\shortstack{Almazaras\\Activas}} & \textbf{\shortstack{Competidores\\Biomasa}} & \textbf{\shortstack{Ratio SABI\\(M€/comp.)}} \\
+            \midrule
+            \textbf{Poniente Granadino (Loja / Montefrío)}        & \textbf{Granada} & \textbf{385,4} & \num{42} & \num{3}  & \textbf{128,47 (Ganadora)} \\
+            Montes de Granada (Iznalloz / Guadahortuna)           & Granada          & 215,2          & \num{28} & \num{2}  & 107,60 \\
+            Subbética Cordobesa (Lucena / Priego / Cabra)         & Córdoba          & 590,8          & \num{68} & \num{7}  & 84,40 \\
+            Campiña Sur Cordobesa (Puente Genil / Montilla)       & Córdoba          & 410,5          & \num{46} & \num{5}  & 82,10 \\
+            Sierra Sur de Jaén (Alcalá la Real / Martos)          & Jaén             & 695,0          & \num{74} & \num{11} & 63,18 \\
+            Campiña de Jaén (Mengíbar / Andújar / Úbeda)          & Jaén             & 780,2          & \num{85} & \num{14} & 55,73 \\
+            \bottomrule
+        \end{tabular}%
+    }
+\end{table}
+
+Aplicando el \textit{Método Cualitativo por Factores Ponderados} con normalización cuantitativa sobre los seis criterios clave de ingeniería de procesos (Tabla~\ref{tab:matriz_macrolocalizacion_cap4}), \textbf{Granada} obtiene la puntuación más elevada (\textbf{\num{8.97}/10}), superando a Córdoba (\num{8.42}) y Jaén (\num{7.48}).
+
+\begin{table}[H]
+    \centering
+    \caption{Matriz de decisión de Macrolocalización por Factores Ponderados con Normalización Cuantitativa.}
+    \label{tab:matriz_macrolocalizacion_cap4}
+    \adjustbox{max width=\textwidth}{%
+        \renewcommand{\arraystretch}{1.22}
+        \setlength{\tabcolsep}{4.2pt}
+        \small
+        \begin{tabular}{@{}lc cc cc cc@{}}
+            \toprule
+            \multirow{2}{*}{\textbf{Factor de Localización}} & \multirow{2}{*}{\textbf{Peso ($w_i$)}} & \multicolumn{2}{c}{\textbf{Granada}} & \multicolumn{2}{c}{\textbf{Córdoba}} & \multicolumn{2}{c}{\textbf{Jaén}} \\
+            \cmidrule(lr){3-4} \cmidrule(lr){5-6} \cmidrule(l){7-8}
+            & & Calif. & Pond. & Calif. & Pond. & Calif. & Pond. \\
+            \midrule
+            1. Disponibilidad de materia prima (AICA/MAPA)    & 0,25 & 7,9  & 1,98 & 8,8  & 2,21 & 10,0 & 2,50 \\
+            2. Baja presión competitiva biomasa (SABI)        & 0,20 & 10,0 & 2,00 & 6,6  & 1,31 & 4,9  & 0,98 \\
+            3. Red eléctrica MT/AT y evacuación cogeneración  & 0,20 & 9,5  & 1,90 & 8,5  & 1,70 & 8,0  & 1,60 \\
+            4. Cercanía a refinerías y distribuidoras         & 0,15 & 8,6  & 1,29 & 10,0 & 1,50 & 7,0  & 1,05 \\
+            5. Logística viaria, ferroviaria e intermodal     & 0,10 & 9,0  & 0,90 & 9,5  & 0,95 & 6,5  & 0,65 \\
+            6. Disponibilidad de agua y vertido (CHG)         & 0,10 & 9,0  & 0,90 & 7,5  & 0,75 & 7,0  & 0,70 \\
+            \midrule
+            \textbf{PUNTUACIÓN TOTAL PONDERADA}               & \textbf{1,00} & --- & \textbf{8,97 (1.ª)} & --- & \textbf{8,42} & --- & \textbf{7,48} \\
+            \bottomrule
+        \end{tabular}%
+    }
+\end{table}
+
+La justificación técnica de las calificaciones asignadas a cada provincia es la siguiente:
+\begin{itemize}
+    \item \textbf{Granada (\num{8.97}, ganadora):} aunque en disponibilidad estrictamente intraprovincial en radio $\le \SI{60}{\kilo\metre}$ se sitúa por detrás de Jaén y Córdoba (\SI{115000}{\tonne\text{ b.s.}/a\text{\~{n}}o}, calificación \num{7.9}), cubre el \SI{95.83}{\percent} de la demanda y completa el \SI{4.17}{\percent} restante desde almazaras colindantes a \num{20}--\SI{45}{\kilo\metre} (Iznájar, Priego de Córdoba, Antequera). Obtiene la máxima calificación en baja presión competitiva (\num{10.0}; Ratio SABI \SI{128.47}{M\text{€}/\text{comp.}} y solo \SI{137.1}{\mega\watt} térmicos en la provincia), acceso eléctrico a SET Loja $66/20\;\text{kV}$ (\num{9.5}), intermodalidad A-92/Puerto Seco de Antequera (\num{9.0}) y recursos hídricos en \texttt{MASb 051.040} (\num{9.0}).
+    \item \textbf{Córdoba (\num{8.42}, segunda):} la Subbética Cordobesa supera el autoabastecimiento en \SI{60}{\kilo\metre} (\SI{128000}{\tonne\text{ b.s.}/a\text{\~{n}}o}, \num{8.8}) y lidera en cercanía a refinerías (\SI{185}{\kilo\metre}, \num{10.0}) y conectividad (\num{9.5}), pero sufre mayor presión competitiva (Ratio SABI \num{84.40}, \SI{414.1}{\mega\watt} térmicos) y mayor vulnerabilidad hídrica estival (\num{7.5}).
+    \item \textbf{Jaén (\num{7.48}, tercera):} lidera en volumen bruto de biomasa (\SI{145000}{\tonne\text{ b.s.}/a\text{\~{n}}o}, \num{10.0}), pero resulta fuertemente penalizada por la saturación de competidores (Ratio SABI \num{63.18}, \SI{497.1}{\mega\watt} térmicos y $>25$ orujeras/cogeneraciones), mayor distancia a refinerías (\SI{265}{\kilo\metre}, \num{7.0}) y ausencia de conexión ferroviaria en Sierra Sur (\num{6.5}).
+\end{itemize}
+
+\section{Microlocalización Parcelaria (Método de Brown y Gibson)}
+
+Para seleccionar el polígono industrial concreto se evaluaron tres emplazamientos mediante el algoritmo cuantitativo de \textbf{Brown y Gibson} \parencite{DeCos2008, Turton2018}, con $\alpha = 0{,}70$:
+\begin{equation}
+    MPL_i = FC_i \cdot \left[\alpha \cdot FO_i + (1 - \alpha) \cdot FS_i\right] \qquad \text{con} \qquad FO_i = \frac{1 / C_i}{\sum_{j=1}^{3} (1 / C_j)}
+\end{equation}
+
+Los tres candidatos cumplen todos los factores críticos eliminatorios ($FC_i = 1{,}0$: suelo industrial compatible, acceso pesado, acometida MT y agua). Como muestra la Tabla~\ref{tab:brown_gibson}, el \textbf{Polígono Industrial San Isidro (Loja, Granada)} lidera simultáneamente en factor objetivo ($FO_i = 0{,}3503$, menor coste anualizado $C_i = \num{1450000}$~€/año) y en factor subjetivo ($FS_i = 0{,}3800$), obteniendo la mayor preferencia ($MPL_i = \mathbf{0{,}3592}$). El análisis de sensibilidad paramétrico (Figura~\ref{fig:sensibilidad_bg_cap4}) verifica que Loja es \textbf{estrictamente dominante para todo $\alpha \in [0, 1]$}.
+
+\begin{table}[H]
+    \centering
+    \caption{Resultados del Método de Brown y Gibson para microlocalización ($\alpha = 0{,}70$).}
+    \label{tab:brown_gibson}
+    \adjustbox{max width=\textwidth}{%
+        \renewcommand{\arraystretch}{1.24}
+        \setlength{\tabcolsep}{5pt}
+        \small
+        \begin{tabular}{@{}lccccc@{}}
+            \toprule
+            \textbf{Polígono Industrial Candidato} & \textbf{$FC_i$} & \textbf{\shortstack{Coste Anual $C_i$\\(€/año)}} & \textbf{\shortstack{Factor Obj.\\($FO_i$)}} & \textbf{\shortstack{Factor Subj.\\($FS_i$)}} & \textbf{\shortstack{Medida $MPL_i$\\($\alpha = 0{,}70$)}} \\
+            \midrule
+            \textbf{P.I. San Isidro — Loja (Granada)}    & 1,0 & \textbf{1.450.000} & \textbf{0,3503} & \textbf{0,3800} & \textbf{0,3592 (1.º)} \\
+            P.I. Los Santos — Lucena (Córdoba)           & 1,0 & 1.520.000          & 0,3342          & 0,3500          & 0,3389 (2.º) \\
+            P.I. Llano Mazuelos — Alcalá la Real (Jaén)  & 1,0 & 1.610.000          & 0,3155          & 0,2700          & 0,3019 (3.º) \\
+            \midrule
+            \textbf{TOTALES}                             & --- & \textbf{4.580.000} & \textbf{1,0000} & \textbf{1,0000} & \textbf{1,0000} \\
+            \bottomrule
+        \end{tabular}%
+    }
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{sensibilidad_brown_gibson.pdf}
+    \caption{Análisis de sensibilidad paramétrico de la Medida de Preferencia de Localización ($MPL_i$) frente a $\alpha \in [0, 1]$. Fuente: Elaboración propia.}
+    \label{fig:sensibilidad_bg_cap4}
+\end{figure}
+
+\section{Parcela, Ordenanzas Urbanísticas, Infraestructuras y Plantilla}
+
+El emplazamiento definitivo es la parcela situada en \textbf{Calle Almendro n.º~1, Polígono Industrial San Isidro, Loja (Granada)}, con referencia catastral \texttt{0032503VG0103C0000QR} \parencite{Catastro2026} y superficie neta de \textbf{\SI{24637.2}{\square\metre}}. La cartografía normalizada de Situación (1:100.000) y Emplazamiento (1:2.000) se incluye en el \textbf{Tomo~II (Planos)}. La Tabla~\ref{tab:urbanismo_cap4} verifica el cumplimiento íntegro del planeamiento municipal de Loja \parencite{AytoLoja2009_BOP, SITUA2026}.
+
+\begin{table}[H]
+    \centering
+    \caption{Comprobación de cumplimiento de las ordenanzas urbanísticas del PGOU de Loja (\textcite{AytoLoja2009_BOP, SITUA2026}).}
+    \label{tab:urbanismo_cap4}
+    \adjustbox{max width=\textwidth}{%
+        \renewcommand{\arraystretch}{1.22}
+        \setlength{\tabcolsep}{6pt}
+        \small
+        \begin{tabular}{@{}lccc@{}}
+            \toprule
+            \textbf{Parámetro Urbanístico} & \textbf{Límite Normativa Loja} & \textbf{Proyecto} & \textbf{Dictamen} \\
+            \midrule
+            Superficie de parcela neta               & Mín. \SI{5000}{\square\metre} & \SI{24637.2}{\square\metre} & \textbf{Cumple} \\
+            Longitud de fachada principal            & Mín. \SI{40.0}{\metre} & \SI{122.5}{\metre} (C/ Almendro) & \textbf{Cumple} \\
+            Coeficiente de edificabilidad neta       & Máx. \SI{1.00}{\square\metre\text{t}/\square\metre\text{s}} & \SI{0.65}{\square\metre\text{t}/\square\metre\text{s}} (\SI{16000}{\square\metre\text{t}}) & \textbf{Cumple} \\
+            Ocupación máxima sobre parcela           & Máx. \SI{70.0}{\percent} & \SI{56.0}{\percent} (\SI{13800}{\square\metre}) & \textbf{Cumple} \\
+            Retranqueo a alineación exterior (vial)  & Mín. \SI{5.00}{\metre} & \SI{8.00}{\metre} & \textbf{Cumple} \\
+            Retranqueo a linderos privados           & Mín. \SI{3.00}{\metre} & \SI{5.00}{\metre} & \textbf{Cumple} \\
+            Altura máxima de edificación             & Máx. \SI{15.00}{\metre} (3 plantas) & \SI{12.00}{\metre} & \textbf{Cumple} \\
+            Dotación obligatoria de aparcamiento     & 1 plaza / \SI{100}{\square\metre\text{t}} edif. cerrada & 85 plazas (82 mín.) & \textbf{Cumple} \\
+            \bottomrule
+        \end{tabular}%
+    }
+\end{table}
+
+Las dotaciones de infraestructura y recursos humanos disponibles en el emplazamiento son:
+\begin{itemize}
+    \item \textbf{Conectividad viaria:} Acceso inmediato a la Autovía \textbf{A-92} (Sevilla--Granada--Almería) y conexión directa con Córdoba y Jaén, absorbiendo el tráfico de \num{22} a \num{28} camiones bañera diarios.
+    \item \textbf{Suministro eléctrico:} Línea subterránea de Media Tensión a \SI{20}{\kilo\volt} desde la subestación SET Loja ($66/20\;\text{kV}$), con Centro de Transformación propio de \SI{3500}{\kilo\volt\ampere} y turbogenerador de contrapresión de \SI{3.0}{\mega\watt} en la caldera \texttt{Q-01}.
+    \item \textbf{Abastecimiento de agua y saneamiento:} Acometida municipal $\varnothing\,\SI{200}{\milli\metre}$ a \SI{4.2}{\bar} y caudal máximo de \SI{12.0}{\litre\per\second} (\texttt{MASb 051.040} Sierra Gorda--Zafarraya). El saneamiento se resuelve mediante estación depuradora interna (\textbf{EDARI}, reactor UASB \texttt{DA-01} + \texttt{CF-02}) con reutilización interna y vertido conforme a la ordenanza municipal \parencite{AytoLoja2025}.
+    \item \textbf{Combustible auxiliar:} Depósito de GLP de \SI{15}{\cubic\metre} destinado exclusivamente al encendido y apoyo de arranque de la caldera \texttt{Q-01}.
+    \item \textbf{Plantilla operativa directa:} \textbf{\num{17} trabajadores fijos} en cuatro turnos rotativos (\num{1} Director de Planta, \num{1} Responsable de Calidad/HSE, \num{4} Jefes de Turno, \num{6} Operadores de Proceso Químico, \num{2} Operadores de Parque de Biomasas, \num{2} Técnicos de Mantenimiento/Instrumentación y \num{1} Técnico de Almacén y Expedición), junto con más de \num{35} empleos indirectos en logística agrícola.
+\end{itemize}
