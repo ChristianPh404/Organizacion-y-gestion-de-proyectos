@@ -1,0 +1,413 @@
+%==============================================================================
+% ANEXO 7.2: DISEÑO Y DIMENSIONAMIENTO DE EQUIPOS DE PROCESO
+%==============================================================================
+\section{Anexos de Diseño de Equipos}
+\label{sec:anexo_diseno_equipos}
+
+En el presente anexo se desarrollan las ecuaciones de diseño, el dimensionamiento mecánico y de proceso y las hojas de especificaciones de los equipos principales de la biorrefinería oleícola. De acuerdo con la filosofía multicampaña establecida en el Capítulo~5, cada equipo se calcula de forma independiente para las tres campañas estacionales (\texttt{B-1}: hueso de aceituna; \texttt{B-2}: hoja de olivo; \texttt{B-4}: madera de poda), seleccionando como \textbf{diseño envolvente} la campaña más restrictiva ($Q_{\text{máx}}$) con un factor de sobrediseño estándar $f_{\text{sd}} = 1{,}15$ \parencite{TowlerSinnott2022, Turton2018}.
+
+Para todos los recipientes sometidos a presión interna (\texttt{R-01}, \texttt{R-02}, \texttt{V-101}, columnas y tamices) se aplica el código \textbf{ASME Sección~VIII División~1} \parencite{ASMEVIII2023}, calculando el espesor mínimo de virola cilíndrica $t_{\text{cil}}$ (en mm) con presión de diseño $P_d = \text{máx}\!\left(1{,}0;\; 1{,}15\,(P_{\text{op}} - 1{,}0)\right)\;\text{bar}$, eficiencia de soldadura $E = 0{,}85$, tensión admisible $S$ según material y temperatura, y sobreespesor de corrosión $C_{\text{corr}}$, imponiendo un espesor constructivo mínimo de \SI{6.0}{\milli\metre}:
+\begin{equation}
+    t_{\text{cil}} = \text{máx}\!\left(6{,}0;\; \frac{P_d \cdot R_i}{S \cdot E - 0{,}6\,P_d} + C_{\text{corr}}\right)
+    \label{eq:asme_viii}
+\end{equation}
+
+La Tabla~\ref{tab:envolvente_anexo72} resume la envolvente multicampaña de los \textbf{30 equipos principales} dimensionados analíticamente (potencia eléctrica instalada acumulada de \SI{4947.9}{\kilo\watt}).
+
+\nt{\textbf{Alcance del cálculo analítico frente a la validación en simulador de procesos (ChemCAD, \texttt{NRTL}/\texttt{SRK}):}
+\begin{itemize}
+    \item \textbf{Equipos a modelar y validar rigurosamente en ChemCAD:} tambor de expansión \textit{flash} (\texttt{V-101}), columnas de rectificación y recuperación de disolvente (\texttt{Z-01} y \texttt{Z-02}, perfiles etapa a etapa de $T$, $x$, $y$, condensadores y hervidores), unidad de depuración de biogás por \textit{water scrubbing} (\texttt{A-02A/B}), lavador de gases de fermentación (\texttt{SC-01}) e intercambiadores de calor de proceso (\texttt{E-03}, \texttt{E-04}, \texttt{E-06}).
+    \item \textbf{Equipos cuyo dimensionamiento definitivo queda condicionado a los resultados previos de ChemCAD:} tamices moleculares PSA (\texttt{A-03A/B}, dependientes de la composición exacta de cabeza de \texttt{Z-01} y el reciclo \texttt{C-34R}), mezclador de disolvente (\texttt{MX-01}, reposición neta tras \texttt{Z-02}), digestor anaerobio y deshidratadora (\texttt{DA-01} y \texttt{CF-02}, caudal y carga orgánica exactas de fondos de \texttt{Z-01} y \texttt{Z-02}), caldera de cogeneración (\texttt{Q-01}, balance térmico definitivo tras fijar los deberes de hervidores y el caudal real de biometano) y el cálculo hidráulico final de bombas, compresores y tuberías (Anexo~7.4).
+\end{itemize}}
+
+\begin{table}[H]
+    \centering
+    \caption{Resumen de dimensionamiento multicampaña y envolvente gobernante de los 30 equipos principales ($f_{\text{sd}} = 1{,}15$).}
+    \label{tab:envolvente_anexo72}
+    \adjustbox{max width=\textwidth}{%
+        \renewcommand{\arraystretch}{1.12}
+        \setlength{\tabcolsep}{3.8pt}
+        \scriptsize
+        \begin{tabular}{@{}llrrrrclrl@{}}
+            \toprule
+            \textbf{Tag} & \textbf{Parámetro} & \textbf{B-1} & \textbf{B-2} & \textbf{B-4} & \textbf{Envolv.} & \textbf{Ud.} & \textbf{Gob.} & \textbf{$n_{\text{op}}+n_{\text{res}}$} & \textbf{Especificación Envolvente} \\
+            \midrule
+            \texttt{CL-01}   & Cap. másica   & 0,0     & 33,8    & 0,0     & 33,8    & t/h   & \texttt{B-2} & $1+0$ & Despedradora + electroimán \texttt{I-01} (15 kW) \\
+            \texttt{AST-01}  & Potencia      & 0,0     & 0,0     & 336,5   & 336,5   & kW    & \texttt{B-4} & $1+0$ & Tambor cuchillas $d_{80}: 80 \to 22\;\text{mm}$ \\
+            \texttt{S-01}    & Vol. tambor   & 0,0     & 256,3   & 72,1    & 256,3   & $\text{m}^3$ & \texttt{B-2} & $1+0$ & $D=3{,}44\;\text{m}$, $L=27{,}5\;\text{m}$ ($L/D=8$) \\
+            \texttt{ML-01A}  & Potencia      & 401,9   & 0,0     & 1.045,3 & 1.045,3 & kW    & \texttt{B-4} & $4+1$ & $4+1\times 261\;\text{kW}$ ($e_{\text{esp}}=37{,}8\;\text{kWh/t}$) \\
+            \texttt{ML-01B}  & Potencia      & 0,0     & 612,0   & 0,0     & 612,0   & kW    & \texttt{B-2} & $2+1$ & $2+1\times 306\;\text{kW}$ ($e_{\text{esp}}=22{,}1\;\text{kWh/t}$) \\
+            \texttt{CRB-01}  & Área cribado  & 6,2     & 13,1    & 9,4     & 13,1    & $\text{m}^2$ & \texttt{B-2} & $1+0$ & Trommel $D=1{,}6\;\text{m}$, $L=5{,}8\;\text{m}$ \\
+            \texttt{R-01}    & Vol. geom.    & 94,5    & 94,5    & 94,5    & 94,5    & $\text{m}^3$ & \texttt{B-2} & $2+1$ & $2+1\times 47{,}3\;\text{m}^3$ ($D=2{,}89\;\text{m}$, $e=6{,}0\;\text{mm}$) \\
+            \texttt{E-04}*   & Área transf.  & 291,7   & 291,7   & 291,7   & 291,7   & $\text{m}^2$ & \texttt{B-2} & $1+1$ & Carcasa y tubos, $U=480\;\text{W}/(\text{m}^2\text{K})$ \\
+            \texttt{F-01}    & Área filtr.   & 214,6   & 231,9   & 194,1   & 231,9   & $\text{m}^2$ & \texttt{B-2} & $2+1$ & $2+1$ filtros membrana $\times 116\;\text{m}^2$ \\
+            \texttt{A-01}    & Vol. lecho    & 55,3    & 55,3    & 55,3    & 55,3    & $\text{m}^3$ & \texttt{B-1} & $2+1$ & $2+1\times 27{,}7\;\text{m}^3$ ($D=2{,}42\;\text{m}$, EBCT 30 min) \\
+            \texttt{TN-01}   & Vol. geom.    & 31,9    & 27,5    & 31,9    & 31,9    & $\text{m}^3$ & \texttt{B-1} & $1+0$ & $D=3{,}00\;\text{m}$, $H=4{,}51\;\text{m}$ ($\tau=20\;\text{min}$) \\
+            \texttt{MX-01}   & Vol. pulmón   & 24,6    & 26,6    & 22,3    & 26,6    & $\text{m}^3$ & \texttt{B-2} & $1+0$ & $D=2{,}83\;\text{m}$, $H=4{,}24\;\text{m}$ ($\tau=15\;\text{min}$) \\
+            \texttt{R-02}    & Vol. geom.    & 132,7   & 143,4   & 120,0   & 143,4   & $\text{m}^3$ & \texttt{B-2} & $3+1$ & $3+1\times 47{,}8\;\text{m}^3$ ($D=2{,}73\;\text{m}$, $e=26{,}9\;\text{mm}$) \\
+            \texttt{V-101}*  & Vol. tambor   & 10,9    & 12,2    & 9,3     & 12,2    & $\text{m}^3$ & \texttt{B-2} & $1+0$ & $D=1{,}64\;\text{m}$, $H=5{,}75\;\text{m}$ (Souders-Brown) \\
+            \texttt{F-02}    & Área filtr.   & 142,4   & 171,6   & 139,2   & 171,6   & $\text{m}^2$ & \texttt{B-2} & $2+1$ & $2+1$ filtros banda vacío $\times 86\;\text{m}^2$ \\
+            \texttt{G-01}    & Vol. geom.    & 74,5    & 77,8    & 65,8    & 77,8    & $\text{m}^3$ & \texttt{B-2} & $1+0$ & $D=4{,}04\;\text{m}$ ($\tau=30\;\text{min}$, dilución 1:1) \\
+            \texttt{C-01}    & Cap. hidr.    & 119,2   & 124,4   & 105,2   & 124,4   & $\text{m}^3$/h & \texttt{B-2} & $3+1$ & $3+1$ centrífugas Dúplex $\times 41{,}5\;\text{m}^3$/h \\
+            \texttt{BF-01}   & Vol. geom.    & 9.201,4 & 7.929,3 & 9.198,9 & 9.201,4 & $\text{m}^3$ & \texttt{B-1} & $21+1$ & $21+1\times 438\;\text{m}^3$ ($P/V=0{,}10\;\text{kW/m}^3$, 736 kW) \\
+            \texttt{R-03}    & Vol. geom.    & 268,6   & 323,7   & 262,6   & 323,7   & $\text{m}^3$ & \texttt{B-2} & $2+0$ & $2\times 162\;\text{m}^3$ ($D=4{,}54\;\text{m}$, $P/V=0{,}45$) \\
+            \texttt{E-03}*   & Área transf.  & 164,1   & 197,7   & 160,4   & 197,7   & $\text{m}^2$ & \texttt{B-2} & $1+1$ & Placas/espiral, $\dot{Q}=1.090\;\text{kW}$, $\Delta T_{\text{lm}}=13{,}6\,^\circ\text{C}$ \\
+            \texttt{BF-02}   & Vol. geom.    & 3.258,0 & 3.926,0 & 3.185,2 & 3.926,0 & $\text{m}^3$ & \texttt{B-2} & $9+1$ & $9+1\times 436\;\text{m}^3$ ($P/V=0{,}15\;\text{kW/m}^3$, 471 kW) \\
+            \texttt{CF-01}   & Cap. hidr.    & 52,8    & 63,0    & 51,4    & 63,0    & $\text{m}^3$/h & \texttt{B-2} & $2+1$ & $2+1$ decantadores $\times 31{,}5\;\text{m}^3$/h \\
+            \texttt{Z-01}*   & Vol. carcasa  & 100,4   & 115,5   & 112,1   & 115,5   & $\text{m}^3$ & \texttt{B-2} & $1+0$ & $D=2{,}46\;\text{m}$, $H=24{,}4\;\text{m}$ (38 platos) \\
+            \texttt{Z-02}*   & Vol. carcasa  & 383,2   & 414,1   & 346,5   & 414,1   & $\text{m}^3$ & \texttt{B-2} & $2+0$ & $2\times D=3{,}49\;\text{m}$, $H=21{,}7\;\text{m}$ (33 platos) \\
+            \texttt{A-03A/B} & Vol. / lecho  & 3,6     & 4,2     & 4,1     & 4,2     & $\text{m}^3$ & \texttt{B-2} & $1+1$ & $2$ lechos $\times 4{,}18\;\text{m}^3$ (2.409 kg zeolita) \\
+            \texttt{E-06}*   & Área transf.  & 511,8   & 509,5   & 504,8   & 511,8   & $\text{m}^2$ & \texttt{B-1} & $1+1$ & Carcasa y tubos, $\dot{Q}=8.586\;\text{kW}$, $\Delta T_{\text{lm}}=31{,}1\,^\circ\text{C}$ \\
+            \texttt{DA-01}   & Vol. digest.  & 14.618,8& 14.729,0& 14.081,5& 14.729,0& $\text{m}^3$ & \texttt{B-2} & $6+0$ & $6\times 2.455\;\text{m}^3$ ($D=19{,}8\;\text{m}$, $H=8{,}0\;\text{m}$) \\
+            \texttt{CF-02}   & Cap. hidr.    & 196,1   & 199,6   & 184,8   & 199,6   & $\text{m}^3$/h & \texttt{B-2} & $4+1$ & $4+1$ decantadores $\times 49{,}9\;\text{m}^3$/h \\
+            \texttt{A-02A/B}*& Vol. absorb.  & 2,3     & 2,3     & 2,3     & 2,3     & $\text{m}^3$ & \texttt{B-1} & $1+0$ & \texttt{A-02A}: $D=0{,}55\;\text{m}$, $H=9{,}5\;\text{m}$ (8 bar) + \texttt{A-02B} \\
+            \texttt{Q-01}    & Pot. térmica  & 25.814,7& 24.315,6& 24.825,7& 25.814,7& kW    & \texttt{B-1} & $1+0$ & Caldera vapor HP 25 bar / LP 3 bar ($\eta=82\%$) \\
+            \bottomrule
+        \end{tabular}%
+    }
+    \vspace{2pt}
+    {\footnotesize *Equipos sujetos a validación rigurosa etapa a etapa / intercambio térmico en ChemCAD (\texttt{NRTL}/\texttt{SRK}).}
+\end{table}
+
+%------------------------------------------------------------------------------
+\subsection{Astilladora Primaria de Tambor; \texttt{AST-01}}
+
+La astilladora opera exclusivamente durante la campaña de madera de poda (\texttt{B-4}, \SI{3757}{\hour/a\text{\~{n}}o}), reduciendo ramas de $d_{80} = \SI{80}{\milli\metre}$ a astilla homogénea G30 ($d_{80} = \SI{22}{\milli\metre}$); durante las campañas \texttt{B-1} y \texttt{B-2} permanece en \textit{bypass}. Adoptando un consumo específico de astillado $e_{\text{ast}} = \SI{11.5}{\kilo\watt\hour/\tonne}$ de biomasa húmeda y un rendimiento electromecánico $\eta_m = 0{,}85$ \parencite{EstebanCarrasco2006, Couper2012}:
+\begin{equation}
+    P_{\text{AST-01}} = \frac{\dot{m}_{\text{C-01,B4}} \cdot e_{\text{ast}} \cdot f_{\text{sd}}}{\eta_m} = \frac{21{,}626\;\text{t/h} \times 11{,}5\;\text{kWh/t} \times 1{,}15}{0{,}85} = \SI{336.5}{\kilo\watt}
+\end{equation}
+
+\begin{table}[H]
+    \centering
+    \caption{Hoja de especificaciones de la Astilladora Primaria de Tambor (\texttt{AST-01}).}
+    \footnotesize
+    \begin{tabular}{@{}ll|ll@{}}
+        \toprule
+        \textbf{Parámetro} & \textbf{Valor} & \textbf{Parámetro} & \textbf{Valor} \\
+        \midrule
+        Campaña gobernante & \texttt{B-4} (Poda, \SI{20}{\percent} hum.) & Configuración & $1+0$ (rotor de tambor) \\
+        Caudal húmedo diseño & \SI{21626.3}{\kilo\gram/\hour} & Reducción granulométrica & $d_{80}: 80 \to \SI{22}{\milli\metre}$ \\
+        Potencia instalada & \SI{336.5}{\kilo\watt} ($f_{\text{sd}}=1{,}15$) & Material cuchillas & Acero aleado Hardox 500 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+%------------------------------------------------------------------------------
+\subsection{Secadero Rotatorio Directo de Biomasa; \texttt{S-01}}
+
+El secadero rotatorio de contacto directo reduce la humedad de la biomasa hasta la consigna $w_{\text{obj}} = 8{,}0\%$ utilizando gases de combustión procedentes de \texttt{Q-01}. La campaña \texttt{B-1} (hueso al \SI{8}{\percent}) circula por el \textit{bypass} \texttt{C-01G}, mientras que la campaña \texttt{B-2} (hoja al \SI{40}{\percent}) gobierna el diseño con una evaporación de agua de $\dot{m}_{\text{evap}} = \SI{10030.0}{\kilo\gram/\hour}$ (frente a \SI{2821.0}{\kilo\gram/\hour} en \texttt{B-4}). Con capacidad evaporativa volumétrica $X_v = \SI{45}{\kilo\gram/(\cubic\metre\cdot\hour)}$, relación geométrica $L/D = 8$, calor latente $\lambda_v = \SI{2450}{\kilo\joule/\kilo\gram}$ y factor de pérdidas térmicas $1{,}28$ \parencite{Mujumdar2014, PerryGreen2019}:
+\begin{equation}
+    V_{\text{S-01}} = \frac{\dot{m}_{\text{evap}} \cdot f_{\text{sd}}}{X_v} = \frac{10.030 \times 1{,}15}{45} = \SI{256.3}{\cubic\metre}, \qquad
+    D_{\text{S-01}} = \left(\frac{4\,V_{\text{S-01}}}{\pi\,(L/D)}\right)^{1/3} = \SI{3.44}{\metre}
+\end{equation}
+\begin{equation}
+    L_{\text{S-01}} = 8\,D_{\text{S-01}} = \SI{27.5}{\metre}, \qquad
+    \dot{Q}_{\text{S-01}} = \frac{10.030 \times 2.450 \times 1{,}28}{3.600}\times 1{,}15 = \SI{10047.4}{\kilo\watt}
+\end{equation}
+La potencia eléctrica de accionamiento del tambor y ventiladores se estima en $P_{\text{acc}} = 0{,}35\,V_{\text{S-01}} = \SI{89.7}{\kilo\watt}$.
+
+\begin{table}[H]
+    \centering
+    \caption{Hoja de especificaciones del Secadero Rotatorio Directo (\texttt{S-01}).}
+    \footnotesize
+    \begin{tabular}{@{}ll|ll@{}}
+        \toprule
+        \textbf{Parámetro} & \textbf{Valor} & \textbf{Parámetro} & \textbf{Valor} \\
+        \midrule
+        Campaña gobernante & \texttt{B-2} (Hoja, $40 \to 8\%$) & Volumen / Dimensiones & \SI{256.3}{\cubic\metre} ($D=\SI{3.44}{\metre}$, $L=\SI{27.5}{\metre}$) \\
+        Agua evaporada punta & \SI{10030}{\kilo\gram/\hour} (\texttt{B-1}: \textit{bypass}) & Carga térmica diseño & \SI{10047.4}{\kilo\watt} (gases \texttt{Q-01}) \\
+        Potencia accionamiento & \SI{89.7}{\kilo\watt} & Material constructivo & Acero al carbono / AISI 304 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+%------------------------------------------------------------------------------
+\subsection{Molinos Secundarios de Martillos (\texttt{ML-01A}) y Cuchillas (\texttt{ML-01B})}
+
+La reducción granulométrica final hasta $P_{80} = \SI{2000}{\micro\metre}$ (con caudal recirculado $\dot{m}_{\text{C-03}} = 20{,}44\;\text{t/h}$ incluyendo el \SI{8}{\percent} de rechazo de \texttt{CRB-01}) se dimensiona mediante la \textbf{Ley de Bond} \parencite{PerryGreen2019, Mani2004, EstebanCarrasco2006}, adoptando índices de trabajo $W_i = \SI{195}{\kilo\watt\hour/\tonne}$ para hueso (\texttt{B-1}, $F_{80}=\SI{4500}{\micro\metre}$), $W_i = \SI{138}{\kilo\watt\hour/\tonne}$ para hoja (\texttt{B-2}, $F_{80}=\SI{25000}{\micro\metre}$) y $W_i = \SI{242}{\kilo\watt\hour/\tonne}$ para astilla de poda (\texttt{B-4}, $F_{80}=\SI{22000}{\micro\metre}$):
+\begin{equation}
+    e_{\text{esp}} = 10\,W_i\left(\frac{1}{\sqrt{P_{80}}} - \frac{1}{\sqrt{F_{80}}}\right), \qquad
+    P_{\text{mol}} = \frac{\dot{m}_{\text{C-03}} \cdot e_{\text{esp}} \cdot f_{\text{sd}}}{0{,}85}
+\end{equation}
+\begin{itemize}
+    \item \textbf{Molinos de martillos (\texttt{ML-01A}, \texttt{B-1} y \texttt{B-4}):} gobernados por \texttt{B-4} con $e_{\text{esp}} = \SI{37.8}{\kilo\watt\hour/\tonne}$, resultando $P_{\text{tot}} = \SI{1045.3}{\kilo\watt}$ (frente a \SI{401.9}{\kilo\watt} en \texttt{B-1}). Limitando la potencia unitaria a \SI{315}{\kilo\watt} se instalan $4+1$ unidades de \SI{261}{\kilo\watt}.
+    \item \textbf{Molinos de cuchillas (\texttt{ML-01B}, \texttt{B-2}):} activos únicamente en hoja fibrosa con $e_{\text{esp}} = \SI{22.1}{\kilo\watt\hour/\tonne}$, resultando $P_{\text{tot}} = \SI{612.0}{\kilo\watt}$, modularizados en $2+1$ unidades de \SI{306}{\kilo\watt}.
+\end{itemize}
+
+%------------------------------------------------------------------------------
+\subsection{Tamiz Rotativo Clasificador (Trommel); \texttt{CRB-01}}
+
+El tamiz rotativo clasifica la biomasa molida con luz de malla de \SI{3.35}{\milli\metre}, recirculando un $r = 8{,}0\%$ de gruesos (\texttt{C-06}). La campaña \texttt{B-2} gobierna el área de cribado al poseer la menor densidad aparente ($\rho_{\text{ap}} = \SI{220}{\kilo\gram/\cubic\metre}$, capacidad específica $C_{\text{esp}} = \SI{1.8}{\tonne/(\hour\cdot\square\metre)}$ frente a $2{,}5$ en \texttt{B-4} y $3{,}8$ en \texttt{B-1}):
+\begin{equation}
+    A_{\text{criba}} = \frac{20{,}44\;\text{t/h} \times 1{,}15}{1{,}8\;\text{t}/(\text{h}\cdot\text{m}^2)} = \SI{13.1}{\square\metre} \implies D = \SI{1.60}{\metre}, \quad L = \frac{A_{\text{criba}}}{\pi D \cdot 0{,}45} = \SI{5.8}{\metre}
+\end{equation}
+Potencia instalada de giro: \SI{7.5}{\kilo\watt}, construcción en acero al carbono con malla intercambiable AISI 304.
+
+%------------------------------------------------------------------------------
+\subsection{Reactor de Hidrólisis Ácida Diluida; \texttt{R-01}}
+
+El reactor \texttt{R-01} se configura como una \textbf{batería de tanques agitados presurizados} a $T = \SI{128}{\celsius}$, $P = \SI{2.5}{\bar}$, $\tau = \SI{60}{\minute}$ y $S/L = 33\%$ p/v con $\ce{H2SO4}$ diluido (\SI{160.2}{\kilo\gram/\hour}) \parencite{RomeroGarcia2022, Padilla-Rascon2022}. La solubilización de hemicelulosas sigue el modelo consecutivo de pseudoprimer orden de \textcite{Saeman1945} ($k_1 = \SI{0.0316}{\per\minute}$, $k_2 = \SI{0.0014}{\per\minute}$ a \SI{128}{\celsius}, alcanzando $X_{\text{xilano}} = \SI{85.0}{\percent}$ en \SI{60}{\minute}). Con caudal de \textit{slurry} $Q_{v,\text{07a}} = \SI{65.75}{\cubic\metre/\hour}$ (idéntico en las tres campañas) y factor de llenado $f_{\text{ll}} = 0{,}80$:
+\begin{equation}
+    V_{\text{geom}} = \frac{65{,}75 \times 1{,}0 \times 1{,}15}{0{,}80} = \SI{94.5}{\cubic\metre} \implies 2+1\;\text{uds}\times \SI{47.3}{\cubic\metre}
+\end{equation}
+Adoptando $H/D = 2{,}5$ se obtiene $D = \SI{2.89}{\metre}$ y $H = \SI{7.23}{\metre}$. Aplicando la Ec.~\eqref{eq:asme_viii} con $P_d = \SI{1.73}{\bar}$, $S = \SI{138}{\mega\pascal}$ y $C_{\text{corr}} = \SI{3.0}{\milli\metre}$ (medio ácido sulfúrico, revestimiento interno en Alloy~20) gobierna el espesor mínimo constructivo $t_{\text{cil}} = \SI{6.0}{\milli\metre}$. La carga térmica de calentamiento con vapor LP (\SI{3.0}{\bar}) es $\dot{Q}_{\text{R-01}} = \SI{7657.8}{\kilo\watt}$ y la potencia de agitación $P_{\text{ag}} = 1{,}2\,V_{\text{útil}} = \SI{90.7}{\kilo\watt}$.
+
+\begin{table}[H]
+    \centering
+    \caption{Hoja de especificaciones del Reactor de Hidrólisis Ácida Diluida (\texttt{R-01}).}
+    \footnotesize
+    \begin{tabular}{@{}ll|ll@{}}
+        \toprule
+        \textbf{Parámetro} & \textbf{Valor} & \textbf{Parámetro} & \textbf{Valor} \\
+        \midrule
+        Condiciones operación & \SI{128}{\celsius}, \SI{2.5}{\bar}, $\tau = \SI{60}{\minute}$ & Configuración & $2+1$ reactores $\times \SI{47.3}{\cubic\metre}$ \\
+        Dimensiones unitarias & $D=\SI{2.89}{\metre}$, $H=\SI{7.23}{\metre}$, $e=\SI{6.0}{\milli\metre}$ & Material constructivo & AISI 316L / clad Alloy 20 \\
+        Carga térmica / Agit. & \SI{7657.8}{\kilo\watt} (vapor LP) / \SI{90.7}{\kilo\watt} & Referencia & \textcite{Saeman1945, RomeroGarcia2022} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+%------------------------------------------------------------------------------
+\subsection{Intercambiador Enfriador de \textit{Slurry} Ácido; \texttt{E-04}}
+
+El cambiador de carcasa y tubos \texttt{E-04} enfría el \textit{slurry} ácido \texttt{C-07A} desde \SI{128}{\celsius} hasta \SI{50}{\celsius} con agua de torre ($25 \to \SI{38}{\celsius}$) para evitar flasheo violento y rotura térmica de las telas de \texttt{F-01} \parencite{TowlerSinnott2022}:
+\begin{equation}
+    \dot{Q}_{\text{E-04}} = \frac{69.364{,}4 \times 3{,}7 \times (128 - 50)}{3.600}\times 1{,}15 = \SI{6394.8}{\kilo\watt}, \qquad
+    \Delta T_{\text{lm}} = \frac{(128-38)-(50-25)}{\ln(90/25)} = \SI{50.7}{\celsius}
+\end{equation}
+\begin{equation}
+    A_{\text{E-04}} = \frac{6.394{,}8 \times 10^3}{480 \times 0{,}90 \times 50{,}7} = \SI{291.7}{\square\metre} \qquad (1+1\;\text{uds en paralelo, AISI 316L})
+\end{equation}
+
+%------------------------------------------------------------------------------
+\subsection{Filtro Prensa de Membrana Automático; \texttt{F-01}}
+
+El filtro \texttt{F-01} separa y lava (relación 2:1) la torta sólida \texttt{WIS} (\texttt{C-08}) del hidrolizado ácido C5 (\texttt{C-09}). Con flujo específico de filtración $C_{\text{filt}} = \SI{65}{\kilo\gram\text{ b.s.}/(\hour\cdot\square\metre)}$ \parencite{PerryGreen2019}, la campaña \texttt{B-2} (\SI{13108}{\kilo\gram\text{ b.s.}/\hour} de torta) fija el área máxima:
+\begin{equation}
+    A_{\text{F-01}} = \frac{13.108 \times 1{,}15}{65} = \SI{231.9}{\square\metre} \implies 2+1\;\text{filtros prensa}\times \SI{116}{\square\metre}
+\end{equation}
+Presión de prensado: \SI{6.0}{\bar}; potencia hidráulica: \SI{30.0}{\kilo\watt}; placas y telas de polipropileno virgen resistente a medio ácido.
+
+%------------------------------------------------------------------------------
+\subsection{Reactor de Fraccionamiento Organosolv; \texttt{R-02}}
+
+El reactor \texttt{R-02} ejecuta la deslignificación de la torta \texttt{WIS} con mezcla etanol/agua al \SI{60}{\percent} p/p a $T = \SI{180}{\celsius}$, $P = \SI{18.0}{\bar}$ y $\tau = \SI{60}{\minute}$ \parencite{Jafari-Gohargan2026}. El caudal máximo corresponde a \texttt{B-2} ($Q_{v,\text{11}} = \SI{99.73}{\cubic\metre/\hour}$ frente a $92{,}31$ en \texttt{B-1} y $83{,}47$ en \texttt{B-4}):
+\begin{equation}
+    V_{\text{R-02}} = \frac{99{,}73 \times 1{,}0 \times 1{,}15}{0{,}80} = \SI{143.4}{\cubic\metre} \implies 3+1\;\text{reactores}\times \SI{47.8}{\cubic\metre}
+\end{equation}
+Con $H/D = 3{,}0$ resulta $D = \SI{2.73}{\metre}$ y $H = \SI{8.19}{\metre}$. Aplicando la Ec.~\eqref{eq:asme_viii} para alta presión ($P_d = 1{,}15 \times 17{,}0 = \SI{19.55}{\bar} = \SI{1.955}{\mega\pascal}$, $S = \SI{130}{\mega\pascal}$ para AISI~316L a \SI{180}{\celsius}, $E = 0{,}85$, $C_{\text{corr}} = \SI{2.5}{\milli\metre}$):
+\begin{equation}
+    t_{\text{cil,R-02}} = \frac{1{,}955 \times 1.365}{130 \times 0{,}85 - 0{,}6 \times 1{,}955} + 2{,}5 = \SI{26.9}{\milli\metre}
+\end{equation}
+Carga térmica de diseño (vapor HP a \SI{25}{\bar}): \SI{11255.3}{\kilo\watt}; potencia de agitación: \SI{149.6}{\kilo\watt}.
+
+\begin{table}[H]
+    \centering
+    \caption{Hoja de especificaciones del Reactor Organosolv (\texttt{R-02}).}
+    \footnotesize
+    \begin{tabular}{@{}ll|ll@{}}
+        \toprule
+        \textbf{Parámetro} & \textbf{Valor} & \textbf{Parámetro} & \textbf{Valor} \\
+        \midrule
+        Campaña gobernante & \texttt{B-2} ($Q_v = \SI{99.73}{\cubic\metre/\hour}$) & Configuración & $3+1$ reactores $\times \SI{47.8}{\cubic\metre}$ \\
+        Condiciones operación & \SI{180}{\celsius}, \SI{18.0}{\bar}, $\tau = \SI{60}{\minute}$ & Dimensiones unitarias & $D=\SI{2.73}{\metre}$, $H=\SI{8.19}{\metre}$, $e=\SI{26.9}{\milli\metre}$ \\
+        Carga térmica / Agit. & \SI{11255.3}{\kilo\watt} (vapor HP) / \SI{149.6}{\kilo\watt} & Material constructivo & AISI 316L (ASME VIII Div.~1) \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+%------------------------------------------------------------------------------
+\subsection{Tambor Separador Flash Organosolv; \texttt{V-101}}
+
+El tambor vertical \texttt{V-101} despresuriza la corriente \texttt{C-11} desde \SI{18.0}{\bar} hasta \SI{1.2}{\bar} (\SI{88}{\celsius}), dimensionándose frente al arrastre de gotas mediante el criterio de \textbf{Souders-Brown} \parencite{TowlerSinnott2022} ($K_{\text{SB}} = \SI{0.075}{\metre/\second}$, $\rho_L = \SI{920}{\kilo\gram/\cubic\metre}$, $\rho_V = \SI{1.45}{\kilo\gram/\cubic\metre}$) en campaña gobernante \texttt{B-2} ($Q_{V,\text{11v}} = \SI{10035}{\cubic\metre/\hour}$):
+\begin{equation}
+    v_{\text{SB}} = 0{,}075\sqrt{\frac{920 - 1{,}45}{1{,}45}} = \SI{1.89}{\metre/\second}, \qquad
+    D_{\text{V-101}} = \sqrt{\frac{4\,Q_{V,\text{dis}}}{\pi\,(0{,}80\,v_{\text{SB}})}} = \SI{1.64}{\metre}
+\end{equation}
+Adoptando $H = 3{,}5\,D = \SI{5.75}{\metre}$ resulta un volumen geométrico de \SI{12.2}{\cubic\metre} en AISI~316L con eliminador de niebla (\textit{demister}) superior.
+
+%------------------------------------------------------------------------------
+\subsection{Batería de Biorreactores de Fermentación C5 (\textit{E.~coli}); \texttt{BF-01}}
+
+La fermentación de pentosas con \textit{Escherichia coli} SL100 opera en una \textbf{batería de biorreactores tipo tanque agitado en lote escalonado (\textit{batch} / \textit{fed-batch})} a \SI{37}{\celsius}, pH~6,8 y tiempo de residencia de ciclo $\tau_{\text{ciclo}} = \SI{96}{\hour}$ \parencite{RomeroGarcia2022, Wyman2018}. Al tratarse de tanques agitados bien mezclados, la evolución temporal de biomasa celular ($X$), etanol ($P$) y sustrato ($S$) se modela mediante el balance de materia en lote con cinética de Monod--Luong \parencite{Liu2020, Doran2013} ($\mu_{\text{máx}} = \SI{0.042}{\per\hour}$, $K_S = \SI{4.5}{\gram/\litre}$, $P_{\text{máx}} = \SI{35.0}{\gram/\litre}$, $Y_{P/S} = \SI{0.43}{\kilo\gram/\kilo\gram}$):
+\begin{equation}
+    \frac{dX}{dt} = \mu_{\text{máx}}\frac{S}{K_S + S}\left(1 - \frac{P}{P_{\text{máx}}}\right)^m X, \qquad
+    \frac{dP}{dt} = q_P\,X, \qquad
+    \frac{dS}{dt} = -\frac{1}{Y_{X/S}}\frac{dX}{dt} - \frac{1}{Y_{P/S}}\frac{dP}{dt}
+    \label{eq:monod_luong_batch}
+\end{equation}
+La campaña gobernante es \texttt{B-1} (hueso, mayor riqueza en xilano, $Q_{v,\text{10}} = \SI{66.68}{\cubic\metre/\hour}$, prácticamente empatada con \texttt{B-4}):
+\begin{equation}
+    V_{\text{BF-01}} = \frac{Q_{v,\text{10}} \cdot \tau_{\text{ciclo}} \cdot f_{\text{sd}}}{f_{\text{ll}}} = \frac{66{,}68 \times 96 \times 1{,}15}{0{,}80} = \SI{9201.4}{\cubic\metre} \implies 21+1\;\text{tanques}\times \SI{438}{\cubic\metre}
+\end{equation}
+Con relación $H/D = 2{,}2$ cada fermentador sanitario AISI~316L tiene $D = \SI{6.33}{\metre}$ y $H = \SI{13.93}{\metre}$.
+\begin{quote}
+    \footnotesize\textbf{Agitación sin daño por cizalla:} al tratarse de un caldo líquido clarificado en régimen anaerobio sin transferencia de $\ce{O2}$, se seleccionan impulsores axiales de bajo esfuerzo cortante (\textit{Hydrofoil} A310 o PBT $45^\circ$, $v_{\text{tip}} \le \SI{3.5}{\metre/\second}$) con una potencia específica de diseño $P/V = \SI{0.10}{\kilo\watt/\cubic\metre}$, resultando \SI{736.1}{\kilo\watt} instalados totales preservando la viabilidad celular \parencite{Doran2013}.
+\end{quote}
+
+%------------------------------------------------------------------------------
+\subsection{Reactor Enzimático de Presacarificación; \texttt{R-03}}
+
+En \texttt{R-03} la pulpa celulósica lavada (\SI{20}{\percent} sólidos) se licúa en \textbf{tanques agitados encamisados} con \textit{Cellic CTec2} a \SI{50}{\celsius}, pH~4,8 durante $\tau = \SI{4}{\hour}$ siguiendo el modelo cinético-difusional de \textcite{Chrastil1988} calibrado para residuos del olivar \parencite{Cuevas2021, Padilla-Rascon2022} ($P_\infty = \SI{135}{\gram/\litre}$, $k_E C_{E0} = \SI{0.0046}{\per\minute}$, $n = 0{,}68$):
+\begin{equation}
+    P(t) = P_\infty \left[1 - \exp(-k_E\,C_{E0}\,t)\right]^n, \qquad
+    V_{\text{R-03}} = \frac{56{,}29 \times 4{,}0 \times 1{,}15}{0{,}80} = \SI{323.7}{\cubic\metre} \implies 2\;\text{tanques}\times \SI{162}{\cubic\metre}
+\end{equation}
+Cada tanque tiene $D = \SI{4.54}{\metre}$ y $H = \SI{9.99}{\metre}$ (gobernado por \texttt{B-2}). Debido a la elevada viscosidad inicial de la pasta fibrosa, se mantiene una potencia de agitación específica de $0{,}45\;\text{kW/m}^3$ (\SI{116.5}{\kilo\watt}) con doble impulsor axial y rasquetas de pared \parencite{Doran2013}, seguida del enfriador \texttt{E-03} ($50 \to \SI{35}{\celsius}$).
+
+%------------------------------------------------------------------------------
+\subsection{Batería de Biorreactores SSF C6 (\textit{S.~cerevisiae}); \texttt{BF-02}}
+
+La sacarificación y fermentación simultánea (SSF) se realiza en una \textbf{batería de biorreactores tanque agitado en operación discontinua escalonada} a \SI{35}{\celsius}, pH~4,8 y $\tau_{\text{ciclo}} = \SI{48}{\hour}$ \parencite{Padilla-Rascon2022, RomeroGarcia2022}, descrita por la Ec.~\eqref{eq:monod_luong_batch} con parámetros de fermentación de hexosas por \textit{S.~cerevisiae} ($\mu_{\text{máx}} = \SI{0.085}{\per\hour}$, $K_S = \SI{3.0}{\gram/\litre}$, $P_{\text{máx}} = \SI{85.0}{\gram/\litre}$, $Y_{P/S} = \SI{0.47}{\kilo\gram/\kilo\gram}$) \parencite{Liu2020, Veloso2026}. La campaña \texttt{B-2} ($Q_v = \SI{56.90}{\cubic\metre/\hour}$) fija la envolvente:
+\begin{equation}
+    V_{\text{BF-02}} = \frac{56{,}90 \times 48 \times 1{,}15}{0{,}80} = \SI{3926.0}{\cubic\metre} \implies 9+1\;\text{biorreactores}\times \SI{436}{\cubic\metre}
+\end{equation}
+Dimensiones unitarias ($H/D = 2{,}2$): $D = \SI{6.32}{\metre}$, $H = \SI{13.90}{\metre}$, AISI~316L pulido sanitario ($R_a < \SI{0.8}{\micro\metre}$). La potencia de agitación instalada con impulsores axiales de baja velocidad periférica ($v_{\text{tip}} \le \SI{3.5}{\metre/\second}$) y $P/V = \SI{0.15}{\kilo\watt/\cubic\metre}$ es de \SI{471.1}{\kilo\watt} \parencite{Doran2013}.
+
+%------------------------------------------------------------------------------
+\subsection{Decantador Centrífugo Clarificador Pre-Destilación; \texttt{CF-01}}
+
+El decantador horizontal \texttt{CF-01} ($3.000 \times g$, acero Dúplex) retira la lignina insoluble y levadura agotada (\texttt{C-39S}) antes de alimentar \texttt{Z-01}. En campaña gobernante \texttt{B-2} ($Q_{v,\text{39b}} = \SI{54.78}{\cubic\metre/\hour}$):
+\begin{equation}
+    Q_{\text{CF-01,dis}} = 54{,}78 \times 1{,}15 = \SI{63.0}{\cubic\metre/\hour} \implies 2+1\;\text{decantadores}\times \SI{31.5}{\cubic\metre/\hour}
+\end{equation}
+Potencia eléctrica total instalada: $1{,}1\,Q_{\text{dis}} = \SI{69.4}{\kilo\watt}$.
+
+%------------------------------------------------------------------------------
+\subsection{Columna Rectificadora de Bioetanol; \texttt{Z-01}}
+
+La columna \texttt{Z-01} rectifica la mezcla de vinos C5+C6 desde \texttt{M-02} hasta etanol azeotrópico (\SI{93}{\percent} p/p) a $1{,}0\;\text{atm}$ ($T_{\text{cab}} = \SI{78.2}{\celsius}$, $T_{\text{fon}} = \SI{102.0}{\celsius}$). El diseño por etapas mediante Fenske--Underwood--Gilliland y McCabe--Thiele \parencite{McCabeSmith2007, SeaderHenley2011} junto con la especificación de \textcite{Jafari-Gohargan2026} fija $N_{\text{teor}} = 30$ etapas ($N_{\text{real}} = \lceil 30/0{,}80 \rceil = 38$ platos perforados) y razón de reflujo $R = 2{,}8$. En campaña gobernante \texttt{B-2} ($\dot{m}_{\text{34}} = \SI{7182.6}{\kilo\gram/\hour}$):
+\begin{equation}
+    \dot{m}_V = (R+1)\,\dot{m}_{\text{34}}\,f_{\text{sd}} = 3{,}8 \times 7.182{,}6 \times 1{,}15 = \SI{31388}{\kilo\gram/\hour}, \qquad
+    Q_V = \frac{\dot{m}_V / 1{,}55}{3.600} = \SI{5.625}{\cubic\metre/\second}
+\end{equation}
+Aplicando el criterio de inundación de Fair al \SI{80}{\percent} ($v_{\text{op}} = \SI{1.19}{\metre/\second}$):
+\begin{equation}
+    D_{\text{Z-01}} = \sqrt{\frac{4\,Q_V}{\pi\,v_{\text{op}}}} = \SI{2.46}{\metre}, \qquad
+    H_{\text{Z-01}} = 38 \times 0{,}55 + 3{,}5 = \SI{24.4}{\metre}, \qquad
+    \dot{Q}_{\text{herv}} = \SI{8544.2}{\kilo\watt}
+\end{equation}
+
+%------------------------------------------------------------------------------
+\subsection{Columna Recuperadora de Disolvente Organosolv; \texttt{Z-02}}
+
+La columna \texttt{Z-02} recupera el \SI{99.2}{\percent} del etanol Organosolv al \SI{92}{\percent} p/p a partir del sobrenadante \texttt{C-21} y los vapores flash \texttt{C-11V} ($N_{\text{teor}} = 26$, $N_{\text{real}} = 33$ platos perforados con $E_o = 0{,}80$, $R = 1{,}6$, $P = \SI{0.94}{\bar}$). Debido al elevado caudal de recirculación en \texttt{B-2} ($\dot{m}_{\text{41}} = \SI{42401.5}{\kilo\gram/\hour}$, $\dot{m}_V = \SI{126780}{\kilo\gram/\hour}$), se limita el diámetro unitario a \SI{3.8}{\metre} modularizando en \textbf{2 columnas en paralelo}:
+\begin{equation}
+    D_{\text{Z-02}} = \SI{3.49}{\metre}\;\text{(por tren)}, \qquad
+    H_{\text{Z-02}} = 33 \times 0{,}55 + 3{,}5 = \SI{21.7}{\metre}, \qquad
+    \dot{Q}_{\text{herv}} = \SI{34512.3}{\kilo\watt}
+\end{equation}
+
+\begin{table}[H]
+    \centering
+    \caption{Hoja de especificaciones comparada de las columnas de destilación (\texttt{Z-01} y \texttt{Z-02}).}
+    \footnotesize
+    \begin{tabular}{@{}lcc@{}}
+        \toprule
+        \textbf{Parámetro} & \textbf{Rectificadora Bioetanol (\texttt{Z-01})} & \textbf{Recuperadora Organosolv (\texttt{Z-02})} \\
+        \midrule
+        Campaña gobernante / Trenes & \texttt{B-2} / $1$ columna & \texttt{B-2} / $2$ columnas en paralelo \\
+        Platos teóricos / reales ($E_o=0{,}80$) & $30$ / $38$ platos perforados & $26$ / $33$ platos perforados \\
+        Razón de reflujo ($R$) & $2{,}8$ & $1{,}6$ \\
+        Diámetro $\times$ Altura unitaria & $\SI{2.46}{\metre} \times \SI{24.4}{\metre}$ & $\SI{3.49}{\metre} \times \SI{21.7}{\metre}$ \\
+        Carga hervidor (vapor LP \SI{3}{\bar}) & \SI{8544.2}{\kilo\watt} & \SI{34512.3}{\kilo\watt} \\
+        Material constructivo & AISI 304 / 316L & AISI 304 / 316L \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+%------------------------------------------------------------------------------
+\subsection{Tamices Moleculares PSA de Zeolita 3A; \texttt{A-03A/B}}
+
+Dos lechos cíclicos ($1+1$, adsorción a \SI{3.0}{\bar} / desorción a vacío) retiran el \SI{7}{\percent} de agua del vapor azeotrópico \texttt{C-34} para alcanzar $>99{,}5\%$ p/p de bioetanol anhidro. Con ciclo $t_{\text{ciclo}} = \SI{0.25}{\hour}$, capacidad útil $q_{\text{útil}} = 0{,}08\;\text{kg }\ce{H2O}/\text{kg zeolita}$, eficiencia de lecho $\eta = 0{,}75$ y densidad aparente $\rho_{\text{zeo}} = \SI{720}{\kilo\gram/\cubic\metre}$ (factor de holgura $1{,}25$) \parencite{Wyman2018, PerryGreen2019} en \texttt{B-2} ($\dot{m}_{\text{H}_2\text{O,ads}} = \SI{578.2}{\kilo\gram/\hour}$):
+\begin{equation}
+    m_{\text{zeo}} = \frac{578{,}2 \times 0{,}25}{0{,}08 \times 0{,}75} = \SI{2409}{\kilo\gram/\text{lecho}}, \qquad
+    V_{\text{lecho}} = \frac{2.409}{720}\times 1{,}25 = \SI{4.18}{\cubic\metre/\text{lecho}}
+\end{equation}
+
+%------------------------------------------------------------------------------
+\subsection{Reactor Anaerobio Mesófilo UASB; \texttt{DA-01}}
+
+El digestor UASB mesófilo (\SI{37}{\celsius}) depura las vinazas de \texttt{Z-01} (\texttt{C-36}) y los fondos acuosos de \texttt{Z-02} (\texttt{C-21B}) con una $\text{DQO}_{\text{ent}} = \SI{42}{\gram/\litre}$, velocidad de carga orgánica $\text{OLR} = \SI{12}{\kilo\gram\text{ DQO}/(\cubic\metre\cdot\text{d})}$ y factor de llenado $0{,}85$ \parencite{MetcalfEddy2014, Jafari-Gohargan2026}. En campaña gobernante \texttt{B-2} ($Q_{\text{efl}} = \SI{3577}{\cubic\metre/\text{d}}$ con $f_{\text{sd}}=1{,}15$):
+\begin{equation}
+    V_{\text{DA-01}} = \frac{Q_{\text{efl}} \cdot \text{DQO}}{\text{OLR} \cdot 0{,}85} = \frac{3.577 \times 42}{12 \times 0{,}85} = \SI{14729.0}{\cubic\metre} \implies 6\;\text{reactores}\times \SI{2455}{\cubic\metre}
+\end{equation}
+Con altura útil $H = \SI{8.0}{\metre}$, cada módulo cilíndrico de hormigón armado revestido con epoxi tiene $D = \SI{19.8}{\metre}$ y potencia auxiliar de recirculación de \SI{736.4}{\kilo\watt} ($0{,}05\;\text{kW/m}^3$).
+
+%------------------------------------------------------------------------------
+\subsection{Equipos Complementarios de Proceso y Servicios Auxiliares}
+
+La Tabla~\ref{tab:equipos_complementarios_72} recopila el dimensionamiento preliminar analítico ($f_{\text{sd}} = 1{,}15$) de los 12 equipos complementarios del diagrama de bloques, indicando explícitamente qué unidades requieren validación rigurosa en ChemCAD (\texttt{NRTL}/\texttt{SRK}) y cuáles dependen de los resultados de dicha simulación \parencite{TowlerSinnott2022, PerryGreen2019, Humbird2011, Jafari-Gohargan2026}.
+
+\begin{table}[H]
+    \centering
+    \caption{Dimensionamiento analítico preliminar de los 12 equipos complementarios de proceso y cogeneración ($f_{\text{sd}} = 1{,}15$).}
+    \label{tab:equipos_complementarios_72}
+    \adjustbox{max width=\textwidth}{%
+        \renewcommand{\arraystretch}{1.15}
+        \setlength{\tabcolsep}{4pt}
+        \scriptsize
+        \begin{tabular}{@{}lllll@{}}
+            \toprule
+            \textbf{Tag} & \textbf{Equipo} & \textbf{Dimensionamiento Envolvente} & \textbf{Base / Criterio} & \textbf{Estado ChemCAD} \\
+            \midrule
+            \texttt{CL-01 / I-01} & Despedradora y sep. magnético & \SI{33.8}{\tonne/\hour} (\texttt{B-2}), \SI{15.0}{\kilo\watt} & Rechazo 2\% piedras/férricos & Cerrado analítico \\
+            \texttt{A-01}         & Columnas carbón activo         & $2+1\times \SI{27.7}{\cubic\metre}$ ($D=\SI{2.42}{\metre}$) & $\text{EBCT} = \SI{30}{\minute}$, $f_{\text{ll}}=0{,}70$ & Cerrado analítico \\
+            \texttt{TN-01 / CR-01}& Neutralización \ce{NH3} / crist. & $1\times \SI{31.9}{\cubic\metre}$ ($D=\SI{3.00}{\metre}$, $H=\SI{4.51}{\metre}$) & $\tau = \SI{20}{\minute}$, pH 6,8, AISI 316L & Cerrado analítico \\
+            \texttt{MX-01}        & Mezclador Organosolv           & $1\times \SI{26.6}{\cubic\metre}$ ($D=\SI{2.83}{\metre}$, $H=\SI{4.24}{\metre}$) & $\tau = \SI{15}{\minute}$, \SI{60}{\percent} EtOH & Pendiente salida \texttt{Z-02} \\
+            \texttt{F-02}         & Filtro banda pulpa celulósica  & $2+1\times \SI{86}{\square\metre}$ (\SI{171.6}{\square\metre} tot.) & $80\;\text{kg b.s.}/(\text{h}\cdot\text{m}^2)$ & Cerrado analítico \\
+            \texttt{G-01}         & Precipitación lignina          & $1\times \SI{77.8}{\cubic\metre}$ ($D=\SI{4.04}{\metre}$) & $\tau = \SI{30}{\minute}$, dilución 1:1 \ce{H2O} & Cerrado analítico \\
+            \texttt{C-01}         & Centrífuga lignina técnica     & $3+1\times \SI{41.5}{\cubic\metre/\hour}$ (\SI{112.0}{\kilo\watt}) & Dúplex, $Q_{\text{18}}\cdot f_{\text{sd}}$ & Cerrado analítico \\
+            \texttt{E-03}         & Enfriador SSF ($50 \to \SI{35}{\celsius}$) & $1+1\times \SI{197.7}{\square\metre}$ (\SI{1089.9}{\kilo\watt}) & $U=450$, $\Delta T_{\text{lm}}=\SI{13.6}{\celsius}$ & Validar en ChemCAD \\
+            \texttt{E-06}         & Enfriador vinazas ($102 \to \SI{37}{\celsius}$) & $1+1\times \SI{511.8}{\square\metre}$ (\SI{8585.7}{\kilo\watt}) & $U=600$, $\Delta T_{\text{lm}}=\SI{31.1}{\celsius}$ & Validar en ChemCAD \\
+            \texttt{CF-02}        & Deshidratadora lodos UASB      & $4+1\times \SI{49.9}{\cubic\metre/\hour}$ (\SI{149.7}{\kilo\watt}) & $Q_{\text{25}}\cdot f_{\text{sd}}$, AISI 316L & Pendiente fondos \texttt{Z-01/02} \\
+            \texttt{A-02A/B}      & \textit{Water scrubbing} biogás & \texttt{A-02A}: $D=\SI{0.55}{\metre}$, $H=\SI{9.5}{\metre}$ (8 bar) & $v_g=\SI{0.5}{\metre/\second}$, 11+6 etapas & Validar en ChemCAD \\
+            \texttt{Q-01}         & Caldera cogeneración + turbina & \SI{25.8}{\mega\watt\text{th}} (\texttt{B-1}, $\eta=82\%$) & Lignina + \ce{CH4} + CAG, 25/3 bar & Pendiente balance ChemCAD \\
+            \bottomrule
+        \end{tabular}%
+    }
+\end{table}
+
+
+%------------------------------------------------------------------------------
+\subsection{Silos de Biomasa y Depósitos de Materias Primas, Productos y Agua de Servicios}
+
+Para garantizar la autonomía operativa continua (\num{15} días en reactivos y productos finales; \num{7}--\num{65} días en biomasas estacionales según el estudio de implantación SLP del Cap.~5.5) y el cierre de los circuitos de agua fría (\texttt{CTW-01}) y agua caliente/condensados junto a la central de cogeneración (\texttt{Q-01}), se dimensionan los \textbf{14 equipos de almacenamiento} recogidos en la Tabla~\ref{tab:almacenamiento_72} \parencite{TowlerSinnott2022, Humbird2011, Couper2012}.
+
+\begin{quote}
+    \footnotesize\textbf{Justificación de caldera de cogeneración con turbina frente a motor de gas en \texttt{Q-01}:} dado que el combustible mayoritario generado en la planta es una fracción \textbf{sólida} (torta de lignina residual \texttt{C-39S}, \SI{7.4}{\tonne/\hour}, más carbón activo agotado \texttt{C-44}) complementada por biometano gaseoso (\texttt{C-31}, \SI{0.63}{\tonne/\hour}), y que la demanda dominante del proceso es vapor térmico de baja y alta presión ($\sim\SI{60}{\mega\watt\text{th}}$), se adopta una \textbf{caldera de parrilla móvil con quemador dual de biometano acoplada a turbina de contrapresión (\SI{3.0}{\mega\watt\text{e}})} (ciclo Rankine), descartando un motor alternativo de combustión interna al no admitir combustible sólido.
+\end{quote}
+
+\begin{table}[H]
+    \centering
+    \caption{Dimensionamiento de silos de biomasa, depósitos de materias primas, productos finales y tanques de agua de servicios.}
+    \label{tab:almacenamiento_72}
+    \adjustbox{max width=\textwidth}{%
+        \renewcommand{\arraystretch}{1.14}
+        \setlength{\tabcolsep}{4.2pt}
+        \scriptsize
+        \begin{tabular}{@{}llllll@{}}
+            \toprule
+            \textbf{Tag} & \textbf{Equipo / Fluido Almacenado} & \textbf{Autonomía} & \textbf{Volumen} & \textbf{Configuración y Dimensiones} & \textbf{Material / Normativa} \\
+            \midrule
+            \texttt{SL-01}    & Silos hueso de aceituna (\texttt{B-1})        & 65 días & \SI{4290}{\cubic\metre}  & $3\times \SI{1430}{\cubic\metre}$ ($D=\SI{11.0}{\metre}$, $H=\SI{15.0}{\metre}$) & Acero galvanizado \\
+            \texttt{SL-02}    & Nave/tolvas hoja de olivo (\texttt{B-2})      & 7 días  & \SI{4800}{\cubic\metre}  & Nave ventilada \SI{1100}{\square\metre} (\num{1200}~t) & Hormigón / acero \\
+            \texttt{SL-03}    & Playa y silo astilla poda (\texttt{B-4})      & 20 días & \SI{14060}{\cubic\metre} & Losa \SI{2800}{\square\metre} (\num{4500}~t, $H=\SI{5.0}{\metre}$) & Hormigón armado \\
+            \midrule
+            \texttt{TK-01}    & Ácido sulfúrico (\ce{H2SO4} 98\,\%)           & 15 días & \SI{40}{\cubic\metre}    & $1\times \SI{40}{\cubic\metre}$ ($D=\SI{3.2}{\metre}$, $H=\SI{5.0}{\metre}$) & Acero revest. / PEAD (APQ-6) \\
+            \texttt{TK-02}    & Amoníaco anhidro (\ce{NH3}, 10 bar)           & 15 días & \SI{45}{\cubic\metre}    & Bala horizontal ($D=\SI{2.6}{\metre}$, $L=\SI{8.5}{\metre}$) & Acero ASME VIII (APQ-5) \\
+            \texttt{TK-03}    & Enzimas \textit{Cellic CTec2} + citrato sódico& 15 días & \SI{70}{\cubic\metre}    & $2\times \SI{35}{\cubic\metre}$ refrigerados ($4\text{--}\SI{8}{\celsius}$) & AISI 316L encamisado \\
+            \texttt{TK-04}    & Silo carbón activo granular fresco            & 15 días & \SI{120}{\cubic\metre}   & $1\times \SI{120}{\cubic\metre}$ ($D=\SI{4.2}{\metre}$, $H=\SI{9.0}{\metre}$) & Acero al carbono \\
+            \texttt{TK-05}    & Etanol reposición Organosolv                  & 15 días & \SI{50}{\cubic\metre}    & $1\times \SI{50}{\cubic\metre}$ vertical en cubeto & Acero al carbono (APQ-1) \\
+            \midrule
+            \texttt{TK-06A/B} & Bioetanol 2G anhidro ($>99{,}5\%$)            & 15 días & \SI{1500}{\cubic\metre}  & $2\times \SI{750}{\cubic\metre}$ techo fijo + pant. flotante & Acero al carbono (APQ-1) \\
+            \texttt{SL-04}    & Silo y almacén lignina técnica pura           & 15 días & \SI{1480}{\cubic\metre}  & Silo pulmón + ensacado \textit{big-bags} (Área 7) & Acero / nave climatizada \\
+            \texttt{SL-05}    & Silo sulfato de amonio fertilizante           & 15 días & \SI{80}{\cubic\metre}    & $1\times \SI{80}{\cubic\metre}$ ($D=\SI{3.6}{\metre}$, $H=\SI{8.0}{\metre}$) & AISI 304 \\
+            \texttt{SL-06}    & Almacén biofertilizante orgánico              & 15 días & \SI{835}{\cubic\metre}   & Nave cubierta estabilización y expedición & Hormigón / acero \\
+            \midrule
+            \texttt{TK-07}    & Depósito / balsa agua fría (\texttt{CTW-01})  & 2 h + PCI & \SI{500}{\cubic\metre} & $1\times \SI{500}{\cubic\metre}$ (\SI{25}{\celsius}, circuito cerrado) & Hormigón impermeabilizado \\
+            \texttt{TK-08}    & Depósito agua caliente / condensados          & 1,5 h   & \SI{120}{\cubic\metre}   & $1\times \SI{120}{\cubic\metre}$ ($95\text{--}\SI{105}{\celsius}$, junto a \texttt{Q-01}) & AISI 304 calorifugado \\
+            \bottomrule
+        \end{tabular}%
+    }
+\end{table}

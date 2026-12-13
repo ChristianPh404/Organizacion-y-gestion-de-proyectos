@@ -1,0 +1,230 @@
+%==============================================================================
+% DIAGRAMA DE BLOQUES DEL PROCESO (TikZ) — BIORREFINERÍA OLEÍCOLA (TOMO I, §5.2)
+% Basado en Diagrama_de_bloques.pdf (Fatima.dwg) y auditado contra Cap. 5, Cap. 7 y Wiki 15
+%==============================================================================
+\begin{tikzpicture}[
+    font=\sffamily\scriptsize,
+    >=Stealth,
+    line cap=round,
+    line join=round,
+    % Estilos de bloques por etapa
+    blk/.style={
+        draw, rounded corners=2.5pt, line width=0.75pt,
+        minimum width=2.45cm, minimum height=1.08cm,
+        align=center, inner sep=3pt, font=\sffamily\scriptsize
+    },
+    blkPre/.style={blk, draw=oliveg!85!black, fill=oliveg!8},
+    blkAcid/.style={blk, draw=stoneb!90!black, fill=stoneb!9},
+    blkOrg/.style={blk, draw=woodc!90!black, fill=woodc!8},
+    blkBio/.style={blk, draw=portadaoscuro, fill=portadaacento!14},
+    blkEn/.style={blk, draw=black!70, fill=black!5},
+    % Estilos de flechas
+    flw/.style={->, line width=0.72pt, draw=black!80},
+    flwHueso/.style={->, line width=0.95pt, draw=orange!82!black},
+    flwHoja/.style={->, line width=0.95pt, draw=oliveg},
+    flwPoda/.style={->, line width=0.95pt, draw=woodc},
+    flwProd/.style={->, line width=1.15pt, draw=black},
+    flwVent/.style={->, line width=0.60pt, densely dashed, draw=black!50},
+    % Etiquetas de corrientes (tamaño ampliado a 6.5pt para lectura cómoda en A3)
+    lbl/.style={font=\sffamily\fontsize{6.5pt}{7.6pt}\selectfont, align=center, inner sep=1.4pt, fill=white, fill opacity=0.90, text opacity=1},
+    lblP/.style={lbl, font=\sffamily\fontsize{6.5pt}{7.6pt}\selectfont\bfseries, text=black},
+    lblV/.style={lbl, font=\sffamily\fontsize{6.2pt}{7.2pt}\selectfont\itshape, text=black!60}
+]
+
+% =============================================================================
+% FILA 1: ETAPA A — RECEPCIÓN Y PREACONDICIONAMIENTO MECÁNICO Y TÉRMICO
+% =============================================================================
+\node[blkPre] (CL01) at (2.3, 15.8) {\textbf{Despedradora}\\(\texttt{CL-01})};
+\node[blkPre] (AST01) at (2.3, 13.45) {\textbf{Astilladora}\\(\texttt{AST-01})};
+\node[blkPre] (I01) at (5.7, 15.8) {\textbf{Separador Magnético}\\(\texttt{I-01})};
+\node[blkPre] (S01) at (9.3, 15.8) {\textbf{Secadero Rotatorio}\\(\texttt{S-01})};
+\node[blkPre, minimum width=2.95cm] (ML01) at (13.4, 15.8) {\textbf{Molienda} (\texttt{ML-01A/B})\\{\tiny Martillos (B-1, B-4) / Cuchillas (B-2)}};
+\node[blkPre] (CRB01) at (17.5, 15.8) {\textbf{Tamizado}\\(\texttt{CRB-01})};
+\node[blkAcid, minimum width=2.75cm] (R01) at (21.5, 15.8) {\textbf{Hidrólisis Ácida}\\(\texttt{R-01}, 128\,°C)};
+
+% =============================================================================
+% COLUMNA DERECHA: ETAPA B — FILTRACIÓN WIS, DETOXIFICACIÓN Y LÍNEA C5
+% =============================================================================
+\node[blkAcid] (F01) at (24.4, 12.1) {\textbf{Filtración WIS}\\(\texttt{F-01})};
+\node[blkAcid] (A01) at (24.4, 9.2) {\textbf{Adsorción}\\Carbón Activo (\texttt{A-01})};
+\node[blkAcid, minimum width=2.75cm] (TN01) at (24.4, 6.2) {\textbf{Neutralización (\ce{NH3})}\\y Cristalización (\texttt{TN-01/CR-01})};
+\node[blkBio] (BF01) at (24.4, 3.7) {\textbf{Fermentador C5}\\\textit{E.~coli} (\texttt{BF-01}, 37\,°C)};
+
+% =============================================================================
+% FILA 2: ETAPA C — FRACCIONAMIENTO ORGANOSOLV Y RECUPERACIÓN DE LIGNINA
+% =============================================================================
+\node[blkOrg] (R02) at (20.1, 12.1) {\textbf{Reactor Organosolv}\\(\texttt{R-02}, 180\,°C)};
+\node[blkOrg] (V101) at (16.1, 12.1) {\textbf{Separador Flash}\\(\texttt{V-101}, 88\,°C)};
+\node[blkOrg] (F02) at (12.1, 12.1) {\textbf{Filtración Pulpa}\\(\texttt{F-02})};
+\node[blkOrg] (G01) at (7.1, 12.1) {\textbf{Tanque de Precipitación}\\(\texttt{G-01})};
+\node[blkOrg] (C01) at (7.1, 9.2) {\textbf{Centrifugación}\\Lignina (\texttt{C-01})};
+\node[blkOrg, minimum width=2.65cm] (Z02) at (7.1, 6.4) {\textbf{Destilación Organosolv}\\(\texttt{Z-02})};
+\node[blkOrg] (MX01) at (20.1, 9.2) {\textbf{Mezclador Disolvente}\\(\texttt{MX-01})};
+
+% =============================================================================
+% COLUMNA CENTRAL: ETAPA D — PSSF C6, MEZCLADO, RECTIFICACIÓN Y ZEOLITAS
+% =============================================================================
+\node[blkBio, minimum width=2.75cm] (R03) at (14.4, 9.2) {\textbf{Presacarificación}\\Enzimática (\texttt{R-03}, 50\,°C)};
+\node[blkBio, minimum width=2.75cm] (BF02) at (14.4, 7.1) {\textbf{Fermentación SSF}\\Hexosas (\texttt{BF-02}, 35\,°C)};
+\node[blkBio, minimum width=2.75cm] (CF01) at (14.4, 5.2) {\textbf{Decantador Centrífugo}\\Lignina (\texttt{CF-01})};
+\node[blkBio, minimum width=2.55cm, minimum height=0.78cm] (M02) at (14.4, 3.7) {\textbf{Mezclador Vinos} (\texttt{M-02})};
+\node[blkBio, minimum width=2.55cm] (Z01) at (14.4, 2.0) {\textbf{Destilación}\\(\texttt{Z-01})};
+\node[blkBio, minimum width=2.65cm] (A03) at (19.4, 2.0) {\textbf{Tamices Moleculares}\\Zeolita 3A (\texttt{A-03A/B})};
+
+% =============================================================================
+% ZONA INFERIOR IZQUIERDA Y BASE: ETAPA E — DIGESTIÓN, UPGRADING Y COGENERACIÓN
+% =============================================================================
+\node[blkEn, minimum width=2.45cm, minimum height=1.65cm] (DA01) at (2.4, 5.2) {\textbf{Digestor Anaerobio}\\UASB (\texttt{DA-01})\\{\tiny 37\,°C}};
+\node[blkEn] (CF02) at (2.4, 1.9) {\textbf{Deshidratador}\\Centrífugo (\texttt{CF-02})};
+\node[blkEn, minimum width=2.10cm] (A02A) at (6.6, 2.0) {\textbf{Absorción}\\(\texttt{A-02A})};
+\node[blkEn, minimum width=2.10cm] (A02B) at (9.8, 2.0) {\textbf{Desorción}\\(\texttt{A-02B})};
+\node[blkEn, minimum width=3.20cm, minimum height=0.95cm] (Q01) at (12.0, 0.0) {\textbf{Caldera de Cogeneración}\\(\texttt{Q-01})};
+
+% =============================================================================
+% CONEXIONES ETAPA A (PREACONDICIONAMIENTO)
+% =============================================================================
+% 1B Hoja -> CL-01 -> 1D -> I-01
+\draw[flwHoja] ($(CL01.west)+(-1.65,0)$) -- node[lbl, above, text=oliveg, font=\sffamily\fontsize{6.5pt}{7.6pt}\selectfont\bfseries] {1B Hoja\\(40\,\%)} (CL01.west);
+\draw[flw] (CL01.south) -- ++(0,-0.55) node[lbl, below] {\textbf{49} Piedras};
+\draw[flwHoja] (CL01.east) -- node[lbl, above, text=oliveg] {\textbf{1D}} (I01.west);
+
+% 1C Poda -> AST-01 -> 1E -> I-01
+\draw[flwPoda] ($(AST01.west)+(-1.65,0)$) -- node[lbl, above, text=woodc, font=\sffamily\fontsize{6.5pt}{7.6pt}\selectfont\bfseries] {1C Poda\\(20\,\%)} (AST01.west);
+\draw[flwPoda] (AST01.east) -| node[lbl, near start, above, text=woodc] {\textbf{1E}} ($(I01.west)+(-0.35,-0.25)$) -- ($(I01.west)+(0,-0.25)$);
+
+% 1A Hueso -> I-01 -> 48 Metales, 1F -> S-01, 1G Bypass -> ML-01
+\draw[flwHueso] ($(I01.north)+(0,0.95)$) -- node[lbl, left, text=orange!82!black, font=\sffamily\fontsize{6.5pt}{7.6pt}\selectfont\bfseries] {1A Hueso (8\,\%)} (I01.north);
+\draw[flw] (I01.south) -- ++(0,-0.62) node[lbl, below] {\textbf{48} Metales};
+\draw[flw] (I01.east) -- node[lbl, above] {\textbf{1F}} (S01.west);
+\draw[flwHueso] ($(I01.north)+(0.45,0)$) -- ++(0,1.05) -| node[lbl, pos=0.25, above, text=orange!82!black, font=\sffamily\fontsize{6.5pt}{7.6pt}\selectfont\bfseries] {1G Bypass Hueso (8\,\%)} (ML01.north);
+
+% S-01 -> Vahos, 2 -> ML-01 -> 3 -> CRB-01 -> 4 -> R-01, reciclo 6
+\draw[flwVent] (S01.south) -- ++(0,-0.58) node[lblV, below] {Vahos \ce{H2O}};
+\draw[flw] (S01.east) -- node[lbl, above] {\textbf{2}} (ML01.west);
+\draw[flw] (ML01.east) -- node[lbl, above] {\textbf{3}} (CRB01.west);
+\draw[flw] (CRB01.south) -- ++(0,-0.72) -| node[lbl, pos=0.25, below] {\textbf{6} Fracción no tamizada} (ML01.south);
+\draw[flw] (CRB01.east) -- node[lbl, above] {\textbf{4}} (R01.west);
+
+% 5 H2SO4 -> R-01 -> 7 -> F-01
+\draw[flw] ($(R01.north)+(0,0.95)$) -- node[lbl, right] {\textbf{5} \ce{H2SO4} + \ce{H2O}} (R01.north);
+\draw[flw] (R01.east) -| node[lbl, pos=0.72, right] {\textbf{7}} (F01.north);
+
+% =============================================================================
+% CONEXIONES ETAPA B (LÍNEA C5)
+% =============================================================================
+\draw[flw] ($(F01.east)+(1.55,0)$) -- node[lbl, above] {\textbf{46} Agua\\lavado (2:1)} (F01.east);
+\draw[flw] (F01.west) -- node[lbl, above] {\textbf{8} Sólidos\\(WIS)} (R02.east);
+\draw[flw] (F01.south) -- node[lbl, left] {\textbf{9} Líquidos} (A01.north);
+
+\draw[flw] ($(A01.east)+(1.55,0.22)$) -- node[lbl, above] {\textbf{45} Carbón\\activo} ($(A01.east)+(0,0.22)$);
+\draw[flw] (A01.south) -- node[lbl, left] {\textbf{9B}} (TN01.north);
+% 44 Carbón + furfural -> Q-01 por corredor derecho limpio
+\draw[flw] ($(A01.east)+(0,-0.25)$) -- ++(1.55,0) |- node[lbl, pos=0.22, right] {\textbf{44} Carbón\\+ furfural} (Q01.east);
+
+% TN-01 / CR-01
+\draw[flw] ($(TN01.west)+(-1.75,0.24)$) -- node[lbl, above] {\textbf{22} Amoníaco} ($(TN01.west)+(0,0.24)$);
+\draw[flwProd] ($(TN01.west)+(0,-0.24)$) -- node[lblP, below] {\textbf{20} Sulfato\\amonio} ++(-1.75,0);
+\draw[flw] (TN01.south) -- node[lbl, left] {\textbf{10} (pH 6,8)} (BF01.north);
+
+% BF-01
+\draw[flw] ($(BF01.south)+(0,-0.68)$) -- node[lbl, right] {\textbf{32} \textit{E.~coli}} (BF01.south);
+\draw[flwVent] (BF01.east) -- ++(0.85,0) node[lblV, right] {\ce{CO2}};
+% 33 Vino C5 -> M-02 (línea recta horizontal al mismo nivel y=3.7)
+\draw[flw] (BF01.west) -- node[lbl, above] {\textbf{33} Vino C5} (M02.east);
+
+% =============================================================================
+% CONEXIONES ETAPA C (ORGANOSOLV, LIGNINA Y RECUPERACIÓN DISOLVENTE)
+% =============================================================================
+\draw[flw] (R02.west) -- node[lbl, above] {\textbf{11}} (V101.east);
+\draw[flw] (V101.west) -- node[lbl, above] {\textbf{12} Licor\\+ pulpa} (F02.east);
+\draw[flw] (F02.west) -- node[lbl, above] {\textbf{13} Licor lignina} (G01.east);
+
+% 11V Volátiles: V-101 -> corredor superior y=11.05 con arco de salto sobre 14 (x=12.1) -> entra a Z-02.east arriba
+\draw[flw] (V101.south) -- (16.1, 11.05) -- node[lbl, pos=0.48, above] {\textbf{11V} Volátiles} (12.26, 11.05) arc[start angle=0, end angle=180, radius=0.16] -- (9.15, 11.05) |- ($(Z02.east)+(0,0.24)$);
+
+% G-01 -> C-01 -> Z-02 (19 Lignina sale hacia la izquierda donde hay espacio libre)
+\draw[flw] ($(G01.north)+(0,0.80)$) -- node[lbl, left] {\textbf{16} Agua fría} (G01.north);
+\draw[flw] (G01.south) -- node[lbl, left] {\textbf{18}} (C01.north);
+\draw[flwProd] (C01.west) -- ++(-1.55,0) node[lblP, left] {\textbf{19} Lignina\\técnica};
+\draw[flw] (C01.south) -- node[lbl, left] {\textbf{21}} (Z02.north);
+
+% Z-02 -> 41 Etanol (92%) -> MX-01 (con arco de salto sobre 14 en x=14.4 y bajada en x=18.55 lejos de 15)
+\draw[flw] ($(Z02.east)+(0,-0.22)$) -- (10.15, 6.18) |- (10.15, 10.50) -- (14.24, 10.50) arc[start angle=180, end angle=0, radius=0.16] -- node[lbl, pos=0.50, above] {\textbf{41} Etanol (92\,\%)} (18.55, 10.50) |- (MX01.west);
+\draw[flw] ($(MX01.east)+(1.15,0)$) -- node[lbl, above] {\textbf{42} Agua} (MX01.east);
+\draw[flw] (MX01.north) -- node[lbl, right] {\textbf{43} Agua +\\etanol (60\,\%)} (R02.south);
+
+% Z-02 -> 21B Fondos -> DA-01 (etiqueta centrada por encima del tramo horizontal sin tocar Z-02)
+\draw[flw] (Z02.west) -- node[lbl, pos=0.52, above=1.5pt] {\textbf{21B} Fondos} (4.25, 6.4) |- ($(DA01.east)+(0,0.45)$);
+
+% =============================================================================
+% CONEXIONES ETAPA D (PSSF C6, CLARIFICACIÓN, DESTILACIÓN Y ZEOLITAS)
+% =============================================================================
+% 14 Fracción sólida: F-02 -> R-03 (etiqueta en el tramo descendente a R-03)
+\draw[flw] (F02.south) -- (12.1, 10.75) -| (R03.north) node[lbl, pos=0.82, right] {\textbf{14} Fracción sólida};
+\draw[flw] ($(R03.east)+(1.95,0)$) -- node[lbl, pos=0.45, above] {\textbf{15} \textit{Cellic CTec2}} (R03.east);
+\draw[flw] (R03.south) -- node[lbl, right] {\textbf{39A}} (BF02.north);
+
+% BF-02
+\draw[flw] ($(BF02.west)+(-1.70,0)$) -- node[lbl, above] {\textbf{37} Citrato\\sódico} (BF02.west);
+\draw[flw] ($(BF02.east)+(1.75,0.16)$) -- node[lbl, above] {\textbf{38} \textit{S.~cerevisiae}} ($(BF02.east)+(0,0.16)$);
+\draw[flwVent] ($(BF02.east)+(0,-0.22)$) -- ++(0.95,0) node[lblV, right] {\ce{CO2}};
+\draw[flw] (BF02.south) -- node[lbl, right] {\textbf{39B}} (CF01.north);
+
+% CF-01 -> 39S (a Q-01, desplazada a x=11.70 con etiqueta a la izquierda libre de bloques) y 39L (a M-02)
+\draw[flw] (CF01.south) -- node[lbl, right] {\textbf{39L}} (M02.north);
+\draw[flw] (CF01.west) -- (11.70, 5.2) -- node[lbl, pos=0.14, left=2pt] {\textbf{39S} Torta\\lignina} ($(Q01.north)+(-0.30,0)$);
+
+% M-02 -> 39M -> Z-01
+\draw[flw] (M02.south) -- node[lbl, right] {\textbf{39M}} (Z01.north);
+
+% Z-01 <-> A-03A/B -> 40 Bioetanol Anhidro
+\draw[flw] ($(Z01.east)+(0,0.22)$) -- node[lbl, above] {\textbf{34} Etanol (93\,\%)} ($(A03.west)+(0,0.22)$);
+\draw[flw] ($(A03.west)+(0,-0.22)$) -- node[lbl, below] {\textbf{34R} Recirculación} ($(Z01.east)+(0,-0.22)$);
+\draw[flwProd] (A03.east) -- ++(0.95,0) node[lblP, right] {\textbf{40} Bioetanol\\Anhidro ($>99{,}5$\,\%)};
+
+% Z-01 -> 36 Vinazas -> DA-01 (corredor y=3.65 con arco de salto sobre 39S en x=11.70)
+\draw[flw] ($(Z01.west)+(0,0.22)$) -- ++(-0.55,0) |- (11.86, 3.65) arc[start angle=0, end angle=180, radius=0.16] -- node[lbl, pos=0.55, above] {\textbf{36} Vinazas} (4.6, 3.65) |- ($(DA01.east)+(0,-0.05)$);
+
+% =============================================================================
+% CONEXIONES ETAPA E (DIGESTIÓN, UPGRADING Y COGENERACIÓN)
+% =============================================================================
+\draw[flw] (DA01.south) -- node[lbl, left] {\textbf{25} Sólidos} (CF02.north);
+\draw[flwProd] ($(CF02.south)+(-0.72,0)$) -- ++(0,-0.75) node[lblP, below] {\textbf{26} Biofertilizante};
+\draw[flw] ($(CF02.south)+(0.72,0)$) -- ++(0,-0.75) node[lbl, below] {\textbf{47} Agua};
+
+% 27 Biogás: sale por DA-01.east (parte inferior) rodeando por fuera de CF-02 hacia A-02A
+\draw[flw] ($(DA01.east)+(0,-0.52)$) -- (4.15, 4.68) |- node[lbl, pos=0.72, above] {\textbf{27} Biogás} ($(A02A.west)+(0,0.20)$);
+\draw[flw] ($(A02A.north)+(0,0.72)$) -- node[lbl, left] {\textbf{28} Agua} (A02A.north);
+
+% Lazo agua A-02A <-> A-02B
+\draw[flw] ($(A02A.east)+(0,0.22)$) -- node[lbl, above] {\textbf{28A}} ($(A02B.west)+(0,0.22)$);
+\draw[flw] ($(A02B.west)+(0,-0.22)$) -- node[lbl, below] {\textbf{28B}} ($(A02A.east)+(0,-0.22)$);
+
+% A-02B: 29 Aire -> A-02B -> 30 CO2
+\draw[flw] ($(A02B.south)+(0,-0.62)$) -- node[lbl, left] {\textbf{29} Aire} (A02B.south);
+\draw[flwVent] (A02B.north) -- ++(0,0.68) node[lblV, above] {\textbf{30} \ce{CO2}};
+
+% 31 Biometano: A-02A -> Q-01
+\draw[flw] (A02A.south) |- node[lbl, pos=0.72, below] {\textbf{31} Biometano} (Q01.west);
+
+% =============================================================================
+% BARRA DE LEYENDA INFERIOR (CENTRADA, LEGIBLE Y SIN SOLAPAR CORRIENTES)
+% =============================================================================
+\node[draw=black!35, fill=white, rounded corners=3pt, line width=0.65pt, inner sep=6pt, anchor=north, font=\sffamily\scriptsize] at (13.4, -1.25) {%
+    \begin{tabular}{@{}r@{\hspace{6pt}}l@{\hspace{18pt}}r@{\hspace{6pt}}l@{\hspace{18pt}}r@{\hspace{6pt}}l@{}}
+        \tikz[baseline=-0.35ex]\draw[draw=oliveg!85!black, fill=oliveg!8, rounded corners=1.5pt, line width=0.75pt] (0,0) rectangle (0.48,0.24); &
+        \textbf{Etapa A:} Preacondicionamiento &
+        \tikz[baseline=-0.35ex]\draw[draw=stoneb!90!black, fill=stoneb!9, rounded corners=1.5pt, line width=0.75pt] (0,0) rectangle (0.48,0.24); &
+        \textbf{Etapa B:} Hidrólisis ácida y C5 &
+        \tikz[baseline=-0.35ex]\draw[draw=woodc!90!black, fill=woodc!8, rounded corners=1.5pt, line width=0.75pt] (0,0) rectangle (0.48,0.24); &
+        \textbf{Etapa C:} Organosolv y lignina \\[4pt]
+        \tikz[baseline=-0.35ex]\draw[draw=portadaoscuro, fill=portadaacento!14, rounded corners=1.5pt, line width=0.75pt] (0,0) rectangle (0.48,0.24); &
+        \textbf{Etapa D:} PSSF C6, Destilación y PSA &
+        \tikz[baseline=-0.35ex]\draw[draw=black!70, fill=black!5, rounded corners=1.5pt, line width=0.75pt] (0,0) rectangle (0.48,0.24); &
+        \textbf{Etapa E:} Digestión, Upgrading y \texttt{Q-01} &
+        \tikz[baseline=-0.35ex]{\draw[flwHueso] (0,0.12) -- (0.34,0.12); \draw[flwHoja] (0.40,0.12) -- (0.74,0.12); \draw[flwPoda] (0.80,0.12) -- (1.14,0.12);} &
+        \textbf{Campañas:} \texttt{B-1} / \texttt{B-2} / \texttt{B-4}
+    \end{tabular}%
+};
+
+\end{tikzpicture}

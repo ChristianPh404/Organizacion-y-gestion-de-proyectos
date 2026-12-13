@@ -9,10 +9,13 @@
 \usepackage{adjustbox}
 \usepackage{pdflscape}
 \usepackage{caption}
+\usepackage{subcaption}
 \usepackage{multirow}
 \usepackage{float}
 \usepackage{mhchem}
 \usepackage{csquotes}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
 \usepackage[backend=biber, style=apa]{biblatex}
 \usetikzlibrary{positioning,arrows.meta,calc,babel}
 
@@ -33,10 +36,13 @@
 % Paleta institucional TFG Verde Oliva
 \definecolor{portadaoscuro}{RGB}{58, 79, 44}
 \definecolor{portadaacento}{RGB}{120, 146, 82}
+\definecolor{oliveg}{RGB}{72,118,41}
 \definecolor{stoneb}{RGB}{140,86,38}
+\definecolor{woodc}{RGB}{43,92,143}
 
 \begin{document}
 \spanishdeactivate{.<>}
+\setcounter{secnumdepth}{3}
 \setcounter{tocdepth}{3}
 
 %==============================================================================
@@ -110,7 +116,7 @@
         \node[anchor=north west, align=left, font=\sffamily]
         at ([yshift=-1.25cm]titulo.south west) {%
             {\small\bfseries\color{portadaacento} T O M O \enspace I \enspace $\cdot$ \enspace M E M O R I A \enspace Y \enspace A N E X O S}\\[0.55em]
-            {\large\bfseries\color{portadaoscuro} CAPÍTULOS 1--5: MEMORIA DESCRIPTIVA Y ESTUDIO TÉCNICO}%
+            {\large\bfseries\color{portadaoscuro} MEMORIA DESCRIPTIVA, ESTUDIO TÉCNICO Y ANEXOS DE DISEÑO}%
         };
 
         % --- Banda inferior solapada ---
@@ -140,6 +146,16 @@
 \input{capitulo3_tamano}
 \input{capitulo4_localizacion}
 \input{capitulo5_estudio_tecnico}
+
+%==============================================================================
+% CAPÍTULO 7: ANEXOS DE CÁLCULO (ANEXO 7.1 + ANEXO 7.2 INTEGRADOS)
+%==============================================================================
+\setcounter{chapter}{6}
+\chapter{Anexos de Cálculo}
+
+\input{anexo7_1_balances}
+\clearpage
+\input{anexo7_2_diseno_equipos}
 
 \clearpage
 \printbibliography[heading=bibintoc, title={Bibliografía}]

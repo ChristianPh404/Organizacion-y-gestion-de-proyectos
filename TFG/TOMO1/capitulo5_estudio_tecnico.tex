@@ -75,84 +75,140 @@ Las vinazas de fondos de \texttt{Z-01} y los fondos acuosos de \texttt{Z-02} se 
 %------------------------------------------------------------------------------
 \section{Diagrama de Bloques del Proceso}
 
-La secuencia operativa completa de la biorrefinería corresponde al diagrama de bloques diseñado en AutoCAD (\texttt{D\_bloques} en \texttt{Fatima.dwg}), cuya versión constructiva a escala completa se entrega en el \textbf{Tomo~II (Planos)} junto con el Diagrama de Flujo de Proceso (\texttt{PFD}) y el Diagrama de Tuberías e Instrumentación (\texttt{P\&ID}). La Figura~\ref{fig:diagrama_bloques_cap5} incorpora directamente dicho diagrama de bloques oficial de la planta.
+La secuencia operativa completa de la biorrefinería se presenta en formato vectorial desplegable A3 apaisado en la Figura~\ref{fig:diagrama_bloques_cap5}, sintetizando las cinco etapas tecnológicas (\textbf{A}--\textbf{E}), la alimentación diferenciada por campañas estacionales (\texttt{B-1}, \texttt{B-2} y \texttt{B-4}) y la trazabilidad completa de corrientes (\texttt{1A}--\texttt{49}) coherente con los balances del \textbf{Anexo~7.1}. La versión constructiva a escala completa en AutoCAD (\texttt{D\_bloques}), junto con el Diagrama de Flujo de Proceso (\texttt{PFD}) y el Diagrama de Tuberías e Instrumentación (\texttt{P\&ID}), se entrega en el \textbf{Tomo~II (Planos)}.
 
-\begin{figure}[H]
+\clearpage
+\begingroup
+\paperwidth=420mm
+\paperheight=297mm
+\pdfpagewidth=\paperwidth
+\pdfpageheight=\paperheight
+\newgeometry{textwidth=388mm, textheight=261mm, left=16mm, top=16mm, footskip=9mm}
+\begin{figure}[p]
     \centering
-    \IfFileExists{figuras/D_bloques.pdf}{%
-        \includegraphics[width=0.98\textwidth]{figuras/D_bloques.pdf}%
-    }{%
-        \begin{tikzpicture}
-            \node[draw=portadaoscuro, dashed, line width=1.0pt, fill=portadaacento!8, rounded corners=4pt,
-                  minimum width=0.94\textwidth, minimum height=5.8cm, align=center, font=\sffamily] {
-                {\normalsize\bfseries\color{portadaoscuro} DIAGRAMA DE BLOQUES DEL PROCESO (\texttt{D\_bloques} --- AutoCAD)}\\[8pt]
-                {\small\color{black!70} [Exportar la presentación \texttt{D\_bloques} de \texttt{Fatima.dwg} a \texttt{TOMO1/figuras/D\_bloques.pdf}]}\\[4pt]
-                {\footnotesize\color{black!55} Al guardar el archivo PDF en esa ruta y recompilar, la figura oficial se insertará automáticamente aquí.}
-            };
-        \end{tikzpicture}%
+    \adjustbox{width=0.98\textwidth, max height=0.88\textheight}{%
+        \input{figuras/diagrama_bloques_tikz.tex}%
     }
-    \caption{Diagrama de bloques del proceso de la biorrefinería oleícola (\texttt{D\_bloques}, AutoCAD). Fuente: Elaboración propia.}
+    \caption{Diagrama de bloques general del proceso de la biorrefinería oleícola (etapas A--E, códigos de equipo y numeración maestra de corrientes \texttt{1A}--\texttt{49}). Formato desplegable A3 apaisado. Fuente: Elaboración propia.}
     \label{fig:diagrama_bloques_cap5}
 \end{figure}
+\clearpage
+\endgroup
+\restoregeometry
+\pdfpagewidth=\paperwidth
+\pdfpageheight=\paperheight
 
 %------------------------------------------------------------------------------
 \section{Balances de Materia y Energía Globales y por Unidad}
 
-Los balances de materia y energía se han resuelto en régimen estacionario para las tres campañas estacionales (\texttt{B-1}, \texttt{B-2}, \texttt{B-4}) sobre la base horaria nominal constante de \SI{17301.04}{\kilo\gram\text{ b.s./h}} y estado de referencia $T_{\text{ref}} = \SI{25.0}{\celsius}$, $P_{\text{ref}} = \SI{1.0}{\bar}$. El desarrollo analítico detallado de cada una de las 32 unidades y la tabla completa de las 46 corrientes (\texttt{C-01} a \texttt{C-49}) se recogen íntegramente en el \textbf{Anexo~7.1}.
+Los balances de materia y energía se han resuelto en régimen estacionario mediante el modelo nodal de proceso para las \textbf{tres campañas estacionales independientes} (\texttt{B-1}: hueso de aceituna, \num{867}~h/año; \texttt{B-2}: hoja de olivo, \num{2312}~h/año; \texttt{B-4}: madera de poda, \num{3757}~h/año), manteniendo constante la alimentación nominal seca a reactores de \SI{17301.04}{\kilo\gram\text{ b.s./h}} (\SI{120000}{\tonne\text{ b.s.}/a\text{\~{n}}o} en \SI{6936}{\hour/a\text{\~{n}}o}) y el estado de referencia $T_{\text{ref}} = \SI{25.0}{\celsius}$, $P_{\text{ref}} = \SI{1.0}{\bar}$. El desarrollo analítico detallado de cada una de las 32 unidades y la tabla completa de corrientes se recogen íntegramente en el \textbf{Anexo~7.1}.
 
-La Tabla~\ref{tab:balance_global_cap5} presenta el balance global de entradas y salidas en la campaña envolvente de referencia (\texttt{B-2}, hoja de olivo al \SI{40}{\percent} de humedad), mientras que la Tabla~\ref{tab:sintesis_termica_cap5} resume la integración térmica por etapas.
+Debido a las acusadas diferencias en humedad de recepción (\SI{8}{\percent} en \texttt{B-1}, \SI{40}{\percent} en \texttt{B-2} y \SI{20}{\percent} en \texttt{B-4}) y en composición estructural (Tabla~\ref{tab:doble_base_quimica}), los caudales horarios de productos, subproductos y corrientes internas cambian significativamente entre campañas. La Tabla~\ref{tab:balance_global_cap5} presenta el \textbf{balance global comparativo de entradas y salidas} para \texttt{B-1}, \texttt{B-2} y \texttt{B-4} (excluyendo el gas portador de secado en \texttt{S-01}, contabilizado en el balance energético), verificando un cierre másico estricto ($\sum \dot{m}_{\text{ent}} = \sum \dot{m}_{\text{sal}}$) en las tres campañas.
 
 \begin{table}[H]
     \centering
-    \caption{Balance de materia global de la planta en la campaña de referencia \texttt{B-2} (base $\SI{17301.04}{\kilo\gram\text{ b.s./h}}$).}
+    \caption{Balance global comparativo de materia de la biorrefinería para las tres campañas estacionales (\texttt{B-1}, \texttt{B-2} y \texttt{B-4}, base $\SI{17301.04}{\kilo\gram\text{ b.s./h}}$).}
     \label{tab:balance_global_cap5}
     \adjustbox{max width=\textwidth}{%
-        \renewcommand{\arraystretch}{1.20}
-        \setlength{\tabcolsep}{6pt}
-        \small
-        \begin{tabular}{@{}lrlr@{}}
+        \renewcommand{\arraystretch}{1.16}
+        \setlength{\tabcolsep}{5pt}
+        \footnotesize
+        \begin{tabular}{@{}lrrrr@{}}
             \toprule
-            \textbf{Corrientes de Entrada} & \textbf{Caudal (kg/h)} & \textbf{Corrientes de Salida / Producto} & \textbf{Caudal (kg/h)} \\
+            \textbf{Corriente (Límite de Batería)} & \textbf{\shortstack[r]{B-1 Hueso\\(kg/h)}} & \textbf{\shortstack[r]{B-2 Hoja\\(kg/h)}} & \textbf{\shortstack[r]{B-4 Poda\\(kg/h)}} & \textbf{\shortstack[r]{Acumulado Anual\\(t/año, 6.936 h)}} \\
             \midrule
-            Biomasa húmeda (\texttt{C-01}, \SI{40}{\percent} hum.) & 29.411,8 & Bioetanol 2G anhidro (\texttt{C-40}, $>99{,}5\%$) & 5.895,7\textsuperscript{a} \\
-            Ácido sulfúrico (\texttt{H2SO4})                       & 160,2    & Lignina técnica pura (\texttt{C-19}, \SI{90}{\percent} b.s.) & 1.302,5 \\
-            Amoniaco anhidro (\texttt{C-22})                       & 55,6     & Sulfato de amonio (\texttt{C-20})                  & 189,9 \\
-            Cóctel enzimático + tampón (\texttt{C-15})             & 179,0    & Torta residual a caldera (\texttt{C-39s})          & 7.424,1 \\
-            Carbón activo reposición (\texttt{C-45})               & 91,6     & Biofertilizante sólido (\texttt{C-26})             & 1.110,8 \\
-            Agua de proceso neta / reposición                      & 68.589,0 & \ce{CO2} biogénico (\texttt{C-30\_ferm + C-30\_bg}) & 6.801,5 \\
-            Agua evaporada / purgas internas cerradas              & ---      & Biometano a caldera (\texttt{C-31}, $>96\%\;\ce{CH4}$) & 630,1 \\
-             & & Impurezas, carbón agotado y agua evacuada (\texttt{S-01}, \texttt{CL-01}, \texttt{CF-02}) & 75.132,6 \\
+            \multicolumn{5}{@{}l}{\textbf{ENTRADAS AL PROCESO}} \\
+            Biomasa húmeda recepción (\texttt{C-01})            & 18.805,5  & 29.411,8  & 21.626,3  & 165.545,0 \\
+            Ácido sulfúrico puro (\ce{H2SO4} en \texttt{C-05})  & 160,2     & 160,2     & 160,2     & 1.111,1 \\
+            Amoniaco anhidro (\texttt{C-22})                    & 55,6      & 55,6      & 55,6      & 385,6 \\
+            Cóctel enzimático + tampón (\texttt{C-15})          & 148,6     & 179,0     & 145,3     & 1.088,6 \\
+            Carbón activo reposición (\texttt{C-45})            & 129,1     & 91,6      & 120,0     & 774,5 \\
+            Agua de proceso neta y reposición disolvente        & 175.623,4 & 177.964,5 & 165.174,3 & 1.184.280,1 \\
             \midrule
-            \textbf{Total Entradas} & \textbf{98.487,2} & \textbf{Total Salidas} & \textbf{98.487,2} \\
+            \textbf{Total Entradas (sin gases de secado)}       & \textbf{194.922,4} & \textbf{207.862,7} & \textbf{187.281,7} & \textbf{1.353.184,9} \\
+            \midrule
+            \multicolumn{5}{@{}l}{\textbf{SALIDAS, PRODUCTOS Y EFLUENTES}} \\
+            Bioetanol 2G anhidro (\texttt{C-40}, $>99{,}5\%$)\textsuperscript{a} & 5.124,6 & 5.895,7 & 5.721,1 & 39.568,2\textsuperscript{a} \\
+            Lignina técnica pura (\texttt{C-19}, \SI{90}{\percent} b.s.) & 2.474,6 & 1.302,5 & 1.429,7 & 10.528,2 \\
+            Sulfato de amonio fertilizante (\texttt{C-20})      & 189,9     & 189,9     & 189,9     & 1.317,5 \\
+            Torta residual de lignina a caldera (\texttt{C-39S})& 7.701,9   & 7.424,1   & 6.837,0   & 49.528,7 \\
+            Biofertilizante sólido (\texttt{C-26})              & 1.107,9   & 1.110,8   & 1.255,7   & 8.246,4 \\
+            \ce{CO2} biogénico (\texttt{C-30\_ferm + C-30\_bg}) & 6.067,4   & 6.801,5   & 6.799,4   & 46.530,9 \\
+            Biometano depurado a caldera (\texttt{C-31})        & 628,9     & 630,1     & 713,8     & 4.683,8 \\
+            Carbón agotado + inhibidores a caldera (\texttt{C-44}) & 815,2  & 600,7     & 825,2     & 5.195,9 \\
+            Agua evaporada en secadero (\texttt{S-01})          & 0,0       & 10.030,0  & 2.821,0   & 33.787,9 \\
+            Agua clarificada de deshidratación (\texttt{C-47})  & 170.811,9 & 173.877,3 & 160.688,8 & 1.153.797,4 \\
+            \midrule
+            \textbf{Total Salidas (cierre exacto)}              & \textbf{194.922,4} & \textbf{207.862,7} & \textbf{187.281,7} & \textbf{1.353.184,9} \\
             \bottomrule
         \end{tabular}%
     }
     \vspace{2pt}
-    {\footnotesize \textsuperscript{a}Caudal horario punta en campaña \texttt{B-2} (mayor contenido en glucano, \SI{53.0}{\percent}); la media anual ponderada en \texttt{B-5*} equivale a \num{15672}~t/año (\SI{2259.5}{\kilo\gram/\hour}).}
+    {\footnotesize \textsuperscript{a}Valores calculados bajo la \textit{base estructural normalizada de diseño} (100\,\% polímeros reactivos) \parencite{Jafari-Gohargan2026} para garantizar el dimensionamiento envolvente conservador de destilación y tamices moleculares; descontando extractivos y cenizas de campo (Tabla~\ref{tab:doble_base_quimica}), la producción comercial conservadora adoptada en el Estudio de Mercado (Cap.~\ref{cap:tamano}) es de \num{15672}~t/año (\SI{2259.5}{\kilo\gram/\hour} de media ponderada).}
 \end{table}
+
+La Tabla~\ref{tab:corrientes_clave_3camp} detalla la variación de las principales corrientes internas del proceso entre \texttt{B-1}, \texttt{B-2} y \texttt{B-4}, poniendo de manifiesto el desplazamiento de los cuellos de botella hidráulicos y másicos entre campañas (por ejemplo, \texttt{B-1} gobierna la lignina técnica \texttt{C-19} y el hidrolizado C5 \texttt{C-10}, mientras que \texttt{B-2} gobierna el secado, el Organosolv \texttt{C-11}, la pulpa celulósica \texttt{C-14}, la destilación \texttt{C-34}/\texttt{C-41} y la digestión anaerobia).
 
 \begin{table}[H]
     \centering
-    \caption{Síntesis de demandas térmicas integradas de calefacción y refrigeración de la planta.}
+    \caption{Caudales másicos (kg/h) y volumétricos ($\text{m}^3/\text{h}$) de las corrientes internas clave en \texttt{B-1}, \texttt{B-2} y \texttt{B-4} (en \textcolor{red!75!black}{\textbf{rojo negrita}} la campaña gobernante que fija el tamaño máximo del equipo).}
+    \label{tab:corrientes_clave_3camp}
+    \adjustbox{max width=\textwidth}{%
+        \renewcommand{\arraystretch}{1.15}
+        \setlength{\tabcolsep}{4pt}
+        \footnotesize
+        \begin{tabular}{@{}llrrrrrrl@{}}
+            \toprule
+            \multirow{2}{*}{\textbf{ID}} & \multirow{2}{*}{\textbf{Corriente Interna}} & \multicolumn{2}{c}{\textbf{B-1 (Hueso)}} & \multicolumn{2}{c}{\textbf{B-2 (Hoja)}} & \multicolumn{2}{c}{\textbf{B-4 (Poda)}} & \multirow{2}{*}{\textbf{Equipo Gob.}} \\
+            \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+             & & \textbf{kg/h} & \textbf{$\text{m}^3$/h} & \textbf{kg/h} & \textbf{$\text{m}^3$/h} & \textbf{kg/h} & \textbf{$\text{m}^3$/h} & \\
+            \midrule
+            \texttt{04}   & Biomasa acondicionada a \texttt{R-01}      & 18.805,5 & 27,66  & \textcolor{red!75!black}{\textbf{18.805,5}} & \textcolor{red!75!black}{\textbf{85,48}}  & 18.805,5 & 58,77  & \texttt{CRB-01} (\texttt{B-2}) \\
+            \texttt{07a}  & \textit{Slurry} ácido salida \texttt{R-01} & \textcolor{red!75!black}{\textbf{69.364,4}} & \textcolor{red!75!black}{\textbf{65,75}}  & \textcolor{red!75!black}{\textbf{69.364,4}} & \textcolor{red!75!black}{\textbf{65,75}}  & \textcolor{red!75!black}{\textbf{69.364,4}} & \textcolor{red!75!black}{\textbf{65,75}}  & \texttt{R-01, E-04} \\
+            \texttt{08}   & Torta sólida WIS lavada a \texttt{R-02}    & 24.263,9 & 21,66  & \textcolor{red!75!black}{\textbf{26.215,9}} & \textcolor{red!75!black}{\textbf{23,41}}  & 21.940,6 & 19,59  & \texttt{F-01} (\texttt{B-2}) \\
+            \texttt{10}   & Hidrolizado C5 limpio a \texttt{BF-01}     & \textcolor{red!75!black}{\textbf{68.543,9}} & \textcolor{red!75!black}{\textbf{66,68}}  & 59.067,6 & 57,46  & 68.525,2 & 66,66  & \texttt{BF-01, TN-01} (\texttt{B-1}) \\
+            \texttt{11}   & \textit{Slurry} Organosolv a \texttt{V-101}& 84.923,7 & 92,31  & \textcolor{red!75!black}{\textbf{91.755,8}} & \textcolor{red!75!black}{\textbf{99,73}}  & 76.791,9 & 83,47  & \texttt{R-02, V-101} (\texttt{B-2}) \\
+            \texttt{14}   & Pulpa celulósica lavada a \texttt{R-03}    & 49.524,2 & 46,72  & \textcolor{red!75!black}{\textbf{59.671,1}} & \textcolor{red!75!black}{\textbf{56,29}}  & 48.417,8 & 45,68  & \texttt{F-02, R-03} (\texttt{B-2}) \\
+            \texttt{21}   & Sobrenadante hidroalcohólico a \texttt{Z-02}& 98.593,4 & 102,70 & \textcolor{red!75!black}{\textbf{107.018,7}} & \textcolor{red!75!black}{\textbf{111,48}} & 87.779,2 & 91,44 & \texttt{C-01, Z-02} (\texttt{B-2}) \\
+            \texttt{27}   & Biogás bruto salida \texttt{DA-01}         & 1.747,0  & 1.519,1& 1.750,3  & 1.522,0& \textcolor{red!75!black}{\textbf{1.982,8}}  & \textcolor{red!75!black}{\textbf{1.724,2}}& \texttt{A-02A/B} (\texttt{B-4}) \\
+            \texttt{33}   & Vino fermentado C5 salida \texttt{BF-01}   & \textcolor{red!75!black}{\textbf{66.588,2}} & \textcolor{red!75!black}{\textbf{66,92}}  & 57.624,1 & 57,91  & 66.084,1 & 66,42  & \texttt{BF-01} (\texttt{B-1}) \\
+            \texttt{34}   & Destilado cabeza \texttt{Z-01} (93\,\% EtOH)& 6.243,0 & 3.901,9& \textcolor{red!75!black}{\textbf{7.182,6}}  & \textcolor{red!75!black}{\textbf{4.489,1}}& 6.969,7  & 4.356,0& \texttt{Z-01, A-03} (\texttt{B-2}) \\
+            \texttt{39b}  & Caldo SSF bruto salida \texttt{BF-02}      & 46.576,5 & 45,89  & \textcolor{red!75!black}{\textbf{55.605,7}} & \textcolor{red!75!black}{\textbf{54,78}}  & 45.358,8 & 44,69  & \texttt{BF-02, CF-01} (\texttt{B-2}) \\
+            \texttt{41}   & Etanol recuperado \texttt{Z-02} (92\,\%)   & 39.244,2 & 48,33  & \textcolor{red!75!black}{\textbf{42.401,5}} & \textcolor{red!75!black}{\textbf{52,22}}  & 35.486,5 & 43,70  & \texttt{Z-02} (\texttt{B-2}) \\
+            \texttt{43}   & Disolvente Organosolv a \texttt{R-02} (60\,\%)& 60.659,8 & 68,54 & \textcolor{red!75!black}{\textbf{65.539,8}} & \textcolor{red!75!black}{\textbf{74,06}} & 54.851,4 & 61,98 & \texttt{MX-01} (\texttt{B-2}) \\
+            \bottomrule
+        \end{tabular}%
+    }
+\end{table}
+
+Por su parte, la Tabla~\ref{tab:sintesis_termica_cap5} sintetiza las demandas térmicas principales (con factor de sobrediseño $f_{\text{sd}} = 1{,}15$) en cada campaña. Siguiendo el convenio termodinámico estándar referido al fluido de proceso, el signo positivo ($+$) indica \textbf{aporte de calor (calentamiento del proceso)} y el signo negativo ($-$) indica \textbf{retirada de calor (enfriamiento del proceso)}, cediendo dicha carga al agua de torre de refrigeración.
+
+\begin{table}[H]
+    \centering
+    \caption{Síntesis comparada de demandas térmicas principales por campaña ($\dot{Q}$ en kW, $f_{\text{sd}} = 1{,}15$; $+$ calentamiento del proceso, $-$ enfriamiento del proceso).}
     \label{tab:sintesis_termica_cap5}
     \adjustbox{max width=\textwidth}{%
-        \renewcommand{\arraystretch}{1.20}
-        \setlength{\tabcolsep}{6pt}
-        \small
-        \begin{tabular}{@{}llrr@{}}
+        \renewcommand{\arraystretch}{1.16}
+        \setlength{\tabcolsep}{4.5pt}
+        \footnotesize
+        \begin{tabular}{@{}lllrrrr@{}}
             \toprule
-            \textbf{Área / Equipos} & \textbf{Servicio Auxiliar} & \textbf{Caudal Servicio} & \textbf{Potencia $\dot{Q}$ (kW)} \\
+            \textbf{Equipo} & \textbf{Operación del Proceso} & \textbf{Fluido de Servicio} & \textbf{B-1 (kW)} & \textbf{B-2 (kW)} & \textbf{B-4 (kW)} & \textbf{Envolv. (kW)} \\
             \midrule
-            Secado (\texttt{S-01})                  & Gases de combustión \texttt{Q-01} & Evap. 10.030 kg/h & +7.849,5 \\
-            Hidrólisis (\texttt{R-01})              & Vapor LP (\SI{3.0}{\bar}) & 11.275,3 kg/h & +6.774,6 \\
-            Organosolv (\texttt{R-02})              & Vapor HP (\SI{25.0}{\bar}) & 18.585,7 kg/h & +9.504,5 \\
-            Destilación (\texttt{Z-02} y \texttt{Z-01}) & Vapor LP (\SI{3.0}{\bar}) & 62.314,0 kg/h & +37.440,4 \\
-            Enfriadores y fermentación (\texttt{E-04, E-03, E-06, BF, DA-01, A-03}) & Agua torre ($25 \to \SI{38}{\celsius}$) & 3.749.316 kg/h (total) & $-$23.643,9\textsuperscript{a} \\
+            Secadero (\texttt{S-01})    & Calentamiento / evaporación        & Gases \texttt{Q-01}         & 0,0       & \textcolor{red!75!black}{\textbf{+10.047,4}} & +2.825,8  & \textbf{+10.047,4} \\
+            Hidrólisis (\texttt{R-01})  & Calentamiento ($25 \to \SI{128}{\celsius}$) & Vapor LP (\SI{3.0}{\bar})   & +7.657,8  & +7.657,8  & +7.657,8  & \textbf{+7.657,8} \\
+            Organosolv (\texttt{R-02})  & Calentamiento ($60 \to \SI{180}{\celsius}$) & Vapor HP (\SI{25.0}{\bar})  & +10.417,3 & \textcolor{red!75!black}{\textbf{+11.255,3}} & +9.419,8  & \textbf{+11.255,3} \\
+            Hervidor \texttt{Z-01}      & Ebullición fondo (\SI{102}{\celsius})       & Vapor LP (\SI{3.0}{\bar})   & +7.426,7  & \textcolor{red!75!black}{\textbf{+8.544,2}}  & +8.291,2  & \textbf{+8.544,2} \\
+            Hervidor \texttt{Z-02}      & Ebullición fondo (\SI{98}{\celsius})        & Vapor LP (\SI{3.0}{\bar})   & +31.942,6 & \textcolor{red!75!black}{\textbf{+34.512,3}} & +28.884,0 & \textbf{+34.512,3} \\
+            \midrule
+            Enfriador \texttt{E-04}     & Enfriamiento \textit{slurry} ($128 \to \SI{50}{\celsius}$) & Agua torre ($25 \to \SI{38}{\celsius}$) & $-$6.394,8 & $-$6.394,8 & $-$6.394,8 & \textbf{$-$6.394,8} \\
+            Enfriador \texttt{E-03}     & Enfriamiento SSF ($50 \to \SI{35}{\celsius}$)             & Agua torre ($25 \to \SI{32}{\celsius}$) & $-$904,5   & \textcolor{red!75!black}{\textbf{$-$1.089,9}} & $-$884,3   & \textbf{$-$1.089,9} \\
+            Enfriador \texttt{E-06}     & Enfriamiento vinazas ($102 \to \SI{37}{\celsius}$)        & Agua torre ($25 \to \SI{38}{\celsius}$) & \textcolor{red!75!black}{\textbf{$-$8.585,7}} & $-$8.547,0 & $-$8.468,0 & \textbf{$-$8.585,7} \\
             \bottomrule
         \end{tabular}%
     }
     \vspace{2pt}
-    {\footnotesize \textsuperscript{a}Incluye condensadores de cabeza de \texttt{Z-01} y \texttt{Z-02} en circuito cerrado hacia torre de refrigeración \texttt{CTW-01}.}
+    {\footnotesize Convenio de signos referido al fluido de proceso: ($+$) aporte térmico al proceso; ($-$) calor retirado del proceso (en \texttt{E-04}, \texttt{E-03} y \texttt{E-06} el agua de refrigeración se calienta desde \SI{25}{\celsius} hasta $32\text{--}\SI{38}{\celsius}$ al enfriar la corriente de proceso).}
 \end{table}
 
 %------------------------------------------------------------------------------
@@ -213,21 +269,59 @@ Las memorias de cálculo completas, el análisis de modularidad por unidad y las
 %------------------------------------------------------------------------------
 \section{Implantación y Distribución de Equipos e Instalaciones en Planta}
 
-La distribución en planta se ha desarrollado sobre la parcela catastral de Loja (\texttt{0032503VG0103C0000QR}, \SI{24637.2}{\square\metre}) mediante la metodología \textbf{SLP (\textit{Systematic Layout Planning})} de \textcite{MeyersStephens2005}, adoptando una \textbf{distribución por producto adaptada a la geometría en arco/U de la parcela}.
+\subsection{Metodología SLP, Tipo de Distribución y Criterios de Ordenación}
 
-Los criterios constructivos, urbanísticos (PGOU de Loja, \textcite{AytoLoja2009_Memoria}) y de seguridad (Reglamento APQ RD~656/2017 y zonas ATEX) que gobiernan la implantación son:
+La ordenación espacial de la biorrefinería sobre la parcela catastral seleccionada en el Polígono Industrial San Isidro de Loja (\texttt{0032503VG0103C0000QR}, \SI{24637.2}{\square\metre}, geometría poligonal en arco/U abierta) se ha desarrollado aplicando sistemáticamente la metodología \textbf{SLP (\textit{Systematic Layout Planning})} de Richard Muther y John~D.\ Wheeler \parencite{MeyersStephens2005}. El objetivo es minimizar los costes de manipulación y transporte interno de materiales, optimizar la seguridad industrial (Reglamento APQ RD~656/2017 y clasificación de zonas ATEX) y garantizar circulaciones fluidas y totalmente segregadas entre tráfico pesado, zonas de proceso y áreas limpias.
+
+Al tratarse de una biorrefinería química de operación continua (\SI{6936}{\hour/a\text{\~{n}}o}, \num{289}~días en tres turnos) con caudales másicos elevados (\SI{147554}{\tonne/a\text{\~{n}}o} en base húmeda comercial, \num{22}--\num{28} camiones bañera diarios) y secuencia tecnológica lineal, se adopta una \textbf{distribución por producto adaptada al contorno en arco/U de la parcela}, complementada con áreas funcionales diferenciadas para mantenimiento electromecánico, sala de control, laboratorio analítico, servicios auxiliares, depuración EDARI y servicios al personal:
 \begin{itemize}
-    \item \textbf{Ocupación y retranqueos:} huella edificada e industrial neta de \SI{13800}{\square\metre} (\SI{56.0}{\percent} de ocupación, inferior al límite máximo del \SI{70.0}{\percent}), respetando retranqueos de \SI{8.0}{\metre} a viales públicos y \SI{5.0}{\metre} a linderos.
-    \item \textbf{Separación funcional entre Sala de Control (Área~10) y Laboratorio (Área~11):} siguiendo la práctica industrial en plantas químicas con zonas clasificadas ATEX, la \textbf{Sala de Control Central (DCS/SCADA)} se diseña como recinto independiente protegido y sobrepresionado con acceso directo a Proceso (Área~4) y Destilación (Área~6), mientras que el \textbf{Laboratorio de Control de Calidad e I+D} (HPLC, GC y microbiología) se emplaza en un edificio limpio separado de vibraciones, polvo y zonas explosivas, con acceso rápido desde Oficinas, Básculas y Muelles de Expedición.
-    \item \textbf{Distancias reglamentarias APQ y ATEX:} conforme al RD~656/2017, la separación mínima entre recipientes de almacenamiento de líquidos inflamables y reactivos es de $0{,}5\,D$ (mínimo \SI{1.5}{\metre}, o \SI{1.0}{\metre} para depósitos $< \SI{50}{\cubic\metre}$). La zona ATEX (\texttt{Z-01}, \texttt{A-03A/B} y parque de tanques) se ubica a sotavento de los vientos dominantes (\textbf{O--SO}) y a $>220\text{--}300\;\text{m}$ de oficinas y vestuarios.
-    \item \textbf{Segregación de flujos y accesibilidad:} tráfico pesado confinado al frente de Calle Almendro (básculas y parque de biomasas) y muelles de expedición; tráfico ligero y acceso peatonal independientes con \num{85} plazas de aparcamiento, aceras, seis pasos de cebra y Punto de Reunión de Emergencia (\texttt{P.R.E.}).
+    \item \textbf{Acceso peatonal, vehículos ligeros y circulación segura (zona superior-derecha):} El personal y las visitas ingresan por el vial perimetral superior-derecho a través de una caseta de control peatonal y paso de cebra hacia las aceras perimetrales, el Punto de Reunión de Emergencia (\texttt{P.R.E.}) y el Aparcamiento de \num{85}~plazas (Área~14), comunicados directamente mediante pasos de peatones con el Centro Administrativo (Área~13) y el bloque de Vestuarios, Comedor y Enfermería (Área~12).
+    \item \textbf{Separación estratégica entre Sala de Control Central (Área~10) y Laboratorio de Calidad e I+D (Área~11):} Siguiendo la buena práctica industrial en instalaciones químicas con zonas clasificadas ATEX, ambos recintos se diseñan como unidades funcionales independientes. La \textbf{Sala de Control Central (DCS/SCADA, \SI{400}{\square\metre})} se emplaza como edificio técnico protegido y sobrepresionado con acceso visual y operativo inmediato a la Nave de Proceso (Área~4) y al Tren de Destilación (Área~6), mientras que el \textbf{Laboratorio de Control de Calidad e I+D (\SI{700}{\square\metre})} (HPLC, GC y microbiología) se ubica en primera línea sobre la avenida interior limpia, aislado de vibraciones, polvo y zonas explosivas, con acceso rápido desde Vestuarios, Oficinas, Básculas (Área~1) y Muelles de Expedición (Área~7) para la recepción de muestras comerciales y emisión de certificados.
+    \item \textbf{Taller de Mantenimiento Electromecánico (Área~5):} Se ubica adosado al frente sur de la Nave de Proceso (Área~4) con portón directo a la arteria viaria principal, facilitando la intervención rápida de carretillas y equipos de izado en reactores, centrífugas y línea mecánica.
+    \item \textbf{Tráfico pesado segregado (Calle Almendro) y aislamiento ATEX/EDARI a sotavento:} Los camiones bañera y cisternas operan por los dos portones izquierdos sobre Calle Almendro hacia las básculas puente (Área~1) y el Parque de Biomasas (Área~2), mientras que la expedición dispone de salida directa y acceso de emergencia en el flanco inferior-derecho (Área~7). El área ATEX de destilación y tanques APQ-1 (Área~6), la EDARI (Área~8) y la central de cogeneración (Área~9) quedan confinadas en el brazo inferior-izquierdo a sotavento de los vientos dominantes (\textbf{O--SO}) y a máxima distancia ($>220\text{--}300\;\text{m}$) de las zonas administrativas y sociales.
 \end{itemize}
 
-La Tabla~\ref{tab:superficies_cap5} detalla el programa de necesidades actualizado en \textbf{14 actividades funcionales} (\SI{24500.0}{\square\metre} más \SI{137.2}{\square\metre} de reserva perimetral).
+\subsection{Definición Desglosada de las 14 Áreas Funcionales y Cálculo de Superficies}
+
+Para determinar con rigor la superficie requerida por la biorrefinería, se cuantifican las necesidades espaciales de sus \textbf{14 áreas operativas} a partir de los balances de materia (\SI{120000}{\tonne\text{ b.s.}/a\text{\~{n}}o}, \SI{17.30}{\tonne\text{ b.s.}/\hour}), los tiempos de residencia de diseño, la densidad aparente de cada corriente y las distancias mínimas de seguridad reglamentarias (Reglamento APQ RD~656/2017 y directiva ATEX). La suma totaliza exactamente \textbf{\SI{24500.0}{\square\metre}}, magnitud satisfecha con una holgura positiva de \SI{137.2}{\square\metre} en la parcela catastral real (\SI{24637.2}{\square\metre}):
+\begin{enumerate}
+    \item \textbf{Área 1: Vigilancia de Accesos, Recepción y Básculas Puente (\SI{800}{\square\metre}):} Dimensionada para absorber el flujo punta de entrada y salida de vehículos pesados sin generar colas sobre el vial público (Calle Almendro). Procesando \SI{147554}{\tonne/a\text{\~{n}}o} en base húmeda comercial (\SI{16304}{\tonne} de hueso al \SI{8}{\percent}, \SI{50000}{\tonne} de hoja al \SI{20}{\percent} y \SI{81250}{\tonne} de madera de poda al \SI{20}{\percent}), el tráfico medio es de \num{22} a \num{28} camiones bañera diarios (\SI{24}{\tonne} netas/camión). Incluye dos básculas puente independientes de $\SI{18}{\metre} \times \SI{3.5}{\metre}$ (\SI{60}{\tonne} de capacidad unitaria, entrada y salida segregadas), pórtico tomamuestras de sonda neumática para análisis rápido de humedad NIR, caseta de control de accesos (\SI{45}{\square\metre}) y carriles de espera/acumulación para tres vehículos articulados de \SI{16.5}{\metre}.
+    \item \textbf{Área 2: Parque de Biomasas y Silos de Materias Primas (\SI{4800}{\square\metre}):} Calculada para garantizar autonomía operativa continua frente a paradas de recolección por lluvias invernales:
+          \begin{itemize}
+              \item \textit{Batería de silos de hueso de aceituna (\SI{900}{\square\metre}):} \num{3} silos cilíndricos verticales de acero galvanizado de \SI{1430}{\cubic\metre} unitarios ($\varnothing\,\SI{11.0}{\metre}$, altura de virola \SI{15.0}{\metre}) para almacenar \SI{3000}{\tonne} de hueso ($\rho_{\text{ap}} \approx \SI{700}{\kilo\gram/\cubic\metre}$, equivalente a \num{65} días de consumo nominal de fracción \texttt{B-1}).
+              \item \textit{Fosa y nave cubierta de recepción de hoja (\SI{1100}{\square\metre}):} Tolvas de descarga por vuelco trasero y nave ventilada para \SI{1200}{\tonne} de hoja ($\rho_{\text{ap}} \approx \SI{250}{\kilo\gram/\cubic\metre}$, \num{7} días de stock pulmón para evitar fermentación aerobia espontánea).
+              \item \textit{Playa pavimentada de acopio y astillado de madera de poda (\SI{2800}{\square\metre}):} Losa de hormigón armado con muros de contención perimetrales para \num{20} días de reserva operativa de leña y astilla (\SI{4500}{\tonne} húmedas, $\rho_{\text{ap}} \approx \SI{320}{\kilo\gram/\cubic\metre}$ en pilas de \SI{5.0}{\metre} de altura media), incluyendo pasillos cortafuegos de \SI{6.0}{\metre} entre parvas y calle de maniobra para pala cargadora frontal.
+          \end{itemize}
+    \item \textbf{Área 3: Nave de Preparación Mecánica y Acondicionamiento (\SI{1600}{\square\metre}):} Nave industrial cerrada de $\SI{40}{\metre} \times \SI{40}{\metre}$ con aislamiento acústico y control de emisiones de partículas (Zona ATEX~21/22 por polvo orgánico combustible). Alberga dos líneas paralelas (capacidad unitaria de \SI{10}{\tonne/\hour}) integradas por deschinador densimétrico y separador magnético (\texttt{CL-01}), astilladora (\texttt{AST-01}), secador rotatorio de contacto (\texttt{S-01}, \SI{3.2}{\metre} de diámetro por \SI{18}{\metre} de longitud), molinos trituradores de martillos y cuchillas (\texttt{ML-01A/B}) para reducción granulométrica a $d_p < \SI{2.0}{\milli\metre}$, cribas vibrantes rotativas (\texttt{CRB-01}) y batería de ciclones con filtros de mangas.
+    \item \textbf{Área 4: Nave de Proceso Químico y Biológico (\SI{4800}{\square\metre}):} Constituye el núcleo productivo de la planta, estructurado en cinco subsecciones secuenciales con pasillos de mantenimiento para puentes grúa y retirada de haces tubulares:
+          \begin{itemize}
+              \item \textit{Pretratamiento ácido diluido y fraccionamiento Organosolv (\SI{1300}{\square\metre}):} Reactores presurizados encamisados de acero inoxidable AISI~316L (\texttt{R-01} a \SI{128}{\celsius}/\SI{2.5}{\bar} y \texttt{R-02} a \SI{180}{\celsius}/\SI{18}{\bar}), tanque de expansión \textit{flash} (\texttt{V-101}) y cambiadores de calor de carcasa y tubos (\texttt{E-04}, \texttt{E-03}).
+              \item \textit{Separación sólido-líquido y precipitación de lignina (\SI{850}{\square\metre}):} Filtros prensa de membrana (\texttt{F-01}) y filtros de banda a vacío (\texttt{F-02}) para lavado de celulosa, seguidos de tanques de precipitación (\texttt{G-01}) y centrífuga decantadora de lignina (\texttt{C-01}).
+              \item \textit{Detoxificación y neutralización de hidrolizados C5 (\SI{450}{\square\metre}):} Columnas de adsorción en lecho fijo con carbón activo (\texttt{A-01}) para eliminación de furfural y ácido acético, evaporador (\texttt{EV-01}), neutralizador (\texttt{TN-01}) y cristalizador de sulfato de amonio (\texttt{CR-01}).
+              \item \textit{Hidrólisis enzimática y fermentación dual C5/C6 (\SI{1700}{\square\metre}):} Tren de propagación de inóculo (\textit{E.\ coli} y \textit{S.\ cerevisiae}), presacarificación (\texttt{R-03}), batería de biorreactores agitados (\texttt{BF-01} y \texttt{BF-02}, enfriamiento externo por intercambiadores de placas) y decanter clarificador pre-destilación (\texttt{CF-01}).
+              \item \textit{Racks de tuberías interiores, bombeo y cuadros CCM (\SI{500}{\square\metre}):} Galerías técnicas centrales y salas eléctricas presurizadas.
+          \end{itemize}
+    \item \textbf{Área 5: Taller de Mantenimiento Electromecánico y Repuestos (\SI{400}{\square\metre}):} Nave auxiliar adosada al proceso principal con acceso rodado directo, banco de calibración de instrumentación, almacén de repuestos críticos (cierres mecánicos, juntas, rodamientos, bombas en \textit{stand-by}) y puente grúa auxiliar.
+    \item \textbf{Área 6: Tren de Destilación, Deshidratación y Parque de Tanques APQ (\SI{1600}{\square\metre}):} Área exterior en estructura metálica abierta y cubetos estancos clasificada como Zona ATEX~1/2 bajo el Reglamento APQ (RD~656/2017, ITC MIE APQ-1 para líquidos inflamables Clase~B, punto de inflamación del etanol \SI{13}{\celsius}):
+          \begin{itemize}
+              \item \textit{Estructura de columnas de destilación y tamices moleculares (\SI{450}{\square\metre}):} Columna rectificadora hidroalcohólica (\texttt{Z-01}), columna recuperadora de disolvente Organosolv (\texttt{Z-02}) y lechos cíclicos de adsorción PSA con zeolitas 3A (\texttt{A-03A/B}) para producir bioetanol anhidro ($> \SI{99.5}{\percent}$~p/p).
+              \item \textit{Cubeto de retención APQ-1 y cargadero de cisternas (\SI{1150}{\square\metre}):} Dos tanques verticales de techo fijo con pantalla flotante interna de \SI{750}{\cubic\metre} cada uno (\num{15} días de autonomía de bioetanol) más tanques de etanol de reposición. El cubeto impermeabilizado retiene el \SI{110}{\percent} del tanque mayor (\SI{825}{\cubic\metre} útiles), guardando las distancias reglamentarias entre virolas ($\ge 0{,}5\,D$, mín.\ \SI{1.5}{\metre}) e isla de carga de cisternas con brazos articulados y recuperación de vapores.
+          \end{itemize}
+    \item \textbf{Área 7: Almacén de Lignina, Biofertilizante y Muelles de Carga (\SI{3600}{\square\metre}):} Nave logística climatizada ($\SI{60}{\metre} \times \SI{60}{\metre}$) destinada al secado neumático de lignina, línea robotizada de ensacado en \textit{big-bags} de \SI{1000}{\kilo\gram} sobre palés europeos, estanterías para \num{15} días de producción de lignina técnica pura \parencite{RomeroGarcia2022}, nave anexa para estabilización y expedición de biofertilizantes y \num{4} muelles hidráulicos nivelables con zona de espera de camiones.
+    \item \textbf{Área 8: Planta de Tratamiento de Efluentes (EDARI) y Biogás (\SI{2300}{\square\metre}):} Dimensionada para tratar las vinazas agotadas de fondo de destilación y aguas de lavado ($\text{DQO} > \SI{35}{\gram/\litre}$). Incluye balsa de homogenización y enfriamiento (\SI{400}{\square\metre}), reactor anaerobio UASB (\texttt{DA-01}, \SI{500}{\square\metre}), reactor biológico aerobio secuencial SBR y decantador secundario (\SI{700}{\square\metre}), gasómetro de membrana doble con antorcha de seguridad y unidad de \textit{upgrading} (\texttt{A-02}, \SI{400}{\square\metre}), y edificio de deshidratación mecánica de lodos (\texttt{CF-02}, \SI{300}{\square\metre}).
+    \item \textbf{Área 9: Generación Térmica, Cogeneración y Servicios Auxiliares (\SI{1800}{\square\metre}):} Central termoeléctrica e isla de \textit{utilities}: caldera de biomasa y biogás (\texttt{Q-01}, vapor HP a \SI{25}{\bar} y extracción LP a \SI{3.0}{\bar}), nave acústica del turbogenerador de contrapresión de \SI{3.0}{\mega\watt}, planta de ósmosis inversa y desmineralización, torres de refrigeración de tiro inducido (\texttt{CTW-01}), sala de compresores de aire de instrumentos y nitrógeno de inertización, centro de transformación de \SI{3500}{\kilo\volt\ampere} y depósito aéreo vallado de GLP (\SI{15}{\cubic\metre}) para arranques en frío.
+    \item \textbf{Área 10: Sala de Control Central DCS/SCADA (\SI{400}{\square\metre}):} Recinto técnico independiente, aislado acústicamente y sobrepresionado frente a atmósferas ATEX, dotado de consolas de operación ininterrumpida $24/7$, sala de servidores SCADA/PLC, sistemas de parada de emergencia (ESD) y acceso directo a Proceso (Área~4) y Destilación (Área~6).
+    \item \textbf{Área 11: Laboratorio de Control de Calidad e I+D (\SI{700}{\square\metre}):} Edificio analítico limpio separado de vibraciones y focos explosivos, que alberga laboratorio físico-químico e instrumental (HPLC para azúcares e inhibidores, GC para pureza de bioetanol y solventes, \SI{350}{\square\metre}), laboratorio de microbiología y conservación de cepas (\SI{200}{\square\metre}) y archivo de muestras de retención (\SI{150}{\square\metre}).
+    \item \textbf{Área 12: Vestuarios, Taquillas, Comedor y Enfermería (\SI{350}{\square\metre}):} Bloque social dimensionado conforme al Real Decreto~486/1997 para la plantilla propia e indirectos, con vestuarios diferenciados, duchas de emergencia, comedor y botiquín/enfermería.
+    \item \textbf{Área 13: Centro Administrativo, Dirección e Ingeniería (\SI{450}{\square\metre}):} Edificio representativo de oficinas técnicas, dirección, compras, administración y sala de juntas situado en el frente limpio de acceso ligero.
+    \item \textbf{Área 14: Aparcamiento de Turismos y Visitas (\SI{900}{\square\metre}):} Plataforma exterior pavimentada y arbolada con \num{85} plazas reglamentarias (incluyendo reserva PMR, motocicletas y puntos de recarga eléctrica), junto al Punto de Reunión de Emergencia (\texttt{P.R.E.}).
+\end{enumerate}
+
+\nt{\textbf{Balance global de superficies y cumplimiento PGOU:} $\sum_{k=1}^{14} S_k = \SI{24500.0}{\square\metre} < S_{\text{parcela}} = \SI{24637.2}{\square\metre}$ ($+137{,}2\;\text{m}^2$ de reserva perimetral). La huella neta edificada e industrial es de \SI{13800}{\square\metre} (\SI{56.0}{\percent} $< \SI{70.0}{\percent}$ máximo del PGOU de Loja), destinando los restantes \SI{10837.2}{\square\metre} (\SI{44.0}{\percent}) a viales interiores de doble carril ($\ge \SI{5}{\metre}$) para trailers de \SI{16.5}{\metre}, radios de giro de \SI{15}{\metre}, aceras con seis pasos de cebra, franjas ajardinadas y retranqueos (\SI{8.0}{\metre} a viales y \SI{5.0}{\metre} a linderos).}
 
 \begin{table}[H]
     \centering
-    \caption{Programa de superficies de las 14 actividades funcionales sobre la parcela de Loja (\SI{24637.2}{\square\metre}).}
+    \caption{Programa desglosado de superficies de las 14 actividades funcionales sobre la parcela catastral de Loja (\SI{24637.2}{\square\metre}).}
     \label{tab:superficies_cap5}
     \adjustbox{max width=\textwidth}{%
         \renewcommand{\arraystretch}{1.18}
@@ -261,9 +355,32 @@ La Tabla~\ref{tab:superficies_cap5} detalla el programa de necesidades actualiza
     }
 \end{table}
 
-\subsection{Matriz de actividades}
+\subsection{Matriz de Actividades (Método de Muther)}
 
-Cada par de actividades $(i, j)$ se evalúa mediante un código alfabético de conveniencia (\textbf{A}: absolutamente necesario; \textbf{E}: especialmente importante; \textbf{I}: importante; \textbf{O}: ordinario; \textbf{U}: sin importancia; \textbf{X}: indeseable) y un código numérico de justificación (\textbf{1}: flujo masivo directo; \textbf{2}: intercambio energético; \textbf{3}: flujo de personal/control; \textbf{4}: conveniencia logística; \textbf{5}: riesgo ATEX/APQ; \textbf{6}: polvo, ruidos u olores). La Tabla~\ref{tab:matriz_actividades_cap5} y la Figura~\ref{fig:triangular_cap5} muestran la matriz completa de las 14 actividades con la segregación de Sala de Control y Laboratorio.
+Siguiendo el estándar SLP \parencite{MeyersStephens2005}, cada par de actividades $(i, j)$ se evalúa mediante un código alfabético de conveniencia y un código numérico de justificación (Tabla~\ref{tab:codigos_muther_cap5}). La Tabla~\ref{tab:matriz_actividades_cap5} y el diagrama relacional triangular de la Figura~\ref{fig:triangular_cap5} muestran la matriz completa de las 14 actividades con la separación entre Sala de Control (10) y Laboratorio (11).
+
+\begin{table}[H]
+    \centering
+    \caption{Escala normalizada de relaciones de conveniencia y códigos numéricos de justificación (SLP).}
+    \label{tab:codigos_muther_cap5}
+    \adjustbox{max width=\textwidth}{%
+        \renewcommand{\arraystretch}{1.20}
+        \setlength{\tabcolsep}{7pt}
+        \small
+        \begin{tabular}{@{}clcl@{}}
+            \toprule
+            \textbf{Letra} & \textbf{Grado de Proximidad} & \textbf{Código} & \textbf{Justificación Técnica de la Relación} \\
+            \midrule
+            \textbf{A} & Absolutamente necesario & \textbf{1} & Flujo masivo directo de materia o tubería crítica de proceso. \\
+            \textbf{E} & Especialmente importante & \textbf{2} & Intercambio energético directo (vapor, biogás, refrigeración). \\
+            \textbf{I} & Importante & \textbf{3} & Flujo frecuente de personal, muestreo analítico, control o mantenimiento. \\
+            \textbf{O} & Ordinario / Deseable & \textbf{4} & Conveniencia logística, paso peatonal o gestión documental. \\
+            \textbf{U} & Sin importancia & \textbf{5} & Riesgo ATEX / inflamabilidad (Reglamento APQ RD~656/2017). \\
+            \textbf{X} & Indeseable & \textbf{6} & Polvo orgánico en suspensión, ruidos, olores o tráfico pesado. \\
+            \bottomrule
+        \end{tabular}%
+    }
+\end{table}
 
 \begin{table}[H]
     \centering
@@ -303,24 +420,665 @@ Cada par de actividades $(i, j)$ se evalúa mediante un código alfabético de c
     \label{fig:triangular_cap5}
 \end{figure}
 
-\subsection{Diagrama de interrelación de actividades}
+\subsection{Diagrama de Interrelación de Actividades}
 
-A partir de las relaciones codificadas en la Tabla~\ref{tab:matriz_actividades_cap5}, el \textbf{Diagrama de Interrelación de Actividades} (Figura~\ref{fig:diagrama_ia_cap5}) representa mediante haces de líneas normalizados la intensidad de cercanía requerida entre las áreas funcionales de la biorrefinería.
+A partir de las relaciones codificadas en la Tabla~\ref{tab:matriz_actividades_cap5}, el \textbf{Diagrama de Interrelación de Actividades} (Figura~\ref{fig:diagrama_ia_cap5}) representa topológicamente sin escala cada actividad mediante una simbología geométrica diferenciada (círculo para silos de materia prima, doble rectángulo continuo para proceso, rectángulo con bandas discontinuas para mantenimiento, almacén achaflanado para expedición, paralelogramo para EDARI y servicios auxiliares, trapecio para control/laboratorio, perfil inclinado para vestuarios, doble marco para administración, hexágono para aparcamiento, doble barra vertical para vigilancia/básculas y rombos para accesos), enlazadas con haces de líneas normalizados de Muther sin atravesar bloques.
 
-\begin{figure}[H]
+\clearpage
+\begingroup
+\paperwidth=420mm
+\paperheight=297mm
+\pdfpagewidth=\paperwidth
+\pdfpageheight=\paperheight
+\newgeometry{textwidth=388mm, textheight=261mm, left=16mm, top=16mm, footskip=9mm}
+\begin{figure}[p]
     \centering
-    \includegraphics[width=0.98\textwidth]{diagrama_actividades_parcela.pdf}
-    \caption{Diagrama de Interrelación de Actividades de la Biorrefinería Oleícola (base preliminar de 13 áreas; la segregación de Sala de Control y Laboratorio se refleja en la actualización del plano en Tomo~II). Fuente: Elaboración propia.}
+    \includegraphics[width=0.96\textwidth, height=0.86\textheight, keepaspectratio]{diagrama_actividades_parcela.pdf}
+    \caption{Diagrama de Interrelación de Actividades de la Biorrefinería Oleícola (formato desplegable A3 apaisado; base preliminar de 13 áreas, con segregación de Sala de Control y Laboratorio en Tomo~II). Fuente: Elaboración propia.}
     \label{fig:diagrama_ia_cap5}
 \end{figure}
+\clearpage
+\endgroup
+\restoregeometry
+\pdfpagewidth=\paperwidth
+\pdfpageheight=\paperheight
 
-\subsection{Diagrama de interrelación de espacios}
+\subsection{Diagrama de Interrelación de Espacios y Directrices de Circulación y Seguridad}
 
-Escalando cada bloque funcional proporcionalmente a su superficie asignada en la Tabla~\ref{tab:superficies_cap5} sobre el contorno real de la parcela catastral de Loja (\SI{24637.2}{\square\metre}), se obtiene el \textbf{Diagrama de Interrelación de Espacios} (Figura~\ref{fig:diagrama_ie_cap5}). Los planos constructivos definitivos de implantación general, viales y distribución detallada de equipos se entregan en el \textbf{Tomo~II (Planos)}.
+Escalando cada bloque funcional proporcionalmente a su superficie asignada en la Tabla~\ref{tab:superficies_cap5} sobre el contorno real resaltado de la parcela catastral de Loja (\SI{24637.2}{\square\metre}), se obtiene el \textbf{Diagrama de Interrelación de Espacios} (Figura~\ref{fig:diagrama_ie_cap5}). Los planos constructivos definitivos de implantación general en formato A3 apaisado y distribución detallada de equipos se entregan en el \textbf{Tomo~II (Planos)}.
 
-\begin{figure}[H]
+\clearpage
+\begingroup
+\paperwidth=420mm
+\paperheight=297mm
+\pdfpagewidth=\paperwidth
+\pdfpageheight=\paperheight
+\newgeometry{textwidth=388mm, textheight=261mm, left=16mm, top=16mm, footskip=9mm}
+\begin{figure}[p]
     \centering
-    \includegraphics[width=0.98\textwidth]{diagrama_espacios_parcela.pdf}
-    \caption{Diagrama de Interrelación de Espacios sobre el contorno catastral de la parcela de Loja. Fuente: Elaboración propia.}
+    \includegraphics[width=0.96\textwidth, height=0.86\textheight, keepaspectratio]{diagrama_espacios_parcela.pdf}
+    \caption{Diagrama de Interrelación de Espacios sobre el contorno catastral de la parcela de Loja (formato desplegable A3 apaisado). Fuente: Elaboración propia.}
     \label{fig:diagrama_ie_cap5}
 \end{figure}
+\clearpage
+\endgroup
+\restoregeometry
+\pdfpagewidth=\paperwidth
+\pdfpageheight=\paperheight
+
+La ordenación espacial proyectada garantiza tres directrices fundamentales de circulación peatonal y rodada, seguridad industrial y accesibilidad:
+\begin{enumerate}
+    \item \textbf{Itinerarios peatonales seguros con aceras y pasos de cebra:} Desde el acceso peatonal y el aparcamiento (Área~14) en el extremo superior-derecho se despliega una red continua de aceras y seis pasos de cebra señalizados que conectan sin riesgo hacia el Centro Administrativo (Área~13), los Vestuarios y Enfermería (Área~12), el Laboratorio (Área~11), la Sala de Control (Área~10), la Nave de Proceso (Área~4) y el Almacén de Expedición (Área~7), además del Punto de Reunión de Emergencia (\texttt{P.R.E.}).
+    \item \textbf{Accesibilidad óptima al Laboratorio, Sala de Control y Taller de Mantenimiento:} La Sala de Control (Área~10) mantiene proximidad directa al corazón de proceso y destilación con sobrepresión de seguridad; el Laboratorio (Área~11) da fachada directa al vial principal interior y a la acera peatonal del acceso ligero, permitiendo el tránsito inmediato de analistas, muestras de recepción/expedición y reactivos; y el Taller de Mantenimiento (Área~5) dispone de acceso rodado directo junto al núcleo de proceso.
+    \item \textbf{Segregación estricta de camiones y aislamiento ATEX/EDARI a sotavento:} Los camiones pesados operan exclusivamente por Calle Almendro (Área~1 $\to$ Área~2) y por el portón de expedición/emergencia derecho (Área~7), mientras que la zona ATEX (Área~6), la EDARI (Área~8) y la cogeneración (Área~9) quedan aisladas en el brazo inferior-izquierdo a sotavento de los vientos dominantes (\textbf{O--SO}), impidiendo que el polvo orgánico, los olores o eventuales vapores inflamables alcancen las oficinas y áreas sociales.
+\end{enumerate}
+
+%==============================================================================
+% 5.6 INSTALACIONES AUXILIARES Y SERVICIOS GENERALES DE PLANTA
+%==============================================================================
+\section{Instalaciones Auxiliares y Servicios Generales de Planta}
+\label{sec:servicios_auxiliares}
+
+Para garantizar la operatividad continua (\SI{6936}{\hour}/año) y la estabilidad térmica, química y de seguridad de la biorrefinería a lo largo de las tres campañas estacionales (\textbf{B-1}, \textbf{B-2} y \textbf{B-4}), el proyecto integra una arquitectura cerrada de servicios generales (\textit{utilities}) centralizada en el Área~9 y distribuida a través de un puente aéreo de tuberías (\textit{pipe rack} principal) que recorre el eje de proceso:
+
+\begin{itemize}
+    \item \textbf{Generación de vapor y cogeneración eléctrica (\texttt{Q-01} y \texttt{TK-08}):} La caldera mixta de parrilla móvil y quemador de biometano (\SI{25.8}{\mega\watt}\textsubscript{th} útiles) produce vapor de alta presión (\textbf{HP}, \SI{25}{\bar} abs) que se expande parcialmente en una turbina de contrapresión de \SI{3}{\mega\watt}\textsubscript{e} hasta el colector de baja presión (\textbf{LP}, \SI{3}{\bar} abs). El colector HP alimenta el reactor \textit{Organosolv} \texttt{R-02} (\SI{180}{\celsius}), mientras que el colector LP abastece el reactor ácido \texttt{R-01} (\SI{128}{\celsius}) y los hervidores \texttt{E-05} (\texttt{Z-01}) y \texttt{E-09} (\texttt{Z-02}). Los condensados limpios retornan al depósito desgasificador \texttt{TK-08} (\SI{120}{\cubic\metre}, \SIrange{95}{105}{\celsius}), y los gases de combustión residuales (\SI{260}{\celsius}) se aprovechan en el secadero rotatorio \texttt{S-01}.
+    \item \textbf{Circuito cerrado de agua de refrigeración (\texttt{CTW-01} y \texttt{TK-07}):} Una torre de refrigeración de tiro inducido alimenta el depósito pulmón \texttt{TK-07} (\SI{500}{\cubic\metre}, \SI{25}{\celsius} impulsión / \SI{35}{\celsius} retorno) para absorber los rechazos térmicos de los enfriadores \texttt{E-04}, \texttt{E-03} y \texttt{E-06}, los condensadores \texttt{E-01}, \texttt{E-07} y \texttt{E-08}, y las camisas de control térmico de las baterías \texttt{BF-01} y \texttt{BF-02}. La reposición de purgas y evaporación se nutre mayoritariamente del agua clarificada de la EDARI (\texttt{CF-02}, corriente~\texttt{C-47}) tras afinado físico-químico, minimizando la captación externa.
+    \item \textbf{Agua de proceso y desmineralizada:} Suministra el agua de dilución ácida (\texttt{C-05}), lavado de tortas en \texttt{F-01} (\texttt{C-46}) y \texttt{F-02}, precipitación de lignina en \texttt{G-01} (\texttt{C-16}), reposición del \textit{water scrubbing} en \texttt{A-02A} (\texttt{C-28}) y agua de reposición desmineralizada para caldera (\texttt{TK-07} $\to$ \texttt{TK-08}).
+    \item \textbf{Aire de instrumentos y aire de planta:} Central de compresores exentos de aceite en configuración $1+1$ con secador de adsorción regenerativo (punto de rocío a presión $\le \SI{-40}{\celsius}$, \SI{7}{\bar} g) y calderín pulmón con autonomía mínima de \SI{15}{\minute} ante fallo eléctrico para garantizar la maniobra segura de todas las válvulas neumáticas de control y corte de emergencia.
+    \item \textbf{Red de nitrógeno de inertización (\textit{blanketing}):} Generador PSA de nitrógeno (pureza $\ge \SI{99.5}{\percent}$ vol.) o depósito criogénico auxiliar destinado a mantener atmósfera inerte a ligera sobrepresión (\SIrange{20}{50}{\milli\bar} g) en los tanques de líquidos inflamables de clase~B (\texttt{TK-05} y \texttt{TK-06A/B}, conforme a ITC MIE APQ-1 del Real Decreto~656/2017 \parencite{RD656_2017}), purgas de mantenimiento en el área \textit{Organosolv} y sellos de equipos en zonas ATEX \parencite{RD681_2003}.
+    \item \textbf{Sistema de limpieza in situ (CIP):} Estación centralizada de sosa diluida (\ce{NaOH} \SI{2}{\percent}), ácido nítrico/fosfórico y vapor de esterilización para el saneamiento periódico de las baterías de biorreactores \texttt{BF-01}, \texttt{BF-02}, \texttt{R-03} y líneas de transferencia de mosto azucarado, evitando contaminaciones bacterianas lácticas o acéticas.
+\end{itemize}
+
+%==============================================================================
+% 5.7 CRITERIOS DE DISEÑO DE TUBERÍAS, BOMBEO Y TRANSPORTE MECÁNICO DE PROCESO
+%==============================================================================
+\section{Criterios de Diseño de Tuberías, Bombeo y Transporte Mecánico de Proceso}
+\label{sec:tuberias_bombas}
+
+El transporte interno de materias primas, corrientes intermedias, reactivos y servicios constituye un eje crítico en una biorrefinería lignocelulósica debido a la coexistencia de cinco regímenes de flujo radicalmente distintos: sólidos secos y fibrosos de baja densidad aparente, suspensiones abrasivas y no newtonianas (\textit{slurries}) con hasta \SIrange{20}{33}{\percent} de sólidos insolubles, disoluciones ácidas calientes corrosivas, mezclas hidroalcohólicas inflamables a alta presión (\SI{18}{\bar}) y gases combustibles o vapores saturados. A continuación se establecen las especificaciones de proyecto y el marco metodológico adoptado para el diseño hidráulico y mecánico de toda la red.
+
+\subsection{Especificaciones y Clases de Tubería (\textit{Piping Classes})}
+
+El diseño mecánico de las conducciones de proceso y servicios se rige íntegramente por el código \textbf{ASME B31.3} (\textit{Process Piping}) \parencite{ASMEB313_2022}, seleccionando el espesor normalizado (\textit{Schedule} ASME B36.10M / B36.19M) que satisfaga el espesor mínimo de presión interna más el sobreespesor de corrosión ($c_{\text{corr}}$) y la tolerancia de fabricación del \SI{12.5}{\percent}:
+\begin{equation}
+    t_m = \frac{P_d \, D_{\text{ext}}}{2\,(S\,E\,W + P_d\,Y)} + c_{\text{corr}}
+    \label{eq:asme_b313_espesor}
+\end{equation}
+donde $P_d$ es la presión de diseño ($\ge 1{,}10\,P_{\text{op}}$ o $P_{\text{op}} + \SI{1.7}{\bar}$), $D_{\text{ext}}$ el diámetro exterior normalizado, $S$ la tensión admisible del material a la temperatura de diseño, $E$ el factor de calidad de soldadura, $W$ el factor de reducción de resistencia de soldadura y $Y$ el coeficiente de temperatura ($0{,}4$ para aceros austeníticos y al carbono por debajo de \SI{482}{\celsius}).
+
+La Tabla~\ref{tab:piping_classes} sintetiza las seis clases de tubería (\textit{Piping Classes}) definidas para la planta en función de la corrosividad, la abrasión, la presión, la temperatura y la clasificación de áreas con riesgo de explosión.
+
+\begin{table}[H]
+    \centering
+    \caption{Clases de tubería (\textit{Piping Classes}) definidas para la biorrefinería conforme a ASME~B31.3 \parencite{ASMEB313_2022,PerryGreen2019}. Fuente: Elaboración propia.}
+    \label{tab:piping_classes}
+    \adjustbox{max width=\textwidth}{%
+        \renewcommand{\arraystretch}{1.24}
+        \setlength{\tabcolsep}{3.8pt}
+        \small
+        \begin{tabular}{@{}c l l c c l@{}}
+            \toprule
+            \textbf{Clase} & \textbf{Servicio / Corrientes} & \textbf{\shortstack{Material\\Base}} & \textbf{\shortstack{Rating /\\Schedule}} & \textbf{\shortstack{$c_{\text{corr}}$\\(mm)}} & \textbf{Criterios Constructivos Clave} \\
+            \midrule
+            \texttt{CL-AC} & \shortstack[l]{\ce{H2SO4} 98\% (\texttt{C-05}) e hidrólisis\\ácida (\texttt{R-01}, \texttt{E-04}, \texttt{C-07a/b})} & \shortstack[l]{Alloy 20 (N08020) /\\Acero rev. PTFE} & \shortstack{150\# /\\Sch 40S} & 1,5 & \shortstack[l]{Bridas con guarda-salpicaduras;\\drenaje en puntos bajos a cubeto} \\
+            \texttt{CL-OR} & \shortstack[l]{Etanol-agua \textit{Organosolv} a alta $P$\\(\texttt{MX-01}, \texttt{R-02}, \texttt{V-101}, \texttt{C-11/43})} & \shortstack[l]{AISI 316L\\(ASTM A312)} & \shortstack{300\# /\\Sch 40S--80S} & 1,0 & \shortstack[l]{Soldadura a tope 100\% RX; juntas\\espirometálicas grafito; ATEX Z1} \\
+            \texttt{CL-SL} & \shortstack[l]{\textit{Slurries} enzimáticos, fermentación\\y vinazas (\texttt{C-12/14/18/39a/b/25})} & \shortstack[l]{AISI 316L /\\Dúplex 2205} & \shortstack{150\# /\\Sch 40S} & 1,5 & \shortstack[l]{Codos radio largo ($R=3D\text{--}5D$);\\tomas de limpieza (\textit{flushing}) CIP} \\
+            \texttt{CL-ET} & \shortstack[l]{Vinos, etanol rectificado y anhidro\\(\texttt{Z-01}, \texttt{Z-02}, \texttt{A-03A/B}, \texttt{C-34/40/41})} & \shortstack[l]{AISI 316L\\(ASTM A312)} & \shortstack{150\# /\\Sch 10S--40S} & 0,5 & \shortstack[l]{Continuidad eléctrica y puesta a\\tierra ($< \SI{10}{\ohm}$); APQ-1 / ATEX} \\
+            \texttt{CL-BG} & \shortstack[l]{Biogás húmedo (\texttt{C-27}), biometano\\(\texttt{C-31}) y amoníaco (\texttt{TK-02}, \texttt{C-22})} & \shortstack[l]{AISI 316L\\(ASTM A312)} & \shortstack{150\#--300\# /\\Sch 40S} & 1,0 & \shortstack[l]{Pendiente \SI{1}{\percent} a purgadores de\\condensado; arrestallamas en \texttt{Q-01}} \\
+            \texttt{CL-VP} & \shortstack[l]{Vapor HP/LP, BFW (\texttt{TK-08}) y agua\\de refrigeración (\texttt{TK-07}, \texttt{C-46/47})} & \shortstack[l]{ASTM A106 Gr. B\\(Acero al C)} & \shortstack{300\# HP /\\150\# LP, Sch 40} & 2,0 & \shortstack[l]{Liras de dilatación térmica; lana\\de roca \SIrange{60}{100}{\milli\metre} + chapa Al} \\
+            \bottomrule
+        \end{tabular}%
+    }
+\end{table}
+
+\subsection{Bases Hidráulicas para Fluidos Newtonianos, Gases y \textit{Slurries} No Newtonianos}
+
+El cálculo hidráulico de las líneas de la planta distingue tres formulaciones específicas en función de la fase y del comportamiento reológico del fluido:
+
+\begin{enumerate}
+    \item \textbf{Líquidos newtonianos monofásicos:} Las pérdidas de carga por fricción se calculan mediante la ecuación de Darcy-Weisbach combinada con el método de resistencias equivalentes de \textcite{CraneTP410_2018}:
+    \begin{equation}
+        \Delta P_f = \rho \, g \, h_f = \left( f \, \frac{L}{D} + \sum K_i \right) \frac{\rho \, v^2}{2}
+        \label{eq:darcy_weisbach_cap5}
+    \end{equation}
+    obteniendo el factor de fricción de Darcy $f$ a partir de la ecuación implícita de Colebrook-White para régimen turbulento ($\text{Re} \ge 4000$) y $f = 64/\text{Re}$ en régimen laminar ($\text{Re} < 2100$), con rugosidad absoluta $\varepsilon = \SI{0.015}{\milli\metre}$ para aceros inoxidables austeníticos y $\varepsilon = \SI{0.045}{\milli\metre}$ para acero al carbono comercial \parencite{PerryGreen2019}.
+
+    \item \textbf{Corrientes gaseosas y de vapor (régimen isotermo y no isotermo segmentado):} Para líneas de gas y vapor con caídas de presión reducidas ($\Delta P / P_1 < 0{,}10$) se aplica el método de densidad media; cuando la pérdida de carga o la variación térmica a lo largo del recorrido resultan relevantes (colectores largos de vapor HP/LP, gases calientes hacia \texttt{S-01} o biometano comprimido a \SI{8}{\bar}), se resuelve el sistema diferencial acoplado de continuidad, cantidad de movimiento y energía en \textbf{circulación no isoterma segmentada} discretizando la conducción en $N$ tramos elementales $\Delta x$ y actualizando $\rho(P,T)$, $\mu(P,T)$ y las pérdidas térmicas a través del aislamiento en cada segmento \parencite{TowlerSinnott2022}.
+
+    \item \textbf{Suspensiones sólido-líquido y pastas lignocelulósicas (\textit{slurries}):} Las corrientes con sólidos fibrosos o granulares en suspensión (\texttt{C-07a/b}, \texttt{C-11}, \texttt{C-12}, \texttt{C-14}, \texttt{C-18}, \texttt{C-39a/b}, \texttt{C-25}) exhiben comportamiento no newtoniano pseudoplástico con esfuerzo umbral de fluencia $\tau_0$, modelado mediante la ley de \textbf{Herschel-Bulkley} \parencite{ChhabraRichardson2008}:
+    \begin{equation}
+        \tau = \tau_0 + K \, \dot{\gamma}^{\,n} \quad (\tau > \tau_0), \qquad \mu_{\text{app}} = \frac{\tau_0}{\dot{\gamma}} + K \, \dot{\gamma}^{\,n-1}
+        \label{eq:herschel_bulkley_cap5}
+    \end{equation}
+    En suspensiones diluidas sin esfuerzo umbral ($\tau_0 = 0$ y fracción de empaquetamiento relativa $\phi_{\text{rel}} = \phi_v / \phi_{\text{máx}} < 0{,}45$) se aplica la ecuación de Krieger-Dougherty, $\mu_{\text{susp}} = \mu_l (1 - \phi_{\text{rel}})^{-[\eta]\phi_{\text{máx}}}$. Para el régimen laminar de pastas con esfuerzo umbral se evalúa el número de Reynolds generalizado de Metzner-Reed ($\text{Re}_{\text{MR}}$) y se integra la ecuación de flujo laminar de Herschel-Bulkley (generalización de Buckingham-Reiner) para resolver el esfuerzo cortante en pared $\tau_w$ y obtener $\Delta P / L = 4\,\tau_w / D$; en régimen turbulento se emplea la correlación de Dodge-Metzner \parencite{ChhabraRichardson2008}.
+
+    Adicionalmente, en toda corriente bifásica con $\rho_s > \rho_l$ y $\tau_0 < \SI{15}{\pascal}$ debe verificarse que la velocidad de circulación supere la \textbf{velocidad crítica de sedimentación de Durand} ($v_c$) con un margen operativo del \SI{15}{\percent}, sin rebasar el límite erosivo máximo de proyecto:
+    \begin{equation}
+        1{,}15 \, v_c \le v \le v_{\text{máx,erosión}}, \qquad v_c = F_L \sqrt{2\,g\,D\,\frac{\rho_s - \rho_l}{\rho_l}}
+        \label{eq:durand_cap5}
+    \end{equation}
+    así como el criterio de paso libre geométrico frente a obstrucciones, $D \ge 4\,d_{\text{máx}}$ (donde $d_{\text{máx}}$ es el tamaño máximo de partícula o fibra).
+\end{enumerate}
+
+La Tabla~\ref{tab:velocidades_diseno_cap5} recoge la matriz de velocidades económicas y límites erosivos adoptada para el predimensionamiento de los diámetros nominales.
+
+\begin{table}[H]
+    \centering
+    \caption{Criterios de velocidad económica de proyecto y pérdida de carga unitaria orientativa por servicio \parencite{TowlerSinnott2022,PerryGreen2019,ChhabraRichardson2008}. Fuente: Elaboración propia.}
+    \label{tab:velocidades_diseno_cap5}
+    \adjustbox{max width=\textwidth}{%
+        \renewcommand{\arraystretch}{1.24}
+        \setlength{\tabcolsep}{4.2pt}
+        \small
+        \begin{tabular}{@{}l c c l@{}}
+            \toprule
+            \textbf{Tipo de Fluido / Servicio} & \textbf{\shortstack{Velocidad de\\Diseño (\si{\metre\per\second})}} & \textbf{\shortstack{$\Delta P/L$ Orient.\\(\si{\kilo\pascal\per\metre})}} & \textbf{Restricción Hidráulica / Mecánica} \\
+            \midrule
+            Aspiración de bombas (líquidos limpios) & 0,6 -- 1,2 & 0,05 -- 0,15 & Preservar $\text{NPSH}_d$ y evitar cavitación \\
+            Aspiración de bombas (líquidos en ebullición) & 0,4 -- 0,8 & $\le 0{,}08$ & Fondos \texttt{Z-01}, \texttt{Z-02}, \texttt{TKR-01} y \texttt{TK-08} \\
+            Impulsión de líquidos newtonianos (agua, EtOH) & 1,5 -- 2,8 & 0,20 -- 0,50 & Compromiso óptimo CAPEX/OPEX \\
+            \textit{Slurries} y pastas fibrosas (impulsión) & 1,2 -- 2,5 & 0,30 -- 1,20 & $v \ge 1{,}15\,v_c$ y $v \le \SI{2.5}{\metre\per\second}$ (anti-erosión) \\
+            Biogás y biometano (baja y media presión) & 10 -- 20 & 0,02 -- 0,10 & Evitar arrastre de condensado y ruido \\
+            Vapor saturado LP (\SI{3}{\bar}) / HP (\SI{25}{\bar}) & 20 -- 35 / 30 -- 45 & 0,05 -- 0,25 & Separación de gotas y erosión en codos \\
+            \bottomrule
+        \end{tabular}%
+    }
+\end{table}
+
+\subsection{Metodología de Selección de Equipos de Transporte y Bombeo}
+
+Con el fin de garantizar fiabilidad mecánica y evitar errores clásicos de diseño en plantas de biomasa (atascamiento de rodetes, cavitación o desgaste prematuro), se aplica un protocolo secuencial de selección que discrimina entre transporte hidráulico y transporte mecánico:
+
+\begin{enumerate}
+    \item \textbf{Frontera de bombeabilidad vs.\ transporte mecánico:} Cuando una corriente presenta saturación de empaquetamiento $\phi_{\text{rel}} \ge 0{,}85$ o esfuerzo umbral $\tau_0 > \SI{1500}{\pascal}$ (tortas deshidratadas, lignina técnica, sales cristalizadas o biomasa seca), carece de fase líquida continua bombeable de forma convencional y se selecciona transporte mecánico mediante \textbf{cintas transportadoras} (\texttt{CT-01} a \texttt{CT-03}) o \textbf{tornillos sin fin cerrados} (\texttt{J-01} a \texttt{J-05}, sin eje para corrientes fibrosas y con eje reforzado y revestimiento antidesgaste para sólidos granulares abrasivos como el hueso de aceituna). Asimismo, si existe conflicto geométrico-sedimentario ($D_{\text{geom}} = 4\,d_{\text{máx}} > D_{\text{sed}}$) a baja presión de destino ($\le \SI{1.0}{\bar}$ g), se prioriza el tornillo sin fin inclinado frente a la tubería.
+
+    \item \textbf{Selección de la familia de bomba:}
+    \begin{itemize}
+        \item \emph{Bombas centrífugas normalizadas de proceso} (EN~ISO~5199 \parencite{ISO5199_2002} / API~610 \parencite{API610_2021} en servicio caliente/ATEX): corrientes newtonianas limpias o con trazas finas ($\mu_{\text{app}} < \SI{0.05}{\pascal\second}$, $\tau_0 = 0$), tales como disoluciones hidroalcohólicas, bioetanol (\texttt{P-14}, \texttt{P-25}, \texttt{P-30}), vinos clarificados (\texttt{P-10}), vinazas (\texttt{P-16}) y redes de agua (\texttt{P-31}, \texttt{P-32}).
+        \item \emph{Bombas centrífugas de lodos (rodete abierto o vórtex)}: suspensiones moderadas ($\mu_{\text{app}} < \SI{0.15}{\pascal\second}$, $\tau_0 < \SI{20}{\pascal}$, $\phi_v < 0{,}25$) con partículas no fibrosas (\texttt{P-02}, \texttt{P-07}, \texttt{P-24}).
+        \item \emph{Bombas de desplazamiento positivo (cavidad progresiva tipo Mono, peristálticas o dosificadoras de membrana)}: corrientes pastosas o pseudoplásticas de alta consistencia ($\mu_{\text{app}} \ge \SI{0.15}{\pascal\second}$ o $\tau_0 \ge \SI{20}{\pascal}$, como los \textit{slurries} de \texttt{R-03}/\texttt{BF-02}/\texttt{CF-01} y lodos UASB \texttt{P-12}, \texttt{P-13}, \texttt{P-20}), servicios de dosificación exacta sin cizallamiento de enzimas (\texttt{P-27}) y reactivos corrosivos (\texttt{P-01} \ce{H2SO4}), o impulsiones a elevada presión diferencial (\texttt{P-22} a \SI{18}{\bar} hacia \texttt{R-02}).
+    \end{itemize}
+
+    \item \textbf{Criterios hidráulicos de selección sobre curva de catálogo:} Para cada bomba se determina la altura manométrica total requerida a partir de la ecuación de Bernoulli generalizada en la campaña gobernante (más un margen de diseño del \SI{10}{\percent} en caudal y altura):
+    \begin{equation}
+        H_{\text{man}} = \Delta z + \frac{P_2 - P_1}{\rho \, g} + \frac{v_2^2 - v_1^2}{2\,g} + h_{f,\text{asp}} + h_{f,\text{imp}} + \frac{\Delta P_{\text{equipos}} + \Delta P_{\text{válv. control}}}{\rho \, g}
+        \label{eq:altura_manometrica_cap5}
+    \end{equation}
+    verificando tres requisitos innegociables sobre las curvas características del fabricante industrial: (i) el punto de operación se situará dentro de la región preferente (\SIrange{70}{120}{\percent} del caudal del punto de óptimo rendimiento, \textbf{BEP}); (ii) el diámetro de rodete seleccionado no superará el \SI{95}{\percent} del máximo admisible de carcasa para permitir futuras ampliaciones; y (iii) se garantizará ausencia absoluta de cavitación mediante:
+    \begin{equation}
+        \text{NPSH}_d = \frac{P_{\text{abs},1} - P_v(T)}{\rho \, g} + z_1 - h_{f,\text{asp}} \ge \text{NPSH}_r + \Delta h_{\text{seg}}
+        \label{eq:npsh_cap5}
+    \end{equation}
+    con un resguardo de seguridad $\Delta h_{\text{seg}} \ge \SI{0.6}{\metre}$ en líquidos fríos y $\Delta h_{\text{seg}} \ge \SI{1.0}{\metre}$ en fluidos próximos a su punto de burbuja (fondos de \texttt{Z-01}, \texttt{Z-02}, acumulador \texttt{TKR-01} y condensados en \texttt{TK-08}). La potencia al eje se obtiene como $P_{\text{eje}} = \rho \, g \, Q \, H_{\text{man}} / \eta_{\text{bomba}}$, mayorando el motor eléctrico al menos un \SIrange{15}{20}{\percent} sobre la potencia máxima en el extremo derecho de la curva (\textit{non-overloading}).
+\end{enumerate}
+
+\subsection{Alcance de Medición Isométrica e Integración en el Anexo~7.4}
+
+\nt{En ingeniería de proyectos de plantas de proceso, el dimensionamiento definitivo de diámetros comerciales, pérdidas de carga totales y selección final de cada modelo de bomba (Anexo~7.4) requiere conocer con precisión las longitudes reales de cada tramo de tubería, los cambios de cota entre boquillas ($\Delta z$) y el recuento exacto de codos, tes y válvulas, magnitudes que dependen directamente del plano de distribución de equipos implantado sobre la parcela catastral de Loja (\textbf{Tomo~II: Planos}, trazado sobre \textit{pipe rack} definitivo) y del cierre termodinámico final en simulador de procesos para los circuitos bifásicos y de destilación. Por rigor proyectual, en esta fase de la Memoria se dejan formalmente establecidas todas las clases de tubería, ecuaciones reológicas, criterios de velocidad y reglas de selección de bombeo/transporte; las tablas completas de cálculo tramo a tramo, las curvas de sistema frente a las curvas características de las bombas seleccionadas y las hojas de datos de tuberías se incorporarán al \textbf{Anexo~7.4} una vez congelada la implantación geométrica definitiva de equipos en parcela.}
+
+%==============================================================================
+% 5.8 INSTRUMENTACIÓN, ARQUITECTURA DE CONTROL Y LAZOS P&ID DE LA INSTALACIÓN
+%==============================================================================
+\section{Instrumentación, Arquitectura de Control y Lazos P\&ID de la Instalación}
+\label{sec:instrumentacion_control}
+
+El control automático de la biorrefinería persigue cuatro objetivos jerárquicos propios de la operación industrial segura \parencite{Seborg2016,Luyben2002}: (1) garantizar la seguridad de las personas, los equipos a presión y el entorno frente a desviaciones peligrosas; (2) mantener las variables de proceso dentro de las estrechas ventanas cinéticas y microbiológicas exigidas por las enzimas (\texttt{Cellic CTec2}, \SI{50}{\celsius}) y los cultivos (\textit{E.~coli} a \SI{37}{\celsius} y \textit{S.~cerevisiae} a \SI{35}{\celsius}); (3) asegurar la calidad comercial del bioetanol anhidro ($\ge \SI{99.5}{\percent}$ p/p, norma UNE-EN~15376) y del biometano ($\ge \SI{96}{\percent}$ \ce{CH4}); y (4) absorber sin paradas las transiciones estacionales entre las campañas de hueso (\textbf{B-1}), hoja (\textbf{B-2}) y poda (\textbf{B-4}).
+
+\subsection{Arquitectura DCS/SCADA, Sistema de Seguridad (SIS) y Criterios ATEX}
+
+Toda la identificación simbólica y codificación de lazos de la planta se ajusta estrictamente a la norma internacional \textbf{ANSI/ISA-5.1} \parencite{ISA51_2022}. La arquitectura de automatización se estructura en dos capas físicas independientes:
+
+\begin{itemize}
+    \item \textbf{Sistema de Control Básico de Proceso (BPCS -- DCS/SCADA):} Centralizado en la \textbf{Sala de Control (Área~10)}, constituido por controladores redundantes distribuidos en red industrial de fibra óptica conectados a estaciones de operador SCADA con historiador de proceso, gestión de alarmas (ISA-18.2) y recetas de operación diferenciadas para cada campaña estacional. Los transmisores de campo comunican mediante lazo analógico \SIrange{4}{20}{\milli\ampere} con protocolo digital superpuesto \textbf{HART} (diagnóstico predictivo y calibración remota).
+    \item \textbf{Sistema Instrumentado de Seguridad (SIS -- ESD):} Conforme a la norma \textbf{IEC~61511} \parencite{IEC61511_2016}, las funciones instrumentadas de seguridad críticas (\textbf{SIL~1} y \textbf{SIL~2}) se ejecutan en un autómata de seguridad certificado físicamente segregado del DCS, con sensores independientes (votación \texttt{2oo3} en presión/temperatura de \texttt{R-02} y \texttt{Q-01}) y válvulas todo-nada de corte rápido (\texttt{XV}/\texttt{SDV}) a fallo seguro que llevan la planta a estado seguro ante emergencias.
+    \item \textbf{Protección contra atmósferas explosivas (ATEX):} En cumplimiento del Real Decreto~681/2003 \parencite{RD681_2003}, toda la instrumentación instalada en el área \textit{Organosolv} (\texttt{MX-01}, \texttt{R-02}, \texttt{V-101}, \texttt{Z-02}), destilación y parque de bioetanol (\texttt{Z-01}, \texttt{A-03A/B}, \texttt{TK-05}, \texttt{TK-06A/B}) y línea de biogás (\texttt{DA-01}, \texttt{A-02A/B}) dispondrá de certificación \textbf{ATEX Ex~ia} (seguridad intrínseca con barreras galvánicas en sala de control) o \textbf{Ex~d} (envolvente antideflagrante) para Zona~1 / Zona~2 (grupos IIB/IIA, clase térmica T3/T4), y certificación \textbf{Ex~tb} frente a polvo combustible en el área de molienda y silos de biomasa (Zona~21/22).
+\end{itemize}
+
+\subsection{Criterios de Selección de Instrumentación de Campo y Elementos Finales}
+
+La selección tecnológica de cada sensor y válvula responde a la naturaleza fisicoquímica de las corrientes de la biorrefinería, evitando tecnologías vulnerables a ensuciamiento o abrasión por sólidos lignocelulósicos (Tabla~\ref{tab:seleccion_instrumentacion}):
+
+\begin{table}[H]
+    \centering
+    \caption{Criterios de selección de instrumentación de campo y válvulas por servicio de proceso \parencite{PerryGreen2019,Seborg2016}. Fuente: Elaboración propia.}
+    \label{tab:seleccion_instrumentacion}
+    \adjustbox{max width=\textwidth}{%
+        \renewcommand{\arraystretch}{1.24}
+        \setlength{\tabcolsep}{3.8pt}
+        \small
+        \begin{tabular}{@{}l l l@{}}
+            \toprule
+            \textbf{Variable} & \textbf{Tecnología Seleccionada} & \textbf{Justificación Técnica y Servicios Aplicados} \\
+            \midrule
+            Caudal (\texttt{FT}) & \shortstack[l]{Electromagnético (revest. PTFE/cerámico)\\Másico Coriolis\\Placa orificio / Vortex\\Células de carga / báscula continua} & \shortstack[l]{\textit{Slurries} conductores y vinazas (sin obstrucción ni $\Delta P$)\\Reactivos críticos (\ce{H2SO4}, \ce{NH3}, enzimas) y bioetanol\\Vapor HP/LP, biogás y gases de combustión\\Dosificación de biomasa sólida en cintas \texttt{CT-01/02}} \\
+            Temperatura (\texttt{TT}) & \shortstack[l]{Termorresistencia Pt100 (4 hilos, vaina)\\Termopar tipo~K con termopozo} & \shortstack[l]{Alta precisión ($\pm \SI{0.1}{\celsius}$) en \texttt{R-01/02/03}, \texttt{BF-01/02}, \texttt{Z-01/02}\\Hogar de caldera \texttt{Q-01} y gases calientes hacia \texttt{S-01}} \\
+            Presión (\texttt{PT}) & \shortstack[l]{Piezo-resistivo con sello de diafragma\\Manómetros locales de glicerina (\texttt{PI})} & \shortstack[l]{Sello rasante AISI 316L/Hastelloy en \textit{slurries} y \texttt{R-01/02}\\Verificación en campo en aspiración/impulsión de bombas} \\
+            Nivel (\texttt{LT}) & \shortstack[l]{Radar sin contacto (\SI{80}{\giga\hertz})\\Presión diferencial con sello rasante} & \shortstack[l]{Silos de biomasa (\texttt{SL-01}--\texttt{06}) y tanques APQ (\texttt{TK-01/05/06})\\Fondos de columnas (\texttt{Z-01}, \texttt{Z-02}), \texttt{V-101} y reactores} \\
+            Analítica (\texttt{AT}) & \shortstack[l]{Electrodo pH doble unión + autolimpieza\\Analizador NIR / IR en línea y \ce{O2}/\ce{LEL}} & \shortstack[l]{Neutralización \texttt{TN-01} (pH 6,8) y biorreactores \texttt{BF-01/02}\\Humedad en bioetanol (\texttt{A-03A/B}), \ce{CH4}/\ce{H2S} (\texttt{A-02A}) y ATEX} \\
+            Elem.\ Finales & \shortstack[l]{Válvulas de globo / bola segmentada\\Variadores de frecuencia (\texttt{VFD})} & \shortstack[l]{Globo en fluidos limpios/vapor; bola en V/diafragma en \textit{slurries}\\Control energético eficiente en bombas \texttt{P-XX}, cintas y tornillos} \\
+            \bottomrule
+        \end{tabular}%
+    }
+\end{table}
+
+\subsection{Filosofía de Control y Matriz Maestra de Lazos P\&ID por Unidad}
+
+Para cada etapa del proceso se establece la estructura de control regulatorio y avanzado que garantiza estabilidad dinámica, rechazo de perturbaciones y posicionamiento seguro ante fallo de aire de instrumentos (\textbf{FC}: \textit{Fail Close}, cierra al fallo; \textbf{FO}: \textit{Fail Open}, abre al fallo):
+
+\begin{itemize}
+    \item \textbf{Etapa A (Recepción, Secado y Molienda):} La cadencia global de planta se gobierna mediante pesaje continuo en cintas de alimentación (\texttt{WIC-101}, consigna \SI{17.30}{\tonne\per\hour} b.s.) actuando sobre los variadores de frecuencia de \texttt{CT-01A/B/C}. El secadero \texttt{S-01} regula la humedad de salida (\SI{8}{\percent}) mediante un lazo de temperatura de gases de salida (\texttt{TIC-102}, \SI{110}{\celsius}) actuando sobre la compuerta de gases procedentes de \texttt{Q-01}. La protección antiatasco de la astilladora \texttt{AST-01} y los molinos \texttt{ML-01A/B} se realiza mediante control de sobrecarga por intensidad de motor (\texttt{JIC-102/103}) realimentado a la velocidad de las cintas alimentadoras.
+
+    \item \textbf{Etapa B (Hidrólisis Ácida, Enfriamiento y Detoxificación):} El reactor \texttt{R-01} incorpora control de razón ácido/biomasa (\texttt{FIC-201}, bomba dosificadora \texttt{P-01} en PTFE), control de temperatura a \SI{128.0}{\celsius} (\texttt{TIC-201}) modulando vapor LP (válvula \textbf{FC}) y control de presión en rango partido a \SI{2.50}{\bar} (\texttt{PIC-202}). A la salida, el lazo \texttt{TIC-204} sobre el enfriador \texttt{E-04} resulta crítico para enfriar el \textit{slurry} hasta \SI{50.0}{\celsius} (válvula de agua de refrigeración \textbf{FO}) evitando la rotura térmica de las telas de polipropileno de \texttt{F-01}. Tras la filtración controlada por presión diferencial (\texttt{PDIC-205}) y la adsorción en carbón activo (\texttt{PDIC-206}), el tanque \texttt{TN-01} regula automáticamente el pH a $6{,}80$ (\texttt{pHIC-207}) dosificando amoníaco desde la bala presurizada \texttt{TK-02}, previo a la cristalización controlada en \texttt{CR-01} (\texttt{TIC-209}, \SI{35}{\celsius}).
+
+    \item \textbf{Etapa C (\textit{Organosolv}, Recuperación \texttt{Z-02} y Fermentación Dual):} El mezclador \texttt{MX-01} mantiene la composición disolvente \SI{60}{\percent} EtOH / \SI{40}{\percent} \ce{H2O} mediante control de razón (\texttt{FFIC-300}) compensando la corriente recirculada \texttt{C-41} con reposición desde \texttt{TK-05}. El reactor a alta presión \texttt{R-02} opera con control térmico en cascada a \SI{180.0}{\celsius} (\texttt{TIC-301}, vapor HP \textbf{FC}) y control de presión a \SI{18.0}{\bar} (\texttt{PIC-302}) sobre la válvula de descarga al tambor \textit{flash} \texttt{V-101} (\SI{1.2}{\bar}). En la columna \texttt{Z-02} y en la columna rectificadora \texttt{Z-01} se adopta una configuración de control \textbf{L--V} \parencite{Luyben2002}: presión de cabeza regulada sobre el agua de condensación, nivel de acumulador de reflujo (\texttt{LIC-502}) y nivel de fondos manipulando las salidas líquidas, y temperatura de plato sensible (\texttt{TIC-308} y \texttt{TIC-501}) modulando el aporte de vapor al hervidor (\textbf{FC}). En la rama biológica, el enfriador \texttt{E-03} constituye un lazo vital (\texttt{TIC-401}, \SI{35.0}{\celsius}, agua fría \textbf{FO}) para proteger a \textit{S.~cerevisiae} frente a choque térmico; las baterías \texttt{BF-01} (\SI{37}{\celsius}) y \texttt{BF-02} (\SI{35}{\celsius}, pH~4,8 con tampón citrato \texttt{pHIC-403}) operan bajo control de temperatura por camisa y enclavamiento de nivel mínimo para arranque del agitador ($> \SI{40}{\percent}$ de llenado).
+
+    \item \textbf{Etapas D y E (Tamices PSA, Digestión UASB, Biogás y Cogeneración):} Los lechos moleculares \texttt{A-03A/B} operan bajo un controlador secuencial cíclico de presión/vacío supervisado por el analizador NIR de humedad en línea (\texttt{AIC-504}, consigna $\ge \SI{99.5}{\percent}$ EtOH) que conmuta automáticamente las válvulas \texttt{XV-504A/B} ante agotamiento del lecho. El parque de bioetanol \texttt{TK-06A/B} integra control de nivel radar (\texttt{LIC-505}) y presión de inertización con \ce{N2}. En la EDARI, el enfriador \texttt{E-06} protege a la biomasa metanogénica manteniendo \SI{37.0}{\celsius} (\texttt{TIC-601}, \textbf{FO}), los reactores \texttt{DA-01} monitorizan pH/temperatura/biogás (\texttt{pHIC-602}), la columna \texttt{A-02A} asegura pureza $> \SI{96}{\percent}$ \ce{CH4} (\texttt{QIC-603}) a \SI{8}{\bar}, y la caldera \texttt{Q-01} emplea control maestro de presión de colector HP a \SI{25.0}{\bar} (\texttt{PIC-604}), relación aire-combustible con recorte por exceso de \ce{O2} en humos y control de nivel a tres elementos en el calderín sobre la bomba BFW \texttt{P-31}.
+\end{itemize}
+
+La Tabla~\ref{tab:matriz_lazos_pid} resume la matriz maestra de lazos principales de control P\&ID de la instalación.
+
+\begin{table}[H]
+    \centering
+    \caption{Matriz maestra de lazos principales de instrumentación y control P\&ID (codificación ANSI/ISA-5.1 \parencite{ISA51_2022}). Fuente: Elaboración propia.}
+    \label{tab:matriz_lazos_pid}
+    \adjustbox{max width=\textwidth}{%
+        \renewcommand{\arraystretch}{1.22}
+        \setlength{\tabcolsep}{3.0pt}
+        \footnotesize
+        \begin{tabular}{@{}c l l c l c l@{}}
+            \toprule
+            \textbf{Lazo} & \textbf{Equipo(s)} & \textbf{Variable Controlada} & \textbf{Consigna (SP)} & \textbf{Elemento Final} & \textbf{\shortstack{Fallo\\Seguro}} & \textbf{Sensor / Transmisor} \\
+            \midrule
+            \texttt{WIC-101} & \texttt{SL-01..03 / CT-01} & Caudal másico biomasa & \SI{17.30}{\tonne\per\hour} b.s. & \texttt{VFD-CT01A/B/C} & Parada & Báscula cinta + radar \texttt{LT} \\
+            \texttt{TIC-102} & \texttt{S-01} (Secadero) & Temp.\ gases / humedad & \SI{110}{\celsius} / \SI{8}{\percent} & Damper gases \texttt{Q-01} & \textbf{FC} & Termopar K + NIR humedad \\
+            \texttt{JIC-103} & \texttt{ML-01A/B / AST-01} & Par / carga eléctrica & $\le 85\%$ $I_n$ & \texttt{VFD-CT02B / CT01C} & Parada & Transd.\ intensidad motor \\
+            \texttt{FIC-201} & \texttt{TK-01 / P-01 / R-01} & Razón \ce{H2SO4}/biomasa & \SI{160.2}{\kilogram\per\hour} & \texttt{VFD-P01} (PTFE) & Parada & Caudalímetro Coriolis \\
+            \texttt{TIC-201} & \texttt{R-01} (Hidrólisis) & Temp.\ reacción ácida & \SI{128.0}{\celsius} & \texttt{TV-201} (Vapor LP) & \textbf{FC} & Pt100 vaina Alloy 20 \\
+            \texttt{PIC-202} & \texttt{R-01} (Hidrólisis) & Presión reactor & \SI{2.50}{\bar} abs & \texttt{PV-202} + \texttt{PSV-201} & \textbf{FO} & \texttt{PT} sello diafragma \\
+            \texttt{TIC-204} & \texttt{E-04} (Enfriador) & Temp.\ \textit{slurry} a \texttt{F-01} & \SI{50.0}{\celsius} & \texttt{TV-204} (Agua fría) & \textbf{FO} & Pt100 redundante (2x) \\
+            \texttt{PDIC-205} & \texttt{F-01 / P-07} & $\Delta P$ filtración prensa & $\le \SI{6.0}{\bar}$ & Ciclo prensado / \texttt{P-07} & Parada & Transmisor $\Delta P$ rasante \\
+            \texttt{pHIC-207} & \texttt{TN-01 / TK-02} & pH prehidrolizado C5 & $\text{pH } 6{,}80$ & \texttt{pHV-207} (\ce{NH3}) & \textbf{FC} & Electrodo pH autolimpiante \\
+            \texttt{FFIC-300} & \texttt{MX-01 / TK-05} & Relación EtOH/\ce{H2O} & \SI{60.0}{\percent} p/p & \texttt{FV-300} + \texttt{VFD-P29} & \textbf{FC} & Coriolis + densímetro \\
+            \texttt{TIC-301} & \texttt{R-02} (\textit{Organosolv}) & Temp.\ deslignificación & \SI{180.0}{\celsius} & \texttt{TV-301} (Vapor HP) & \textbf{FC} & Pt100 \texttt{2oo3} (SIS) \\
+            \texttt{PIC-302} & \texttt{R-02 / V-101} & Presión reactor / \textit{flash} & \SI{18.0}{\bar} $\to$ \SI{1.2}{\bar} & \texttt{PV-302} + \texttt{PSV-301} & \textbf{FC} & \texttt{PT} sello rasante Ex~ia \\
+            \texttt{TIC-308} & \texttt{Z-02A/B / E-09} & Perfil térmico recup.\ EtOH & 78,5 / \SI{98.0}{\celsius} & \texttt{TV-308} (Vapor LP) & \textbf{FC} & Pt100 plato control \\
+            \texttt{TIC-400} & \texttt{R-03 / TK-03A} & Temp.\ y dosis enzima & \SI{50.0}{\celsius} / \SI{4}{\hour} & \texttt{TV-400} + \texttt{VFD-P27} & \textbf{FC} & Pt100 + Coriolis enzima \\
+            \texttt{TIC-401} & \texttt{E-03} (Salto térmico) & Temp.\ entrada \texttt{BF-02} & \SI{35.0}{\celsius} & \texttt{TV-401} (Agua fría) & \textbf{FO} & Pt100 redundante (2x) \\
+            \texttt{TIC-402} & \texttt{BF-01} (Pentosas) & Temp.\ cultivo \textit{E.~coli} & \SI{37.0}{\celsius} & \texttt{TV-402} (Camisas) & \textbf{FO} & Pt100 + \texttt{LT} agitador \\
+            \texttt{pHIC-403} & \texttt{BF-02 / TK-03B} & pH citrato + temp.\ SSF & $\text{pH } 4{,}8$ / \SI{35}{\celsius} & \texttt{VFD-P28} + \texttt{TV-403} & \textbf{FO} & Sonda pH + Pt100 \\
+            \texttt{TIC-501} & \texttt{Z-01 / E-05} & Temp.\ plato control \texttt{Z-01} & 82,5 / \SI{102}{\celsius} & \texttt{TV-501} (Vapor LP) & \textbf{FC} & Pt100 4 hilos Ex~ia \\
+            \texttt{LIC-502} & \texttt{TKR-01 / P-14} & Nivel acumulador y $R$ & $R = 2{,}80$ / \SI{60}{\percent} & \texttt{LV-502} + \texttt{VFD-P14} & \textbf{FC} & Radar / $\Delta P$ Ex~ia \\
+            \texttt{AIC-504} & \texttt{A-03A / A-03B} & Humedad y ciclo PSA & $\ge \SI{99.5}{\percent}$ EtOH & \texttt{XV-504A/B} cíclicas & Seguro & Analizador NIR en línea \\
+            \texttt{LIC-505} & \texttt{TK-06A/B / P-30} & Nivel y \textit{blanketing} \ce{N2} & 15--85\% / \SI{20}{\milli\bar} & \texttt{PV-505} (\ce{N2}) + \texttt{P-30} & \textbf{FC} & Radar \SI{80}{\giga\hertz} + \texttt{LAHH} \\
+            \texttt{TIC-601} & \texttt{E-06} (Vinazas) & Temp.\ entrada UASB & \SI{37.0}{\celsius} & \texttt{TV-601} (Agua fría) & \textbf{FO} & Pt100 vaina AISI 316L \\
+            \texttt{pHIC-602} & \texttt{DA-01 / CF-02} & pH / OLR digestión & $\text{pH } 7{,}1$ / \SI{37}{\celsius} & \texttt{VFD-P20} + dosif.\ álcali & Parada & pH + caudalímetro biogás \\
+            \texttt{QIC-603} & \texttt{A-02A / A-02B} & Pureza biometano y $P$ & $> \SI{96}{\percent}$ \ce{CH4} / \SI{8}{\bar} & \texttt{PV-603} + \texttt{P-26} & \textbf{FC} & Analizador IR \ce{CH4}/\ce{CO2}/\ce{H2S} \\
+            \texttt{PIC-604} & \texttt{Q-01 / TK-08 / P-31} & Presión HP y nivel calderín & \SI{25.0}{\bar} / 3 elem. & Quemador + \texttt{VFD-P31} & \textbf{FC} & \texttt{PT} \texttt{2oo3} + \texttt{LT} calderín \\
+            \bottomrule
+        \end{tabular}%
+    }
+\end{table}
+
+\subsection{Descripción Detallada de los Lazos de Control por Equipo}
+\label{subsec:lazos_por_equipo}
+
+Siguiendo la estructura de ingeniería de detalle de procesos industriales, a continuación se especifican la filosofía operativa, los lazos de control (con su variable controlada, punto de consigna o \textit{set-point}, variable manipulada y posición de fallo seguro) y la instrumentación de campo asociada para cada equipo principal de la biorrefinería, ordenados secuencialmente a lo largo de las cinco etapas del diagrama de flujo.
+
+\nt{Las figuras individuales correspondientes al esquema P\&ID de lazos de control de cada equipo se incorporarán en este apartado una vez finalizado el trazado definitivo de los planos P\&ID detallados en AutoCAD (\textbf{Tomo~II: Planos}).}
+
+% --- ETAPA A ---
+\subsubsection{Silos de Biomasa (\texttt{SL-01}--\texttt{SL-03}) y Cintas Dosificadoras (\texttt{CT-01A/B/C})}
+\textbf{Desarrollo general:} El parque de recepción almacena la materia prima estacional (hueso, hoja o poda) y gobierna la cadencia másica global de la biorrefinería sobre base seca (\SI{17301}{\kilo\gram\per\hour} b.s.), absorbiendo las diferencias de densidad aparente y humedad entre campañas y previniendo autocalentamientos en silo.
+\begin{itemize}
+    \item \textbf{Lazo de control de caudal másico (\texttt{WIC-101}):} Una báscula integradora continua instalada en la cinta de extracción (\texttt{WT-101}) mide el flujo másico instantáneo de biomasa (corregido por humedad) y envía la señal al controlador \texttt{WIC-101}, que ajusta la velocidad de los variadores de frecuencia \texttt{VFD-CT01A/B/C}.
+    \emph{Variable controlada:} caudal másico de biomasa; \emph{Set-point:} \SI{17.30}{\tonne\per\hour} b.s. (equivalente húmedo según campaña); \emph{Variable manipulada:} velocidad de giro de las cintas \texttt{CT-01A/B/C}; \emph{Fallo seguro:} parada de accionamiento.
+    \item \textbf{Supervisión de nivel y temperatura en silos (\texttt{LIT-101A/B/C}, \texttt{TIT-101A/B/C}):} Transmisores radar sin contacto monitorizan el inventario en cada silo con alarmas de nivel muy alto (\texttt{LAHH}) para detener la carga y muy bajo (\texttt{LALL}) para evitar trabajo en vacío; sondas multipunto de temperatura disparan alarma (\texttt{TAH} $> \SI{55}{\celsius}$) ante riesgo de fermentación o ignición en acopio.
+\end{itemize}
+\textbf{Instrumentación asociada:} báscula de cinta con células de carga (\texttt{WT}), transmisores radar \SI{80}{\giga\hertz} Ex~tb (\texttt{LIT}), sondas Pt100 multipunto (\texttt{TIT}), variadores de frecuencia (\texttt{VFD}) e interruptores de desalineación y cable de parada de emergencia en cintas.
+
+\subsubsection{Despedradora Neumo-Vibratoria (\texttt{CL-01})}
+\textbf{Desarrollo general:} Separa impurezas minerales densas (piedras y tierra) de la biomasa mediante lecho fluidizado neumo-vibratorio, protegiendo las cuchillas y martillos de molienda aguas abajo.
+\begin{itemize}
+    \item \textbf{Lazo de presión diferencial de aspiración (\texttt{PDIC-101}):} Mantiene la depresión óptima en la cámara neumática de \texttt{CL-01} para segregar la fracción pétrea sin arrastrar biomasa útil.
+    \emph{Variable controlada:} $\Delta P$ en cámara neumática; \emph{Set-point:} \SIrange{1.2}{1.8}{\kilo\pascal}; \emph{Variable manipulada:} velocidad del ventilador extractor (\texttt{VFD}); \emph{Fallo seguro:} parada.
+\end{itemize}
+\textbf{Instrumentación asociada:} transmisor de presión diferencial (\texttt{PDIT}), presostato de seguridad y variador de frecuencia (\texttt{VFD}).
+
+\subsubsection{Separador Magnético \textit{Overband} (\texttt{I-01})}
+\textbf{Desarrollo general:} Retiene fragmentos férricos (alambres, clavos) arrastrados en las campañas de hoja (\textbf{B-2}) y poda (\textbf{B-4}) antes de la etapa de reducción de tamaño.
+\begin{itemize}
+    \item \textbf{Enclavamiento de detección metálica (\texttt{YS-101}):} Un detector inductivo situado aguas abajo del imán \textit{overband} \texttt{I-01} detiene instantáneamente la cinta \texttt{CT-01B} o acciona la compuerta de rechazo ante paso de metal no férrico.
+    \emph{Variable controlada:} presencia de trazas metálicas; \emph{Set-point:} ausencia (disparo digital); \emph{Variable manipulada:} parada de cinta \texttt{CT-01B} / compuerta de desvío; \emph{Fallo seguro:} parada.
+\end{itemize}
+\textbf{Instrumentación asociada:} detector inductivo de metales (\texttt{YS}), sensor de giro cero en cinta (\texttt{SS}) y relé de enclavamiento de seguridad.
+
+\subsubsection{Astilladora Primaria de Tambor (\texttt{AST-01})}
+\textbf{Desarrollo general:} Reduce la madera de poda (campaña \textbf{B-4}) a astilla homogénea de \SI{22}{\milli\metre} antes del secado. Opera exclusivamente en campaña \textbf{B-4} (en \textbf{B-1} y \textbf{B-2} se dispone de \textit{bypass} directo).
+\begin{itemize}
+    \item \textbf{Lazo de control de carga eléctrica antiatasco (\texttt{JIC-102}):} Un transductor de intensidad en el motor principal (\texttt{JT-102}) informa al controlador \texttt{JIC-102}, que reduce proporcionalmente la velocidad de la cinta alimentadora \texttt{CT-01C} si el par se aproxima al límite nominal y ordena parada de alimentación ante sobrecarga sostenida.
+    \emph{Variable controlada:} intensidad del motor de \texttt{AST-01}; \emph{Set-point:} $\le \SI{85}{\percent}\,I_n$; \emph{Variable manipulada:} velocidad de \texttt{VFD-CT01C}; \emph{Fallo seguro:} parada.
+    \item \textbf{Monitorización de vibración y temperatura de cojinetes (\texttt{VIT-102}, \texttt{TIT-102B}):} Enclavamiento de disparo mecánico ante vibración excesiva por desequilibrio de cuchillas o rotura de rodamiento.
+\end{itemize}
+\textbf{Instrumentación asociada:} transductor de intensidad (\texttt{JT}), acelerómetro de vibración (\texttt{VT}), Pt100 en cojinetes (\texttt{TT}) y variador de frecuencia (\texttt{VFD}).
+
+\subsubsection{Secadero Rotatorio Directo de Biomasa (\texttt{S-01})}
+\textbf{Desarrollo general:} Aprovecha los gases calientes de combustión de la caldera \texttt{Q-01} (\SI{260}{\celsius}) para rebajar la humedad de la biomasa hasta un valor estable del \SI{8}{\percent} en base húmeda, requisito indispensable para la eficiencia energética de la molienda y la estabilidad de la relación sólido/líquido en \texttt{R-01}.
+\begin{itemize}
+    \item \textbf{Lazo de control de temperatura de gases y humedad (\texttt{TIC-102} / \texttt{AIC-102}):} Control en cascada donde el analizador NIR de humedad a la salida del tambor (\texttt{AT-102}) reajusta la consigna del controlador de temperatura de gases de salida (\texttt{TT-102}), el cual modula la compuerta (\textit{damper}) de admisión de gases calientes y aire de dilución.
+    \emph{Variable controlada:} temperatura de gases de salida / humedad final de biomasa; \emph{Set-point:} \SI{110.0}{\celsius} / \SI{8.0}{\percent} humedad; \emph{Variable manipulada:} apertura de compuerta de gases de \texttt{Q-01}; \emph{Fallo seguro:} \textbf{FC} (cierra gases calientes y abre aire de dilución).
+    \item \textbf{Lazo de presión en tambor (\texttt{PIC-102}):} Mantiene ligera depresión (\SI{-0.2}{\kilo\pascal} g) modulando el ventilador de tiro inducido del ciclón para evitar fugas de polvo y humos al exterior.
+\end{itemize}
+\textbf{Instrumentación asociada:} termopares tipo~K en entrada/salida (\texttt{TT}), analizador NIR de humedad en línea (\texttt{AT}), transmisor de tiro/presión (\texttt{PT}), detector óptico de chispas con sistema de extinción (\texttt{FSH}) y actuador neumático de compuerta.
+
+\subsubsection{Molinos Secundarios de Martillos y Cuchillas (\texttt{ML-01A/B})}
+\textbf{Desarrollo general:} Reducen la biomasa seca hasta el rango granulométrico objetivo (\SIrange{1.0}{3.35}{\milli\metre}) manteniendo estable la carga mecánica de los rotores y previniendo sobrecalentamientos en atmósfera de polvo combustible (Zona ATEX~21/22).
+\begin{itemize}
+    \item \textbf{Lazo de control de sobrecarga de molienda (\texttt{JIC-103}):} El transductor de corriente de los motores de \texttt{ML-01A/B} (\texttt{JT-103}) regula la velocidad de la cinta alimentadora \texttt{CT-02B} para mantener la potencia absorbida en régimen óptimo y evitar atascos.
+    \emph{Variable controlada:} intensidad de motor de molinos; \emph{Set-point:} $\le \SI{85}{\percent}\,I_n$; \emph{Variable manipulada:} velocidad de \texttt{VFD-CT02B}; \emph{Fallo seguro:} parada.
+    \item \textbf{Protección de vibración y rodamientos (\texttt{VIT-103A/B}):} Acelerómetros en ejes de rotor y Pt100 en cojinetes con disparo automático por alta vibración (\texttt{VAHH}).
+\end{itemize}
+\textbf{Instrumentación asociada:} transductores de intensidad (\texttt{JT}), acelerómetros de vibración (\texttt{VT}), Pt100 en cojinetes, variadores de frecuencia y paneles de venteo de explosión.
+
+\subsubsection{Tamiz Rotativo Clasificador (\texttt{CRB-01})}
+\textbf{Desarrollo general:} Clasifica la biomasa molida en circuito cerrado, enviando la fracción especificada ($\le \SI{3.35}{\milli\metre}$) a \texttt{R-01} y recirculando el rechazo grueso hacia molienda a través del tornillo sin fin \texttt{J-01}.
+\begin{itemize}
+    \item \textbf{Control de atasco y aspiración de polvo (\texttt{LSH-104}, \texttt{PDIT-103}):} Detectores capacitivos en la tolva de descarga y en el tornillo de recirculación \texttt{J-01} detienen la alimentación en caso de obstrucción, mientras \texttt{PDIT-103} supervisa la depresión del filtro de mangas de aspiración.
+    \emph{Variable controlada:} nivel de atasco en tolva y $\Delta P$ de captación; \emph{Set-point:} ausencia de atasco / $\Delta P \le \SI{1.5}{\kilo\pascal}$; \emph{Variable manipulada:} parada enclavada de \texttt{ML-01A/B} y limpieza de mangas.
+\end{itemize}
+\textbf{Instrumentación asociada:} interruptores capacitivos de nivel alto (\texttt{LSH}), sensor de giro cero en tambor (\texttt{SS}) y transmisor de presión diferencial (\texttt{PDIT}).
+
+% --- ETAPA B ---
+\subsubsection{Reactor de Hidrólisis Ácida Diluida (\texttt{R-01})}
+\textbf{Desarrollo general:} Ejecuta la hidrólisis termoquímica de las hemicelulosas a pentosas (xilosa, arabinosa) con \ce{H2SO4} diluido a \SI{128.0}{\celsius} y \SI{2.50}{\bar} abs durante \SI{60}{\minute}. El control estricto de acidez, temperatura y tiempo de residencia evita la degradación térmica de azúcares a furfural e hidroximetilfurfural (HMF).
+\begin{itemize}
+    \item \textbf{Lazo de control de razón ácido/biomasa (\texttt{FIC-201}):} Control de razón acoplado a la medida másica \texttt{WT-101} que ajusta la bomba dosificadora \texttt{P-01} (revestida en PTFE, desde \texttt{TK-01}) verificada por caudalímetro Coriolis (\texttt{FT-201}).
+    \emph{Variable controlada:} caudal másico de \ce{H2SO4}; \emph{Set-point:} \SI{160.2}{\kilo\gram\per\hour} (razón proporcional a biomasa b.s.); \emph{Variable manipulada:} velocidad de \texttt{VFD-P01}; \emph{Fallo seguro:} parada.
+    \item \textbf{Lazo de control de temperatura (\texttt{TIC-201}):} La sonda Pt100 con vaina de Alloy~20 (\texttt{TT-201}) envía la lectura al controlador \texttt{TIC-201}, que modula la válvula de vapor LP (\texttt{TV-201}) en la camisa/inyección de calentamiento.
+    \emph{Variable controlada:} temperatura de reacción en \texttt{R-01}; \emph{Set-point:} \SI{128.0}{\celsius}; \emph{Variable manipulada:} caudal de vapor LP; \emph{Fallo seguro:} \textbf{FC}.
+    \item \textbf{Lazo de control de presión (\texttt{PIC-202}):} El transmisor \texttt{PT-202} con sello rasante actúa sobre la válvula de venteo controlado (\texttt{PV-202}) para mantener la presión operativa, respaldado mecánicamente por la válvula de seguridad \texttt{PSV-201}.
+    \emph{Variable controlada:} presión interna de \texttt{R-01}; \emph{Set-point:} \SI{2.50}{\bar} abs; \emph{Variable manipulada:} caudal de venteo; \emph{Fallo seguro:} \textbf{FO}.
+    \item \textbf{Lazo de nivel y control de agitador (\texttt{LIC-201}, \texttt{SC-201}):} El nivel se regula sobre la bomba de extracción \texttt{P-02} para fijar el tiempo de residencia; el agitador (\texttt{SC-201}) dispone de enclavamiento de arranque/parada por nivel mínimo ($> \SI{40}{\percent}$ del volumen útil).
+\end{itemize}
+\textbf{Instrumentación asociada:} caudalímetro Coriolis revestido PTFE (\texttt{FT}), Pt100 en vaina Alloy~20 (\texttt{TT}), transmisor de presión con sello rasante Hastelloy C-276 (\texttt{PT}), transmisor de nivel $\Delta P$ rasante (\texttt{LT}), tacómetro y VFD de agitador, válvula de globo de vapor (\texttt{TV}) y válvula de seguridad \texttt{PSV-201}.
+
+\subsubsection{Intercambiador Enfriador de \textit{Slurry} Ácido (\texttt{E-04})}
+\textbf{Desarrollo general:} Reduce bruscamente la temperatura del \textit{slurry} ácido desde \SI{128.0}{\celsius} hasta \SI{50.0}{\celsius} antes de su descarga a presión atmosférica en \texttt{F-01}, evitando el flasheo violento de vapor ácido y la degradación térmica de las membranas de polipropileno del filtro prensa.
+\begin{itemize}
+    \item \textbf{Lazo de control de temperatura (\texttt{TIC-204}):} Dos termorresistencias Pt100 redundantes a la salida de proceso (\texttt{TT-204A/B}) alimentan el controlador \texttt{TIC-204}, que modula la válvula de agua de refrigeración (\texttt{TV-204}).
+    \emph{Variable controlada:} temperatura de salida del \textit{slurry} ácido; \emph{Set-point:} \SI{50.0}{\celsius}; \emph{Variable manipulada:} caudal de agua de refrigeración; \emph{Fallo seguro:} \textbf{FO} (máxima refrigeración en caso de fallo).
+\end{itemize}
+\textbf{Instrumentación asociada:} doble Pt100 de 4 hilos con vaina resistente a ácido (\texttt{TT}), válvula reguladora de agua fría \textbf{FO} (\texttt{TV}), manómetros locales con sello de diafragma (\texttt{PI}) y alarma de muy alta temperatura (\texttt{TAHH-204} a \SI{65}{\celsius}, enclavada al SIS).
+
+\subsubsection{Filtro Prensa de Membrana Automático (\texttt{F-01})}
+\textbf{Desarrollo general:} Separa la torta sólida celulósica (WIS, humedad \SI{50}{\percent}) del prehidrolizado líquido rico en pentosas (C5), incorporando lavado en torta (relación 2:1 agua/sólido seco) para arrastrar \ce{H2SO4} e inhibidores retenidos en los poros.
+\begin{itemize}
+    \item \textbf{Lazo de presión diferencial de filtración (\texttt{PDIC-205}):} Controla el perfil de presión de llenado y prensado actuando sobre la bomba de alimentación \texttt{P-07} (variador de frecuencia) hasta alcanzar el límite de final de ciclo.
+    \emph{Variable controlada:} presión diferencial en cámaras de filtrado; \emph{Set-point:} $\le \SI{6.0}{\bar}$; \emph{Variable manipulada:} velocidad de \texttt{VFD-P07} y secuencia de prensado; \emph{Fallo seguro:} parada.
+    \item \textbf{Lazo de razón de agua de lavado (\texttt{FFIC-205}):} Dosifica el agua desmineralizada de lavado (\texttt{C-46}) en proporción 2:1 respecto a la masa seca de torta retenida antes del soplado final con aire comprimido.
+\end{itemize}
+\textbf{Instrumentación asociada:} transmisor de presión diferencial con sello rasante (\texttt{PDIT}), caudalímetro electromagnético (\texttt{FT}), interruptor de presión de cierre hidráulico (\texttt{PSH}), controlador secuencial PLC de apertura/descarga de placas y válvula neumática de lavado (\texttt{FV}).
+
+\subsubsection{Columna de Adsorción en Carbón Activado (\texttt{A-01})}
+\textbf{Desarrollo general:} Retiene furfural, HMF y compuestos fenólicos tóxicos del licor C5 antes de la neutralización y fermentación, evitando la inhibición metabólica de \textit{E.~coli}.
+\begin{itemize}
+    \item \textbf{Lazo de presión diferencial y caudal (\texttt{PDIC-206}, \texttt{FIC-206}):} El transmisor \texttt{PDIT-206} vigila la pérdida de carga del lecho para detectar colmatación y programar el retrolavado o cambio de lecho; el lazo \texttt{FIC-206} mantiene constante el tiempo espacial de contacto.
+    \emph{Variable controlada:} $\Delta P$ de lecho y caudal de paso; \emph{Set-point:} $\Delta P \le \SI{1.5}{\bar}$; \emph{Variable manipulada:} bomba de alimentación y válvulas de conmutación de lecho.
+\end{itemize}
+\textbf{Instrumentación asociada:} transmisor $\Delta P$ (\texttt{PDIT}), caudalímetro electromagnético (\texttt{FT}), válvulas automáticas de retrolavado (\texttt{XV}) y punto de muestreo/analizador UV de furfural (\texttt{AI-206}).
+
+\subsubsection{Evaporador de Concentración de Prehidrolizado C5 (\texttt{EV-01})}
+\textbf{Desarrollo general:} Concentra moderadamente el prehidrolizado detoxificado bajo vacío (\SI{0.20}{\bar} abs, \SI{42.0}{\celsius}) para ajustar el título de pentosas y eliminar trazas volátiles de ácido acético/furfural sin caramelizar azúcares.
+\begin{itemize}
+    \item \textbf{Lazo de vacío (\texttt{PIC-208}):} Mantiene la presión absoluta en la cámara de vaporización modulando la válvula de aire de rotura o la velocidad de la bomba de vacío.
+    \emph{Variable controlada:} presión absoluta de evaporación; \emph{Set-point:} \SI{0.20}{\bar} abs; \emph{Variable manipulada:} válvula de regulación de vacío (\texttt{PV-208}).
+    \item \textbf{Lazo de temperatura y concentración (\texttt{TIC-208}, \texttt{AIC-208}):} El transmisor de densidad/refractometría en línea (\texttt{AT-208}) corrige la consigna de aporte de vapor LP (\texttt{TV-208}, \textbf{FC}) para mantener constante el contenido en sólidos solubles, mientras \texttt{LIC-208} regula la bomba de extracción de concentrado.
+\end{itemize}
+\textbf{Instrumentación asociada:} transmisor de presión absoluta (\texttt{PT}), Pt100 (\texttt{TT}), refractómetro/densímetro Coriolis en línea (\texttt{AT}), transmisor de nivel (\texttt{LT}) y válvula de globo de vapor (\texttt{TV}, \textbf{FC}).
+
+\subsubsection{Tanque de Neutralización (\texttt{TN-01})}
+\textbf{Desarrollo general:} Neutraliza la acidez sulfúrica residual del prehidrolizado C5 detoxificado mediante dosificación controlada de amoníaco (\texttt{TK-02}) hasta $\text{pH } 6{,}80$, condición óptima para la fermentación con \textit{E.~coli}.
+\begin{itemize}
+    \item \textbf{Lazo de control de pH (\texttt{pHIC-207}):} Un electrodo de pH de doble unión con limpieza automática (\texttt{AT-207}) transmite la señal al controlador \texttt{pHIC-207}, que modula la válvula de dosificación de amoníaco (\texttt{pHV-207}) con compensación no lineal de la curva de valoración.
+    \emph{Variable controlada:} pH del prehidrolizado C5; \emph{Set-point:} $\text{pH } 6{,}80 \pm 0{,}15$; \emph{Variable manipulada:} caudal de \ce{NH3} desde \texttt{TK-02}; \emph{Fallo seguro:} \textbf{FC}.
+    \item \textbf{Control de nivel y agitación (\texttt{LIC-207}, \texttt{SC-207}):} Regulación de nivel sobre la bomba de descarga hacia \texttt{CR-01} y agitación rápida para dispersión homogénea de \ce{NH3}, enclavada a nivel mínimo ($> \SI{40}{\percent}$).
+\end{itemize}
+\textbf{Instrumentación asociada:} electrodo de pH autolimpiante (\texttt{AT}), válvula reguladora de \ce{NH3} en AISI 316L (\texttt{pHV}, \textbf{FC}), transmisor de nivel (\texttt{LT}), VFD de agitador y detector local de fugas de \ce{NH3}.
+
+\subsubsection{Cristalizador de Sulfato Amónico (\texttt{CR-01})}
+\textbf{Desarrollo general:} Enfría de forma controlada el licor neutralizado hasta \SI{35.0}{\celsius} para precipitar y separar el sulfato amónico como subproducto fertilizante comercial, evitando incrustaciones salinas en los fermentadores \texttt{BF-01}.
+\begin{itemize}
+    \item \textbf{Lazo de temperatura de cristalización (\texttt{TIC-209}):} Controla la rampa de enfriamiento en la camisa de \texttt{CR-01} para favorecer el crecimiento cristalino y evitar nucleación brusca.
+    \emph{Variable controlada:} temperatura del magma en \texttt{CR-01}; \emph{Set-point:} \SI{35.0}{\celsius}; \emph{Variable manipulada:} caudal de agua de refrigeración (\texttt{TV-209}); \emph{Fallo seguro:} \textbf{FO}.
+    \item \textbf{Control de nivel y agitación lenta (\texttt{LIC-209}, \texttt{SC-209}):} Mantiene el volumen útil y opera el agitador de palas a baja velocidad para sostener los cristales en suspensión sin fracturarlos.
+\end{itemize}
+\textbf{Instrumentación asociada:} Pt100 (\texttt{TT}), válvula reguladora de agua fría \textbf{FO} (\texttt{TV}), transmisor de nivel (\texttt{LT}) y variador de frecuencia de agitador (\texttt{VFD}).
+
+% --- ETAPA C ---
+\subsubsection{Mezclador de Disolvente Hidroalcohólico (\texttt{MX-01})}
+\textbf{Desarrollo general:} Reconstituye la mezcla disolvente \textit{Organosolv} (\SI{60.0}{\percent} p/p EtOH / \SI{40.0}{\percent} \ce{H2O}) combinando el etanol recuperado en \texttt{Z-02} (\texttt{C-41}), la reposición fresca desde \texttt{TK-05} y el agua de proceso (\texttt{C-42}).
+\begin{itemize}
+    \item \textbf{Lazo de control de razón y composición (\texttt{FFIC-300}):} El caudalímetro másico Coriolis con medida integrada de densidad (\texttt{FT/DT-300}) ajusta en tiempo real la bomba de reposición de etanol \texttt{P-29} y la válvula de agua \texttt{FV-300} para mantener exactamente el \SI{60.0}{\percent} p/p de etanol independientemente de las fluctuaciones de \texttt{C-41}.
+    \emph{Variable controlada:} fracción másica de etanol en disolvente; \emph{Set-point:} \SI{60.0}{\percent} p/p; \emph{Variable manipulada:} caudal de agua (\texttt{FV-300}) y \texttt{VFD-P29}; \emph{Fallo seguro:} \textbf{FC}.
+    \item \textbf{Lazo de nivel (\texttt{LIC-300}):} Mantiene el inventario tampón en \texttt{MX-01} (consigna \SI{60}{\percent}) actuando sobre la reposición total y protegiendo la aspiración de la bomba de alta presión \texttt{P-22}.
+\end{itemize}
+\textbf{Instrumentación asociada:} caudalímetro Coriolis/densímetro Ex~ia (\texttt{FT/DT}), transmisor de nivel radar Ex~ia (\texttt{LT}), válvulas de globo neumáticas (\texttt{FV}, \textbf{FC}) y variador \texttt{VFD-P29} Ex~d.
+
+\subsubsection{Reactor de Fraccionamiento \textit{Organosolv} (\texttt{R-02})}
+\textbf{Desarrollo general:} Constituye el equipo más exigente de la planta desde el punto de vista de seguridad de procesos (mezcla inflamable etanol-agua a \SI{180.0}{\celsius} y \SI{18.0}{\bar} abs). Su instrumentación crítica dispone de arquitectura redundante certificada ATEX Ex~ia y votación \texttt{2oo3} conectada al SIS.
+\begin{itemize}
+    \item \textbf{Lazo de control de temperatura en cascada (\texttt{TIC-301}):} El controlador maestro lee la temperatura del seno de reacción (\texttt{TT-301}, votación \texttt{2oo3}) y fija la consigna del lazo esclavo de presión/caudal de vapor HP (\texttt{TV-301}) hacia la camisa térmica.
+    \emph{Variable controlada:} temperatura de deslignificación; \emph{Set-point:} \SI{180.0}{\celsius}; \emph{Variable manipulada:} caudal de vapor HP (\SI{25}{\bar}); \emph{Fallo seguro:} \textbf{FC}.
+    \item \textbf{Lazo de control de presión (\texttt{PIC-302}):} Mantiene el medio en fase líquida por encima de la presión de vapor de la mezcla hidroalcohólica actuando sobre la válvula de descarga regulada hacia \texttt{V-101} (\texttt{PV-302}), respaldada por válvula de seguridad \texttt{PSV-301} (tarada a \SI{20.5}{\bar}) y disco de ruptura.
+    \emph{Variable controlada:} presión interna de \texttt{R-02}; \emph{Set-point:} \SI{18.0}{\bar} abs; \emph{Variable manipulada:} apertura de \texttt{PV-302}; \emph{Fallo seguro:} \textbf{FC} (aislamiento seguro con alivio a \texttt{PSV-301}).
+    \item \textbf{Lazo de nivel y sello de agitador (\texttt{LIC-301}, \texttt{SC-301}):} Regula el tiempo de residencia (\SI{60}{\minute}) coordinando la carga (\texttt{P-22}) y la descarga; el agitador dispone de sello mecánico doble presurizado supervisado por presostato e interruptor de nivel de fluido barrera.
+\end{itemize}
+\textbf{Instrumentación asociada:} triple Pt100 Ex~ia (\texttt{2oo3}), transmisores de presión con sello rasante (\texttt{PT} Ex~ia), transmisor de nivel $\Delta P$ (\texttt{LT}), válvulas de corte rápido \texttt{SDV-301} (\textbf{FC}), válvula de descarga antiabrasión (\texttt{PV-302}) y \texttt{PSV-301}.
+
+\subsubsection{Tambor Separador \textit{Flash} (\texttt{V-101})}
+\textbf{Desarrollo general:} Despresuriza el efluente de \texttt{R-02} desde \SI{18.0}{\bar} hasta \SI{1.20}{\bar} abs, separando los vapores ricos en etanol (\texttt{C-11v}, enviados a la columna \texttt{Z-02}) de la suspensión de pulpa celulósica y licor negro (\texttt{C-12}, impulsada por \texttt{P-08} hacia \texttt{F-02}).
+\begin{itemize}
+    \item \textbf{Lazo de control de presión (\texttt{PIC-303}):} Controla la presión de expansión modulando la válvula de salida de vapores hacia \texttt{Z-02} (\texttt{PV-303}) para estabilizar la alimentación vapor a la columna.
+    \emph{Variable controlada:} presión en cabeza de \texttt{V-101}; \emph{Set-point:} \SI{1.20}{\bar} abs; \emph{Variable manipulada:} caudal de vapor \texttt{C-11v} (\texttt{PV-303}); \emph{Fallo seguro:} \textbf{FO} hacia condensador/alivio.
+    \item \textbf{Lazo de control de nivel (\texttt{LIC-303}):} Mantiene un colchón líquido estable (\SI{45}{\percent}) modulando \texttt{VFD-P08} para impedir tanto la cavitación por paso de gas (\texttt{LALL}) como el arrastre de espuma al vapor (\texttt{LAHH}).
+\end{itemize}
+\textbf{Instrumentación asociada:} transmisor de presión Ex~ia (\texttt{PT}), transmisor de nivel $\Delta P$ con sello rasante (\texttt{LT}), Pt100 (\texttt{TT}), válvula reguladora de vapor (\texttt{PV}) y válvula de seguridad \texttt{PSV-303}.
+
+\subsubsection{Filtro de Banda a Vacío (\texttt{F-02})}
+\textbf{Desarrollo general:} Separa la pulpa celulósica deslignificada (\texttt{C-14}) del licor negro \textit{Organosolv} (\texttt{C-13}), con lavado en contracorriente para maximizar la recuperación de etanol y lignina soluble.
+\begin{itemize}
+    \item \textbf{Lazo de vacío y velocidad de banda (\texttt{PIC-304}, \texttt{SC-304}):} Regula la depresión en las cajas de succión (\SI{0.40}{\bar} abs) y ajusta la velocidad lineal de la tela filtrante en función del caudal de pulpa entrante para mantener constante el espesor de torta.
+    \emph{Variable controlada:} vacío de filtración y velocidad de banda; \emph{Set-point:} \SI{0.40}{\bar} abs / humedad torta \SI{50}{\percent}; \emph{Variable manipulada:} válvula de vacío y \texttt{VFD} de banda.
+    \item \textbf{Lazo de razón de agua de lavado (\texttt{FFIC-304}):} Ajusta el caudal de agua templada de lavado proporcionalmente al flujo de pulpa.
+\end{itemize}
+\textbf{Instrumentación asociada:} transmisor de vacío Ex~ia (\texttt{PT}), caudalímetro electromagnético (\texttt{FT}), sensor de velocidad/desalineación de tela y variadores de frecuencia Ex~d.
+
+\subsubsection{Tanque de Precipitación de Lignina (\texttt{G-01})}
+\textbf{Desarrollo general:} Diluye el licor negro \textit{Organosolv} con agua fría en proporción 3:1 para precipitar selectivamente la lignina de alta pureza ($> \SI{90}{\percent}$) con tamaño de flóculo adecuado para centrifugación.
+\begin{itemize}
+    \item \textbf{Lazo de razón de dilución y temperatura (\texttt{FFIC-305}, \texttt{TIC-305}):} Garantiza la relación agua fría/licor negro (\texttt{C-16}/\texttt{C-13}) y mantiene la suspensión por debajo de \SI{25.0}{\celsius} para maximizar la precipitación coloidal.
+    \emph{Variable controlada:} razón de dilución y temperatura; \emph{Set-point:} relación 3:1 / $\le \SI{25.0}{\celsius}$; \emph{Variable manipulada:} válvula de agua fría (\texttt{FV-305}); \emph{Fallo seguro:} \textbf{FO}.
+    \item \textbf{Control de nivel y agitación (\texttt{LIC-305}, \texttt{SC-305}):} Regula el tiempo de residencia sobre la bomba de alimentación a \texttt{C-01} (\texttt{P-09}) con agitación suave.
+\end{itemize}
+\textbf{Instrumentación asociada:} caudalímetros electromagnéticos (\texttt{FT}), Pt100 (\texttt{TT}), transmisor de nivel radar Ex~ia (\texttt{LT}) y válvula modulante \texttt{FV-305}.
+
+\subsubsection{Decantador Centrífugo de Lignina (\texttt{C-01})}
+\textbf{Desarrollo general:} Separa la lignina precipitada de alta pureza (\texttt{C-19}) del sobrenadante hidroalcohólico (\texttt{C-21}) enviado a recuperación de disolvente en \texttt{Z-02}.
+\begin{itemize}
+    \item \textbf{Lazos de caudal, par y velocidad diferencial (\texttt{FIC-306}, \texttt{SC-306}, \texttt{JIC-306}):} Mantiene constante el caudal de alimentación (\texttt{VFD-P09}) y ajusta la velocidad diferencial entre tambor y tornillo interior en función del par resistente (\texttt{JT-306}) para descargar torta seca sin sobrecarga mecánica.
+    \emph{Variable controlada:} caudal de alimentación y par de tornillo; \emph{Set-point:} par $\le \SI{80}{\percent}$ nominal; \emph{Variable manipulada:} \texttt{VFD-P09} y velocidad diferencial de \texttt{C-01}; \emph{Fallo seguro:} parada con lavado automático.
+\end{itemize}
+\textbf{Instrumentación asociada:} caudalímetro electromagnético (\texttt{FT}), transductor de par (\texttt{JT}), acelerómetro de vibración (\texttt{VT}) y variadores Ex~d.
+
+\subsubsection{Columna Recuperadora de Disolvente (\texttt{Z-02}, \texttt{E-08} y \texttt{E-09})}
+\textbf{Desarrollo general:} Recupera el \SI{92}{\percent} p/p de etanol del sobrenadante hidroalcohólico (\texttt{C-21}) y los vapores \textit{flash} (\texttt{C-11v}) para su recirculación a \texttt{MX-01}, dejando en fondos un agua agotada ($< \SI{0.1}{\percent}$ EtOH) apta para la digestión anaerobia \texttt{DA-01}. Implementa una estrategia de control clásica \textbf{L--V} \parencite{Luyben2002}.
+\begin{itemize}
+    \item \textbf{Lazo de caudal de alimentación (\texttt{FIC-307}):} Estabiliza el flujo líquido \texttt{C-21} hacia el plato de alimentación mediante \texttt{VFD-P10}.
+    \item \textbf{Lazo de temperatura de plato sensible (\texttt{TIC-308}):} Mide la temperatura en el plato de mayor gradiente composicional (\texttt{TT-308}) y modula el aporte de vapor LP al hervidor \texttt{E-09} (\texttt{TV-308}).
+    \emph{Variable controlada:} perfil térmico de agotamiento/rectificación; \emph{Set-point:} \SI{78.5}{\celsius} (cabeza) / \SI{98.0}{\celsius} (fondos); \emph{Variable manipulada:} caudal de vapor LP a \texttt{E-09}; \emph{Fallo seguro:} \textbf{FC}.
+    \item \textbf{Lazos de presión de cabeza y niveles (\texttt{PIC-308}, \texttt{LIC-308}, \texttt{LIC-309}):} La presión de cabeza (\SI{1.05}{\bar} abs) se controla modulando el agua de refrigeración al condensador \texttt{E-08} (\textbf{FO}); el nivel del bote de reflujo gobierna el destilado reciclado (\texttt{C-41}, bomba \texttt{P-25}) y el nivel de fondos controla la purga acuosa hacia \texttt{DA-01} (\texttt{P-24}).
+\end{itemize}
+\textbf{Instrumentación asociada:} Pt100 Ex~ia en platos sensibles, cabeza y fondos (\texttt{TT}), transmisor de presión de cabeza y $\Delta P$ de columna (\texttt{PT}, \texttt{PDIT}), transmisores de nivel $\Delta P$ (\texttt{LT}), válvulas reguladoras (\texttt{TV}, \texttt{LV}, \texttt{PV}) y válvula de seguridad \texttt{PSV-308}.
+
+\subsubsection{Reactor Enzimático de Presacarificación (\texttt{R-03})}
+\textbf{Desarrollo general:} Licúa la pulpa celulósica deslignificada mediante el cóctel enzimático \texttt{Cellic CTec2} durante \SI{4}{\hour} a \SI{50.0}{\celsius} y $\text{pH } 4{,}80$, reduciendo la viscosidad aparente del \textit{slurry} antes de la etapa SSF.
+\begin{itemize}
+    \item \textbf{Lazo de temperatura y dosificación enzimática (\texttt{TIC-400}, \texttt{FFIC-400}):} \texttt{TIC-400} mantiene la temperatura óptima de actividad celulásica regulando agua caliente en camisa (\textbf{FC}); \texttt{FFIC-400} dosifica \texttt{Cellic CTec2} desde \texttt{TK-03A} mediante bomba peristáltica \texttt{P-27} (sin cizallamiento) en relación exacta con el caudal de pulpa.
+    \emph{Variable controlada:} temperatura de hidrólisis y razón enzima/celulosa; \emph{Set-point:} \SI{50.0}{\celsius} / dosis de receta por campaña; \emph{Variable manipulada:} válvula de camisa \texttt{TV-400} (\textbf{FC}) y \texttt{VFD-P27}.
+    \item \textbf{Lazo de pH, nivel y agitación (\texttt{pHIC-400}, \texttt{LIC-400}, \texttt{SC-400}):} Mantiene $\text{pH } 4{,}80$, regula el tiempo de residencia y acciona el agitador helicoidal con enclavamiento de nivel mínimo ($> \SI{40}{\percent}$).
+\end{itemize}
+\textbf{Instrumentación asociada:} Pt100 sanitarias ($\pm \SI{0.1}{\celsius}$), caudalímetro Coriolis de bajo caudal para enzima (\texttt{FT}), electrodo de pH (\texttt{AT}), transmisor de nivel (\texttt{LT}) y agitador helicoidal con VFD.
+
+\subsubsection{Intercambiador de Salto Térmico (\texttt{E-03})}
+\textbf{Desarrollo general:} Enfría instantáneamente el \textit{slurry} presacarificado desde \SI{50.0}{\celsius} hasta \SI{35.0}{\celsius} antes de su entrada en \texttt{BF-02}, constituyendo una barrera térmica crítica para impedir la muerte del cultivo de \textit{S.~cerevisiae}.
+\begin{itemize}
+    \item \textbf{Lazo crítico de temperatura (\texttt{TIC-401}):} Dos Pt100 redundantes a la salida de \texttt{E-03} (\texttt{TT-401A/B}) regulan la válvula de agua fría (\texttt{TV-401}) para impedir cualquier pico $> \SI{38}{\celsius}$.
+    \emph{Variable controlada:} temperatura de entrada a \texttt{BF-02}; \emph{Set-point:} \SI{35.0}{\celsius}; \emph{Variable manipulada:} caudal de agua de refrigeración; \emph{Fallo seguro:} \textbf{FO} (con disparo SIS \texttt{TAHH-401} a \SI{42}{\celsius}).
+\end{itemize}
+\textbf{Instrumentación asociada:} doble Pt100 sanitaria redundante de 4 hilos (\texttt{TT}), válvula reguladora de agua fría \textbf{FO} (\texttt{TV-401}) y alarma independiente enclavada al SIS.
+
+\subsubsection{Batería de Biorreactores de Fermentación C5 (\texttt{BF-01}, \textit{E.~coli})}
+\textbf{Desarrollo general:} Fermenta las pentosas del prehidrolizado neutralizado en modo semicontinuo escalonado (\SI{96}{\hour}, 4 unidades en paralelo) a \SI{37.0}{\celsius} y $\text{pH } 6{,}80$, evacuando el calor metabólico exotérmico y el \ce{CO2} desprendido hacia el lavador \texttt{SC-01}.
+\begin{itemize}
+    \item \textbf{Lazo de temperatura (\texttt{TIC-402}):} Regula el agua de refrigeración en las camisas externas de cada tanque para evacuar la entalpía de fermentación.
+    \emph{Variable controlada:} temperatura de cultivo; \emph{Set-point:} \SI{37.0}{\celsius}; \emph{Variable manipulada:} válvula de agua fría en camisa (\texttt{TV-402}); \emph{Fallo seguro:} \textbf{FO}.
+    \item \textbf{Lazos de pH, presión de cabeza y agitación (\texttt{pHIC-402}, \texttt{PIC-402}, \texttt{SC-402}):} Control de pH en $6{,}80$ mediante microdosificación de base/ácido; presión positiva ligera (\SI{1.05}{\bar} abs) regulando salida de \ce{CO2} hacia \texttt{SC-01} para impedir contaminación atmosférica; agitador enclavado a nivel mínimo ($> \SI{40}{\percent}$) y seguimiento en línea de consumo de azúcares (\texttt{AI-402}).
+\end{itemize}
+\textbf{Instrumentación asociada:} Pt100 sanitarias (\texttt{TT}), sondas de pH esterilizables (\texttt{AT}), transmisores de presión (\texttt{PT}), nivel radar (\texttt{LT}), sensores de espuma (\texttt{LSH}) con dosificación automática de antiespumante y VFD de agitadores.
+
+\subsubsection{Batería de Biorreactores SSF C6 (\texttt{BF-02}, \textit{S.~cerevisiae})}
+\textbf{Desarrollo general:} Ejecuta la sacarificación y fermentación simultáneas de hexosas durante \SI{48}{\hour} (batería en paralelo) a \SI{35.0}{\celsius} y $\text{pH } 4{,}80$, trabajando con un \textit{slurry} pseudoplástico que exige agitación controlada de bajo cizallamiento y aporte tamponado de citrato sódico (\texttt{TK-03B}).
+\begin{itemize}
+    \item \textbf{Lazo de temperatura (\texttt{TIC-403}):} Mantiene la ventana térmica estricta de \textit{S.~cerevisiae} actuando sobre el agua fría de camisa (\texttt{TV-403}).
+    \emph{Variable controlada:} temperatura del caldo SSF; \emph{Set-point:} \SI{35.0}{\celsius}; \emph{Variable manipulada:} agua de refrigeración en camisa; \emph{Fallo seguro:} \textbf{FO}.
+    \item \textbf{Lazo de pH y dosificación de tampón (\texttt{pHIC-403}):} La sonda diferencial de pH (\texttt{AT-403}) comanda la bomba dosificadora \texttt{P-28} desde el depósito de tampón citrato \texttt{TK-03B}.
+    \emph{Variable controlada:} pH del medio SSF; \emph{Set-point:} $\text{pH } 4{,}80 \pm 0{,}10$; \emph{Variable manipulada:} velocidad de \texttt{VFD-P28}; \emph{Fallo seguro:} parada.
+    \item \textbf{Lazos de presión de venteo, nivel y agitador (\texttt{PIC-403}, \texttt{LIC-403}, \texttt{SC-403}):} Presión de cabeza a \SI{1.05}{\bar} hacia \texttt{SC-01}; control de nivel para descarga al decantador \texttt{CF-01} y enclavamiento de agitador a nivel $> \SI{40}{\percent}$.
+\end{itemize}
+\textbf{Instrumentación asociada:} Pt100 (\texttt{TT}), sondas de pH con autolimpieza (\texttt{AT}), transmisor de nivel radar (\texttt{LT}), transmisor de presión (\texttt{PT}), sensor de espuma y variadores de frecuencia (\texttt{VFD}).
+
+\subsubsection{Decantador Centrífugo Clarificador Pre-Destilación (\texttt{CF-01})}
+\textbf{Desarrollo general:} Elimina la lignina residual insoluble y la biomasa celular del caldo SSF antes de la columna rectificadora, evitando el ensuciamiento y atasco de los platos y el hervidor termosifón \texttt{E-05} de \texttt{Z-01}.
+\begin{itemize}
+    \item \textbf{Lazos de caudal, par y turbidez (\texttt{FIC-404}, \texttt{JIC-404}, \texttt{AI-404}):} Regula el caudal de alimentación (\texttt{VFD-P13}), ajusta la velocidad diferencial de tornillo según el par de motor (\texttt{JT-404}) y monitoriza la turbidez del vino clarificado (\texttt{AT-404}) con alarma por arrastre de sólidos hacia \texttt{Z-01}.
+    \emph{Variable controlada:} caudal y par diferencial; \emph{Set-point:} sólidos en clarificado $< \SI{0.5}{\percent}$; \emph{Variable manipulada:} \texttt{VFD-P13} y velocidad diferencial de \texttt{CF-01}; \emph{Fallo seguro:} parada con ciclo de lavado.
+\end{itemize}
+\textbf{Instrumentación asociada:} caudalímetro electromagnético (\texttt{FT}), transductor de par y vibración (\texttt{JT}, \texttt{VT}) y turbidímetro en línea (\texttt{AT}).
+
+\subsubsection{Mezclador Tampón de Vinos (\texttt{MV-01})}
+\textbf{Desarrollo general:} Combina el vino C5 procedente de \texttt{BF-01} con el vino C6 clarificado procedente de \texttt{CF-01}, amortiguando las descargas semicontinuas para suministrar un flujo completamente estacionario a \texttt{Z-01}.
+\begin{itemize}
+    \item \textbf{Lazo de nivel tampón (\texttt{LIC-405}):} Controla el inventario entre el \SI{25}{\percent} y el \SI{80}{\percent} con algoritmo de control de nivel promediado (\textit{averaging level control}) para no trasladar perturbaciones de caudal a \texttt{Z-01}.
+    \emph{Variable controlada:} nivel de vino mezclado; \emph{Set-point:} \SI{55}{\percent} (banda \SIrange{25}{80}{\percent}); \emph{Variable manipulada:} consigna remota de \texttt{FIC-501} (\texttt{VFD-P15}).
+\end{itemize}
+\textbf{Instrumentación asociada:} transmisor de nivel radar (\texttt{LT}), agitador de homogeneización con VFD e interruptor \texttt{LALL} de protección de bomba \texttt{P-15}.
+
+% --- ETAPA D ---
+\subsubsection{Columna Rectificadora de Bioetanol (\texttt{Z-01}, \texttt{E-01}, \texttt{E-05}, \texttt{TKR-01} y \texttt{E-02})}
+\textbf{Desarrollo general:} Concentra la mezcla de vinos fermentados (\SIrange{5}{8}{\percent} p/p EtOH) hasta próximo al azeótropo (\SI{93.0}{\percent} p/p EtOH en cabeza, \texttt{C-34}) con pérdidas de etanol en fondos inferiores al \SI{0.05}{\percent} p/p (vinazas \texttt{C-36}). Se emplea una configuración de control multivariable desacoplada \textbf{L--V} \parencite{Luyben2002}.
+\begin{itemize}
+    \item \textbf{Lazo de alimentación (\texttt{FIC-501}):} Fija el caudal estacionario desde \texttt{MV-01} mediante \texttt{VFD-P15}.
+    \item \textbf{Lazo de temperatura de plato de control (\texttt{TIC-501}):} La Pt100 instalada en el plato sensible de la zona de agotamiento (\texttt{TT-501}) gobierna la válvula de vapor LP al hervidor termosifón \texttt{E-05} (\texttt{TV-501}), garantizando el agotamiento de etanol en vinazas.
+    \emph{Variable controlada:} temperatura del plato de control / fondos; \emph{Set-point:} \SI{82.5}{\celsius} (plato sensible) / \SI{102.0}{\celsius} (fondos); \emph{Variable manipulada:} vapor LP a \texttt{E-05}; \emph{Fallo seguro:} \textbf{FC}.
+    \item \textbf{Lazo de presión de cabeza (\texttt{PIC-501}):} Regula la presión de columna (\SI{1.10}{\bar} abs) actuando sobre el agua de refrigeración al condensador \texttt{E-01} (\texttt{PV-501}, \textbf{FO}) y venteo de incondensables.
+    \item \textbf{Lazo de nivel de acumulador y razón de reflujo (\texttt{LIC-502}, \texttt{FFIC-502}):} Mantiene el nivel en \texttt{TKR-01} (\SI{60}{\percent}) y controla la relación de reflujo ($R = 2{,}80$) actuando sobre \texttt{VFD-P14} y la válvula de extracción hacia \texttt{A-03A/B}.
+    \item \textbf{Lazos de nivel de fondos y enfriamiento de producto (\texttt{LIC-503}, \texttt{TIC-503}):} \texttt{LIC-503} regula la descarga de vinazas hacia \texttt{E-06} (\texttt{P-16}) y \texttt{TIC-503} mantiene el bioetanol condensado a \SI{35.0}{\celsius} en \texttt{E-02}.
+\end{itemize}
+\textbf{Instrumentación asociada:} Pt100 Ex~ia de 4 hilos en platos, cabeza y fondos (\texttt{TT}), transmisor de presión y $\Delta P$ de inundación (\texttt{PT}, \texttt{PDIT}), transmisores de nivel radar/$\Delta P$ Ex~ia (\texttt{LT}), caudalímetros Coriolis (\texttt{FT}), válvulas reguladoras (\texttt{TV}, \texttt{LV}, \texttt{PV}) y válvula de seguridad \texttt{PSV-501}.
+
+\subsubsection{Tamices Moleculares PSA de Zeolita 3A (\texttt{A-03A/B})}
+\textbf{Desarrollo general:} Rompen el azeótropo etanol-agua por adsorción selectiva operando en ciclo alterno (adsorción a \SI{2.1}{\bar} y \SI{115}{\celsius} / regeneración a vacío a \SI{0.25}{\bar} con reciclo \texttt{C-34R} hacia \texttt{Z-01}) para certificar bioetanol anhidro $\ge \SI{99.5}{\percent}$ p/p (UNE-EN~15376).
+\begin{itemize}
+    \item \textbf{Lazo analítico de calidad y secuenciador PSA (\texttt{AIC-504}):} Un analizador NIR en línea mide continuamente la humedad residual del bioetanol saliente (\texttt{AT-504}); ante cualquier incremento hacia el límite (\SI{0.45}{\percent} \ce{H2O}), adelanta la conmutación automática de las válvulas de ciclo \texttt{XV-504A/B}.
+    \emph{Variable controlada:} pureza / humedad del bioetanol anhidro; \emph{Set-point:} $\ge \SI{99.5}{\percent}$ p/p EtOH ($< \SI{0.5}{\percent}$ \ce{H2O}); \emph{Variable manipulada:} temporización y válvulas secuenciales \texttt{XV-504A/B}; \emph{Fallo seguro:} aislamiento en posición segura y desvío a tanque fuera de especificación.
+    \item \textbf{Lazos de presión y temperatura de lechos (\texttt{PIC-504}, \texttt{TIC-504}):} Controlan la presión de adsorción (\SI{2.1}{\bar}) y el vacío de regeneración (\SI{0.25}{\bar}) mediante \texttt{PV-504} y bomba de vacío, asegurando el perfil térmico de los lechos.
+\end{itemize}
+\textbf{Instrumentación asociada:} analizador NIR Ex~d en línea (\texttt{AT}), válvulas automáticas de conmutación rápida con finales de carrera (\texttt{XV}/\texttt{ZSC}/\texttt{ZSO}), transmisores de presión/vacío Ex~ia (\texttt{PT}) y Pt100 de perfil de lecho (\texttt{TT}).
+
+\subsubsection{Lavador de Gases \ce{CO2} de Fermentación (\texttt{SC-01})}
+\textbf{Desarrollo general:} Recupera por absorción en agua fría el etanol arrastrado en los venteos de \ce{CO2} procedentes de \texttt{BF-01} y \texttt{BF-02}, evitando pérdidas de rendimiento y emisiones de COV.
+\begin{itemize}
+    \item \textbf{Lazo de razón agua/gas y nivel de fondos (\texttt{FFIC-506}, \texttt{LIC-506}):} Ajusta el caudal de agua de lavado en proporción al flujo de \ce{CO2} entrante y evacúa el agua alcohólica de fondos (\texttt{C-48}) hacia \texttt{Z-01}.
+    \emph{Variable controlada:} relación L/G y nivel de fondo; \emph{Set-point:} relación nominal / nivel \SI{50}{\percent}; \emph{Variable manipulada:} válvula de agua \texttt{FV-506} y bomba de retorno.
+\end{itemize}
+\textbf{Instrumentación asociada:} caudalímetro de gas (\texttt{FT}), caudalímetro electromagnético de agua (\texttt{FT}), transmisor de nivel (\texttt{LT}) y transmisor $\Delta P$ de empaque (\texttt{PDIT-506}).
+
+% --- ETAPA E ---
+\subsubsection{Intercambiador Enfriador de Vinazas (\texttt{E-06})}
+\textbf{Desarrollo general:} Acondiciona térmicamente las vinazas procedentes de fondos de \texttt{Z-01} (\SI{102}{\celsius}) hasta el régimen mesófilo (\SI{37.0}{\celsius}) requerido por el digestor \texttt{DA-01}, protegiendo a la población metanogénica frente a choque térmico.
+\begin{itemize}
+    \item \textbf{Lazo crítico de enfriamiento (\texttt{TIC-601}):} La Pt100 a la salida de proceso (\texttt{TT-601}) modula la válvula de agua de refrigeración (\texttt{TV-601}) para mantener estable la temperatura de alimentación.
+    \emph{Variable controlada:} temperatura de alimentación a \texttt{DA-01}; \emph{Set-point:} \SI{37.0}{\celsius}; \emph{Variable manipulada:} caudal de agua de refrigeración; \emph{Fallo seguro:} \textbf{FO}.
+\end{itemize}
+\textbf{Instrumentación asociada:} Pt100 en vaina AISI 316L (\texttt{TT}), válvula reguladora \textbf{FO} (\texttt{TV-601}) y alarma de alta temperatura (\texttt{TAH-601} a \SI{42}{\celsius}).
+
+\subsubsection{Digestor Anaerobio Mesófilo UASB (\texttt{DA-01})}
+\textbf{Desarrollo general:} Depura la carga orgánica de las vinazas (\texttt{C-36b}) y aguas residuales en régimen anaerobio mesófilo (\SI{37.0}{\celsius}), convirtiendo la DQO en biogás combustible (\SI{60}{\percent} \ce{CH4}) sin riesgo de acidificación del reactor.
+\begin{itemize}
+    \item \textbf{Lazo de estabilidad anaerobia (\texttt{pHIC-602}, \texttt{TIC-602}, \texttt{PIC-602}):} El controlador \texttt{pHIC-602} mantiene el pH en $7{,}10$ dosificando álcali y limitando la carga orgánica (OLR) mediante \texttt{VFD-P20} ante caída de pH; \texttt{TIC-602} supervisa la isotermicidad del lecho granular y \texttt{PIC-602} regula la presión en campana de biogás (\SI{1.05}{\bar} abs) con sello hidráulico de seguridad hacia antorcha.
+    \emph{Variable controlada:} pH, temperatura mesófila y presión de campana; \emph{Set-point:} $\text{pH } 7{,}10$ / \SI{37.0}{\celsius} / \SI{1.05}{\bar} abs; \emph{Variable manipulada:} dosificación de álcali, \texttt{VFD-P20} y válvula de biogás; \emph{Fallo seguro:} parada de alimentación y alivio a antorcha.
+\end{itemize}
+\textbf{Instrumentación asociada:} sonda de pH industrial (\texttt{AT}), Pt100 (\texttt{TT}), caudalímetro másico térmico de biogás (\texttt{FT} Ex~ia), transmisor de presión de campana (\texttt{PT}) y detector de \ce{H2S}/\ce{CH4}.
+
+\subsubsection{Decantador Centrífugo de Lodos (\texttt{CF-02})}
+\textbf{Desarrollo general:} Deshidrata los lodos biológicos purgados de \texttt{DA-01} para generar agua clarificada reutilizable en planta (\texttt{C-44w}) y torta biosólida estabilizada.
+\begin{itemize}
+    \item \textbf{Control de caudal y par (\texttt{FIC-602}, \texttt{JIC-602}):} Mantiene el caudal de lodos en consigna y regula la velocidad diferencial del tornillo interno según el par resistente para garantizar sequedad constante.
+    \emph{Variable controlada:} caudal de lodos y par diferencial; \emph{Set-point:} par $\le \SI{80}{\percent}$ nominal; \emph{Variable manipulada:} bomba de lodos y velocidad diferencial de \texttt{CF-02}.
+\end{itemize}
+\textbf{Instrumentación asociada:} caudalímetro electromagnético (\texttt{FT}), transductor de par (\texttt{JT}), sensor de vibración (\texttt{VT}) y variador de frecuencia.
+
+\subsubsection{Columnas de Purificación de Biogás (\texttt{A-02A} y \texttt{A-02B})}
+\textbf{Desarrollo general:} Eliminan \ce{CO2} y \ce{H2S} del biogás mediante lavado con agua a presión (\SI{8.0}{\bar} abs) en el absorbedor \texttt{A-02A} y regeneración por desorción con aire en \texttt{A-02B}, produciendo biometano de calidad ($> \SI{96}{\percent}$ \ce{CH4}).
+\begin{itemize}
+    \item \textbf{Lazo analítico de pureza y presión (\texttt{QIC-603}, \texttt{PIC-603}):} Un analizador infrarrojo continuo de \ce{CH4}/\ce{CO2}/\ce{H2S} (\texttt{AT-603}) ajusta la relación agua/biogás actuando sobre la bomba de recirculación \texttt{P-26}, mientras \texttt{PIC-603} mantiene la presión de absorción a \SI{8.0}{\bar} abs mediante \texttt{PV-603}.
+    \emph{Variable controlada:} riqueza en \ce{CH4} y presión de absorción; \emph{Set-point:} $> \SI{96.0}{\percent}$ \ce{CH4} / \SI{8.0}{\bar} abs; \emph{Variable manipulada:} \texttt{VFD-P26} y \texttt{PV-603}; \emph{Fallo seguro:} \textbf{FC} a red de biometano con desvío a antorcha.
+    \item \textbf{Lazos de nivel en fondos (\texttt{LIC-603A/B}):} Mantienen el cierre hidráulico en fondos de \texttt{A-02A} y \texttt{A-02B} para impedir el paso de biogás a alta presión hacia el desorbedor atmosférico.
+\end{itemize}
+\textbf{Instrumentación asociada:} analizador IR multigas Ex~d (\texttt{AT}), transmisores de presión (\texttt{PT}), nivel $\Delta P$ (\texttt{LT}) y válvula de seguridad \texttt{PSV-603}.
+
+\subsubsection{Compresor de Biogás (\texttt{K-02})}
+\textbf{Desarrollo general:} Eleva la presión del biogás bruto desde \SI{1.05}{\bar} hasta \SI{8.0}{\bar} abs para su inyección en la columna de absorción \texttt{A-02A}.
+\begin{itemize}
+    \item \textbf{Lazo de control de presión de descarga y protección \textit{anti-surge} (\texttt{PIC-603K}, \texttt{TIT-603K}):} Regula la capacidad de compresión mediante variador de frecuencia y lazo de recirculación \textit{anti-surge}, enclavando parada por alta temperatura de descarga o baja presión de aspiración (\texttt{PALL}) para evitar entrada de aire.
+    \emph{Variable controlada:} presión de descarga y temperatura de gas; \emph{Set-point:} \SI{8.0}{\bar} abs / $T < \SI{110}{\celsius}$; \emph{Variable manipulada:} \texttt{VFD-K02} y válvula de \textit{bypass}; \emph{Fallo seguro:} parada y venteo seguro.
+\end{itemize}
+\textbf{Instrumentación asociada:} transmisores de presión aspiración/descarga Ex~ia (\texttt{PT}), Pt100 de descarga (\texttt{TT}), sensores de vibración (\texttt{VT}) y válvula \textit{anti-surge}.
+
+\subsubsection{Secadero de Torta de Lignina (\texttt{S-02})}
+\textbf{Desarrollo general:} Reduce la humedad de la torta de lignina residual procedente de \texttt{CF-01} mediante calor residual antes de su combustión en \texttt{Q-01}, incrementando su poder calorífico inferior (PCI).
+\begin{itemize}
+    \item \textbf{Lazo de temperatura de secado (\texttt{TIC-605}):} Controla la temperatura de salida de la torta seca para evitar pirolisis o autoignición de la lignina en el secadero.
+    \emph{Variable controlada:} temperatura de salida de lignina; \emph{Set-point:} \SI{95.0}{\celsius}; \emph{Variable manipulada:} aporte térmico de secado; \emph{Fallo seguro:} \textbf{FC}.
+\end{itemize}
+\textbf{Instrumentación asociada:} termopares tipo~K (\texttt{TT}), detector de humedad y detector de chispas (\texttt{FSH}).
+
+\subsubsection{Caldera de Cogeneración (\texttt{Q-01}) y Circuito de Agua de Calderas (\texttt{TK-08}, \texttt{P-31})}
+\textbf{Desarrollo general:} Valoriza conjuntamente la torta de lignina y el biometano para generar vapor HP a \SI{25.0}{\bar} abs y potencia eléctrica en turbina de contrapresión, cerrando la autosuficiencia energética de la biorrefinería conforme a la ITC EP-1.
+\begin{itemize}
+    \item \textbf{Control maestro de presión de colector HP (\texttt{PIC-604}):} Regula la demanda térmica modulando la alimentación de combustible (biometano y tornillo de lignina) con votación \texttt{2oo3} conectada al SIS.
+    \emph{Variable controlada:} presión de vapor HP; \emph{Set-point:} \SI{25.0}{\bar} abs; \emph{Variable manipulada:} caudal de combustible (\texttt{FV-604}) y alimentador sólido; \emph{Fallo seguro:} \textbf{FC} (corte total de combustible).
+    \item \textbf{Control de combustión aire-combustible con recorte de \ce{O2} (\texttt{AIC-604}):} El analizador de circonio en chimenea (\texttt{AT-604}) corrige el caudal de aire comburente para mantener un exceso de \ce{O2} del \SIrange{3}{4}{\percent}, maximizando el rendimiento térmico y minimizando emisiones de CO/\ce{NO_x}.
+    \item \textbf{Control de nivel del calderín a tres elementos (\texttt{LIC-604}):} Combina el nivel real del calderín (\texttt{LT-604}), el caudal de vapor producido y el caudal de agua de alimentación BFW (\texttt{VFD-P31} desde el desgasificador \texttt{TK-08}) para neutralizar los fenómenos de hinchamiento y contracción ante cambios de carga.
+\end{itemize}
+\textbf{Instrumentación asociada:} transmisores de presión \texttt{2oo3} (\texttt{PT}), transmisor de nivel de calderín + doble interruptor independiente de muy bajo nivel (\texttt{LALL-604}), analizador de \ce{O2} en humos (\texttt{AT}), detector óptico de llama (\texttt{BSL-604}), caudalímetros Vortex de vapor (\texttt{FT}), termopares tipo~K y válvulas de seguridad de caldera (\texttt{PSV-604A/B}).
+
+\subsubsection{Parque de Depósitos de Reactivos, Productos y Servicios (\texttt{TK-01}--\texttt{TK-09})}
+\textbf{Desarrollo general:} Asegura el almacenamiento seguro de ácido sulfúrico (\texttt{TK-01}), amoníaco presurizado (\texttt{TK-02}), enzimas y tampón citrato (\texttt{TK-03A/B}), etanol \textit{Organosolv} (\texttt{TK-05}), bioetanol anhidro (\texttt{TK-06A/B}) y circuitos de agua de refrigeración/caldera (\texttt{TK-07}, \texttt{TK-08}, \texttt{TK-09}) conforme al Reglamento APQ \parencite{RD656_2017}.
+\begin{itemize}
+    \item \textbf{Control de nivel e inertización en tanques inflamables (\texttt{LIC-505}, \texttt{PIC-505}):} Los depósitos \texttt{TK-05} y \texttt{TK-06A/B} incorporan radares de nivel \SI{80}{\giga\hertz} con interruptores independientes \texttt{LAHH}/\texttt{LALL} enclavados a las bombas de carga (\texttt{P-29}, \texttt{P-30}) y reguladores de presión de \textit{blanketing} con \ce{N2} (\SI{20}{\milli\bar} g) junto a válvulas de respiración con apagallamas.
+    \emph{Variable controlada:} nivel de inventario y presión de inertización; \emph{Set-point:} \SIrange{15}{85}{\percent} nivel / \SI{20}{\milli\bar} g \ce{N2}; \emph{Variable manipulada:} bomba de trasiego y válvula reguladora de \ce{N2} (\texttt{PV-505}, \textbf{FC}).
+    \item \textbf{Supervisión de seguridad en \texttt{TK-01} (\ce{H2SO4}) y \texttt{TK-02} (\ce{NH3}):} Medida continua de nivel (\texttt{LIT-701/702}) con alarmas \texttt{LAHH}, transmisor de presión y doble \texttt{PSV} en \texttt{TK-02}, detector de fugas en cubeto de \texttt{TK-01} y detectores perimetrales de gas \ce{NH3} (\texttt{AT-NH3}) enclavados a cortinas de agua y válvulas de corte de fondo (\texttt{SDV}).
+    \item \textbf{Control térmico y de nivel en tanques de servicios (\texttt{TK-03A/B}, \texttt{TK-07}, \texttt{TK-08}, \texttt{TK-09}):} Control de temperatura de conservación refrigerada en el tanque de enzimas \texttt{TK-03A} (\SIrange{4}{8}{\celsius}, \texttt{TIC-703}), control de presión/temperatura del desgasificador \texttt{TK-08} (\SI{105}{\celsius}) y control automático de reposición de nivel en depósitos de agua fría y caliente.
+\end{itemize}
+\textbf{Instrumentación asociada:} transmisores de nivel radar \SI{80}{\giga\hertz} Ex~ia/PTFE (\texttt{LIT}), interruptores independientes de nivel de horquilla vibrante (\texttt{LAHH}/\texttt{LALL}), reguladores de \textit{blanketing} \ce{N2} (\texttt{PCV}), válvulas de presión-vacío con apagallamas, detectores de gas tóxico/LEL (\texttt{AT}/\texttt{GDT}) y válvulas de corte de emergencia en fondo de tanques (\texttt{SDV}, \textbf{FC}).
+
+\subsection{Enclavamientos de Seguridad Funcional (SIS / ESD)}
+
+Con independencia de la acción reguladora del DCS, el Sistema Instrumentado de Seguridad (\textbf{SIS}) ejecuta automáticamente los siguientes disparos de emergencia (\textit{Emergency Shutdown}, ESD) ante desviaciones críticas:
+\begin{enumerate}
+    \item \textbf{Sobrepresión o sobretemperatura en \texttt{R-02} (\texttt{PAHH-302} $> \SI{20}{\bar}$ o \texttt{TAHH-301} $> \SI{195}{\celsius}$):} Corte inmediato de vapor HP (\texttt{SDV-301} \textbf{FC}), parada de la bomba de alimentación \texttt{P-22} y apertura controlada de alivio hacia venteo condensado / antorcha de emergencia, respaldado mecánicamente por válvula de seguridad \texttt{PSV-301}.
+    \item \textbf{Fallo de refrigeración en \texttt{E-04} (\texttt{TAHH-204} $> \SI{65}{\celsius}$) o \texttt{E-03} (\texttt{TAHH-401} $> \SI{42}{\celsius}$):} Desvío o parada de las bombas \texttt{P-02}/\texttt{P-12} para impedir daños térmicos irreversibles en las membranas de \texttt{F-01} o la muerte térmica del cultivo de \textit{S.~cerevisiae} en \texttt{BF-02}.
+    \item \textbf{Detección de gas combustible o fuga tóxica (\texttt{GDT} $> \SI{20}{\percent}$ LEL en Organosolv/Destilación/Biogás, o \texttt{AT-\ce{NH3}} $> \SI{25}{\text{ppm}}$ en \texttt{TK-02}):} Cierre de válvulas de corte de emergencia en fondos de tanques \texttt{TK-02}, \texttt{TK-05} y \texttt{TK-06A/B}, activación de cortinas de agua en la bala de amoníaco, parada de quemadores en \texttt{Q-01} y puesta en marcha de ventilación de emergencia ATEX.
+    \item \textbf{Nivel muy alto en tanques APQ (\texttt{LAHH}) y fallo de llama o bajo nivel de agua en caldera \texttt{Q-01} (\texttt{LALL-604}):} Enclavamiento directo de parada de bombas de carga (\texttt{P-01}, \texttt{P-29}, \texttt{P-30}) para evitar reboses a cubeto, y corte instantáneo de combustible (biometano y alimentación sólida) en \texttt{Q-01} conforme al Reglamento de Equipos a Presión (ITC EP-1).
+\end{enumerate}

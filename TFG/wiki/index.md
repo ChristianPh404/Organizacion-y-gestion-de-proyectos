@@ -1,7 +1,7 @@
 ---
 tipo: indice
 proyecto: TFG-Biorrefineria-Oleicola
-actualizado: 2026-11-29
+actualizado: 2026-12-13
 ---
 
 # Índice Orientado a Contenido (`index.md`)
@@ -9,6 +9,9 @@ actualizado: 2026-11-29
 > Punto de entrada rápido para agentes LLM y lectura humana (patrón Karpathy LLM Wiki). Para el resumen ejecutivo de cifras invariables, ver [00_INDICE_SEGUNDO_CEREBRO.md](00_INDICE_SEGUNDO_CEREBRO.md).
 
 ## Acceso Directo — Fichas Maestras de Referencia Rápida
+- [18_Trazabilidad_Scripts_Tomo1.md](18_Trazabilidad_Scripts_Tomo1.md) — **Trazabilidad interna (`44 equipos`):** enlace entre `diseno_equipos.py`, `ver_calculos_tfg.py`, `tfg.db` (composiciones másicas/molares + interfaz ChemCAD), `Fatima.dwg` (`MPRE`) y el Tomo I entregable (incluye nota de geometría futura de depósitos: cónicos, balas y cilíndricos).
+- [17_Parametros_Ecuaciones_Simulacion_Literatura.md](17_Parametros_Ecuaciones_Simulacion_Literatura.md) — **Manual auditable de simulación (Python + ChemCAD):** paquete NRTL/SRK, reacciones y conversiones exactas (`Humbird 2011`, `Jafari-Gohargan 2026`), especificaciones de las 6 columnas, modelos cinéticos (`Saeman`, `Chrastil`/`Cuevas 2021`, `Kadam 2004`, `Veloso 2026`), diseño de agitación sin cizalla, digestor UASB + **ADM1 (26 estados)** y referencias clicables.
+- [16_Futuras_Mejoras_y_Feedback_Docente.md](16_Futuras_Mejoras_y_Feedback_Docente.md) — **Feedback docente OGP, estrategia ChemCAD/Python y propiedades NREL:** comentarios oficiales de Mercado, Localización (10/10) e Implantación (8,75/10), inventario de componentes ChemCAD y tablas exactas de propiedades de `Wooley & Putsche (1996)` y `Humbird (2011)`.
 - [15_Proceso_Paso_a_Paso_Equipos_Corrientes_y_Ecuaciones.md](15_Proceso_Paso_a_Paso_Equipos_Corrientes_y_Ecuaciones.md) — **Guía verificada equipo a equipo (`MPRE` / `D_bloques`):** recorrido completo de las 6 etapas, inventario maestro de las 64 corrientes `C-01A..C-49`, reacciones estequiométricas y ecuaciones de diseño (`diseno_equipos.py`).
 - [14_Estructura_Maestra_5_Tomos_TFG.md](14_Estructura_Maestra_5_Tomos_TFG.md) — **Mapa oficial de los 5 Tomos del TFG (modelo UGR `TFG\Fatima`):** Tomo I (`1..7` y `5.1..5.10`), Tomo II (Planos), Tomo III (Pliego), Tomo IV (Presupuestos) y Tomo V (ESS + EIA) conectados a cada ficha y herramienta.
 - [11_Datos_Maestros_Mercado_Localizacion_Implantacion.md](11_Datos_Maestros_Mercado_Localizacion_Implantacion.md) — **Todo en uno:** composiciones (doble base Aspen/bruta), campañas `6.936 h/año`, caudales punta $Q_{\text{máx}}$, precios/ingresos, matrices de macrolocalización y Brown-Gibson (Loja), suministros, 17 empleados y tabla completa de las 13 actividades SLP.
