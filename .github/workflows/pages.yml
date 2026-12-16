@@ -21,14 +21,32 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Assemble lightweight static site (~1.3 MB)
+      - name: Assemble static site (SCADA + Second Brain + Archify + Planos PDF)
         run: |
-          mkdir -p _site/TFG/SCADA_Biorrefineria _site/TFG/wiki/graphify-out
+          mkdir -p _site/TFG/SCADA_Biorrefineria \
+                   _site/TFG/wiki/graphify-out \
+                   _site/TFG/wiki/archify-diagrams \
+                   _site/TFG/Localizacion/figuras \
+                   _site/TFG/Implantacion/figuras \
+                   _site/TFG/TOMO1/figuras \
+                   _site/Servicios_Basicos_Agua/Doc/Fotos
           cp index.html _site/
           cp TFG/SCADA_Biorrefineria/*.html _site/TFG/SCADA_Biorrefineria/
-          if [ -f TFG/wiki/graphify-out/graph.html ]; then
-            cp TFG/wiki/graphify-out/graph.html _site/TFG/wiki/graphify-out/
+          cp TFG/wiki/graphify-out/*.html _site/TFG/wiki/graphify-out/
+          if ls TFG/wiki/archify-diagrams/*.html 1> /dev/null 2>&1; then
+            cp TFG/wiki/archify-diagrams/*.html _site/TFG/wiki/archify-diagrams/
           fi
+          # Planos PDF oficiales y Memoria Tomo I (preservando rutas relativas)
+          cp TFG/Localizacion/figuras/Situacion_A3.pdf _site/TFG/Localizacion/figuras/ 2>/dev/null || true
+          cp TFG/Localizacion/figuras/Localizacion_A3.pdf _site/TFG/Localizacion/figuras/ 2>/dev/null || true
+          cp "TFG/Implantacion/Plano de implantación general.pdf" _site/TFG/Implantacion/ 2>/dev/null || true
+          cp TFG/Implantacion/figuras/plano_implantacion_parcela.pdf _site/TFG/Implantacion/figuras/ 2>/dev/null || true
+          cp TFG/Implantacion/figuras/diagrama_actividades_parcela.pdf _site/TFG/Implantacion/figuras/ 2>/dev/null || true
+          cp TFG/Implantacion/figuras/diagrama_espacios_parcela.pdf _site/TFG/Implantacion/figuras/ 2>/dev/null || true
+          cp TFG/TOMO1/figuras/diagrama_triangular_14_actividades.pdf _site/TFG/TOMO1/figuras/ 2>/dev/null || true
+          cp TFG/TOMO1/tomo1_memoria.pdf _site/TFG/TOMO1/ 2>/dev/null || true
+          cp Servicios_Basicos_Agua/Doc/Fotos/D-bloques.pdf _site/Servicios_Basicos_Agua/Doc/Fotos/ 2>/dev/null || true
+          cp Servicios_Basicos_Agua/Doc/Fotos/D-flujo.pdf _site/Servicios_Basicos_Agua/Doc/Fotos/ 2>/dev/null || true
           du -sh _site
 
       - name: Setup Pages

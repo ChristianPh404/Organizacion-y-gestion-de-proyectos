@@ -320,7 +320,8 @@ def build_injection(docs: dict[str, str], diagrams: list[dict[str, str]]) -> str
 
 <div id="graph-quick-bar">
   <button id="gqb-docs" type="button" title="Abrir biblioteca de archivos .md">📚 Documentos</button>
-  <button id="gqb-diags" type="button" title="Abrir diagramas interactivos Archify">🗺 Archify</button>
+  <button id="gqb-diags" type="button" title="Abrir diagramas interactivos Archify y Planos PDF">🗺 Archify / Planos</button>
+  <a id="gqb-star3d" href="starmap3d.html" title="Abrir vista opcional Constelación 3D (Star Map)" style="display:inline-flex;align-items:center;text-decoration:none;border:1px solid #475569;background:#1e293b;color:#7dd3fc;border-radius:6px;padding:4px 9px;font-size:11.5px;font-weight:600;">✨ 3D</a>
   <button id="gqb-fit" type="button" title="Centrar todo el grafo">⌖ Centrar</button>
   <button id="gqb-labels" type="button" title="Mostrar u ocultar todas las etiquetas">🏷 Etiquetas</button>
   <button id="gqb-layout" type="button" title="Alternar vista orgánica / jerárquica">🌿 Orgánico</button>
@@ -682,30 +683,61 @@ def build_injection(docs: dict[str, str], diagrams: list[dict[str, str]]) -> str
       }});
     }}
 
+    const PLANOS_PDF = [
+      {{ title: '01 · Plano de Situación (A3)', subtitle: 'Andalucía / Granada / Loja', href: '../../Localizacion/figuras/Situacion_A3.pdf' }},
+      {{ title: '02 · Plano de Localización (A3)', subtitle: 'P.I. San Isidro, Loja', href: '../../Localizacion/figuras/Localizacion_A3.pdf' }},
+      {{ title: '03 · Implantación General (Lámina)', subtitle: 'Parcela 24.637 m² · 14 áreas', href: '../../Implantacion/Plano%20de%20implantaci%C3%B3n%20general.pdf' }},
+      {{ title: '04 · Implantación en Parcela', subtitle: 'Distribución de naves y viales', href: '../../Implantacion/figuras/plano_implantacion_parcela.pdf' }},
+      {{ title: '05 · Diagrama de Bloques', subtitle: 'Esquema general de proceso', href: '../../../Servicios_Basicos_Agua/Doc/Fotos/D-bloques.pdf' }},
+      {{ title: '06 · Diagrama de Flujo (PFD)', subtitle: 'Equipos y corrientes principales', href: '../../../Servicios_Basicos_Agua/Doc/Fotos/D-flujo.pdf' }},
+      {{ title: '07 · Diagrama de Actividades SLP', subtitle: 'Relaciones de proximidad', href: '../../Implantacion/figuras/diagrama_actividades_parcela.pdf' }},
+      {{ title: '08 · Diagrama de Espacios SLP', subtitle: 'Superficies por actividad', href: '../../Implantacion/figuras/diagrama_espacios_parcela.pdf' }},
+      {{ title: '09 · Matriz Triangular SLP', subtitle: '14 actividades · A-E-I-O-U-X', href: '../../TOMO1/figuras/diagrama_triangular_14_actividades.pdf' }},
+      {{ title: '10 · Memoria Técnica Tomo I (PDF)', subtitle: 'Documento entregable completo', href: '../../TOMO1/tomo1_memoria.pdf' }}
+    ];
+
     function renderDiagsList() {{
-      if (!window.ARCHIFY_DIAGRAMS.length) {{
-        diagsPane.innerHTML = '<div style="padding:14px;opacity:0.7;font-size:12px;">No hay diagramas Archify en <code>wiki/archify-diagrams/</code>.</div>';
-        return;
-      }}
-      diagsPane.innerHTML =
-        '<div class="sb-doc-group-title">🗺 Diagramas Interactivos Archify (' + window.ARCHIFY_DIAGRAMS.length + ')</div>' +
-        window.ARCHIFY_DIAGRAMS.map((d, idx) =>
-          '<div class="sb-diag-card" data-idx="' + idx + '">' +
-            '<div class="sb-diag-title">' + escHtml(d.title) + '</div>' +
-            '<div class="sb-diag-sub">' + escHtml(d.subtitle) + '</div>' +
-            '<div class="sb-diag-actions">' +
-              '<button type="button" class="sb-diag-open" data-idx="' + idx + '">▶ Abrir aquí</button>' +
-              '<a href="' + escHtml(d.href) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()">↗ Nueva pestaña</a>' +
-            '</div>' +
-          '</div>'
-        ).join('');
+      let html = '<div class="sb-doc-group-title">🗺 Diagramas Interactivos Archify (' + window.ARCHIFY_DIAGRAMS.length + ')</div>';
+      html += window.ARCHIFY_DIAGRAMS.map((d, idx) =>
+        '<div class="sb-diag-card" data-kind="archify" data-idx="' + idx + '">' +
+          '<div class="sb-diag-title">' + escHtml(d.title) + '</div>' +
+          '<div class="sb-diag-sub">' + escHtml(d.subtitle) + '</div>' +
+          '<div class="sb-diag-actions">' +
+            '<button type="button">▶ Abrir aquí</button>' +
+            '<a href="' + escHtml(d.href) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()">↗ Nueva pestaña</a>' +
+          '</div>' +
+        '</div>'
+      ).join('');
+      html += '<div class="sb-doc-group-title">✨ Vista Alternativa 3D</div>' +
+        '<div class="sb-diag-card" data-kind="star3d">' +
+          '<div class="sb-diag-title">✨ Constelación 3D (Star Map)</div>' +
+          '<div class="sb-diag-sub">Grafo 3D interactivo con partículas y estrellas</div>' +
+          '<div class="sb-diag-actions"><a href="starmap3d.html" onclick="event.stopPropagation()">▶ Abrir Star Map 3D</a></div>' +
+        '</div>';
+      html += '<div class="sb-doc-group-title">📐 Planos y Documentos PDF (' + PLANOS_PDF.length + ')</div>';
+      html += PLANOS_PDF.map((p, idx) =>
+        '<div class="sb-diag-card" data-kind="pdf" data-idx="' + idx + '">' +
+          '<div class="sb-diag-title">' + escHtml(p.title) + '</div>' +
+          '<div class="sb-diag-sub">' + escHtml(p.subtitle) + '</div>' +
+          '<div class="sb-diag-actions">' +
+            '<button type="button">👁 Ver PDF aquí</button>' +
+            '<a href="' + escHtml(p.href) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()">↗ Abrir PDF</a>' +
+          '</div>' +
+        '</div>'
+      ).join('');
+      diagsPane.innerHTML = html;
     }}
     diagsPane.addEventListener('click', e => {{
       const card = e.target.closest('.sb-diag-card');
-      if (card) {{
-        const item = window.ARCHIFY_DIAGRAMS[Number(card.dataset.idx)];
-        openArchifyDiagram(item);
+      if (!card) return;
+      if (card.dataset.kind === 'star3d') {{ window.location.href = 'starmap3d.html'; return; }}
+      if (card.dataset.kind === 'pdf') {{
+        const p = PLANOS_PDF[Number(card.dataset.idx)];
+        if (p) openArchifyDiagram(p);
+        return;
       }}
+      const item = window.ARCHIFY_DIAGRAMS[Number(card.dataset.idx)];
+      openArchifyDiagram(item);
     }});
 
     // Map source_file -> first matching nodeId in graph

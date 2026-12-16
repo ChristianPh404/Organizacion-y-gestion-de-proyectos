@@ -211,6 +211,14 @@
         </svg>
         Exportar .xlsx
       </button>
+
+      <button id="openPlanosBtn" class="px-2.5 py-1.5 rounded-lg bg-indigo-600/25 hover:bg-indigo-600/40 border border-indigo-500/50 text-indigo-200 text-xs font-semibold cursor-pointer transition flex items-center gap-1.5" title="Consultar Planos PDF del TFG">
+        📐 Planos PDF
+      </button>
+
+      <button id="openArchifyScadaBtn" class="px-2.5 py-1.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/35 border border-emerald-500/45 text-emerald-200 text-xs font-semibold cursor-pointer transition flex items-center gap-1.5" title="Abrir diagrama interactivo Archify del proceso">
+        🗺 Flujo Archify
+      </button>
     </div>
   </header>
 
@@ -270,6 +278,15 @@
         </button>
         <button id="toggleRackBtn" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[10px] font-semibold text-slate-200 cursor-pointer transition">
           Rack/Soportes: ON
+        </button>
+        <button id="plantWalkBtn" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[10px] font-semibold text-cyan-200 cursor-pointer transition" title="Recorrido a pie en 1ª persona (WASD + ratón, altura 1,7 m)">
+          🚶 Plant Walk
+        </button>
+        <button id="lineTraceBtn" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[10px] font-semibold text-violet-200 cursor-pointer transition" title="Resaltar líneas aguas arriba y aguas abajo del equipo seleccionado">
+          ⚡ Rayos X
+        </button>
+        <button id="atexOverlayBtn" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[10px] font-semibold text-rose-200 cursor-pointer transition" title="Mostrar zonas clasificadas ATEX y cubetos APQ">
+          ☣ ATEX/APQ
         </button>
         <button id="resetCamBtn" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[10px] font-semibold text-emerald-300 cursor-pointer transition">
           Vista Global
@@ -578,7 +595,7 @@
         summary: 'Enfriamiento de vinazas E-06 (102→37 °C), batería de 6 digestores UASB DA-01 (14.729 m³), deshidratación de lodos CF-02 (vía P-20) → tornillo J-05 → SL-06, upgrading de biogás A-02A/B, caldera de cogeneración con turbina 3 MW (Q-01) y depósitos de agua fría TK-07 (P-32) y BFW TK-08 (P-31).',
         equipment: [
           { tag: 'E-06', name: 'Enfriador Vinazas (1+1 uds)', specs: '511,8 m² carcasa/tubos · 102 → 37 °C (−8.586 kW)' },
-          { tag: 'DA-01', name: 'Reactores UASB (6×2.455 m³)', specs: '14.729 m³ total · 37 °C · OLR=12 kg DQO/m³d · Bomba P-20' },
+          { tag: 'DA-01', name: 'Reactores UASB (6×2.455 m³ · AM2)', specs: '14.729 m³ total · 37 °C · Modelo AM2: pH 6,98 · VFA 1,2 mmol/L · 86,0–86,9% DQO · 744–844 Nm³/h CH₄' },
           { tag: 'CF-02', name: 'Deshidratadoras Lodos (4+1)', specs: '5×49,9 m³/h · Tornillo J-05 → SL-06 · Agua C-44w a TK-07' },
           { tag: 'SL-06', name: 'Silo Biofertilizante (835 m³)', specs: 'Lodos anaerobios deshidratados (15 días autonomía)' },
           { tag: 'A-02A', name: 'Water Scrubbing (A-02A/B)', specs: 'Absorbedor 8 bar + Desorbedor 1 bar · Biometano >96% CH₄' },
@@ -4240,6 +4257,7 @@
       controls.update();
       renderer.render(scene, camera);
       update3DLabels();
+      if (typeof window.__scadaExtrasTick === 'function') window.__scadaExtrasTick();
     }
 
     // =========================================================================
@@ -4362,6 +4380,341 @@
         setTimeout(onWindowResize, 220);
       });
     });
+  </script>
+
+  <!-- OVERLAYS: PLANT WALK BAR, AM2 TELEMETRY WIDGET, PLANOS PDF MODAL & ARCHIFY MODAL -->
+  <div id="walkHudBar" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-40 bg-slate-900/92 border border-cyan-500/50 rounded-xl px-3 py-2 shadow-2xl backdrop-blur-md flex flex-wrap items-center gap-1.5 text-[11px]">
+    <span class="text-cyan-300 font-bold mr-1">🚶 Plant Walk (WASD / Flechas):</span>
+    <button data-tp="recepcion" class="tp-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-cyan-700/40 border border-slate-600 text-slate-200 cursor-pointer">Recepción</button>
+    <button data-tp="reactores" class="tp-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-cyan-700/40 border border-slate-600 text-slate-200 cursor-pointer">R-01 / R-02</button>
+    <button data-tp="pssf" class="tp-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-cyan-700/40 border border-slate-600 text-slate-200 cursor-pointer">PSSF BF-02</button>
+    <button data-tp="destilacion" class="tp-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-cyan-700/40 border border-slate-600 text-slate-200 cursor-pointer">Destilación</button>
+    <button data-tp="digestor" class="tp-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-cyan-700/40 border border-slate-600 text-slate-200 cursor-pointer">Digestor DA-01</button>
+    <button data-tp="tanques" class="tp-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-cyan-700/40 border border-slate-600 text-slate-200 cursor-pointer">Tanques</button>
+  </div>
+
+  <div id="am2Widget" class="fixed bottom-14 left-60 z-20 hidden lg:block bg-slate-900/88 border border-cyan-500/40 rounded-lg px-3 py-2 backdrop-blur-sm text-[10.5px] max-w-xs shadow-lg">
+    <div class="flex items-center justify-between gap-2 mb-1">
+      <span class="font-bold text-cyan-300">🧬 Digestor DA-01 · Modelo AM2</span>
+      <span id="am2CampTag" class="px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-200 font-mono text-[10px]">B-2</span>
+    </div>
+    <div id="am2Metrics" class="grid grid-cols-2 gap-x-3 gap-y-0.5 text-slate-300 font-mono"></div>
+  </div>
+
+  <!-- Modal Planos PDF -->
+  <div id="planosModal" class="hidden fixed inset-4 z-50 bg-slate-950/95 border border-slate-700 rounded-xl shadow-2xl flex flex-col overflow-hidden">
+    <div class="flex items-center justify-between px-4 py-2.5 bg-slate-900 border-b border-slate-800">
+      <div class="flex items-center gap-2">
+        <span class="text-sm font-bold text-indigo-300">📐 Biblioteca de Planos PDF — TFG Biorrefinería Oleícola</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <a id="planosExtLink" href="#" target="_blank" rel="noopener" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-semibold text-sky-300">↗ Abrir PDF en pestaña</a>
+        <button id="planosCloseBtn" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-rose-600/40 border border-slate-600 text-xs font-semibold text-slate-200 cursor-pointer">Cerrar (Esc)</button>
+      </div>
+    </div>
+    <div class="flex-1 flex min-h-0">
+      <div id="planosList" class="w-72 border-r border-slate-800 bg-slate-900/70 p-2.5 overflow-y-auto space-y-1.5 shrink-0"></div>
+      <iframe id="planosFrame" src="about:blank" class="flex-1 w-full bg-slate-950 border-0"></iframe>
+    </div>
+  </div>
+
+  <!-- Modal Archify -->
+  <div id="archifyScadaModal" class="hidden fixed inset-4 z-50 bg-slate-950/95 border border-slate-700 rounded-xl shadow-2xl flex flex-col overflow-hidden">
+    <div class="flex items-center justify-between px-4 py-2.5 bg-slate-900 border-b border-slate-800">
+      <span class="text-sm font-bold text-emerald-300">🗺 Diagrama Interactivo Archify — Flujo de Proceso</span>
+      <div class="flex items-center gap-2">
+        <a href="../wiki/archify-diagrams/flujo_proceso_biorrefineria.html" target="_blank" rel="noopener" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-semibold text-sky-300">↗ Abrir en pestaña</a>
+        <button id="archifyScadaCloseBtn" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-rose-600/40 border border-slate-600 text-xs font-semibold text-slate-200 cursor-pointer">Cerrar (Esc)</button>
+      </div>
+    </div>
+    <iframe id="archifyScadaFrame" src="about:blank" class="flex-1 w-full bg-slate-950 border-0"></iframe>
+  </div>
+
+  <script>
+    (function() {
+      const AM2_DATA = {
+        'B-1': { olr: '5,35', eta: '86,1%', vfa: '1,22 mM', ph: '6,98', ch4: '751 Nm³/h', pth: '7,47 MW', margin: '7,8×' },
+        'B-2': { olr: '5,33', eta: '86,0%', vfa: '1,24 mM', ph: '6,98', ch4: '744 Nm³/h', pth: '7,40 MW', margin: '7,7×' },
+        'B-4': { olr: '5,98', eta: '86,9%', vfa: '1,16 mM', ph: '6,97', ch4: '844 Nm³/h', pth: '8,39 MW', margin: '8,3×' }
+      };
+
+      const PLANOS_PDF = [
+        { title: '01 · Plano de Situación (A3)', sub: 'Andalucía / Granada / Loja', href: '../Localizacion/figuras/Situacion_A3.pdf' },
+        { title: '02 · Plano de Localización (A3)', sub: 'P.I. San Isidro, Loja', href: '../Localizacion/figuras/Localizacion_A3.pdf' },
+        { title: '03 · Implantación General (Lámina)', sub: 'Parcela 24.637 m² · 14 áreas', href: '../Implantacion/Plano%20de%20implantaci%C3%B3n%20general.pdf' },
+        { title: '04 · Implantación en Parcela', sub: 'Distribución de naves y viales', href: '../Implantacion/figuras/plano_implantacion_parcela.pdf' },
+        { title: '05 · Diagrama de Bloques', sub: 'Esquema general de proceso', href: '../../Servicios_Basicos_Agua/Doc/Fotos/D-bloques.pdf' },
+        { title: '06 · Diagrama de Flujo (PFD)', sub: 'Equipos y corrientes principales', href: '../../Servicios_Basicos_Agua/Doc/Fotos/D-flujo.pdf' },
+        { title: '07 · Diagrama de Actividades SLP', sub: 'Relaciones de proximidad', href: '../Implantacion/figuras/diagrama_actividades_parcela.pdf' },
+        { title: '08 · Diagrama de Espacios SLP', sub: 'Superficies por actividad', href: '../Implantacion/figuras/diagrama_espacios_parcela.pdf' },
+        { title: '09 · Matriz Triangular SLP (14 áreas)', sub: 'Códigos A-E-I-O-U-X', href: '../TOMO1/figuras/diagrama_triangular_14_actividades.pdf' },
+        { title: '10 · Memoria Técnica Tomo I (PDF)', sub: 'Documento entregable completo', href: '../TOMO1/tomo1_memoria.pdf' }
+      ];
+
+      function updateAm2Widget() {
+        const camp = (typeof state !== 'undefined' && state.campaign) ? state.campaign : 'B-2';
+        const d = AM2_DATA[camp] || AM2_DATA['B-2'];
+        const tagEl = document.getElementById('am2CampTag');
+        const box = document.getElementById('am2Metrics');
+        if (tagEl) tagEl.textContent = camp;
+        if (box) {
+          box.innerHTML =
+            `<span>η DQO: <b class="text-emerald-300">${d.eta}</b></span>` +
+            `<span>pH: <b class="text-sky-300">${d.ph}</b></span>` +
+            `<span>CH₄: <b class="text-amber-300">${d.ch4}</b></span>` +
+            `<span>VFA: <b class="text-slate-100">${d.vfa}</b></span>` +
+            `<span>P_th: <b class="text-emerald-300">${d.pth}</b></span>` +
+            `<span>Lavado: <b class="text-cyan-300">${d.margin}</b></span>`;
+        }
+      }
+
+      // 1. PLANT WALK (1ª persona WASD + teletransporte)
+      let walkMode = false;
+      const walkKeys = {};
+      const TP_POINTS = {
+        recepcion:   { pos: [-24, 1.7, 12], target: [-18, 1.7, 4] },
+        reactores:   { pos: [-10, 1.7, 10], target: [-6, 2.2, 2] },
+        pssf:        { pos: [0, 1.7, 13],   target: [2, 2.2, 4] },
+        destilacion: { pos: [14, 1.7, 8],   target: [15.5, 3.0, -3] },
+        digestor:    { pos: [20, 1.7, 16],  target: [14, 2.5, 10] },
+        tanques:     { pos: [-16, 1.7, -14],target: [-10, 2.0, -8] }
+      };
+
+      // 2. LINE TRACE (RAYOS X 3D)
+      let lineTraceOn = false;
+      let traceGroup = null;
+      let traceParticles = [];
+      let lastTracedTag = null;
+
+      function clearLineTrace() {
+        if (traceGroup && typeof scene !== 'undefined') {
+          scene.remove(traceGroup);
+          traceGroup = null;
+        }
+        traceParticles = [];
+        lastTracedTag = null;
+      }
+
+      function rebuildLineTrace(tag) {
+        clearLineTrace();
+        if (!lineTraceOn || !tag || typeof scene === 'undefined' || typeof equipmentRegistry === 'undefined') return;
+        const centerEq = equipmentRegistry[tag];
+        if (!centerEq) return;
+        lastTracedTag = tag;
+        traceGroup = new THREE.Group();
+
+        const streams = (typeof PROCESS_STREAMS_DATA !== 'undefined') ? PROCESS_STREAMS_DATA : [];
+        const matched = streams.filter(s =>
+          s.fromTag === tag || s.toTag === tag || (Array.isArray(s.tags) && s.tags.includes(tag))
+        );
+
+        const drawnPairs = new Set();
+        matched.forEach(s => {
+          const a = equipmentRegistry[s.fromTag];
+          const b = equipmentRegistry[s.toTag];
+          if (!a || !b || a.tag === b.tag) return;
+          const key = a.tag + '->' + b.tag;
+          if (drawnPairs.has(key)) return;
+          drawnPairs.add(key);
+
+          const isUpstream = (b.tag === tag);
+          const color = isUpstream ? 0x38bdf8 : 0x34d399;
+          const p1 = a.pos.clone().setY(Math.max(1.8, a.anchor.y * 0.55));
+          const p2 = b.pos.clone().setY(Math.max(1.8, b.anchor.y * 0.55));
+          const mid = p1.clone().lerp(p2, 0.5);
+          mid.y = Math.max(p1.y, p2.y) + 2.6;
+
+          const curve = new THREE.QuadraticBezierCurve3(p1, mid, p2);
+          const tube = new THREE.Mesh(
+            new THREE.TubeGeometry(curve, 24, 0.16, 8, false),
+            new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.85 })
+          );
+          traceGroup.add(tube);
+
+          for (let k = 0; k < 2; k++) {
+            const dot = new THREE.Mesh(
+              new THREE.SphereGeometry(0.32, 10, 10),
+              new THREE.MeshBasicMaterial({ color: 0xffffff })
+            );
+            traceGroup.add(dot);
+            traceParticles.push({ mesh: dot, curve, offset: k * 0.5 });
+          }
+        });
+        scene.add(traceGroup);
+      }
+
+      // 3. CAPA ATEX / CUBETOS APQ 3D
+      let atexOn = false;
+      let atexGroup = null;
+      const ATEX_TAGS = {
+        'R-02':  { color: 0xf97316, r: 3.4, label: 'ATEX Zona 1 (EtOH Organosolv)' },
+        'Z-01':  { color: 0xef4444, r: 3.8, label: 'ATEX Zona 1 (Destilación EtOH)' },
+        'Z-02':  { color: 0xef4444, r: 3.4, label: 'ATEX Zona 1 (Recuperación EtOH)' },
+        'A-03':  { color: 0xf97316, r: 3.0, label: 'ATEX Zona 2 (Tamices 3A)' },
+        'DA-01': { color: 0xf59e0b, r: 5.5, label: 'ATEX Zona 1/2 (Biogás CH₄)' },
+        'A-02A': { color: 0xf59e0b, r: 3.2, label: 'ATEX Zona 1 (Upgrading CH₄)' },
+        'TK-05': { color: 0xef4444, r: 3.6, label: 'APQ-1 + ATEX (Bioetanol)' },
+        'TK-06': { color: 0xef4444, r: 3.6, label: 'APQ-1 + ATEX (Bioetanol)' },
+        'TK-01': { color: 0xeab308, r: 2.8, label: 'APQ-6 Corrosivo (H₂SO₄ 98%)' },
+        'TK-02': { color: 0xeab308, r: 2.8, label: 'APQ-5 Gas presurizado (NH₃)' }
+      };
+
+      function toggleAtexOverlay() {
+        atexOn = !atexOn;
+        const btn = document.getElementById('atexOverlayBtn');
+        if (btn) btn.classList.toggle('bg-rose-600/40', atexOn);
+        if (atexGroup && typeof scene !== 'undefined') {
+          scene.remove(atexGroup);
+          atexGroup = null;
+        }
+        if (!atexOn || typeof scene === 'undefined' || typeof equipmentRegistry === 'undefined') return;
+        atexGroup = new THREE.Group();
+        Object.entries(ATEX_TAGS).forEach(([tag, cfg]) => {
+          const eq = equipmentRegistry[tag];
+          if (!eq) return;
+          const dome = new THREE.Mesh(
+            new THREE.CylinderGeometry(cfg.r, cfg.r, 5.5, 24, 1, true),
+            new THREE.MeshBasicMaterial({ color: cfg.color, transparent: true, opacity: 0.22, side: THREE.DoubleSide, depthWrite: false })
+          );
+          dome.position.set(eq.pos.x, 2.8, eq.pos.z);
+          atexGroup.add(dome);
+          const ring = new THREE.Mesh(
+            new THREE.RingGeometry(cfg.r - 0.18, cfg.r + 0.18, 32),
+            new THREE.MeshBasicMaterial({ color: cfg.color, transparent: true, opacity: 0.75, side: THREE.DoubleSide })
+          );
+          ring.rotation.x = -Math.PI / 2;
+          ring.position.set(eq.pos.x, 0.24, eq.pos.z);
+          atexGroup.add(ring);
+        });
+        scene.add(atexGroup);
+      }
+
+      // Tick hook llamado desde animate()
+      window.__scadaExtrasTick = function() {
+        const now = performance.now() * 0.00045;
+        if (lineTraceOn) {
+          const sel = (typeof state !== 'undefined') ? state.selectedEquipTag : null;
+          if (sel !== lastTracedTag) rebuildLineTrace(sel);
+          traceParticles.forEach(p => {
+            const u = (now + p.offset) % 1;
+            p.mesh.position.copy(p.curve.getPoint(u));
+          });
+        }
+        if (walkMode && typeof camera !== 'undefined' && typeof controls !== 'undefined') {
+          const fwd = new THREE.Vector3();
+          camera.getWorldDirection(fwd);
+          fwd.y = 0;
+          if (fwd.lengthSq() > 1e-6) fwd.normalize();
+          const right = new THREE.Vector3().crossVectors(fwd, new THREE.Vector3(0, 1, 0)).normalize();
+          const speed = 0.22;
+          const delta = new THREE.Vector3();
+          if (walkKeys['KeyW'] || walkKeys['ArrowUp']) delta.addScaledVector(fwd, speed);
+          if (walkKeys['KeyS'] || walkKeys['ArrowDown']) delta.addScaledVector(fwd, -speed);
+          if (walkKeys['KeyD'] || walkKeys['ArrowRight']) delta.addScaledVector(right, speed);
+          if (walkKeys['KeyA'] || walkKeys['ArrowLeft']) delta.addScaledVector(right, -speed);
+          if (delta.lengthSq() > 0) {
+            camera.position.add(delta);
+            controls.target.add(delta);
+          }
+          camera.position.y = 1.7;
+        }
+      };
+
+      document.addEventListener('DOMContentLoaded', () => {
+        updateAm2Widget();
+        const campSel = document.getElementById('campaignSelect');
+        if (campSel) campSel.addEventListener('change', updateAm2Widget);
+
+        // Plant Walk
+        const pwBtn = document.getElementById('plantWalkBtn');
+        const walkBar = document.getElementById('walkHudBar');
+        if (pwBtn) {
+          pwBtn.addEventListener('click', () => {
+            walkMode = !walkMode;
+            pwBtn.classList.toggle('bg-cyan-600/40', walkMode);
+            if (walkBar) walkBar.classList.toggle('hidden', !walkMode);
+            if (walkMode && typeof flyCameraTo === 'function') {
+              flyCameraTo(TP_POINTS.reactores.pos, TP_POINTS.reactores.target, 650);
+            }
+          });
+        }
+        document.querySelectorAll('.tp-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const pt = TP_POINTS[btn.dataset.tp];
+            if (pt && typeof flyCameraTo === 'function') flyCameraTo(pt.pos, pt.target, 550);
+          });
+        });
+        window.addEventListener('keydown', e => {
+          walkKeys[e.code] = true;
+          if (e.key === 'Escape') {
+            document.getElementById('planosModal')?.classList.add('hidden');
+            document.getElementById('archifyScadaModal')?.classList.add('hidden');
+          }
+        });
+        window.addEventListener('keyup', e => { walkKeys[e.code] = false; });
+
+        // Line Trace
+        const ltBtn = document.getElementById('lineTraceBtn');
+        if (ltBtn) {
+          ltBtn.addEventListener('click', () => {
+            lineTraceOn = !lineTraceOn;
+            ltBtn.classList.toggle('bg-violet-600/40', lineTraceOn);
+            if (!lineTraceOn) clearLineTrace();
+            else rebuildLineTrace(typeof state !== 'undefined' ? state.selectedEquipTag : null);
+          });
+        }
+
+        // ATEX
+        document.getElementById('atexOverlayBtn')?.addEventListener('click', toggleAtexOverlay);
+
+        // Planos PDF modal
+        const planosModal = document.getElementById('planosModal');
+        const planosList = document.getElementById('planosList');
+        const planosFrame = document.getElementById('planosFrame');
+        const planosExt = document.getElementById('planosExtLink');
+
+        function selectPlano(idx) {
+          const item = PLANOS_PDF[idx];
+          if (!item) return;
+          planosFrame.src = item.href;
+          planosExt.href = item.href;
+          planosList.querySelectorAll('.plano-item').forEach((el, i) => {
+            el.classList.toggle('border-indigo-500', i === idx);
+            el.classList.toggle('bg-indigo-600/20', i === idx);
+          });
+        }
+        if (planosList) {
+          planosList.innerHTML = PLANOS_PDF.map((p, i) =>
+            `<button type="button" data-idx="${i}" class="plano-item w-full text-left p-2 rounded-lg border border-slate-800 hover:border-indigo-500/70 bg-slate-900/80 transition cursor-pointer">
+              <div class="text-xs font-semibold text-slate-100">${p.title}</div>
+              <div class="text-[10.5px] text-slate-400">${p.sub}</div>
+            </button>`
+          ).join('');
+          planosList.addEventListener('click', e => {
+            const btn = e.target.closest('.plano-item');
+            if (btn) selectPlano(Number(btn.dataset.idx));
+          });
+        }
+        document.getElementById('openPlanosBtn')?.addEventListener('click', () => {
+          planosModal?.classList.remove('hidden');
+          if (planosFrame.src === 'about:blank') selectPlano(0);
+        });
+        document.getElementById('planosCloseBtn')?.addEventListener('click', () => {
+          planosModal?.classList.add('hidden');
+        });
+
+        // Archify modal
+        const archModal = document.getElementById('archifyScadaModal');
+        const archFrame = document.getElementById('archifyScadaFrame');
+        document.getElementById('openArchifyScadaBtn')?.addEventListener('click', () => {
+          archModal?.classList.remove('hidden');
+          if (archFrame.src === 'about:blank') archFrame.src = '../wiki/archify-diagrams/flujo_proceso_biorrefineria.html';
+        });
+        document.getElementById('archifyScadaCloseBtn')?.addEventListener('click', () => {
+          archModal?.classList.add('hidden');
+        });
+      });
+    })();
   </script>
 </body>
 </html>
