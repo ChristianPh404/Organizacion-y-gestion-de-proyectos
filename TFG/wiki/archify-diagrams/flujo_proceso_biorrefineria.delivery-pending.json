@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "command": "deliver",
+  "status": "pending",
+  "receiptId": "6eebe293-d9e8-42d3-8de3-da3d9b251c58",
+  "input": "F:\\universidad\\4º\\proyectos\\Organizacion y gestion de proyectos\\TFG\\wiki\\archify-diagrams\\flujo_proceso_biorrefineria.dataflow.json",
+  "output": "F:\\universidad\\4º\\proyectos\\Organizacion y gestion de proyectos\\TFG\\wiki\\archify-diagrams\\flujo_proceso_biorrefineria.html"
+}

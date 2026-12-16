@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Arquitectura del Ecosistema de Ingeniería y Segundo Cerebro — TFG",
+    "locale": "es",
+    "output": "arquitectura_ecosistema_tfg.html",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "legend": {
+      "entries": {
+        "external": { "label": "Fuentes primarias" },
+        "backend": { "label": "Motores de cálculo Python" },
+        "database": { "label": "Base de datos y Wiki" },
+        "frontend": { "label": "Entregables y visores" },
+        "cloud": { "label": "Simulación externa" }
+      }
+    }
+  },
+  "layout": { "mode": "auto" },
+  "components": [
+    {
+      "id": "articulos_pdf",
+      "type": "external",
+      "label": "Artículos PDF",
+      "sublabel": "16 papers + NREL",
+      "tag": "TFG/Articulos",
+      "explanation": "16 artículos científicos e informes NREL (Humbird 2011, Wooley 1996, Jafari-Gohargan 2026, Padilla-Rascón 2022, Kadam 2004, Romero-García 2014/16/22, Cuevas 2021, Veloso 2026, Tormos Belda 2022, etc.). Fuente primaria inmutable."
+    },
+    {
+      "id": "wiki_md",
+      "type": "database",
+      "label": "Wiki Técnica",
+      "sublabel": "00..19 + 16 fichas ES",
+      "tag": "41 archivos .md",
+      "explanation": "Segundo Cerebro en Markdown (estilo Karpathy LLM Wiki): 20 documentos técnicos numerados (00 a 19), 16 fichas en español en wiki/articulos/ con datos cuantitativos verificados, más index.md, log.md y SCHEMA.md."
+    },
+    {
+      "id": "diseno_py",
+      "type": "backend",
+      "label": "diseno_equipos.py",
+      "sublabel": "Balances y ASME VIII",
+      "tag": "44 equipos",
+      "explanation": "Motor maestro en F:\\universidad\\TFG\\Programacion\\diseno_equipos.py: calcula las 64 corrientes en campañas B-1, B-2 y B-4, envolvente multicampaña, dimensionamiento de los 44 equipos, agitación optimizada (Doran 2013) y costes Turton."
+    },
+    {
+      "id": "am2_py",
+      "type": "backend",
+      "label": "modelo_am2_digestor.py",
+      "sublabel": "AM2 6 EDOs (DA-01)",
+      "tag": "289 días din.",
+      "explanation": "Modelo dinámico AM2 (Bernard et al., 2001) acoplado a diseno_equipos.py: resuelve estado estacionario por campaña y transición anual B-1->B-2->B-4 del digestor UASB DA-01 (pH 6,97-6,98, VFA < 1,41 mmol/L, 744-844 Nm3/h CH4)."
+    },
+    {
+      "id": "tfg_db",
+      "type": "database",
+      "label": "tfg.db (SQLite)",
+      "sublabel": "Single Source of Truth",
+      "tag": "Corrientes + Eq.",
+      "explanation": "Base de datos SQLite centralizada con tablas de equipos, composiciones másicas y molares por corriente, balances por especie e interfaz directa para ChemCAD. Consultable con ver_calculos_tfg.py."
+    },
+    {
+      "id": "chemcad",
+      "type": "cloud",
+      "label": "ChemCAD / CFD",
+      "sublabel": "NRTL/SRK + BF-02",
+      "tag": "Verificación",
+      "explanation": "Verificación rigurosa de columnas Z-01/Z-02, flash V-101, enfriadores y water scrubbing A-02 en ChemCAD (NRTL/SRK), más simulación CFD no newtoniana (Herschel-Bulkley) de BF-02 documentada en Wiki 19."
+    },
+    {
+      "id": "tomo1_tex",
+      "type": "frontend",
+      "label": "Tomo I LaTeX",
+      "sublabel": "tomo1_memoria.pdf",
+      "tag": "Anexos 7.1-7.2",
+      "explanation": "Memoria técnica entregable en LaTeX (Cap. 1-5 + Anexos 7.1 y 7.2) alimentada desde tfg.db mediante generar_capitulo7_tex.py y sincronizada con los estudios de Mercado, Localización e Implantación SLP."
+    },
+    {
+      "id": "autocad_dwg",
+      "type": "frontend",
+      "label": "Planos AutoCAD",
+      "sublabel": "Fatima.dwg (MPRE)",
+      "tag": "D_bloques / PFD",
+      "explanation": "Plano maestro Fatima.dwg con pestañas D_bloques, MPRE, Flujo, P&D, Actividades y Espacios. Sincronizado con el inventario de 44 equipos, tags nativos de silos/depósitos (SL-01..06, TK-01..08) y 5 capas limpias."
+    },
+    {
+      "id": "scada_3d",
+      "type": "frontend",
+      "label": "SCADA 3D / HMI",
+      "sublabel": "Gemelo Digital Web",
+      "tag": "44 equipos 3D",
+      "explanation": "Visor interactivo 3D en TFG/SCADA_Biorrefineria/index.html sincronizado con los 44 equipos, redundancias N_op+N_res, volúmenes envolventes y lazos de control."
+    },
+    {
+      "id": "segundo_cerebro",
+      "type": "frontend",
+      "label": "Segundo Cerebro",
+      "sublabel": "Graphify + Archify",
+      "tag": "Grafo + Docs",
+      "explanation": "Visor HTML offline (wiki/graphify-out/graph.html) con 3 pestañas: Grafo semántico (90 nodos), Biblioteca de 41 documentos .md con KaTeX, y Diagramas interactivos Archify.",
+      "href": "flujo_proceso_biorrefineria.html"
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Motor de Cálculo (F:\\universidad\\TFG\\Programacion)",
+      "wraps": ["diseno_py", "am2_py", "tfg_db"]
+    },
+    {
+      "kind": "security-group",
+      "label": "Entregables Oficiales y Gemelo Digital",
+      "wraps": ["tomo1_tex", "autocad_dwg", "scada_3d"]
+    }
+  ],
+  "connections": [
+    { "id": "c1", "from": "articulos_pdf", "to": "wiki_md", "label": "fichas ES", "variant": "emphasis" },
+    { "id": "c2", "from": "wiki_md", "to": "diseno_py", "label": "parámetros", "variant": "default" },
+    { "id": "c3", "from": "diseno_py", "to": "tfg_db", "label": "escribe SQL", "variant": "emphasis" },
+    { "id": "c4", "from": "diseno_py", "to": "am2_py", "label": "36b + 21b", "variant": "default" },
+    { "id": "c5", "from": "am2_py", "to": "wiki_md", "label": "validación AM2", "variant": "dashed" },
+    { "id": "c6", "from": "tfg_db", "to": "tomo1_tex", "label": "tablas LaTeX", "variant": "emphasis" },
+    { "id": "c7", "from": "tfg_db", "to": "autocad_dwg", "label": "44 tags", "variant": "default" },
+    { "id": "c8", "from": "tfg_db", "to": "scada_3d", "label": "inventario", "variant": "default" },
+    { "id": "c9", "from": "tfg_db", "to": "chemcad", "label": "interfaz", "variant": "dashed" },
+    { "id": "c10", "from": "wiki_md", "to": "segundo_cerebro", "label": "41 .md + grafo", "variant": "emphasis" }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Fuente Única de Verdad",
+      "items": [
+        "diseno_equipos.py y modelo_am2_digestor.py alimentan tfg.db con balances cerrados",
+        "Tomo I LaTeX, AutoCAD MPRE y SCADA 3D consumen el mismo inventario de 44 equipos"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Trazabilidad Científica Total",
+      "items": [
+        "Los 16 artículos PDF tienen ficha estructurada en español en wiki/articulos/",
+        "Wiki 17 y Wiki 18 enlazan cada ecuación y tabla del Tomo I con su script y paper"
+      ]
+    },
+    {
+      "dot": "orange",
+      "title": "Navegación Interactiva",
+      "items": [
+        "El Segundo Cerebro integra Grafo (Graphify), Documentos (.md) y Diagramas (Archify)",
+        "Haz clic en Segundo Cerebro o M-01 para alternar entre ecosistema y proceso"
+      ]
+    }
+  ]
+}

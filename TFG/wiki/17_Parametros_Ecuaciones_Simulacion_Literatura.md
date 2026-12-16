@@ -458,6 +458,17 @@ $$
 
 - **Criterio de seguridad:** en reactores UASB industriales de alta carga sobre vinazas, la carga orgánica volumétrica típica se acota a $\text{OLR}_{\text{diseno}} = 8\text{--}15$ kg DQO/(m³·d), mientras que `Jafari-Gohargan (2026)` adopta HRT = 25 días a 37 °C. Se recomienda diseñar `DA-01` en **módulos paralelos** (p. ej. 2 × 55 % según la filosofía del Apartado 5.4.1 del Tomo I) para absorber la diferencia de carga entre campaña de hoja (`B-2`, pico) y campaña de hueso (`B-1`).
 
+#### Nivel 1.5 — Modelo Dinámico Reducido AM2 (Bernard et al., 2001 — Implementado en Python)
+Como punto óptimo entre el dimensionamiento estequiométrico (Nivel 1) y ADM1 (26 estados), se ha implementado en `F:\universidad\TFG\Programacion\modelo_am2_digestor.py` el **modelo dinámico AM2** (*Anaerobic Digestion Model No. 2*, Bernard et al., 2001, *Biotechnol. Bioeng.* 75(4):424–438, calibrado sobre vinazas de destilería a 37 °C) con **6 variables de estado** ($X_1$ biomasa acidogénica, $X_2$ biomasa metanogénica, $S_1$ DQO biodegradable, $S_2$ VFA, $Z$ alcalinidad, $C$ carbono inorgánico), retención de lodo granular UASB ($\alpha = \text{HRT}/\text{SRT} = 0{,}20$), cinética de Monod en acidogénesis ($\mu_{1,\max} = 1{,}20\text{ d}^{-1}$, $K_{S1} = 7{,}10\text{ g/L}$), **inhibición de Haldane por VFA en metanogénesis** ($\mu_{2,\max} = 0{,}74\text{ d}^{-1}$, $K_{S2} = 9{,}28\text{ mmol/L}$, $K_{I2} = 256\text{ mmol/L}$) y cierre riguroso de DQO coherente con `Humbird (2011)` ($Y_1 = 0{,}05$, $Y_2 = 0{,}04$).
+
+| Campaña | $\text{OLR}$ ($\text{kg DQO/m}^3\cdot\text{d}$) | $\text{HRT}$ / $\text{SRT}$ (d) | $\eta_{\text{DQO,tot}}$ (%) | VFA $S_2$ ($\text{mmol/L}$) | pH | $Q_{\text{CH}_4}$ ($\text{Nm}^3/\text{h}$) | % $\text{CH}_4$ (vol.) | $P_{\text{th,CH}_4}$ (MW) | Margen lavado |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`B-1` (Hueso)** | `5,35` | `3,02 / 15,1` | `86,12 %` | `1,22` (`73,5 mg/L`) | `6,98` | `751,0` (`537,6 kg/h`) | `50,7 %` | `7,47` | `7,8×` |
+| **`B-2` (Hoja)** | `5,33` | `2,97 / 14,8` | `85,98 %` | `1,24` (`74,6 mg/L`) | `6,98` | `744,1` (`532,6 kg/h`) | `50,7 %` | `7,40` | `7,7×` |
+| **`B-4` (Madera)** | `5,98` | `3,20 / 16,0` | `86,88 %` | `1,16` (`69,9 mg/L`) | `6,97` | `844,1` (`604,2 kg/h`) | `50,8 %` | `8,39` | `8,3×` |
+
+- **Simulación dinámica continua anual (289 días, `B-1 → B-2 → B-4`):** el pH permanece prácticamente invariante en $[6{,}968,\; 6{,}983]$ y los VFA no superan $1{,}41\text{ mmol/L}$ ($84{,}6\text{ mg/L} \ll K_{I2} = 256\text{ mmol/L}$), demostrando estabilidad operativa total frente a los cambios de biomasa. Gráfica generada en `F:\universidad\TFG\Programacion\simulacion_am2_da01.png` y resultados en `resultados_am2_da01.json`.
+
 #### Nivel 2 — Ampliación opcional al Modelo Completo IWA ADM1 (26 Variables de Estado, Batstone et al., 2002)
 **¿Se puede ampliar `DA-01` al modelo ADM1 completo en Python?** **Sí.** El modelo estándar internacional **ADM1** (*Anaerobic Digestion Model No. 1*, Batstone et al., 2002, IWA Scientific and Technical Report No. 13) modela dinámicamente los **5 pasos bioquímicos en serie/paralelo** (desintegración, hidrólisis, acidogénesis, acetogénesis y metanogénesis) más equilibrios ácido-base (pH) y transferencia gas-líquido ($\text{CH}_4$, $\text{CO}_2$, $\text{H}_2$) mediante **26 variables de estado en fase líquida** (más 3 en fase gas), resolubles en Python con integradores *stiff* (`scipy.integrate.solve_ivp(..., method='BDF')` o `Radau`):
 

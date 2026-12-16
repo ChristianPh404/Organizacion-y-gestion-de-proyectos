@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "Flujo de Proceso — Biorrefinería Oleícola (Loja, 120.000 t b.s./año)",
+    "locale": "es",
+    "output": "flujo_proceso_biorrefineria.html",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "legend": {
+      "entries": {
+        "emphasis": { "label": "Ruta principal bioetanol" },
+        "default": { "label": "Corriente de proceso" },
+        "dashed": { "label": "Recirculación / coproducto" },
+        "security": { "label": "Detoxificación / depuración" }
+      }
+    }
+  },
+  "stages": [
+    { "label": "Alimentación" },
+    { "label": "Fraccionamiento" },
+    { "label": "Biorreacción" },
+    { "label": "Separación y DA" },
+    { "label": "Productos y CHP" }
+  ],
+  "nodes": [
+    {
+      "id": "biomasa_b1",
+      "type": "external",
+      "label": "Campaña B-1",
+      "sublabel": "Hueso 15 kt/a",
+      "tag": "867 h/a",
+      "stage": 0,
+      "row": 0,
+      "explanation": "Hueso de aceituna (15.000 t b.s./año, 8% humedad, 17,30 t b.s./h nominal). Silo SL-01 y despedradora CL-01. Alto contenido en lignina técnica (pico 2.414 kg/h). Referencias: Padilla-Rascón (2022), Cuevas (2021), El Fessikh (2025)."
+    },
+    {
+      "id": "biomasa_b2",
+      "type": "external",
+      "label": "Campaña B-2",
+      "sublabel": "Hoja 40 kt/a",
+      "tag": "2.312 h/a",
+      "stage": 0,
+      "row": 1,
+      "explanation": "Hoja de olivo de limpieza de almazara (40.000 t b.s./año, 40% humedad). Mayor carga hidráulica y extractivos solubles hacia digestión anaerobia DA-01. Referencias: Romero-García (2014), Morán-Alarcón (2026)."
+    },
+    {
+      "id": "biomasa_b4",
+      "type": "external",
+      "label": "Campaña B-4",
+      "sublabel": "Madera 65 kt/a",
+      "tag": "3.757 h/a",
+      "stage": 0,
+      "row": 2,
+      "explanation": "Madera de poda de olivo (65.000 t b.s./año, 20% humedad). Campaña principal de bioetanol (pico 2.523 kg/h) y biometano (844 Nm3/h CH4 por AM2). Referencias: Romero-García (2014), Jafari-Gohargan (2026)."
+    },
+    {
+      "id": "r01_acido",
+      "type": "backend",
+      "label": "R-01 Ácido",
+      "sublabel": "H2SO4 180 °C",
+      "tag": "Hidrol. C5",
+      "stage": 1,
+      "row": 0,
+      "explanation": "Reactor de pretratamiento ácido diluido (H2SO4, ~180 °C, 10 bar). Solubiliza >85% de hemicelulosa a xilosa (licor C5) y libera la matriz lignocelulósica. Sigue cinética de Saeman / Chrastil y conversiones NREL Humbird (2011)."
+    },
+    {
+      "id": "r02_organosolv",
+      "type": "backend",
+      "label": "R-02 Organosolv",
+      "sublabel": "EtOH/H2O 190 °C",
+      "tag": "Deslignif.",
+      "stage": 1,
+      "row": 2,
+      "explanation": "Fraccionamiento Organosolv con etanol-agua (50% p/p, 190 °C, 30 min, Padilla-Rascón 2022). Extrae lignina técnica pura (precipitación 4:1 agua:licor) y deja una pulpa celulósica altamente accesible (>90% sacarificación)."
+    },
+    {
+      "id": "a01_bf01",
+      "type": "security",
+      "label": "A-01 + BF-01",
+      "sublabel": "Detox y Ferm C5",
+      "tag": "Carbón act.",
+      "stage": 2,
+      "row": 0,
+      "explanation": "Adsorción en carbón activo (A-01, EBCT 30 min) para eliminar furfural, HMF y fenoles (Tormos Belda 2022), seguida de fermentación anaerobia de pentosas (BF-01, P. stipitis / cepa C5, Romero-García 2016). Potencia agitación optimizada 0,05-0,15 kW/m3 (Doran 2013)."
+    },
+    {
+      "id": "r03_bf02",
+      "type": "backend",
+      "label": "R-03 + BF-02",
+      "sublabel": "Hidrólisis PSSF",
+      "tag": "9+1 x 436 m3",
+      "stage": 2,
+      "row": 2,
+      "explanation": "Pre-sacarificación enzimática (R-03, 50 °C, cinética Kadam 2004 con 18 parámetros verificados) + fermentación PSSF (BF-02, 32 °C, S. cerevisiae, carga 20% sólidos, Romero-García 2022 y Veloso 2026). Simulación CFD no newtoniana (Herschel-Bulkley) documentada en Wiki 19."
+    },
+    {
+      "id": "z01_z02_a03",
+      "type": "cloud",
+      "label": "Z-01 / Z-02 / A-03",
+      "sublabel": "Destil. y PSA 3A",
+      "tag": "NRTL / 99,5%",
+      "stage": 3,
+      "row": 0,
+      "explanation": "Tren de purificación (Jafari-Gohargan 2026 y Humbird 2011): destilación/rectificación Z-01 (30 platos hasta 93% p/p azeótropo), recuperadora Organosolv Z-02 (26 platos, recicla 80% EtOH a R-02) y tamices moleculares zeolita 3A (A-03A/B) hasta >99,5% p/p."
+    },
+    {
+      "id": "da01_am2",
+      "type": "database",
+      "label": "DA-01 UASB (AM2)",
+      "sublabel": "6 x 2.455 m3, 37 °C",
+      "tag": "pH 6,98",
+      "stage": 3,
+      "row": 2,
+      "explanation": "Reactor anaerobio UASB mesófilo modelado con AM2 (Bernard et al., 2001, 6 EDOs, alpha=0,20, Haldane VFA). Elimina 86,0-86,9% DQO total, VFA 1,16-1,24 mmol/L, pH 6,97-6,98 estable los 289 días, produciendo 744-844 Nm3/h CH4 (50,7% vol) con margen de lavado 7,7-8,3x."
+    },
+    {
+      "id": "a02_scrubbing",
+      "type": "security",
+      "label": "A-02 Upgrading",
+      "sublabel": "Water Scrubbing",
+      "tag": "8-10 bar",
+      "stage": 3,
+      "row": 1,
+      "explanation": "Absorción con agua a presión (A-02A/B, 11+6 etapas, Jafari-Gohargan 2026) que separa el biogás bruto en biometano (>96% CH4) hacia cogeneración M-01 y CO2 biogénico desorbido (>98%)."
+    },
+    {
+      "id": "prod_etanol",
+      "type": "frontend",
+      "label": "Bioetanol 2G",
+      "sublabel": "15.672 t/año",
+      "tag": "EN 15376",
+      "stage": 4,
+      "row": 0,
+      "explanation": "Producto principal: bioetanol carburante anhidro (>99,5% p/p, norma EN 15376). Caudal pico 2.523 kg/h en campaña madera B-4. Almacenamiento en tanques TK-05/06 con cubeto APQ."
+    },
+    {
+      "id": "prod_coprod",
+      "type": "frontend",
+      "label": "Lignina y CO2",
+      "sublabel": "9,8 + 51,2 kt/a",
+      "tag": "Valorización",
+      "stage": 4,
+      "row": 1,
+      "explanation": "Lignina técnica pura (9.847 t/año, 90% pureza) de R-02 + CO2 biogénico purificado (51.213 t/año, >98%) procedente de fermentadores SC-01 y desorción A-02 + biofertilizante sólido (5.173 t/año) de CF-02."
+    },
+    {
+      "id": "m01_chp",
+      "type": "frontend",
+      "label": "M-01 Cogeneración",
+      "sublabel": "2x 2,0 MWe CHP",
+      "tag": "7,4-8,4 MWth",
+      "stage": 4,
+      "row": 2,
+      "explanation": "Motores de cogeneración CHP alimentados con biometano (>96% CH4, 7,40-8,39 MW térmicos según AM2). Genera electricidad (eta_e=40%) y vapor/calor de proceso (eta_th=40%), cerrando la autosuficiencia energética de la biorrefinería.",
+      "href": "arquitectura_ecosistema_tfg.html"
+    }
+  ],
+  "flows": [
+    { "id": "f_b1", "from": "biomasa_b1", "to": "r01_acido", "label": "C-01 hueso", "variant": "emphasis" },
+    { "id": "f_b2", "from": "biomasa_b2", "to": "r01_acido", "label": "C-01 hoja", "variant": "default" },
+    { "id": "f_b4", "from": "biomasa_b4", "to": "r01_acido", "label": "C-01 madera", "variant": "emphasis" },
+    { "id": "f_c5", "from": "r01_acido", "to": "a01_bf01", "label": "licor C5", "variant": "security" },
+    { "id": "f_sol", "from": "r01_acido", "to": "r02_organosolv", "label": "torta cel-lig", "variant": "emphasis" },
+    { "id": "f_pulpa", "from": "r02_organosolv", "to": "r03_bf02", "label": "pulpa celulosa", "variant": "emphasis" },
+    { "id": "f_lig", "from": "r02_organosolv", "to": "z01_z02_a03", "label": "licor EtOH-lig", "variant": "dashed" },
+    { "id": "f_vino_c5", "from": "a01_bf01", "to": "z01_z02_a03", "label": "vino C5", "variant": "default" },
+    { "id": "f_vino_c6", "from": "r03_bf02", "to": "z01_z02_a03", "label": "vino PSSF C6", "variant": "emphasis" },
+    { "id": "f_vinazas", "from": "z01_z02_a03", "to": "da01_am2", "label": "36b + 21b vinaza", "variant": "default" },
+    { "id": "f_biogas", "from": "da01_am2", "to": "a02_scrubbing", "label": "C-27 biogás", "variant": "security" },
+    { "id": "f_etoh", "from": "z01_z02_a03", "to": "prod_etanol", "label": "EtOH >99,5%", "variant": "emphasis" },
+    { "id": "f_co2", "from": "a02_scrubbing", "to": "prod_coprod", "label": "CO2 + lignina", "variant": "dashed" },
+    { "id": "f_ch4", "from": "a02_scrubbing", "to": "m01_chp", "label": "C-31 CH4 >96%", "variant": "emphasis" }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Doble Ruta de Azúcares (C5 + C6)",
+      "items": [
+        "R-01 solubiliza pentosas (C5) que se detoxifican en A-01 antes de BF-01",
+        "R-02 extrae lignina pura y eleva la digestibilidad enzimática de la pulpa en R-03/BF-02",
+        "Producción global: 15.672 t/año de bioetanol 2G anhidro (EN 15376)"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Digestor UASB DA-01 (Modelo AM2)",
+      "items": [
+        "Simulación dinámica Bernard et al. (2001) en 289 días de campaña continua",
+        "Eliminación DQO total 86,0-86,9%, pH estable 6,97-6,98 y VFA < 1,41 mmol/L",
+        "Biometano 744-844 Nm3/h CH4 (7,40-8,39 MWth) con margen de lavado > 7,7x"
+      ]
+    },
+    {
+      "dot": "orange",
+      "title": "Economía Circular y Autosuficiencia",
+      "items": [
+        "Z-02 recupera el 80% del etanol disolvente para el reactor Organosolv R-02",
+        "CF-02 regenera agua clarificada (C-44w) y 5.173 t/año de biofertilizante sólido",
+        "M-01 CHP cubre calor y electricidad con biometano renovable"
+      ]
+    }
+  ]
+}

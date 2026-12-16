@@ -20,6 +20,13 @@ def load_wiki_docs(wiki_dir: str) -> dict[str, str]:
         base = os.path.basename(path)
         with open(path, encoding="utf-8") as f:
             docs[base] = f.read()
+    # Include Spanish scientific article summaries in wiki/articulos/*.md
+    art_dir = os.path.join(wiki_dir, "articulos")
+    if os.path.isdir(art_dir):
+        for path in sorted(glob.glob(os.path.join(art_dir, "*.md"))):
+            rel = "articulos/" + os.path.basename(path)
+            with open(path, encoding="utf-8") as f:
+                docs[rel] = f.read()
     # Also include GRAPH_REPORT.md if present
     rep = os.path.join(wiki_dir, "graphify-out", "GRAPH_REPORT.md")
     if os.path.exists(rep):
@@ -28,8 +35,41 @@ def load_wiki_docs(wiki_dir: str) -> dict[str, str]:
     return docs
 
 
-def build_injection(docs: dict[str, str]) -> str:
+def load_archify_diagrams(wiki_dir: str) -> list[dict[str, str]]:
+    """Descubre diagramas HTML interactivos de Archify en wiki/archify-diagrams/."""
+    diag_dir = os.path.join(wiki_dir, "archify-diagrams")
+    items: list[dict[str, str]] = []
+    if not os.path.isdir(diag_dir):
+        return items
+    for path in sorted(glob.glob(os.path.join(diag_dir, "*.html"))):
+        base = os.path.basename(path)
+        title = base[:-5].replace("_", " ").capitalize()
+        subtitle = "Diagrama interactivo Archify"
+        # Leer título desde el JSON hermano si existe
+        for suffix in (".architecture.json", ".dataflow.json", ".workflow.json", ".sequence.json"):
+            cand = os.path.join(diag_dir, base[:-5] + suffix)
+            if os.path.exists(cand):
+                try:
+                    with open(cand, encoding="utf-8") as jf:
+                        meta = json.load(jf).get("meta", {})
+                        if meta.get("title"):
+                            title = meta["title"]
+                        subtitle = f"Archify ({suffix.split('.')[1]}) · SVG interactivo"
+                except Exception:
+                    pass
+                break
+        items.append({
+            "file": base,
+            "href": "../archify-diagrams/" + base,
+            "title": title,
+            "subtitle": subtitle,
+        })
+    return items
+
+
+def build_injection(docs: dict[str, str], diagrams: list[dict[str, str]]) -> str:
     docs_json = json.dumps(docs, ensure_ascii=False).replace("</", "<\\/")
+    diags_json = json.dumps(diagrams, ensure_ascii=False).replace("</", "<\\/")
     return f"""{MARKER_START}
 <style>
   #sidebar {{ position: relative; min-width: 240px; max-width: 68vw; flex-shrink: 0; }}
@@ -167,13 +207,135 @@ def build_injection(docs: dict[str, str]) -> str:
   }}
   #graph-quick-bar button:hover {{ background: #334155; border-color: #60a5fa; }}
   #graph-quick-bar button.active {{ background: rgba(59, 130, 246, 0.25); border-color: #3b82f6; color: #93c5fd; }}
+
+  /* Sidebar tabs: Grafo vs Documentos (.md) */
+  #sb-tabs {{
+    display: flex; gap: 4px; padding: 6px 10px;
+    border-bottom: 1px solid var(--border, #334155);
+    background: rgba(15, 23, 42, 0.25); flex-shrink: 0;
+  }}
+  .sb-tab-btn {{
+    flex: 1; cursor: pointer; border: 1px solid var(--border, #334155);
+    background: transparent; color: var(--text-2, #94a3b8);
+    border-radius: 6px; padding: 5px 8px; font-size: 11.5px; font-weight: 600;
+    transition: all 0.15s ease;
+  }}
+  .sb-tab-btn:hover {{ border-color: #60a5fa; color: #e2e8f0; }}
+  .sb-tab-btn.active {{
+    background: rgba(59, 130, 246, 0.22); border-color: #3b82f6; color: #93c5fd;
+  }}
+  #sb-docs-pane {{
+    display: none; flex-direction: column; flex: 1; min-height: 0; overflow: hidden;
+  }}
+  #sb-docs-pane.active {{ display: flex; }}
+  #sb-docs-search-wrap {{
+    padding: 8px 10px; border-bottom: 1px solid var(--border, #334155); flex-shrink: 0;
+  }}
+  #sb-docs-search {{
+    width: 100%; box-sizing: border-box; padding: 6px 9px; border-radius: 6px;
+    border: 1px solid var(--border, #334155); background: rgba(15, 23, 42, 0.55);
+    color: inherit; font-size: 12px; outline: none;
+  }}
+  #sb-docs-search:focus {{ border-color: #3b82f6; }}
+  #sb-docs-list {{
+    flex: 1; overflow-y: auto; padding: 6px 8px 14px 8px;
+  }}
+  .sb-doc-group-title {{
+    font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+    color: #93c5fd; padding: 8px 4px 4px 4px; margin-top: 4px;
+    border-bottom: 1px solid rgba(51, 65, 85, 0.6);
+  }}
+  .sb-doc-item {{
+    display: flex; align-items: center; gap: 6px; padding: 6px 7px; margin: 3px 0;
+    border-radius: 6px; border: 1px solid transparent; cursor: pointer;
+    transition: background 0.12s ease, border-color 0.12s ease;
+  }}
+  .sb-doc-item:hover {{
+    background: rgba(59, 130, 246, 0.14); border-color: rgba(59, 130, 246, 0.45);
+  }}
+  .sb-doc-item.current {{
+    background: rgba(59, 130, 246, 0.22); border-color: #3b82f6;
+  }}
+  .sb-doc-main {{ flex: 1; min-width: 0; }}
+  .sb-doc-name {{
+    font-size: 11.5px; font-weight: 600; color: inherit;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }}
+  .sb-doc-sub {{
+    font-size: 10px; opacity: 0.72; margin-top: 1px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }}
+  .sb-doc-node-btn {{
+    flex-shrink: 0; cursor: pointer; border: 1px solid var(--border, #475569);
+    background: transparent; color: #94a3b8; border-radius: 5px;
+    padding: 2px 6px; font-size: 10px; font-weight: 600;
+  }}
+  .sb-doc-node-btn:hover {{
+    background: rgba(59, 130, 246, 0.25); color: #93c5fd; border-color: #3b82f6;
+  }}
+  #sb-diags-pane {{
+    display: none; flex-direction: column; flex: 1; min-height: 0; overflow-y: auto;
+    padding: 8px 10px 14px 10px;
+  }}
+  #sb-diags-pane.active {{ display: flex; }}
+  .sb-diag-card {{
+    padding: 10px 11px; margin: 5px 0; border-radius: 8px;
+    border: 1px solid var(--border, #334155); background: rgba(15, 23, 42, 0.45);
+    cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease;
+  }}
+  .sb-diag-card:hover {{
+    border-color: #3b82f6; background: rgba(59, 130, 246, 0.14);
+  }}
+  .sb-diag-title {{ font-size: 12px; font-weight: 700; color: #93c5fd; margin-bottom: 3px; }}
+  .sb-diag-sub {{ font-size: 10.5px; opacity: 0.78; margin-bottom: 7px; }}
+  .sb-diag-actions {{ display: flex; gap: 6px; }}
+  .sb-diag-actions button, .sb-diag-actions a {{
+    font-size: 10.5px; font-weight: 600; padding: 3px 8px; border-radius: 5px;
+    border: 1px solid #475569; background: #1e293b; color: #e2e8f0;
+    text-decoration: none; cursor: pointer;
+  }}
+  .sb-diag-actions button:hover, .sb-diag-actions a:hover {{
+    border-color: #60a5fa; background: #334155; color: #93c5fd;
+  }}
+  #archify-modal {{
+    position: fixed; inset: 16px; z-index: 10000; display: none; flex-direction: column;
+    background: #0f172a; border: 1px solid #334155; border-radius: 10px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.75); overflow: hidden;
+  }}
+  #archify-modal.open {{ display: flex; }}
+  #archify-modal-header {{
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 14px; background: #1e293b; border-bottom: 1px solid #334155;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }}
+  #archify-modal-title {{ font-size: 13px; font-weight: 700; color: #93c5fd; }}
+  #archify-modal-actions {{ display: flex; gap: 8px; align-items: center; }}
+  #archify-modal-actions a, #archify-modal-actions button {{
+    cursor: pointer; border: 1px solid #475569; background: #0f172a; color: #e2e8f0;
+    border-radius: 6px; padding: 4px 10px; font-size: 12px; font-weight: 600; text-decoration: none;
+  }}
+  #archify-modal-actions a:hover, #archify-modal-actions button:hover {{ background: #334155; }}
+  #archify-iframe {{ flex: 1; width: 100%; border: none; background: #0b1120; }}
 </style>
 
 <div id="graph-quick-bar">
+  <button id="gqb-docs" type="button" title="Abrir biblioteca de archivos .md">📚 Documentos</button>
+  <button id="gqb-diags" type="button" title="Abrir diagramas interactivos Archify">🗺 Archify</button>
   <button id="gqb-fit" type="button" title="Centrar todo el grafo">⌖ Centrar</button>
   <button id="gqb-labels" type="button" title="Mostrar u ocultar todas las etiquetas">🏷 Etiquetas</button>
   <button id="gqb-layout" type="button" title="Alternar vista orgánica / jerárquica">🌿 Orgánico</button>
   <button id="gqb-clear" type="button" title="Limpiar selección y modo foco">✕ Limpiar foco</button>
+</div>
+
+<div id="archify-modal">
+  <div id="archify-modal-header">
+    <div id="archify-modal-title">🗺 Diagrama Archify</div>
+    <div id="archify-modal-actions">
+      <a id="archify-modal-ext" href="#" target="_blank" rel="noopener">↗ Abrir en pestaña</a>
+      <button id="archify-modal-close" type="button">Cerrar (Esc)</button>
+    </div>
+  </div>
+  <iframe id="archify-iframe" src="about:blank"></iframe>
 </div>
 
 <div id="wiki-drawer">
@@ -191,6 +353,7 @@ def build_injection(docs: dict[str, str]) -> str:
 <script>
 (function() {{
   window.WIKI_DOCS = {docs_json};
+  window.ARCHIFY_DIAGRAMS = {diags_json};
 
   function stripFrontmatter(md) {{
     return md.replace(/^---[\\r\\n]+[\\s\\S]*?[\\r\\n]+---[\\r\\n]*/, '');
@@ -286,11 +449,13 @@ def build_injection(docs: dict[str, str]) -> str:
     out = out.replace(/\\*\\*([^*]+)\\*\\*/g, '<b>$1</b>');
     // Italic
     out = out.replace(/(^|[^*])\\*([^*]+)\\*/g, '$1<i>$2</i>');
-    // Markdown links to local .md files
+    // Markdown links to local .md files (root wiki or articulos/ subfolder)
     out = out.replace(/\\[([^\\]]+)\\]\\(([^)]+)\\)/g, function(_, text, href) {{
-      const clean = href.split('#')[0].split('/').pop();
-      if (window.WIKI_DOCS[clean]) {{
-        return '<a class="wiki-md-link" data-doc="' + escHtml(clean) + '">' + text + '</a>';
+      const noHash = href.split('#')[0].replace(/^\\.\\//, '').replace(/^\\.\\.\\//, '');
+      const base = noHash.split('/').pop();
+      const target = window.WIKI_DOCS[noHash] ? noHash : (window.WIKI_DOCS['articulos/' + base] && noHash.includes('articulos/') ? 'articulos/' + base : (window.WIKI_DOCS[base] ? base : null));
+      if (target) {{
+        return '<a class="wiki-md-link" data-doc="' + escHtml(target) + '">' + text + '</a>';
       }}
       return '<span style="color:#93c5fd">' + text + '</span>';
     }});
@@ -465,11 +630,227 @@ def build_injection(docs: dict[str, str]) -> str:
       }});
       themeWrap.appendChild(toggleBtn);
     }}
+
+    // Inject 2-tab switcher (Grafo | Documentos .md) right below #theme-wrap
+    const graphPaneIds = ['search-wrap', 'info-panel', 'legend-wrap', 'stats'];
+    const graphPaneEls = graphPaneIds.map(id => document.getElementById(id)).filter(Boolean);
+
+    const tabsBar = document.createElement('div');
+    tabsBar.id = 'sb-tabs';
+    tabsBar.innerHTML =
+      '<button type="button" class="sb-tab-btn active" data-tab="graph">🕸 Grafo</button>' +
+      '<button type="button" class="sb-tab-btn" data-tab="docs">📚 Docs (' + Object.keys(window.WIKI_DOCS).length + ')</button>' +
+      '<button type="button" class="sb-tab-btn" data-tab="diags">🗺 Archify (' + window.ARCHIFY_DIAGRAMS.length + ')</button>';
+
+    const docsPane = document.createElement('div');
+    docsPane.id = 'sb-docs-pane';
+    docsPane.innerHTML =
+      '<div id="sb-docs-search-wrap">' +
+        '<input id="sb-docs-search" type="text" placeholder="Filtrar .md por nombre, título o texto..." autocomplete="off">' +
+      '</div>' +
+      '<div id="sb-docs-list"></div>';
+
+    const diagsPane = document.createElement('div');
+    diagsPane.id = 'sb-diags-pane';
+
+    if (themeWrap && themeWrap.nextSibling) {{
+      sidebarEl.insertBefore(tabsBar, themeWrap.nextSibling);
+      sidebarEl.insertBefore(docsPane, tabsBar.nextSibling);
+      sidebarEl.insertBefore(diagsPane, docsPane.nextSibling);
+    }} else {{
+      sidebarEl.prepend(diagsPane);
+      sidebarEl.prepend(docsPane);
+      sidebarEl.prepend(tabsBar);
+    }}
+
+    const archifyModal = document.getElementById('archify-modal');
+    const archifyIframe = document.getElementById('archify-iframe');
+    const archifyTitle = document.getElementById('archify-modal-title');
+    const archifyExt = document.getElementById('archify-modal-ext');
+    function openArchifyDiagram(item) {{
+      if (!item || !archifyModal) return;
+      archifyTitle.textContent = '🗺 ' + item.title;
+      archifyExt.href = item.href;
+      archifyIframe.src = item.href;
+      archifyModal.classList.add('open');
+    }}
+    const archifyCloseBtn = document.getElementById('archify-modal-close');
+    if (archifyCloseBtn) {{
+      archifyCloseBtn.addEventListener('click', () => {{
+        archifyModal.classList.remove('open');
+        archifyIframe.src = 'about:blank';
+      }});
+    }}
+
+    function renderDiagsList() {{
+      if (!window.ARCHIFY_DIAGRAMS.length) {{
+        diagsPane.innerHTML = '<div style="padding:14px;opacity:0.7;font-size:12px;">No hay diagramas Archify en <code>wiki/archify-diagrams/</code>.</div>';
+        return;
+      }}
+      diagsPane.innerHTML =
+        '<div class="sb-doc-group-title">🗺 Diagramas Interactivos Archify (' + window.ARCHIFY_DIAGRAMS.length + ')</div>' +
+        window.ARCHIFY_DIAGRAMS.map((d, idx) =>
+          '<div class="sb-diag-card" data-idx="' + idx + '">' +
+            '<div class="sb-diag-title">' + escHtml(d.title) + '</div>' +
+            '<div class="sb-diag-sub">' + escHtml(d.subtitle) + '</div>' +
+            '<div class="sb-diag-actions">' +
+              '<button type="button" class="sb-diag-open" data-idx="' + idx + '">▶ Abrir aquí</button>' +
+              '<a href="' + escHtml(d.href) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()">↗ Nueva pestaña</a>' +
+            '</div>' +
+          '</div>'
+        ).join('');
+    }}
+    diagsPane.addEventListener('click', e => {{
+      const card = e.target.closest('.sb-diag-card');
+      if (card) {{
+        const item = window.ARCHIFY_DIAGRAMS[Number(card.dataset.idx)];
+        openArchifyDiagram(item);
+      }}
+    }});
+
+    // Map source_file -> first matching nodeId in graph
+    const docToNodeId = {{}};
+    if (typeof nodesDS !== 'undefined') {{
+      nodesDS.forEach(n => {{
+        if (n.source_file && !docToNodeId[n.source_file]) {{
+          docToNodeId[n.source_file] = n.id;
+        }}
+      }});
+    }}
+
+    function extractDocTitle(docName, md) {{
+      const body = stripFrontmatter(md);
+      const m = body.match(/^#\\s+(.+)$/m);
+      return m ? m[1].replace(/[*`]/g, '').trim() : docName;
+    }}
+
+    const docCatalog = Object.keys(window.WIKI_DOCS).sort().map(name => {{
+      const md = window.WIKI_DOCS[name];
+      const title = extractDocTitle(name, md);
+      let group = 'system';
+      if (name.startsWith('articulos/')) group = 'articles';
+      else if (/^\\d\\d_/.test(name)) group = 'wiki';
+      return {{
+        name: name,
+        title: title,
+        group: group,
+        searchBlob: (name + ' ' + title + ' ' + md.slice(0, 2500)).toLowerCase(),
+        nodeId: docToNodeId[name] || null,
+      }};
+    }});
+
+    function renderDocsList(filterText) {{
+      const q = (filterText || '').trim().toLowerCase();
+      const listEl = document.getElementById('sb-docs-list');
+      if (!listEl) return;
+      const groups = [
+        {{ key: 'wiki', label: '📘 Wiki Técnica (00–19)' }},
+        {{ key: 'articles', label: '🔬 Artículos Científicos (ES)' }},
+        {{ key: 'system', label: '⚙ Sistema e Índices' }},
+      ];
+      let html = '';
+      groups.forEach(g => {{
+        const items = docCatalog.filter(d => d.group === g.key && (!q || d.searchBlob.includes(q)));
+        if (!items.length) return;
+        html += '<div class="sb-doc-group-title">' + g.label + ' (' + items.length + ')</div>';
+        items.forEach(d => {{
+          const activeCls = (_currentWikiDoc === d.name) ? ' current' : '';
+          const shortName = d.name.replace(/^articulos\\//, '');
+          const nodeBtn = d.nodeId
+            ? '<button type="button" class="sb-doc-node-btn" data-nid="' + escHtml(d.nodeId) + '" title="Localizar nodo en el grafo">⌖ Nodo</button>'
+            : '';
+          html +=
+            '<div class="sb-doc-item' + activeCls + '" data-doc="' + escHtml(d.name) + '">' +
+              '<div class="sb-doc-main">' +
+                '<div class="sb-doc-name">📄 ' + escHtml(shortName) + '</div>' +
+                '<div class="sb-doc-sub">' + escHtml(d.title) + '</div>' +
+              '</div>' +
+              nodeBtn +
+            '</div>';
+        }});
+      }});
+      if (!html) {{
+        html = '<div style="padding:14px;opacity:0.65;font-size:12px;">Sin documentos coincidentes.</div>';
+      }}
+      listEl.innerHTML = html;
+    }}
+
+    function switchSidebarTab(tabName) {{
+      tabsBar.querySelectorAll('.sb-tab-btn').forEach(b => {{
+        b.classList.toggle('active', b.dataset.tab === tabName);
+      }});
+      const isDocs = tabName === 'docs';
+      const isDiags = tabName === 'diags';
+      docsPane.classList.toggle('active', isDocs);
+      diagsPane.classList.toggle('active', isDiags);
+      graphPaneEls.forEach(el => {{ el.style.display = (isDocs || isDiags) ? 'none' : ''; }});
+      const gqbDocs = document.getElementById('gqb-docs');
+      if (gqbDocs) gqbDocs.classList.toggle('active', isDocs);
+      const gqbDiags = document.getElementById('gqb-diags');
+      if (gqbDiags) gqbDiags.classList.toggle('active', isDiags);
+      if (isDocs) {{
+        renderDocsList(document.getElementById('sb-docs-search').value);
+      }} else if (isDiags) {{
+        renderDiagsList();
+      }}
+    }}
+
+    tabsBar.addEventListener('click', e => {{
+      const btn = e.target.closest('.sb-tab-btn');
+      if (btn && btn.dataset.tab) switchSidebarTab(btn.dataset.tab);
+    }});
+
+    const gqbDocsBtn = document.getElementById('gqb-docs');
+    if (gqbDocsBtn) {{
+      gqbDocsBtn.addEventListener('click', () => {{
+        const isDocs = docsPane.classList.contains('active');
+        switchSidebarTab(isDocs ? 'graph' : 'docs');
+      }});
+    }}
+    const gqbDiagsBtn = document.getElementById('gqb-diags');
+    if (gqbDiagsBtn) {{
+      gqbDiagsBtn.addEventListener('click', () => {{
+        const isDiags = diagsPane.classList.contains('active');
+        switchSidebarTab(isDiags ? 'graph' : 'diags');
+      }});
+    }}
+
+    document.getElementById('sb-docs-search').addEventListener('input', e => {{
+      renderDocsList(e.target.value);
+    }});
+
+    document.getElementById('sb-docs-list').addEventListener('click', e => {{
+      const nbtn = e.target.closest('.sb-doc-node-btn');
+      if (nbtn && nbtn.dataset.nid) {{
+        e.stopPropagation();
+        const nid = nbtn.dataset.nid;
+        switchSidebarTab('graph');
+        if (typeof network !== 'undefined') {{
+          network.selectNodes([nid]);
+          network.focus(nid, {{ scale: 1.15, animation: {{ duration: 400 }} }});
+          if (typeof window.showInfo === 'function') window.showInfo(nid);
+        }}
+        return;
+      }}
+      const item = e.target.closest('.sb-doc-item');
+      if (item && item.dataset.doc) {{
+        openWikiDoc(item.dataset.doc);
+        renderDocsList(document.getElementById('sb-docs-search').value);
+      }}
+    }});
   }}
   attachLeftResizer(drawerEl, document.getElementById('wiki-drawer-resizer'), 320, 0.92, null);
 
   document.addEventListener('keydown', e => {{
-    if (e.key === 'Escape') drawerEl.classList.remove('open');
+    if (e.key === 'Escape') {{
+      drawerEl.classList.remove('open');
+      const am = document.getElementById('archify-modal');
+      if (am && am.classList.contains('open')) {{
+        am.classList.remove('open');
+        const af = document.getElementById('archify-iframe');
+        if (af) af.src = 'about:blank';
+      }}
+    }}
   }});
   document.addEventListener('click', e => {{
     const btn = e.target.closest('.wiki-preview-btn');
@@ -622,6 +1003,7 @@ def build_injection(docs: dict[str, str]) -> str:
 
 def main() -> None:
     docs = load_wiki_docs(WIKI_DIR)
+    diagrams = load_archify_diagrams(WIKI_DIR)
     with open(HTML_PATH, encoding="utf-8") as f:
         html = f.read()
 
@@ -631,7 +1013,7 @@ def main() -> None:
         end = html.index(MARKER_END) + len(MARKER_END)
         html = html[:start] + html[end:]
 
-    injection = build_injection(docs)
+    injection = build_injection(docs, diagrams)
     if "</body>" in html:
         html = html.replace("</body>", injection + "\n</body>", 1)
     else:
@@ -640,7 +1022,10 @@ def main() -> None:
     with open(HTML_PATH, "w", encoding="utf-8") as f:
         f.write(html)
 
-    print(f"Injected {len(docs)} Markdown docs into {HTML_PATH} ({os.path.getsize(HTML_PATH):,} bytes)")
+    print(
+        f"Injected {len(docs)} Markdown docs + {len(diagrams)} Archify diagrams "
+        f"into {HTML_PATH} ({os.path.getsize(HTML_PATH):,} bytes)"
+    )
 
 
 if __name__ == "__main__":
