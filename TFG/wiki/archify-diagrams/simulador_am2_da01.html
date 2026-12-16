@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador Interactivo AM2 — Digestor Anaerobio UASB (DA-01)</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --panel: #111827;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+      --violet: #a78bfa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5; min-height: 100vh;
+    }
+    header {
+      background: rgba(17, 24, 39, 0.95); border-bottom: 1px solid var(--border);
+      padding: 12px 20px; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 10px; position: sticky; top: 0; z-index: 30;
+      backdrop-filter: blur(8px);
+    }
+    .brand h1 { font-size: 16px; font-weight: 700; color: #f8fafc; }
+    .brand p { font-size: 11.5px; color: var(--muted); }
+    .nav-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      cursor: pointer; border: 1px solid var(--border); background: var(--card);
+      color: var(--text); border-radius: 7px; padding: 6px 11px; font-size: 12px;
+      font-weight: 600; text-decoration: none; transition: all 0.15s ease;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn.active { background: rgba(56, 189, 248, 0.2); border-color: var(--accent); color: #7dd3fc; }
+
+    .container {
+      max-width: 1420px; margin: 0 auto; padding: 16px 20px 32px;
+      display: grid; grid-template-columns: 330px 1fr; gap: 16px;
+    }
+    @media (max-width: 980px) { .container { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px 16px;
+    }
+    .panel h2 {
+      font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--accent); margin-bottom: 10px; border-bottom: 1px solid #1e293b;
+      padding-bottom: 6px;
+    }
+
+    .preset-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 14px; }
+    .control-group { margin-bottom: 13px; }
+    .control-head {
+      display: flex; justify-content: space-between; font-size: 12px;
+      font-weight: 600; margin-bottom: 4px;
+    }
+    .control-val { font-family: Consolas, monospace; color: var(--accent); }
+    .control-hint { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 10px; margin-bottom: 14px;
+    }
+    .kpi {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 12px;
+    }
+    .kpi-label { font-size: 10.5px; color: var(--muted); text-transform: uppercase; }
+    .kpi-num { font-size: 18px; font-weight: 700; font-family: Consolas, monospace; margin-top: 2px; }
+    .kpi-sub { font-size: 10.5px; color: var(--muted); }
+
+    .status-banner {
+      padding: 9px 12px; border-radius: 8px; font-size: 12px; font-weight: 600;
+      margin-bottom: 14px; display: flex; align-items: center; gap: 8px;
+      border: 1px solid;
+    }
+    .status-ok { background: rgba(52, 211, 153, 0.12); border-color: rgba(52, 211, 153, 0.45); color: #6ee7b7; }
+    .status-warn { background: rgba(251, 191, 36, 0.12); border-color: rgba(251, 191, 36, 0.45); color: #fde68a; }
+    .status-bad { background: rgba(251, 113, 133, 0.14); border-color: rgba(251, 113, 133, 0.55); color: #fda4af; }
+
+    .charts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+    @media (max-width: 1120px) { .charts-grid { grid-template-columns: 1fr; } }
+    canvas { width: 100%; height: 220px; background: #0f172a; border-radius: 8px; border: 1px solid #1e293b; display: block; }
+    .chart-title { font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px; display: flex; justify-content: space-between; }
+
+    .diagram-box {
+      background: #0f172a; border: 1px solid #1e293b; border-radius: 10px;
+      padding: 10px; margin-bottom: 14px; overflow-x: auto;
+    }
+    .eq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 12px; }
+    @media (max-width: 900px) { .eq-grid { grid-template-columns: 1fr; } }
+    .eq-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+    .eq-card h3 { font-size: 12.5px; color: #93c5fd; margin-bottom: 6px; }
+    .eq-card code { font-family: Consolas, monospace; color: #fde68a; font-size: 11.5px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>🧬 Simulador Interactivo AM2 — Digestor Anaerobio UASB (DA-01)</h1>
+      <p>Modelo dinámico de 2 etapas (Bernard et al., 2001) · 6 EDOs + Inhibición Haldane + Equilibrio pH/CO₂ · TFG Biorrefinería Oleícola</p>
+    </div>
+    <div class="nav-actions">
+      <a class="btn" href="../../../index.html">🏠 Portal TFG</a>
+      <a class="btn" href="../graphify-out/graph.html">🕸 Segundo Cerebro</a>
+      <a class="btn" href="../../SCADA_Biorrefineria/index.html">🏭 SCADA 3D</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- PANEL IZQUIERDO: CONTROLES -->
+    <aside class="panel">
+      <h2>1. Campañas del TFG</h2>
+      <div class="preset-grid">
+        <button type="button" class="btn preset-btn" data-camp="B-1">B-1 · Hueso</button>
+        <button type="button" class="btn preset-btn active" data-camp="B-2">B-2 · Hoja</button>
+        <button type="button" class="btn preset-btn" data-camp="B-4">B-4 · Madera</button>
+        <button type="button" class="btn preset-btn" data-camp="ANUAL">Transición 289 d</button>
+      </div>
+
+      <h2>2. Parámetros Operativos (Tiempo Real)</h2>
+      <div class="control-group">
+        <div class="control-head">
+          <span>Tasa de dilución D (d⁻¹)</span>
+          <span class="control-val" id="val-D">0.336 d⁻¹</span>
+        </div>
+        <input id="sl-D" type="range" min="0.10" max="2.80" step="0.02" value="0.336" />
+        <div class="control-hint" id="hint-hrt">HRT = 2.97 d · Sube D &gt; 1.8 d⁻¹ para provocar lavado (washout)</div>
+      </div>
+
+      <div class="control-group">
+        <div class="control-head">
+          <span>DQO biodegradable S₁,in (g/L)</span>
+          <span class="control-val" id="val-S1">15.99 g/L</span>
+        </div>
+        <input id="sl-S1" type="range" min="5" max="75" step="0.5" value="15.99" />
+        <div class="control-hint">Carga orgánica de vinazas 36b + fondos 21b</div>
+      </div>
+
+      <div class="control-group">
+        <div class="control-head">
+          <span>Retención granular α = HRT/SRT</span>
+          <span class="control-val" id="val-alpha">0.20</span>
+        </div>
+        <input id="sl-alpha" type="range" min="0.10" max="1.00" step="0.02" value="0.20" />
+        <div class="control-hint">0.15–0.25: UASB granular · 0.50: lecho fijo · 1.00: CSTR puro</div>
+      </div>
+
+      <div class="control-group">
+        <div class="control-head">
+          <span>Alcalinidad entrada Z_in (mmol/L)</span>
+          <span class="control-val" id="val-Z">75 mmol/L</span>
+        </div>
+        <input id="sl-Z" type="range" min="20" max="140" step="5" value="75" />
+        <div class="control-hint">Capacidad tampón bicarbonato (bajarla muestra acidificación)</div>
+      </div>
+
+      <button type="button" id="btn-reset" class="btn" style="width:100%;margin-top:4px;">↺ Restaurar valores nominales</button>
+    </aside>
+
+    <!-- PANEL DERECHO: ESQUEMA, KPIs Y GRÁFICAS -->
+    <main>
+      <div id="status-banner" class="status-banner status-ok">
+        ✅ Régimen estable: metanogénesis acoplada, sin acumulación de VFA ni riesgo de lavado.
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-label">Eliminación DQO</div><div class="kpi-num" id="kpi-eta" style="color:var(--emerald)">86.0%</div><div class="kpi-sub">Total entrada→salida</div></div>
+        <div class="kpi"><div class="kpi-label">Caudal CH₄</div><div class="kpi-num" id="kpi-ch4" style="color:var(--accent)">744 Nm³/h</div><div class="kpi-sub" id="kpi-pth">7.40 MW térmicos</div></div>
+        <div class="kpi"><div class="kpi-label">% CH₄ Biogás</div><div class="kpi-num" id="kpi-ych4" style="color:var(--violet)">50.7%</div><div class="kpi-sub">Base molar seca</div></div>
+        <div class="kpi"><div class="kpi-label">VFA Residual S₂</div><div class="kpi-num" id="kpi-vfa" style="color:var(--amber)">1.24 mM</div><div class="kpi-sub" id="kpi-vfamg">74.6 mg/L acetato</div></div>
+        <div class="kpi"><div class="kpi-label">pH Licor</div><div class="kpi-num" id="kpi-ph" style="color:var(--emerald)">6.98</div><div class="kpi-sub">Óptimo: 6.8–7.4</div></div>
+        <div class="kpi"><div class="kpi-label">OLR Volumétrica</div><div class="kpi-num" id="kpi-olr">5.33</div><div class="kpi-sub">kg DQO/(m³·d)</div></div>
+      </div>
+
+      <!-- DIAGRAMA ANIMADO DE LAS 2 ETAPAS DEL MODELO AM2 -->
+      <div class="diagram-box">
+        <svg id="am2-svg" viewBox="0 0 920 190" style="width:100%;min-width:680px;height:auto;">
+          <defs>
+            <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+              <path d="M0,0 L8,4 L0,8 Z" fill="#38bdf8" />
+            </marker>
+            <marker id="arr-g" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+              <path d="M0,0 L8,4 L0,8 Z" fill="#34d399" />
+            </marker>
+          </defs>
+          <!-- Entrada -->
+          <rect x="12" y="55" width="145" height="78" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+          <text x="84" y="80" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="700">Vinazas 36b + 21b</text>
+          <text id="svg-in-s1" x="84" y="100" text-anchor="middle" fill="#38bdf8" font-size="11">S₁,in = 16.0 g/L</text>
+          <text id="svg-in-d" x="84" y="118" text-anchor="middle" fill="#94a3b8" font-size="10.5">D = 0.336 d⁻¹</text>
+
+          <!-- Flecha 1 -->
+          <line x1="157" y1="94" x2="225" y2="94" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arr)"/>
+
+          <!-- Etapa 1: Acidogénesis -->
+          <rect x="230" y="40" width="195" height="108" rx="12" fill="#0f2942" stroke="#38bdf8" stroke-width="2"/>
+          <text x="327" y="64" text-anchor="middle" fill="#7dd3fc" font-size="12.5" font-weight="700">Etapa 1: Acidogénesis</text>
+          <text x="327" y="83" text-anchor="middle" fill="#cbd5e1" font-size="11">Cinética Monod (X₁)</text>
+          <text id="svg-x1" x="327" y="104" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="700">X₁ = 3.8 g/L</text>
+          <text id="svg-s1-out" x="327" y="123" text-anchor="middle" fill="#94a3b8" font-size="10.5">S₁ efluente = 0.6 g/L</text>
+          <text x="327" y="139" text-anchor="middle" fill="#64748b" font-size="10">μ₁,max=1.20 d⁻¹ · k₁=20.0</text>
+
+          <!-- Flecha 2: VFA -->
+          <line x1="425" y1="94" x2="500" y2="94" stroke="#fbbf24" stroke-width="2.5" marker-end="url(#arr)"/>
+          <text id="svg-vfa-mid" x="462" y="84" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="700">VFA (S₂)</text>
+
+          <!-- Etapa 2: Metanogénesis -->
+          <rect id="svg-box-m2" x="505" y="40" width="205" height="108" rx="12" fill="#0d2e26" stroke="#34d399" stroke-width="2"/>
+          <text x="607" y="64" text-anchor="middle" fill="#6ee7b7" font-size="12.5" font-weight="700">Etapa 2: Metanogénesis</text>
+          <text x="607" y="83" text-anchor="middle" fill="#cbd5e1" font-size="11">Inhibición Haldane (X₂)</text>
+          <text id="svg-x2" x="607" y="104" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="700">X₂ = 2.9 g/L</text>
+          <text id="svg-s2-out" x="607" y="123" text-anchor="middle" fill="#fbbf24" font-size="10.5">VFA S₂ = 1.24 mM</text>
+          <text x="607" y="139" text-anchor="middle" fill="#64748b" font-size="10">μ₂,max=0.74 d⁻¹ · Ki₂=256 mM</text>
+
+          <!-- Flecha 3: Biogás -->
+          <line x1="710" y1="94" x2="778" y2="94" stroke="#34d399" stroke-width="2.5" marker-end="url(#arr-g)"/>
+
+          <!-- Salida Biogás + pH -->
+          <rect x="783" y="40" width="126" height="108" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="1.5"/>
+          <text x="846" y="65" text-anchor="middle" fill="#6ee7b7" font-size="12" font-weight="700">Biogás C-27</text>
+          <text id="svg-qch4" x="846" y="88" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">744 Nm³/h CH₄</text>
+          <text id="svg-ych4" x="846" y="107" text-anchor="middle" fill="#a78bfa" font-size="11">50.7% CH₄</text>
+          <text id="svg-ph" x="846" y="128" text-anchor="middle" fill="#38bdf8" font-size="11.5" font-weight="700">pH = 6.98</text>
+        </svg>
+      </div>
+
+      <!-- GRÁFICAS -->
+      <div class="charts-grid">
+        <div class="panel" style="padding:10px 12px;">
+          <div class="chart-title"><span>Evolución Temporal: S₁ (g/L) y VFA S₂ (mmol/L)</span><span id="lbl-t-range" style="color:var(--muted)">0–60 días</span></div>
+          <canvas id="cv-sub" width="520" height="220"></canvas>
+        </div>
+        <div class="panel" style="padding:10px 12px;">
+          <div class="chart-title"><span>Producción de Metano (Nm³/h) y pH</span><span style="color:var(--muted)">Dinámica acoplada</span></div>
+          <canvas id="cv-gas" width="520" height="220"></canvas>
+        </div>
+      </div>
+
+      <div class="panel" style="padding:10px 12px;margin-bottom:14px;">
+        <div class="chart-title"><span>Curva de Inhibición de Haldane μ₂(S₂) — Punto de Operación Actual</span><span style="color:var(--muted)">Pico óptimo en S₂* = √(Ks₂·Ki₂) = 48.7 mmol/L</span></div>
+        <canvas id="cv-haldane" width="960" height="190" style="height:190px;"></canvas>
+      </div>
+
+      <!-- EXPLICACIÓN DE ECUACIONES Y ORIGEN DE PARÁMETROS -->
+      <div class="panel">
+        <h2>3. Ecuaciones del Modelo AM2 y Origen de Parámetros</h2>
+        <div class="eq-grid">
+          <div class="eq-card">
+            <h3>Sistema de 6 EDOs (Bernard et al., 2001)</h3>
+            <p><code>dX₁/dt = (μ₁(S₁) - α·D - kd₁)·X₁</code></p>
+            <p><code>dX₂/dt = (μ₂(S₂) - α·D - kd₂)·X₂</code></p>
+            <p><code>dS₁/dt = D·(S₁,in - S₁) - k₁·μ₁·X₁</code></p>
+            <p><code>dS₂/dt = D·(S₂,in - S₂) + k₂·μ₁·X₁ - k₃·μ₂·X₂</code></p>
+            <p><code>dZ/dt = D·(Z_in - Z)</code> &nbsp;|&nbsp; <code>dC/dt = D·(C_in - C) - qC + k₄·μ₁·X₁ + k₅·μ₂·X₂</code></p>
+          </div>
+          <div class="eq-card">
+            <h3>Origen: Literatura vs. Cálculo TFG</h3>
+            <p><b>Literatura (Bernard 2001):</b> μ₁,max=1.20 d⁻¹, Ks₁=7.10 g/L, μ₂,max=0.74 d⁻¹, Ks₂=9.28 mM, Ki₂=256 mM, kLa=19.8 d⁻¹, KH=16.0 mM/atm.</p>
+            <p><b>Literatura (ADM1 / UASB):</b> kd=0.02 d⁻¹, α=0.20 (SRT=5·HRT), biodegradabilidad=90% (Jafari 2026 / Humbird 2011).</p>
+            <p><b>Calculados (cierre DQO):</b> k₁=20.0, k₂=290.3, k₃=390.6, k₆=368.4 (220 g CH₄/kg DQO_elim).</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const P = {
+      mu1_max: 1.20, Ks1: 7.10,
+      mu2_max: 0.74, Ks2: 9.28, Ki2: 256.0,
+      k1: 20.0, k2: 290.3, k3: 390.6, k4: 48.0, k5: 295.0, k6: 368.4,
+      kd1: 0.02, kd2: 0.02,
+      kLa: 19.8, KH: 16.0, PT: 1.10, Kb: 6.5e-7,
+      V_liq: 12519.65 // 0.85 * 14729 m3
+    };
+
+    const CAMPS = {
+      'B-1': { D: 0.3309, S1_in: 15.92, S2_in: 6.9, Z_in: 75, C_in: 85, DQO_in: 17.69, days: 36.1 },
+      'B-2': { D: 0.3367, S1_in: 15.99, S2_in: 4.8, Z_in: 75, C_in: 85, DQO_in: 17.77, days: 96.3 },
+      'B-4': { D: 0.3121, S1_in: 19.22, S2_in: 6.5, Z_in: 75, C_in: 85, DQO_in: 21.36, days: 156.6 }
+    };
+
+    let currentMode = 'B-2';
+
+    function eqCO2(S2, Z, C, qM) {
+      const bicarb = Math.max(Z - S2, 1e-3);
+      const co2 = Math.max(C - bicarb, 1e-3);
+      const pH = -Math.log10(P.Kb * (co2 / bicarb));
+      const phi = co2 + P.KH * P.PT + qM / P.kLa;
+      const disc = Math.max(phi * phi - 4 * P.KH * P.PT * co2, 0);
+      const PC = Math.min(Math.max((phi - Math.sqrt(disc)) / (2 * P.KH), 1e-4), P.PT * 0.99);
+      const qC = Math.max(P.kLa * (co2 - P.KH * PC), 0);
+      return { qC, pH };
+    }
+
+    function rhs(y, D, S1_in, S2_in, Z_in, C_in, alpha) {
+      const X1 = Math.max(y[0], 1e-7), X2 = Math.max(y[1], 1e-7);
+      const S1 = Math.max(y[2], 1e-7), S2 = Math.max(y[3], 1e-7);
+      const Z = Math.max(y[4], 1e-4), C = Math.max(y[5], 1e-4);
+      const mu1 = P.mu1_max * S1 / (P.Ks1 + S1);
+      const mu2 = P.mu2_max * S2 / (P.Ks2 + S2 + (S2 * S2) / P.Ki2);
+      const qM = P.k6 * mu2 * X2;
+      const { qC } = eqCO2(S2, Z, C, qM);
+      return [
+        (mu1 - alpha * D - P.kd1) * X1,
+        (mu2 - alpha * D - P.kd2) * X2,
+        D * (S1_in - S1) - P.k1 * mu1 * X1,
+        D * (S2_in - S2) + P.k2 * mu1 * X1 - P.k3 * mu2 * X2,
+        D * (Z_in - Z),
+        D * (C_in - C) - qC + P.k4 * mu1 * X1 + P.k5 * mu2 * X2
+      ];
+    }
+
+    function rk4Step(y, dt, D, S1_in, S2_in, Z_in, C_in, alpha) {
+      const k1 = rhs(y, D, S1_in, S2_in, Z_in, C_in, alpha);
+      const y2 = y.map((v, i) => v + 0.5 * dt * k1[i]);
+      const k2 = rhs(y2, D, S1_in, S2_in, Z_in, C_in, alpha);
+      const y3 = y.map((v, i) => v + 0.5 * dt * k2[i]);
+      const k3 = rhs(y3, D, S1_in, S2_in, Z_in, C_in, alpha);
+      const y4 = y.map((v, i) => v + dt * k3[i]);
+      const k4 = rhs(y4, D, S1_in, S2_in, Z_in, C_in, alpha);
+      return y.map((v, i) => Math.max(1e-7, v + (dt / 6) * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i])));
+    }
+
+    function simulate() {
+      const D = parseFloat(document.getElementById('sl-D').value);
+      const S1_in = parseFloat(document.getElementById('sl-S1').value);
+      const alpha = parseFloat(document.getElementById('sl-alpha').value);
+      const Z_in = parseFloat(document.getElementById('sl-Z').value);
+      const C_in = Z_in + 10;
+
+      document.getElementById('val-D').textContent = D.toFixed(3) + ' d⁻¹';
+      document.getElementById('hint-hrt').textContent = `HRT = ${(1 / D).toFixed(2)} d · SRT = ${(1 / (D * alpha)).toFixed(1)} d`;
+      document.getElementById('val-S1').textContent = S1_in.toFixed(2) + ' g/L';
+      document.getElementById('val-alpha').textContent = alpha.toFixed(2);
+      document.getElementById('val-Z').textContent = Z_in.toFixed(0) + ' mmol/L';
+
+      const series = [];
+      let y = [3.5, 2.5, 1.5, 4.0, Z_in, C_in];
+      const dt = 0.025; // pasos estables para kLa=19.8
+
+      if (currentMode === 'ANUAL') {
+        document.getElementById('lbl-t-range').textContent = '0–289 días (B-1 → B-2 → B-4)';
+        const tramos = [
+          { ...CAMPS['B-1'], tEnd: 36.1 },
+          { ...CAMPS['B-2'], tEnd: 36.1 + 96.3 },
+          { ...CAMPS['B-4'], tEnd: 289.0 }
+        ];
+        // Pre-estabilizar en B-1
+        for (let i = 0; i < 1200; i++) y = rk4Step(y, dt, CAMPS['B-1'].D, CAMPS['B-1'].S1_in, CAMPS['B-1'].S2_in, Z_in, C_in, alpha);
+        let t = 0, idx = 0;
+        const steps = Math.round(289 / dt);
+        for (let s = 0; s <= steps; s++) {
+          t = s * dt;
+          while (idx < 2 && t > tramos[idx].tEnd) idx++;
+          const c = tramos[idx];
+          y = rk4Step(y, dt, c.D, c.S1_in, c.S2_in, Z_in, C_in, alpha);
+          if (s % 40 === 0) {
+            const mu2 = P.mu2_max * y[3] / (P.Ks2 + y[3] + (y[3] * y[3]) / P.Ki2);
+            const qM = P.k6 * mu2 * y[1];
+            const { qC, pH } = eqCO2(y[3], y[4], y[5], qM);
+            const qCH4 = qM * P.V_liq * 1000 * 1e-6 * 22.414 / 24;
+            series.push({ t, X1: y[0], X2: y[1], S1: y[2], S2: y[3], pH, qCH4, yCH4: 100 * qM / Math.max(qM + qC, 1e-9), S1_ref: c.S1_in, D_ref: c.D });
+          }
+        }
+      } else {
+        document.getElementById('lbl-t-range').textContent = '0–80 días (respuesta dinámica)';
+        const S2_in = (CAMPS[currentMode]?.S2_in) ?? 5.0;
+        const steps = Math.round(80 / dt);
+        for (let s = 0; s <= steps; s++) {
+          const t = s * dt;
+          if (s % 16 === 0) {
+            const mu2 = P.mu2_max * y[3] / (P.Ks2 + y[3] + (y[3] * y[3]) / P.Ki2);
+            const qM = P.k6 * mu2 * y[1];
+            const { qC, pH } = eqCO2(y[3], y[4], y[5], qM);
+            const qCH4 = qM * P.V_liq * 1000 * 1e-6 * 22.414 / 24;
+            series.push({ t, X1: y[0], X2: y[1], S1: y[2], S2: y[3], pH, qCH4, yCH4: 100 * qM / Math.max(qM + qC, 1e-9), S1_ref: S1_in, D_ref: D });
+          }
+          y = rk4Step(y, dt, D, S1_in, S2_in, Z_in, C_in, alpha);
+        }
+      }
+
+      const last = series[series.length - 1];
+      const dqoIn = last.S1_ref / 0.90;
+      const dqoEff = last.S1 + 0.064 * last.S2 + dqoIn * 0.10;
+      const eta = Math.max(0, 100 * (1 - dqoEff / dqoIn));
+      const olr = dqoIn * last.D_ref;
+      const mCH4 = last.qCH4 * 16.043 / 22.414;
+      const pth = (mCH4 * 50.0) / 3600.0;
+
+      // KPIs
+      document.getElementById('kpi-eta').textContent = eta.toFixed(1) + '%';
+      document.getElementById('kpi-ch4').textContent = last.qCH4.toFixed(0) + ' Nm³/h';
+      document.getElementById('kpi-pth').textContent = pth.toFixed(2) + ' MW térmicos';
+      document.getElementById('kpi-ych4').textContent = last.yCH4.toFixed(1) + '%';
+      document.getElementById('kpi-vfa').textContent = last.S2.toFixed(2) + ' mM';
+      document.getElementById('kpi-vfamg').textContent = (last.S2 * 60.05).toFixed(1) + ' mg/L acetato';
+      document.getElementById('kpi-ph').textContent = last.pH.toFixed(2);
+      document.getElementById('kpi-olr').textContent = olr.toFixed(2);
+
+      // SVG labels
+      document.getElementById('svg-in-s1').textContent = `S₁,in = ${last.S1_ref.toFixed(1)} g/L`;
+      document.getElementById('svg-in-d').textContent = `D = ${last.D_ref.toFixed(3)} d⁻¹`;
+      document.getElementById('svg-x1').textContent = `X₁ = ${last.X1.toFixed(2)} g/L`;
+      document.getElementById('svg-s1-out').textContent = `S₁ efluente = ${last.S1.toFixed(2)} g/L`;
+      document.getElementById('svg-vfa-mid').textContent = `VFA = ${last.S2.toFixed(1)} mM`;
+      document.getElementById('svg-x2').textContent = `X₂ = ${last.X2.toFixed(2)} g/L`;
+      document.getElementById('svg-s2-out').textContent = `VFA S₂ = ${last.S2.toFixed(2)} mM`;
+      document.getElementById('svg-qch4').textContent = `${last.qCH4.toFixed(0)} Nm³/h CH₄`;
+      document.getElementById('svg-ych4').textContent = `${last.yCH4.toFixed(1)}% CH₄`;
+      document.getElementById('svg-ph').textContent = `pH = ${last.pH.toFixed(2)}`;
+
+      // Status Banner
+      const banner = document.getElementById('status-banner');
+      const boxM2 = document.getElementById('svg-box-m2');
+      if (last.X2 < 0.05 || last.pH < 6.2 || last.S2 > 45) {
+        banner.className = 'status-banner status-bad';
+        banner.textContent = `🚨 Alerta de fallo: ${last.X2 < 0.05 ? 'Lavado de biomasa metanogénica (X₂ → 0)' : 'Acidificación severa por acumulación de VFA / caída de pH'}.`;
+        boxM2.setAttribute('stroke', '#fb7185');
+      } else if (last.S2 > 15 || last.pH < 6.7) {
+        banner.className = 'status-banner status-warn';
+        banner.textContent = `⚠ Zona de estrés: VFA elevados (${last.S2.toFixed(1)} mM) o pH próximo al límite inferior.`;
+        boxM2.setAttribute('stroke', '#fbbf24');
+      } else {
+        banner.className = 'status-banner status-ok';
+        banner.textContent = `✅ Régimen estable: metanogénesis acoplada (η_DQO = ${eta.toFixed(1)}%, pH = ${last.pH.toFixed(2)}, VFA = ${last.S2.toFixed(2)} mM).`;
+        boxM2.setAttribute('stroke', '#34d399');
+      }
+
+      drawLineChart('cv-sub', series, [
+        { key: 'S1', color: '#38bdf8', label: 'S₁ DQO (g/L)' },
+        { key: 'S2', color: '#fbbf24', label: 'S₂ VFA (mM)' }
+      ]);
+      drawLineChart('cv-gas', series, [
+        { key: 'qCH4', color: '#34d399', label: 'Q CH₄ (Nm³/h)' },
+        { key: 'pH', color: '#fb7185', label: 'pH', rightAxis: true, minY: 5.5, maxY: 7.8 }
+      ]);
+      drawHaldane(last.S2, last.D_ref, alpha);
+    }
+
+    function drawLineChart(id, data, specs) {
+      const cv = document.getElementById(id);
+      const ctx = cv.getContext('2d');
+      const W = cv.width, H = cv.height;
+      ctx.clearRect(0, 0, W, H);
+      const pad = { l: 44, r: 44, t: 24, b: 26 };
+      const cw = W - pad.l - pad.r, ch = H - pad.t - pad.b;
+
+      // Grid
+      ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1;
+      for (let g = 0; g <= 4; g++) {
+        const y = pad.t + (ch * g) / 4;
+        ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(W - pad.r, y); ctx.stroke();
+      }
+
+      const leftSpecs = specs.filter(s => !s.rightAxis);
+      const maxL = Math.max(1, ...data.flatMap(d => leftSpecs.map(s => d[s.key]))) * 1.12;
+      const tMax = data[data.length - 1].t || 1;
+
+      specs.forEach((s, idx) => {
+        const minY = s.minY ?? 0;
+        const maxY = s.maxY ?? maxL;
+        ctx.strokeStyle = s.color; ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        data.forEach((d, i) => {
+          const x = pad.l + (d.t / tMax) * cw;
+          const norm = Math.max(0, Math.min(1, (d[s.key] - minY) / (maxY - minY || 1)));
+          const y = pad.t + ch * (1 - norm);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+
+        // Legend
+        ctx.fillStyle = s.color; ctx.font = '11px sans-serif';
+        ctx.fillText('● ' + s.label, pad.l + idx * 140, 15);
+      });
+
+      ctx.fillStyle = '#94a3b8'; ctx.font = '10px monospace';
+      ctx.fillText(maxL.toFixed(0), 6, pad.t + 8);
+      ctx.fillText('0', 6, pad.t + ch);
+      ctx.fillText('0 d', pad.l, H - 7);
+      ctx.fillText(tMax.toFixed(0) + ' d', W - pad.r - 24, H - 7);
+    }
+
+    function drawHaldane(currS2, D, alpha) {
+      const cv = document.getElementById('cv-haldane');
+      const ctx = cv.getContext('2d');
+      const W = cv.width, H = cv.height;
+      ctx.clearRect(0, 0, W, H);
+      const pad = { l: 48, r: 24, t: 20, b: 28 };
+      const cw = W - pad.l - pad.r, ch = H - pad.t - pad.b;
+
+      const sMax = 140;
+      const muMaxY = 0.65;
+
+      // Curva Haldane
+      ctx.strokeStyle = '#a78bfa'; ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      for (let i = 0; i <= 140; i++) {
+        const s = (i / 140) * sMax;
+        const mu = P.mu2_max * s / (P.Ks2 + s + (s * s) / P.Ki2);
+        const x = pad.l + (s / sMax) * cw;
+        const y = pad.t + ch * (1 - mu / muMaxY);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // Línea de lavado alpha * D + kd2
+      const wash = alpha * D + P.kd2;
+      const yWash = pad.t + ch * (1 - Math.min(wash, muMaxY) / muMaxY);
+      ctx.strokeStyle = '#fb7185'; ctx.setLineDash([6, 4]); ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(pad.l, yWash); ctx.lineTo(W - pad.r, yWash); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#fb7185'; ctx.font = '11px sans-serif';
+      ctx.fillText(`Tasa de lavado α·D + kd₂ = ${wash.toFixed(3)} d⁻¹`, pad.l + 10, Math.max(pad.t + 12, yWash - 6));
+
+      // Punto actual
+      const muCurr = P.mu2_max * currS2 / (P.Ks2 + currS2 + (currS2 * currS2) / P.Ki2);
+      const px = pad.l + Math.min(1, currS2 / sMax) * cw;
+      const py = pad.t + ch * (1 - muCurr / muMaxY);
+      ctx.fillStyle = '#34d399';
+      ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 11px sans-serif';
+      ctx.fillText(`Operación (S₂=${currS2.toFixed(1)} mM)`, Math.min(px + 10, W - 160), Math.max(pad.t + 14, py - 8));
+
+      ctx.fillStyle = '#94a3b8'; ctx.font = '10px monospace';
+      ctx.fillText('0 mM', pad.l, H - 8);
+      ctx.fillText('48.7 mM (pico)', pad.l + (48.7 / sMax) * cw - 30, H - 8);
+      ctx.fillText('140 mM', W - 54, H - 8);
+    }
+
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentMode = btn.dataset.camp;
+        if (CAMPS[currentMode]) {
+          document.getElementById('sl-D').value = CAMPS[currentMode].D;
+          document.getElementById('sl-S1').value = CAMPS[currentMode].S1_in;
+          document.getElementById('sl-alpha').value = 0.20;
+          document.getElementById('sl-Z').value = 75;
+        }
+        simulate();
+      });
+    });
+
+    ['sl-D', 'sl-S1', 'sl-alpha', 'sl-Z'].forEach(id => {
+      document.getElementById(id).addEventListener('input', () => {
+        if (currentMode === 'ANUAL') {
+          currentMode = 'B-2';
+          document.querySelectorAll('.preset-btn').forEach(b => b.classList.toggle('active', b.dataset.camp === 'B-2'));
+        }
+        simulate();
+      });
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      document.querySelector('.preset-btn[data-camp="B-2"]').click();
+    });
+
+    simulate();
+  </script>
+</body>
+</html>

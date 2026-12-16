@@ -459,7 +459,83 @@ $$
 - **Criterio de seguridad:** en reactores UASB industriales de alta carga sobre vinazas, la carga orgánica volumétrica típica se acota a $\text{OLR}_{\text{diseno}} = 8\text{--}15$ kg DQO/(m³·d), mientras que `Jafari-Gohargan (2026)` adopta HRT = 25 días a 37 °C. Se recomienda diseñar `DA-01` en **módulos paralelos** (p. ej. 2 × 55 % según la filosofía del Apartado 5.4.1 del Tomo I) para absorber la diferencia de carga entre campaña de hoja (`B-2`, pico) y campaña de hueso (`B-1`).
 
 #### Nivel 1.5 — Modelo Dinámico Reducido AM2 (Bernard et al., 2001 — Implementado en Python)
-Como punto óptimo entre el dimensionamiento estequiométrico (Nivel 1) y ADM1 (26 estados), se ha implementado en `F:\universidad\TFG\Programacion\modelo_am2_digestor.py` el **modelo dinámico AM2** (*Anaerobic Digestion Model No. 2*, Bernard et al., 2001, *Biotechnol. Bioeng.* 75(4):424–438, calibrado sobre vinazas de destilería a 37 °C) con **6 variables de estado** ($X_1$ biomasa acidogénica, $X_2$ biomasa metanogénica, $S_1$ DQO biodegradable, $S_2$ VFA, $Z$ alcalinidad, $C$ carbono inorgánico), retención de lodo granular UASB ($\alpha = \text{HRT}/\text{SRT} = 0{,}20$), cinética de Monod en acidogénesis ($\mu_{1,\max} = 1{,}20\text{ d}^{-1}$, $K_{S1} = 7{,}10\text{ g/L}$), **inhibición de Haldane por VFA en metanogénesis** ($\mu_{2,\max} = 0{,}74\text{ d}^{-1}$, $K_{S2} = 9{,}28\text{ mmol/L}$, $K_{I2} = 256\text{ mmol/L}$) y cierre riguroso de DQO coherente con `Humbird (2011)` ($Y_1 = 0{,}05$, $Y_2 = 0{,}04$).
+Como punto óptimo entre el dimensionamiento estequiométrico (Nivel 1) y ADM1 (26 estados), se ha implementado en `F:\universidad\TFG\Programacion\modelo_am2_digestor.py` el **modelo dinámico AM2** (*Anaerobic Digestion Model No. 2*, Bernard, O., Hadj-Sadok, Z., Dochain, D., Genovesi, A., & Steyer, J.-P., 2001, *Biotechnol. Bioeng.* 75(4):424–438, `DOI: 10.1002/bit.10036`, calibrado originalmente sobre vinazas de destilería a $35\text{–}37\,^\circ\text{C}$).
+
+##### Sistema de 6 EDOs acopladas y equilibrios físico-químicos
+Las variables de estado son $X_1$ (biomasa acidogénica, $\text{g/L}$), $X_2$ (biomasa metanogénica, $\text{g/L}$), $S_1$ (DQO soluble biodegradable, $\text{g DQO/L}$), $S_2$ (ácidos grasos volátiles totales VFA base acetato, $\text{mmol/L}$), $Z$ (alcalinidad total, $\text{mmol/L}$) y $C$ (carbono inorgánico total $[\text{CO}_2(\text{ac})] + [\text{HCO}_3^-]$, $\text{mmol/L}$):
+
+$$
+\begin{aligned}
+\frac{dX_1}{dt} &= \left(\mu_1(S_1) - \alpha D - k_{d1}\right) X_1, \qquad
+\frac{dX_2}{dt} = \left(\mu_2(S_2) - \alpha D - k_{d2}\right) X_2 \\[4pt]
+\frac{dS_1}{dt} &= D(S_{1,\text{in}} - S_1) - k_1 \mu_1(S_1) X_1 \\[4pt]
+\frac{dS_2}{dt} &= D(S_{2,\text{in}} - S_2) + k_2 \mu_1(S_1) X_1 - k_3 \mu_2(S_2) X_2 \\[4pt]
+\frac{dZ}{dt} &= D(Z_{\text{in}} - Z), \qquad
+\frac{dC}{dt} = D(C_{\text{in}} - C) - q_C + k_4 \mu_1(S_1) X_1 + k_5 \mu_2(S_2) X_2
+\end{aligned}
+$$
+
+con cinética de **Monod** para acidogénesis e **inhibición de Haldane por VFA** para metanogénesis, acopladas al equilibrio ácido-base y transferencia gas-líquido de $\text{CO}_2$ y $\text{CH}_4$:
+
+$$
+\mu_1(S_1) = \mu_{1,\max}\,\frac{S_1}{K_{S1} + S_1}, \qquad
+\mu_2(S_2) = \mu_{2,\max}\,\frac{S_2}{K_{S2} + S_2 + S_2^2 / K_{I2}}
+$$
+
+$$
+[\text{HCO}_3^-] \approx Z - S_2, \quad
+[\text{CO}_2(\text{ac})] = C - [\text{HCO}_3^-], \quad
+\text{pH} = -\log_{10}\!\left(K_b\,\frac{[\text{CO}_2(\text{ac})]}{[\text{HCO}_3^-]}\right)
+$$
+
+$$
+q_M = k_6 \mu_2(S_2) X_2, \qquad
+q_C = k_L a\left([\text{CO}_2(\text{ac})] - K_H P_C\right), \qquad
+\frac{P_C}{P_T} = \frac{q_C}{q_C + q_M}
+$$
+
+##### Trazabilidad completa de parámetros (Literatura vs. Cálculo Estequiométrico vs. Planta)
+
+**A. Parámetros tomados directamente de la literatura:**
+
+| Parámetro | Valor | Unidades | Origen exacto |
+| :--- | :---: | :---: | :--- |
+| $\mu_{1,\max}$ | `1,20` | $\text{d}^{-1}$ | **Literatura** — Bernard et al. (2001), Tabla II (tasa máx. acidogénesis en vinazas, 37 °C). |
+| $K_{S1}$ | `7,10` | $\text{g DQO/L}$ | **Literatura** — Bernard et al. (2001), Tabla II (semisaturación Monod). |
+| $\mu_{2,\max}$ | `0,74` | $\text{d}^{-1}$ | **Literatura** — Bernard et al. (2001), Tabla II (tasa máx. metanogénesis). |
+| $K_{S2}$ | `9,28` | $\text{mmol VFA/L}$ | **Literatura** — Bernard et al. (2001), Tabla II (semisaturación VFA). |
+| $K_{I2}$ | `256,0` | $\text{mmol VFA/L}$ | **Literatura** — Bernard et al. (2001), Tabla II (constante de inhibición Haldane por VFA). |
+| $k_L a$ | `19,8` | $\text{d}^{-1}$ | **Literatura** — Bernard et al. (2001), Tabla II (coef. transferencia $\text{CO}_2$ gas-líquido). |
+| $K_H$ | `16,0` | $\text{mmol/(L}\cdot\text{atm)}$ | **Literatura** — Bernard et al. (2001), Tabla II (constante de Henry $\text{CO}_2$ a 37 °C). |
+| $K_b$ | `6,5 × 10⁻⁷` | $\text{mol/L}$ | **Literatura** — $K_{a1}$ del sistema $\text{H}_2\text{CO}_3/\text{HCO}_3^-$ a 37 °C ($\text{p}K_a \approx 6{,}19$, Bernard 2001). |
+| $k_{d1}, k_{d2}$ | `0,02` | $\text{d}^{-1}$ | **Literatura** — Batstone et al. (2002, IWA **ADM1**) y Metcalf & Eddy (2014): decaimiento mesófilo estándar para evitar divergencia de biomasa a SRT altos. |
+| $\alpha = \text{HRT}/\text{SRT}$ | `0,20` | `—` | **Literatura (diseño UASB)** — Bernard (2001) usa $\alpha = 0{,}50$ en lecho fijo; en reactores **UASB de lodo granular**, la retención es mayor ($\alpha \in [0{,}15,\; 0{,}25] \implies \text{SRT} = 5 \times \text{HRT} \approx 15\text{ d}$). |
+| `frac_biodegradable` | `0,90` | `—` | **Literatura del TFG** — `Jafari-Gohargan (2026)` (hasta 90 % elim. DQO en UASB) y `Humbird et al. (2011)` (91 % elim. DQO soluble). |
+| $P_T$ | `1,10` | $\text{atm}$ | **Dato de proceso TFG** — Presión en espacio de cabeza de `DA-01` (corriente `27` a `1,1 bar` en `diseno_equipos.py`). |
+
+**B. Coeficientes estequiométricos $k_1\dots k_6$ y factores DQO (obtenidos por cálculo de cierre de balance):**
+
+> **Nota crítica de defensa para el tribunal:** Los coeficientes $k_1\dots k_6$ empíricos de la Tabla II original de Bernard et al. (2001) ($k_1 = 42{,}14$, $k_2 = 116{,}5$, $k_3 = 268$, $k_6 = 453$) fueron ajustados a una planta piloto específica y **no cierran el balance de DQO** (producen solo $0{,}105\text{ Nm}^3\text{ CH}_4/\text{kg DQO}$ frente al rendimiento real de $0{,}31\text{–}0{,}35\text{ Nm}^3\text{ CH}_4/\text{kg DQO}$). Por ello, en `modelo_am2_digestor.py` se conserva intacta la estructura cinética y de equilibrios de Bernard (2001), pero se calculan $k_1\dots k_6$ imponiendo **cierre exacto de DQO** a partir de los rendimientos celulares estándar de ADM1 / `Humbird (2011)` ($Y_1 = 0{,}05\text{ g }X_1/\text{g DQO}$, $Y_2 = 0{,}04\text{ g }X_2/\text{g DQO}_{\text{VFA}}$) y las equivalencias exactas ($1\text{ g biomasa } \text{C}_5\text{H}_7\text{O}_2\text{N} = 1{,}42\text{ g DQO}$; $1\text{ mmol acetato} = 0{,}064\text{ g DQO}$; $1\text{ mmol CH}_4 = 0{,}064\text{ g DQO}$):
+
+| Parámetro | Valor | Fórmula / Justificación exacta |
+| :--- | :---: | :--- |
+| $k_1$ | `20,0 g DQO/g X₁` | **Calculado:** $k_1 = 1/Y_1 = 1/0{,}05 = 20{,}0$ ($7{,}1\%$ de la DQO pasa a biomasa $X_1$, $92{,}9\%$ a VFA). |
+| $k_2$ | `290,3 mmol VFA/g X₁` | **Calculado:** $k_2 = \dfrac{20{,}0 \times (1 - 0{,}05 \times 1{,}42)}{0{,}064} = 290{,}3\text{ mmol VFA}_{\text{eq}}/\text{g }X_1$. |
+| $k_3$ | `390,6 mmol VFA/g X₂` | **Calculado:** $k_3 = \dfrac{1}{Y_2 \times 0{,}064} = \dfrac{1}{0{,}04 \times 0{,}064} = 390{,}6$ ($5{,}7\%$ a biomasa $X_2$, $94{,}3\%$ a $\text{CH}_4$). |
+| $k_6$ | `368,4 mmol CH₄/g X₂` | **Calculado:** $k_6 = 0{,}943 \times k_3 = 368{,}4$. Cierre global: $\frac{k_2}{k_1}\frac{k_6}{k_3} = 13{,}69\text{ mmol CH}_4/\text{g DQO} \equiv \mathbf{220\text{ g CH}_4/\text{kg DQO}_{\text{elim}}}$ (coincide al 96,5 % con los **228 g CH₄/kg DQO** de `Humbird 2011`, Tabla 22). |
+| $k_4, k_5$ | `48,0` y `295,0 mmol CO₂/g X` | **Calibrado (balance de C):** reproduce la composición de biogás bruto de `Humbird (2011)` (**51 % CH₄ / 49 % CO₂** molar seco; AM2 predice `50,7 % CH₄`). |
+| `cod_azucares` | `1,067 g DQO/g` | **Calculado (oxidación completa):** $\text{C}_6\text{H}_{12}\text{O}_6 + 6\,\text{O}_2 \to 6\,\text{CO}_2 + 6\,\text{H}_2\text{O} \implies (6 \times 32)/180 = 1{,}067$. |
+| `cod_etanol` | `2,087 g DQO/g` | **Calculado (oxidación completa):** $\text{C}_2\text{H}_5\text{OH} + 3\,\text{O}_2 \to 2\,\text{CO}_2 + 3\,\text{H}_2\text{O} \implies (3 \times 32)/46{,}07 \approx 2{,}087$. |
+| `cod_inhibidores` | `1,150 g DQO/g` | **Estimado estequiométrico:** mezcla de ácido acético (`1,067`), furfural (`1,667`) y HMF (`1,524`). |
+| `cod_otros` | `1,350 g DQO/g` | **Estimado literatura:** extractivos y lignina soluble lignocelulósica (`1,3–1,5 g DQO/g`). |
+
+**C. Variables de entrada calculadas dinámicamente desde `diseno_equipos.py`:**
+- **$Q_{\text{in}}$ y $D = Q_{\text{in}}/V_{\text{liq}}$:** suma de caudales volumétricos reales de las corrientes `36b` + `21b` sobre el volumen líquido útil instalado ($V_{\text{liq}} = 0{,}85 \times 14.729 = 12.520\text{ m}^3$).
+- **$S_{1,\text{in}}$ (`g DQO/L`):** $(\text{DQO}_{\text{tot}} / Q_{\text{in}}) \times 0{,}90$ a partir de las masas reales de azúcares, etanol residual, inhibidores y otros orgánicos de `36b + 21b` en cada campaña.
+- **$S_{2,\text{in}}$ (`mmol/L`):** calculado a partir de los ácidos orgánicos/inhibidores entrantes en `36b` divididos por $0{,}060\text{ g/mmol}$ (`4–7 mmol/L`).
+- **$Z_{\text{in}} = 75\text{ mmol/L}$ y $C_{\text{in}} = 85\text{ mmol/L}$:** supuesto operativo estándar de vinazas neutralizadas con $\text{Ca(OH)}_2/\text{NaOH}$ a $\text{pH} \approx 6{,}8\text{–}7{,}0$ antes de entrar al UASB ($75\text{ mmol/L} \equiv 3{,}75\text{ g CaCO}_3/\text{L}$, dentro del rango típico $2{,}5\text{–}5{,}0\text{ g CaCO}_3/\text{L}$ de Metcalf & Eddy).
+
+##### Resultados estacionarios por campaña y transición dinámica anual (289 días)
 
 | Campaña | $\text{OLR}$ ($\text{kg DQO/m}^3\cdot\text{d}$) | $\text{HRT}$ / $\text{SRT}$ (d) | $\eta_{\text{DQO,tot}}$ (%) | VFA $S_2$ ($\text{mmol/L}$) | pH | $Q_{\text{CH}_4}$ ($\text{Nm}^3/\text{h}$) | % $\text{CH}_4$ (vol.) | $P_{\text{th,CH}_4}$ (MW) | Margen lavado |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
