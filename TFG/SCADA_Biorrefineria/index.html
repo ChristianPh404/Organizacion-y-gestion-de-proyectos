@@ -4439,16 +4439,16 @@
       };
 
       const PLANOS_PDF = [
-        { title: '01 · Plano de Situación (A3)', sub: 'Andalucía / Granada / Loja', href: '../Localizacion/figuras/Situacion_A3.pdf' },
-        { title: '02 · Plano de Localización (A3)', sub: 'P.I. San Isidro, Loja', href: '../Localizacion/figuras/Localizacion_A3.pdf' },
-        { title: '03 · Implantación General (Lámina)', sub: 'Parcela 24.637 m² · 14 áreas', href: '../Implantacion/Plano%20de%20implantaci%C3%B3n%20general.pdf' },
-        { title: '04 · Implantación en Parcela', sub: 'Distribución de naves y viales', href: '../Implantacion/figuras/plano_implantacion_parcela.pdf' },
-        { title: '05 · Diagrama de Bloques', sub: 'Esquema general de proceso', href: '../../Servicios_Basicos_Agua/Doc/Fotos/D-bloques.pdf' },
-        { title: '06 · Diagrama de Flujo (PFD)', sub: 'Equipos y corrientes principales', href: '../../Servicios_Basicos_Agua/Doc/Fotos/D-flujo.pdf' },
-        { title: '07 · Diagrama de Actividades SLP', sub: 'Relaciones de proximidad', href: '../Implantacion/figuras/diagrama_actividades_parcela.pdf' },
-        { title: '08 · Diagrama de Espacios SLP', sub: 'Superficies por actividad', href: '../Implantacion/figuras/diagrama_espacios_parcela.pdf' },
-        { title: '09 · Matriz Triangular SLP (14 áreas)', sub: 'Códigos A-E-I-O-U-X', href: '../TOMO1/figuras/diagrama_triangular_14_actividades.pdf' },
-        { title: '10 · Memoria Técnica Tomo I (PDF)', sub: 'Documento entregable completo', href: '../TOMO1/tomo1_memoria.pdf' }
+        { title: '1 · Situación', sub: 'Andalucía / Granada / Loja (A3)', href: '../Localizacion/figuras/Situacion_A3.pdf' },
+        { title: '2 · Emplazamiento', sub: 'P.I. San Isidro, Loja (A3)', href: '../Localizacion/figuras/Localizacion_A3.pdf' },
+        { title: '3 · Distribución en planta', sub: 'Parcela 24.637 m² y zonas', href: '../Implantacion/figuras/plano_implantacion_parcela.pdf' },
+        { title: '4 · Implantación general', sub: 'Lámina general de implantación', href: '../Implantacion/Plano%20de%20implantaci%C3%B3n%20general.pdf' },
+        { title: '5 · Equipo detallado (Biorreactor)', sub: 'Pendiente de exportar a PDF', href: '' },
+        { title: '6 · Diagrama de flujo', sub: 'PFD de equipos y corrientes', href: '../../Servicios_Basicos_Agua/Doc/Fotos/D-flujo.pdf' },
+        { title: '7 · P&ID', sub: 'Pendiente de exportar a PDF', href: '' },
+        { title: '8 · Tuberías y bombas', sub: 'Pendiente de exportar a PDF', href: '' },
+        { title: '9 · Red de abastecimiento', sub: 'Pendiente de exportar a PDF', href: '' },
+        { title: 'Tomo I · Memoria Técnica (PDF)', sub: 'Documento entregable completo', href: '../TOMO1/tomo1_memoria.pdf' }
       ];
 
       function updateAm2Widget() {
@@ -4675,7 +4675,7 @@
 
         function selectPlano(idx) {
           const item = PLANOS_PDF[idx];
-          if (!item) return;
+          if (!item || !item.href) return;
           planosFrame.src = item.href;
           planosExt.href = item.href;
           planosList.querySelectorAll('.plano-item').forEach((el, i) => {
@@ -4685,10 +4685,15 @@
         }
         if (planosList) {
           planosList.innerHTML = PLANOS_PDF.map((p, i) =>
-            `<button type="button" data-idx="${i}" class="plano-item w-full text-left p-2 rounded-lg border border-slate-800 hover:border-indigo-500/70 bg-slate-900/80 transition cursor-pointer">
-              <div class="text-xs font-semibold text-slate-100">${p.title}</div>
-              <div class="text-[10.5px] text-slate-400">${p.sub}</div>
-            </button>`
+            p.href
+              ? `<button type="button" data-idx="${i}" class="plano-item w-full text-left p-2 rounded-lg border border-slate-800 hover:border-indigo-500/70 bg-slate-900/80 transition cursor-pointer">
+                  <div class="text-xs font-semibold text-slate-100">${p.title}</div>
+                  <div class="text-[10.5px] text-slate-400">${p.sub}</div>
+                </button>`
+              : `<div class="w-full text-left p-2 rounded-lg border border-dashed border-slate-800 bg-slate-900/40 opacity-60 cursor-not-allowed">
+                  <div class="text-xs font-semibold text-slate-400">${p.title}</div>
+                  <div class="text-[10.5px] text-slate-500">${p.sub}</div>
+                </div>`
           ).join('');
           planosList.addEventListener('click', e => {
             const btn = e.target.closest('.plano-item');

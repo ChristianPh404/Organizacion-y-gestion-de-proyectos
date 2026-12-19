@@ -49,3 +49,21 @@ actualizado: 2026-12-13
     1. Sustituir la tabla de corrientes actual de `MPRE` (cruces `x`) por la tabla cuantitativa con **flujos másicos por componente (`kg/h`), caudal total, presión, temperatura y fase/estado (`S`, `L`, `G`, `S+L`)** extraída de `tfg.db` / ChemCAD.
     2. Afinar la simbología geométrica específica de cada depósito según su contenido (silos **cónicos** de descarga por gravedad para sólidos `SL-01..06` y `TK-04`, **bala presurizada** para `TK-02` $\text{NH}_3$ a 10 bar, y **cilíndricos verticales** con pantalla flotante/cubeto APQ para líquidos `TK-01`, `TK-03A/B`, `TK-05..08`).
 - **SCADA 3D (`TFG/SCADA_Biorrefineria/index.html`):** sincronizado con los **44 equipos**, cantidades exactas ($n_{\text{op}} + n_{\text{res}}$), volúmenes envolventes, potencias optimizadas (`BF-01`/`BF-02`) y conexiones actualizadas (incluyendo `Z-02`, `CF-01`, `CF-02`, `TK-01..08`, `SL-01..06`).
+
+---
+
+## 4. Decisiones Técnicas para Defensa Oral (Documentación Interna)
+
+### 4.1. Tanques de Bioetanol (`TK-05/06`, `TK-03A/B`): ¿Por qué Techo Fijo + Pantalla Flotante Interna (IFR) y no *Blanketing* con $\text{N}_2$?
+
+El bioetanol anhidro ($>99{,}5\%$, clase inflamable **B1**, punto de inflamación $\approx 13\,^\circ\text{C}$, límites de inflamabilidad $3{,}3\text{--}19\,\%$ vol. en aire) requiere evitar atmósferas explosivas (ATEX Zona 0) en el espacio de cabeza de los tanques. Frente al *blanketing* continuo con nitrógeno, se adopta **techo fijo con pantalla flotante interna (IFR) + válvula de presión/vacío (PVRV) con apagallamas + cubeto APQ-1** por cuatro razones de ingeniería:
+
+| Criterio | Techo fijo + Pantalla flotante interna (IFR) | Techo fijo + *Blanketing* continuo con $\text{N}_2$ |
+| :--- | :--- | :--- |
+| **Seguridad intrínseca** | **Barrera pasiva:** la pantalla flota sobre el líquido y elimina físicamente el espacio vapor en todo momento, sin depender de instrumentación activa ni suministro externo. | **Barrera activa:** mantiene $[\text{O}_2] < \text{LOC}$ ($\approx 10{,}5\,\%$), pero si falla la válvula reguladora o se agota el $\text{N}_2$ al vaciar rápido, puede entrar aire. Además introduce **riesgo de asfixia por $\text{N}_2$** en mantenimiento/espacios confinados. |
+| **Emisiones fugitivas (COV)** | Reduce las pérdidas por respiración y llenado en **$>90\text{--}95\,\%$**, al no existir un volumen grande de gas saturado de etanol. | No evita la evaporación al espacio gas: en cada llenado se ventea mezcla $\text{N}_2 + \text{EtOH}$, lo que puede exigir unidad de recuperación de vapores (VRU) o antorcha. |
+| **Coste (CAPEX / OPEX)** | Sobrecoste moderado en la fabricación del tanque ($+15\text{--}25\,\%$), pero **OPEX prácticamente nulo** (sin consumo continuo de gas inerte). | Exige **CAPEX adicional** (depósito criogénico de $\text{N}_2$ o generador PSA, vaporizador, red de tuberías y reguladores de $2\text{--}5\text{ mbar g}$) y **OPEX continuo** por consumo de $\text{N}_2$ en cada carga/descarga y ciclo térmico día–noche. |
+| **Calidad del producto (humedad)** | Suficiente para bioetanol carburante **EN 15376** (admite hasta $0{,}3\,\%$ p/p de agua); además el venteo puede incorporar cartucho desecante si se desea. | Solo imprescindible para etanol grado farmacéutico/electrónico ultra-seco o sustancias pirofóricas/muy tóxicas. |
+
+- **Uso puntual de $\text{N}_2$:** Se mantiene nitrógeno en **botellas/batería móvil** únicamente para purgas puntuales en **arranques, paradas y mantenimiento** de equipos con etanol o biogás (`R-02`, `Z-01`, `Z-02`, `DA-01`, `TK-05/06`), evitando instalar una planta fija de inertización.
+- **Respuesta breve para el tribunal (30 s):** *"Para el bioetanol carburante EN 15376 elegimos techo fijo con pantalla flotante interna y PVRV con apagallamas frente al blanketing continuo con $\text{N}_2$ por tres motivos: es una seguridad **intrínsecamente pasiva** (no depende de reguladores ni genera riesgo de asfixia), reduce las **emisiones fugitivas de COV** en más de un 90 % y evita el **CAPEX/OPEX** de una planta fija de nitrógeno, reservando el $\text{N}_2$ portátil solo para purgas en paradas y mantenimiento."*

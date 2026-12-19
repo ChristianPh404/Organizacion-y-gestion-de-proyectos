@@ -15,7 +15,7 @@ actualizado: 2026-12-14
 
 De los equipos de la biorrefinería, un tanque de la batería **`BF-02`** es el candidato óptimo para el análisis CFD porque:
 1. Opera con un *slurry* lignocelulósico **no newtoniano** pseudoplástico con posible esfuerzo umbral (*Herschel-Bulkley* / *Power-Law*), donde la mezcla deficiente genera zonas muertas ácidas o gradientes térmicos letales para *S. cerevisiae*.
-2. Requiere un compromiso estricto entre **velocidad de mezcla suficiente** (para evitar sedimentación de fibra y mantener homogéneo el pH $4{,}8$ y los $35{,}0\,^\circ\text{C}$) y **bajo esfuerzo cortante** (para no dañar la pared celular de la levadura ni desnaturalizar el cóctel `Cellic CTec2`).
+2. Requiere un compromiso estricto entre **velocidad de mezcla suficiente** (para evitar sedimentación de fibra y mantener homogéneo el pH $4{,}8$ y los $35{,}0\,{}^{\circ}\text{C}$) y **bajo esfuerzo cortante** (para no dañar la pared celular de la levadura ni desnaturalizar el cóctel `Cellic CTec2`).
 
 ### Selección de software
 - **Opción recomendada para el TFG — Autodesk CFD** *(licencia educativa gratuita + integración directa con AutoCAD/Inventor)*:
@@ -34,7 +34,7 @@ De los equipos de la biorrefinería, un tanque de la batería **`BF-02`** es el 
 | **Volumen geométrico unitario** | **$436{,}2\text{ m}^3$** ($V_{\text{útil}} = 349{,}0\text{ m}^3$ al $80\,\%$) | [18_Trazabilidad_Scripts_Tomo1.md](18_Trazabilidad_Scripts_Tomo1.md) |
 | **Dimensiones de un tanque** | **$D_T = 6{,}32\text{ m}$, $H = 13{,}90\text{ m}$** ($H/D_T \approx 2{,}20$) | [anexo7_2_diseno_equipos.tex](../TOMO1/anexo7_2_diseno_equipos.tex) |
 | **Potencia específica de diseño** | **$P/V = 0{,}15\text{ kW/m}^3$** ($\approx 52{,}3\text{ kW}$/tanque útil) | `Doran (2013)` / `diseno_equipos.py` |
-| **Condiciones de operación** | **$T = 35{,}0\,^\circ\text{C}$, $P = 1{,}5\text{ bar}$ abs, $\text{pH } 4{,}80$** | Corriente `C-39b` (`tfg.db`) |
+| **Condiciones de operación** | **$T = 35{,}0\,{}^{\circ}\text{C}$, $P = 1{,}5\text{ bar}$ abs, $\text{pH } 4{,}80$** | Corriente `C-39b` (`tfg.db`) |
 | **Densidad media del *slurry*** | **$\rho = 1\,015\text{ kg/m}^3$** | `corrientes_proceso` (`39b`) |
 | **Fracción másica de sólidos** | **$6{,}67\,\%$ (`B-2`) a $8{,}27\,\%$ (`B-1`)** (tras `R-03`) | `corrientes_proceso` (`39b`) |
 | **Tiempo de residencia / ciclo** | **$48\text{ h}$** (conversión objetivo $99{,}9\,\%$, $34{,}6\text{ g/L}$ EtOH) | `cinetica_reactores` ([17_Parametros_Ecuaciones_Simulacion_Literatura.md](17_Parametros_Ecuaciones_Simulacion_Literatura.md)) |
@@ -63,7 +63,7 @@ $$\tau = \tau_0 + K\,\dot{\gamma}^{\,n} \qquad \Longrightarrow \qquad \mu_{\text
   - **Caso licuado (`t = 4 h` tras `R-03`, $w_s \approx 6{,}7\,\%$):** $\tau_0 \approx 1\text{--}5\text{ Pa}$, $K \approx 0{,}15\text{--}0{,}60\text{ Pa}\cdot\text{s}^n$, $n \approx 0{,}45\text{--}0{,}65$.
   - **Caso conservador (carga inicial / baja licuefacción):** $\tau_0 \approx 10\text{--}20\text{ Pa}$, $K \approx 1{,}0\text{--}3{,}0\text{ Pa}\cdot\text{s}^n$, $n \approx 0{,}35\text{--}0{,}50$.
 - **Regla numérica obligatoria (límites de viscosidad):**
-  - En Autodesk CFD y Fluent fija siempre **$\mu_{\text{mín}} = 0{,}001\text{ Pa}\cdot\text{s}$** (agua a $35\,^\circ\text{C} \approx 0{,}00072\text{ Pa}\cdot\text{s}$) y **$\mu_{\text{máx}} = 20\text{--}50\text{ Pa}\cdot\text{s}$** para evitar divergencia matemática cuando $\dot{\gamma} \to 0$ en las esquinas del tanque.
+  - En Autodesk CFD y Fluent fija siempre **$\mu_{\text{mín}} = 0{,}001\text{ Pa}\cdot\text{s}$** (agua a $35\,{}^{\circ}\text{C} \approx 0{,}00072\text{ Pa}\cdot\text{s}$) y **$\mu_{\text{máx}} = 20\text{--}50\text{ Pa}\cdot\text{s}$** para evitar divergencia matemática cuando $\dot{\gamma} \to 0$ en las esquinas del tanque.
 
 ---
 

@@ -684,16 +684,16 @@ def build_injection(docs: dict[str, str], diagrams: list[dict[str, str]]) -> str
     }}
 
     const PLANOS_PDF = [
-      {{ title: '01 · Plano de Situación (A3)', subtitle: 'Andalucía / Granada / Loja', href: '../../Localizacion/figuras/Situacion_A3.pdf' }},
-      {{ title: '02 · Plano de Localización (A3)', subtitle: 'P.I. San Isidro, Loja', href: '../../Localizacion/figuras/Localizacion_A3.pdf' }},
-      {{ title: '03 · Implantación General (Lámina)', subtitle: 'Parcela 24.637 m² · 14 áreas', href: '../../Implantacion/Plano%20de%20implantaci%C3%B3n%20general.pdf' }},
-      {{ title: '04 · Implantación en Parcela', subtitle: 'Distribución de naves y viales', href: '../../Implantacion/figuras/plano_implantacion_parcela.pdf' }},
-      {{ title: '05 · Diagrama de Bloques', subtitle: 'Esquema general de proceso', href: '../../../Servicios_Basicos_Agua/Doc/Fotos/D-bloques.pdf' }},
-      {{ title: '06 · Diagrama de Flujo (PFD)', subtitle: 'Equipos y corrientes principales', href: '../../../Servicios_Basicos_Agua/Doc/Fotos/D-flujo.pdf' }},
-      {{ title: '07 · Diagrama de Actividades SLP', subtitle: 'Relaciones de proximidad', href: '../../Implantacion/figuras/diagrama_actividades_parcela.pdf' }},
-      {{ title: '08 · Diagrama de Espacios SLP', subtitle: 'Superficies por actividad', href: '../../Implantacion/figuras/diagrama_espacios_parcela.pdf' }},
-      {{ title: '09 · Matriz Triangular SLP', subtitle: '14 actividades · A-E-I-O-U-X', href: '../../TOMO1/figuras/diagrama_triangular_14_actividades.pdf' }},
-      {{ title: '10 · Memoria Técnica Tomo I (PDF)', subtitle: 'Documento entregable completo', href: '../../TOMO1/tomo1_memoria.pdf' }}
+      {{ title: '1 · Situación', subtitle: 'Andalucía / Granada / Loja (A3)', href: '../../Localizacion/figuras/Situacion_A3.pdf' }},
+      {{ title: '2 · Emplazamiento', subtitle: 'P.I. San Isidro, Loja (A3)', href: '../../Localizacion/figuras/Localizacion_A3.pdf' }},
+      {{ title: '3 · Distribución en planta', subtitle: 'Parcela 24.637 m² y zonas', href: '../../Implantacion/figuras/plano_implantacion_parcela.pdf' }},
+      {{ title: '4 · Implantación general', subtitle: 'Lámina general de implantación', href: '../../Implantacion/Plano%20de%20implantaci%C3%B3n%20general.pdf' }},
+      {{ title: '5 · Equipo detallado (Biorreactor)', subtitle: 'Pendiente de exportar a PDF', href: '' }},
+      {{ title: '6 · Diagrama de flujo', subtitle: 'PFD de equipos y corrientes', href: '../../../Servicios_Basicos_Agua/Doc/Fotos/D-flujo.pdf' }},
+      {{ title: '7 · P&ID', subtitle: 'Pendiente de exportar a PDF', href: '' }},
+      {{ title: '8 · Tuberías y bombas', subtitle: 'Pendiente de exportar a PDF', href: '' }},
+      {{ title: '9 · Red de abastecimiento', subtitle: 'Pendiente de exportar a PDF', href: '' }},
+      {{ title: 'Tomo I · Memoria Técnica (PDF)', subtitle: 'Documento entregable completo', href: '../../TOMO1/tomo1_memoria.pdf' }}
     ];
 
     function renderDiagsList() {{
@@ -714,16 +714,21 @@ def build_injection(docs: dict[str, str], diagrams: list[dict[str, str]]) -> str
           '<div class="sb-diag-sub">Grafo 3D interactivo con partículas y estrellas</div>' +
           '<div class="sb-diag-actions"><a href="starmap3d.html" onclick="event.stopPropagation()">▶ Abrir Star Map 3D</a></div>' +
         '</div>';
-      html += '<div class="sb-doc-group-title">📐 Planos y Documentos PDF (' + PLANOS_PDF.length + ')</div>';
+      html += '<div class="sb-doc-group-title">📐 Tomo II — Planos (1–9) y Memoria</div>';
       html += PLANOS_PDF.map((p, idx) =>
-        '<div class="sb-diag-card" data-kind="pdf" data-idx="' + idx + '">' +
-          '<div class="sb-diag-title">' + escHtml(p.title) + '</div>' +
-          '<div class="sb-diag-sub">' + escHtml(p.subtitle) + '</div>' +
-          '<div class="sb-diag-actions">' +
-            '<button type="button">👁 Ver PDF aquí</button>' +
-            '<a href="' + escHtml(p.href) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()">↗ Abrir PDF</a>' +
-          '</div>' +
-        '</div>'
+        p.href
+          ? '<div class="sb-diag-card" data-kind="pdf" data-idx="' + idx + '">' +
+              '<div class="sb-diag-title">' + escHtml(p.title) + '</div>' +
+              '<div class="sb-diag-sub">' + escHtml(p.subtitle) + '</div>' +
+              '<div class="sb-diag-actions">' +
+                '<button type="button">👁 Ver PDF aquí</button>' +
+                '<a href="' + escHtml(p.href) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()">↗ Abrir PDF</a>' +
+              '</div>' +
+            '</div>'
+          : '<div class="sb-diag-card" style="opacity:0.55;cursor:not-allowed;border-style:dashed;">' +
+              '<div class="sb-diag-title" style="color:#94a3b8;">' + escHtml(p.title) + '</div>' +
+              '<div class="sb-diag-sub">' + escHtml(p.subtitle) + '</div>' +
+            '</div>'
       ).join('');
       diagsPane.innerHTML = html;
     }}
