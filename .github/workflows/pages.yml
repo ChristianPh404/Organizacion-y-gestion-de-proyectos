@@ -29,6 +29,7 @@ jobs:
                    _site/TFG/Localizacion/figuras \
                    _site/TFG/Implantacion/figuras \
                    _site/TFG/TOMO1/figuras \
+                   _site/TFG/Diagramas \
                    _site/Servicios_Basicos_Agua/Doc/Fotos
           cp index.html _site/
           cp TFG/SCADA_Biorrefineria/*.html _site/TFG/SCADA_Biorrefineria/
@@ -45,6 +46,7 @@ jobs:
           cp TFG/Implantacion/figuras/diagrama_espacios_parcela.pdf _site/TFG/Implantacion/figuras/ 2>/dev/null || true
           cp TFG/TOMO1/figuras/diagrama_triangular_14_actividades.pdf _site/TFG/TOMO1/figuras/ 2>/dev/null || true
           cp TFG/TOMO1/tomo1_memoria.pdf _site/TFG/TOMO1/ 2>/dev/null || true
+          cp TFG/Diagramas/Diagrama_de_flujo.pdf _site/TFG/Diagramas/ 2>/dev/null || true
           cp Servicios_Basicos_Agua/Doc/Fotos/D-bloques.pdf _site/Servicios_Basicos_Agua/Doc/Fotos/ 2>/dev/null || true
           cp Servicios_Basicos_Agua/Doc/Fotos/D-flujo.pdf _site/Servicios_Basicos_Agua/Doc/Fotos/ 2>/dev/null || true
           du -sh _site
