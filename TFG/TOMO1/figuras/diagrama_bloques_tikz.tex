@@ -78,7 +78,7 @@
 \node[blkEn] (CF02) at (2.4, 1.9) {\textbf{Deshidratador}\\Centrífugo (\texttt{CF-02})};
 \node[blkEn, minimum width=2.10cm] (A02A) at (6.6, 2.0) {\textbf{Absorción}\\(\texttt{A-02A})};
 \node[blkEn, minimum width=2.10cm] (A02B) at (9.8, 2.0) {\textbf{Desorción}\\(\texttt{A-02B})};
-\node[blkEn, minimum width=2.85cm, minimum height=0.95cm] (M01) at (6.6, 0.0) {\textbf{Motor Cogeneración CHP}\\Biometano (\texttt{M-01}, 4{,}0 MW\textsubscript{e})};
+\node[blkEn, minimum width=2.85cm, minimum height=0.95cm] (Q02) at (6.6, 0.0) {\textbf{Motor Cogeneración CHP}\\Biometano (\texttt{Q-02}, 4{,}0 MW\textsubscript{e})};
 \node[blkEn, minimum width=2.80cm, minimum height=0.95cm] (Q01) at (12.0, 0.0) {\textbf{Caldera de Biomasa}\\(\texttt{Q-01}, Vapor 25/3 bar)};
 \node[blkEn, minimum width=2.15cm, minimum height=0.95cm] (CY01) at (16.0, 0.0) {\textbf{Multiciclón}\\(\texttt{CY-01})};
 \node[blkEn, minimum width=2.45cm, minimum height=0.95cm] (DS01) at (19.5, 0.0) {\textbf{Inyección Seca}\\\ce{NaHCO3} (\texttt{DS-01})};
@@ -208,9 +208,9 @@
 \draw[flw] ($(A02B.south)+(0,-0.62)$) -- node[lbl, left] {\textbf{29} Aire} (A02B.south);
 \draw[flwVent] (A02B.north) -- ++(0,0.68) node[lblV, above] {\textbf{30} \ce{CO2}};
 
-% 31 Biometano: A-02A -> M-01 (Motor CHP) -> Energía + Calor (desplazado hacia abajo lejos de 47 Agua)
-\draw[flw] (A02A.south) -- node[lbl, left] {\textbf{31} Biometano} (M01.north);
-\draw[flwProd] ($(M01.west)+(0,-0.20)$) -- ++(-1.20,0) node[lblP, left, yshift=-2pt] {Energía +\\Calor};
+% 31 Biometano: A-02A -> Q-02 (Motor CHP) -> Energía + Calor (desplazado hacia abajo lejos de 47 Agua)
+\draw[flw] (A02A.south) -- node[lbl, left] {\textbf{31} Biometano} (Q02.north);
+\draw[flwProd] ($(Q02.west)+(0,-0.20)$) -- ++(-1.20,0) node[lblP, left, yshift=-2pt] {Energía +\\Calor};
 
 % Q-01 -> CY-01 -> DS-01 -> FM-01 -> Gases limpios (<20 mg/Nm3)
 \draw[flw] (Q01.east) -- node[lbl, above] {Humos} (CY01.west);

@@ -367,7 +367,7 @@
         status: 'pendiente',
         statusLabel: 'Criterio compresible cerrado · Pendiente L',
         title: 'Tuberías de Gases y Vapores: Criterio Incompresible vs. Isotermo vs. Adiabático (Fanno)',
-        desc: 'Aplicable a vapor de 25/3 bar (Q-01), biogás (DA-01 → K-01), biometano a 8 bar (A-02A/B → M-01), aire y humos. El modelo matemático depende de la relación de caída de presión ΔP/P₁ y del aislamiento térmico de la línea:',
+        desc: 'Aplicable a vapor de 25/3 bar (Q-01), biogás (DA-01 → K-01), biometano a 8 bar (A-02A/B → Q-02), aire y humos. El modelo matemático depende de la relación de caída de presión ΔP/P₁ y del aislamiento térmico de la línea:',
         latex: String.raw`\text{1) Si } \frac{\Delta P}{P_1} < 0{,}10:\ \Delta P \approx \left(f\frac{L}{D} + \sum K\right)\frac{\bar{\rho} v^2}{2} \qquad \text{2) Isotermo (gas ideal): } P_1^2 - P_2^2 = \frac{G^2 R T}{M}\left(f\frac{L}{D} + \sum K + 2\ln\frac{P_1}{P_2}\right)`,
         bullets: [
           '<code>Caso 1 — ΔP/P₁ &lt; 10 % (la mayoría de líneas de planta):</code> la densidad varía poco y Darcy–Weisbach con densidad media ρ̄ (o densidad de entrada) tiene un error inferior al 2 %.',

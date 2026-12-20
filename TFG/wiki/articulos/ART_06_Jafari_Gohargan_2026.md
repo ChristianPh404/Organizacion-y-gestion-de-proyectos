@@ -3,7 +3,7 @@ tipo: articulo_cientifico
 id: ART_06
 autores: ["Maryam Jafari-Gohargan", "Mohsen Mohammadi", "Arjomand Mehrabani-Zeinabad", "Keikhosro Karimi"]
 anio: 2026
-equipos_tfg: ["R-02", "V-101", "F-02", "G-01", "C-01", "TN-01", "CR-01", "R-03", "BF-02", "SC-01", "Z-01", "Z-02", "A-03", "DA-01", "A-02", "M-01"]
+equipos_tfg: ["R-02", "V-101", "F-02", "G-01", "C-01", "TN-01", "CR-01", "R-03", "BF-02", "SC-01", "Z-01", "Z-02", "A-03", "DA-01", "A-02", "Q-02"]
 pdf_original: "F:\\universidad\\4º\\proyectos\\Organizacion y gestion de proyectos\\TFG\\Articulos\\Jafari-Gohargan (2026) - Techno-economic analysis of sustainable biofuel production from whole olive waste.pdf"
 ---
 

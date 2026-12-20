@@ -3,7 +3,7 @@ tipo: articulo_cientifico
 id: ART_04
 autores: ["Wooley, Robert J.", "Putsche, Victoria L."]
 anio: 1996
-equipos_tfg: ["R-01", "R-02", "R-03", "BF-01", "BF-02", "Z-01", "Z-02", "DA-01", "M-01"]
+equipos_tfg: ["R-01", "R-02", "R-03", "BF-01", "BF-02", "Z-01", "Z-02", "DA-01", "Q-02"]
 pdf_original: "F:\\universidad\\4º\\proyectos\\Organizacion y gestion de proyectos\\TFG\\Articulos\\Development of an ASPEN PLUS Physical Property Database for Biofuels Components  Wooley, R. J., & Putsche, V. L. (1996).pdf"
 ---
 
@@ -109,5 +109,5 @@ Una regla de modelado esencial establecida por los autores es la equivalencia en
    - Respalda directamente las tablas compiladas en [`16_Futuras_Mejoras_y_Feedback_Docente.md`](../16_Futuras_Mejoras_y_Feedback_Docente.md) y [`17_Parametros_Ecuaciones_Simulacion_Literatura.md`](../17_Parametros_Ecuaciones_Simulacion_Literatura.md) (Sección 1).
 2. **Selección del paquete termodinámico NRTL en ChemCAD (`Z-01`, `Z-02`, `V-101`, `SC-01`):**
    - Justifica metodológicamente emplear **NRTL** para la fase líquida polar agua–etanol–ácidos orgánicos–furfural junto con ley de Henry / ecuación de estado cúbica para gases disueltos ($\text{CO}_2$, $\text{CH}_4$) en `Z-01`, `Z-02`, `A-02` y `SC-01`.
-3. **Balances de calor de reacción en reactores (`R-01`, `R-02`, `R-03`, `BF-01`, `BF-02`) y potencia térmica de lignina en caldera/CHP (`M-01`):**
-   - Las entalpías estándar de formación ($\Delta H_f^\circ$) permiten calcular rigurosamente los calores de hidrólisis ácida/enzimática y de fermentación exotérmica (necesarios para dimensionar los lazos de refrigeración en `BF-01` y `BF-02`, p. ej. $\Delta H_{\text{rxn}} \approx -84{,}5\ \text{MJ/kmol}$ glucosa o $-20{,}19\ \text{kcal/mol}$, exotérmica según el convenio de signos de la Tabla 3 donde HHV reactivo $>$ HHV etanol), así como el poder calorífico superior de la torta rica en lignina (`LIGNIN`, $\text{HHV} = 3{,}265\ \text{GJ/kmol} \approx 26{,}66\ \text{MJ/kg}$) enviada a valorización energética / cogeneración (`M-01`) o al digestor `DA-01`.
+3. **Balances de calor de reacción en reactores (`R-01`, `R-02`, `R-03`, `BF-01`, `BF-02`) y potencia térmica de lignina en caldera/CHP (`Q-02`):**
+   - Las entalpías estándar de formación ($\Delta H_f^\circ$) permiten calcular rigurosamente los calores de hidrólisis ácida/enzimática y de fermentación exotérmica (necesarios para dimensionar los lazos de refrigeración en `BF-01` y `BF-02`, p. ej. $\Delta H_{\text{rxn}} \approx -84{,}5\ \text{MJ/kmol}$ glucosa o $-20{,}19\ \text{kcal/mol}$, exotérmica según el convenio de signos de la Tabla 3 donde HHV reactivo $>$ HHV etanol), así como el poder calorífico superior de la torta rica en lignina (`LIGNIN`, $\text{HHV} = 3{,}265\ \text{GJ/kmol} \approx 26{,}66\ \text{MJ/kg}$) enviada a valorización energética / cogeneración (`Q-02`) o al digestor `DA-01`.

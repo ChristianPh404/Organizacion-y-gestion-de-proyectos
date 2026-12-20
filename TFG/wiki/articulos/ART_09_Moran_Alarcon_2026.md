@@ -3,7 +3,7 @@ tipo: articulo_cientifico
 id: ART_09
 autores: ["Luis Carlos Morán-Alarcón", "Ángel Galán-Martín", "María del Mar Contreras", "Eulogio Castro"]
 anio: 2026
-equipos_tfg: ["CT-01A", "CT-01B", "CT-01C", "S-01", "R-01", "A-01", "BF-01", "R-02", "R-03", "BF-02", "DA-01", "A-02", "M-01"]
+equipos_tfg: ["CT-01A", "CT-01B", "CT-01C", "S-01", "R-01", "A-01", "BF-01", "R-02", "R-03", "BF-02", "DA-01", "A-02", "Q-02"]
 pdf_original: "F:\\universidad\\4º\\proyectos\\Organizacion y gestion de proyectos\\TFG\\Articulos\\Moran-Alarcon (2026) - Recent advances and future perspectives in the valorization of olive biomass.pdf"
 ---
 
@@ -84,4 +84,4 @@ Según la Tabla 1 y Sección 3.1 del artículo (datos España 2022–2024/25, co
 1. **Justificación estratégica del escenario multicampaña (`B-1`, `B-2`, `B-4`) en Tomo I (Cap. 1 y Cap. 3):** Acredita la disponibilidad masiva de las tres biomasas seleccionadas en España y Andalucía (3,95 Mt/año de poda, 0,30 Mt/año de hoja de almazara y 0,35 Mt/año de hueso), así como la necesidad logística de operar por campañas en Loja (Granada) para mitigar la estacionalidad y heterogeneidad señaladas en la Sección 8.
 2. **Soporte al criterio de doble base química en `15_Proceso_Paso_a_Paso...` y `diseno_equipos.py`:** La Tabla 1 confirma la marcada diferencia composicional entre hueso (bajos extractivos 6,3 %, alta lignina 35,6 % y hemicelulosa 26,0 %), hoja (38,8 % extractivos, 9,9 % grasa) y poda (28,6 % extractivos, 21,6 % celulosa), respaldando el ajuste diferenciado de preacondicionamiento (`CL-01`, `AS-01`, `S-01`, `T-02`/`T-03`) por campaña.
 3. **Validación de la ruta en dos etapas (`R-01` -> `A-01` -> `BF-01` + `R-02` -> `BF-02`):** Recoge específicamente los rendimientos combinados C5+C6 sobre hueso (162,2 g EtOH/kg con detoxificación por carbón activo y *E. coli* SL100 + *S. cerevisiae* [44]) y sobre hoja con pretratamiento ácido + Organosolv EtOH 50 % (102 g EtOH/kg [52]), validando el empleo de `A-01`, `BF-01` y `BF-02`.
-4. **Respaldo de la línea de digestión anaerobia (`DA-01`) y *upgrading* (`A-02`, `M-01`):** Documenta la viabilidad de reactores UASB mesófilos (35–37 °C) sobre efluentes/residuos oleícolas, la exigencia de pureza para biometano y el papel de la valorización de lignina Organosolv y co-productos para asegurar el *payback* económico del proyecto (Tomo I Cap. 5 y Estudio Económico).
+4. **Respaldo de la línea de digestión anaerobia (`DA-01`) y *upgrading* (`A-02`, `Q-02`):** Documenta la viabilidad de reactores UASB mesófilos (35–37 °C) sobre efluentes/residuos oleícolas, la exigencia de pureza para biometano y el papel de la valorización de lignina Organosolv y co-productos para asegurar el *payback* económico del proyecto (Tomo I Cap. 5 y Estudio Económico).
