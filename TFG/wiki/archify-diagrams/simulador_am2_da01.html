@@ -91,7 +91,19 @@
     .charts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
     @media (max-width: 1120px) { .charts-grid { grid-template-columns: 1fr; } }
     canvas { width: 100%; height: 220px; background: #0f172a; border-radius: 8px; border: 1px solid #1e293b; display: block; }
-    .chart-title { font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px; display: flex; justify-content: space-between; }
+    .chart-title { font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .stage-legend { display: none; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; font-size: 11.5px; color: #cbd5e1; }
+    .stage-legend.visible { display: flex; }
+    .stage-chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); font-weight: 600; }
+    .stage-swatch { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+    .transition-panel { display: none; background: var(--panel); border: 1px solid var(--border); border-left: 4px solid #f59e0b; border-radius: 10px; padding: 12px 15px; margin-bottom: 14px; font-size: 12px; }
+    .transition-panel.visible { display: block; }
+    .transition-panel h3 { font-size: 12.5px; color: #fbbf24; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .transition-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 900px) { .transition-grid { grid-template-columns: 1fr; } }
+    .transition-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+    .transition-card strong { color: #f8fafc; }
+    .transition-card p { color: #cbd5e1; margin-top: 4px; font-size: 11.5px; line-height: 1.5; }
 
     .diagram-box {
       background: #0f172a; border: 1px solid #1e293b; border-radius: 10px;
@@ -235,6 +247,15 @@
         </svg>
       </div>
 
+      <!-- LEYENDA DE ETAPAS (SOLO EN TRANSICIÓN 289 d) -->
+      <div id="stage-legend" class="stage-legend">
+        <span style="color:var(--muted);font-weight:600;">Etapas de campaña:</span>
+        <span class="stage-chip"><span class="stage-swatch" style="background:rgba(245,158,11,0.55);"></span>B-1 · Hueso (0–36.1 d)</span>
+        <span class="stage-chip"><span class="stage-swatch" style="background:rgba(52,211,153,0.55);"></span>B-2 · Hoja (36.1–132.4 d)</span>
+        <span class="stage-chip"><span class="stage-swatch" style="background:rgba(167,139,250,0.60);"></span>B-4 · Madera (132.4–289 d)</span>
+        <span style="color:#fbbf24;font-size:11px;">| Líneas verticales discontinuas = cambio de campaña</span>
+      </div>
+
       <!-- GRÁFICAS -->
       <div class="charts-grid">
         <div class="panel" style="padding:10px 12px;">
@@ -245,6 +266,12 @@
           <div class="chart-title"><span>Producción de Metano (Nm³/h) y pH</span><span style="color:var(--muted)">Dinámica acoplada</span></div>
           <canvas id="cv-gas" width="520" height="220"></canvas>
         </div>
+      </div>
+
+      <!-- EXPLICACIÓN DINÁMICA DE PICOS EN TRANSICIÓN 289 d -->
+      <div id="transition-panel" class="transition-panel">
+        <h3>Diagnóstico de Transiciones de Campaña (0–289 días)</h3>
+        <div id="transition-content" class="transition-grid"></div>
       </div>
 
       <div class="panel" style="padding:10px 12px;margin-bottom:14px;">
@@ -438,24 +465,101 @@
         boxM2.setAttribute('stroke', '#34d399');
       }
 
+      const stageBands = currentMode === 'ANUAL' ? [
+        { t0: 0, t1: 36.1, label: 'B-1 Hueso', fill: 'rgba(245, 158, 11, 0.10)', line: '#f59e0b', text: '#fcd34d' },
+        { t0: 36.1, t1: 132.4, label: 'B-2 Hoja', fill: 'rgba(52, 211, 153, 0.09)', line: '#34d399', text: '#6ee7b7' },
+        { t0: 132.4, t1: 289.0, label: 'B-4 Madera', fill: 'rgba(167, 139, 250, 0.11)', line: '#a78bfa', text: '#c4b5fd' }
+      ] : null;
+
+      const stageLegend = document.getElementById('stage-legend');
+      const transPanel = document.getElementById('transition-panel');
+      if (stageLegend) stageLegend.classList.toggle('visible', currentMode === 'ANUAL');
+      if (transPanel) transPanel.classList.toggle('visible', currentMode === 'ANUAL');
+
+      let peakSubMarker = null;
+      let peakGasMarker = null;
+      if (currentMode === 'ANUAL') {
+        const preB4 = series.find(d => d.t >= 131 && d.t <= 132.4) || series[0];
+        const postB4 = series.filter(d => d.t >= 132.4 && d.t <= 170);
+        const peakS2Pt = postB4.reduce((best, d) => (d.S2 > best.S2 ? d : best), postB4[0]);
+        const peakS1Pt = postB4.reduce((best, d) => (d.S1 > best.S1 ? d : best), postB4[0]);
+        const stepQPt = postB4.find(d => d.t >= 134) || postB4[0];
+        const minPhPt = postB4.reduce((best, d) => (d.pH < best.pH ? d : best), postB4[0]);
+        peakSubMarker = { t: peakS2Pt.t, val: peakS2Pt.S2, key: 'S2', label: `Pico B-2→B-4: ${peakS2Pt.S2.toFixed(2)} mM (t=${peakS2Pt.t.toFixed(0)}d)` };
+        peakGasMarker = { t: stepQPt.t, val: stepQPt.qCH4, key: 'qCH4', label: `Salto +${(stepQPt.qCH4 - preB4.qCH4).toFixed(0)} Nm³/h` };
+
+        const tc = document.getElementById('transition-content');
+        if (tc) {
+          tc.innerHTML = `
+            <div class="transition-card">
+              <strong>1. Cambio B-1 → B-2 (día 36.1): transición suave</strong>
+              <p>La DQO biodegradable apenas varía (<code>15.92 → 15.99 g/L</code>, +0.4 %) y <code>D</code> sube un 1.8 %. La biomasa ya está adaptada, por lo que S₁, VFA y metano evolucionan casi sin pico apreciable.</p>
+            </div>
+            <div class="transition-card">
+              <strong>2. Cambio B-2 → B-4 (día 132.4): origen del pico principal</strong>
+              <p>Al entrar poda/madera (B-4), <code>S₁,in</code> salta un <b>+20.2 %</b> (<code>15.99 → 19.22 g/L</code>). Como la biomasa (X₁, X₂) tarda ~25–30 días en crecer hasta su nuevo equilibrio, se produce un transitorio de ~1–2 días: <b>S₁</b> sube a <code>${peakS1Pt.S1.toFixed(2)} g/L</code>, los <b>VFA (S₂)</b> repuntan de <code>${preB4.S2.toFixed(2)}</code> a <code>${peakS2Pt.S2.toFixed(2)} mM</code>, el <b>CH₄</b> da un escalón de <code>+${(stepQPt.qCH4 - preB4.qCH4).toFixed(0)} Nm³/h</code> y el <b>pH</b> cae levemente a <code>${minPhPt.pH.toFixed(2)}</code>. Queda muy lejos de la inhibición Haldane (48.7 mM), pero en planta exige gasómetro pulmón o rampa de carga de 3–5 días.</p>
+            </div>
+          `;
+        }
+      }
+
       drawLineChart('cv-sub', series, [
         { key: 'S1', color: '#38bdf8', label: 'S₁ DQO (g/L)' },
         { key: 'S2', color: '#fbbf24', label: 'S₂ VFA (mM)' }
-      ]);
+      ], stageBands, peakSubMarker);
       drawLineChart('cv-gas', series, [
         { key: 'qCH4', color: '#34d399', label: 'Q CH₄ (Nm³/h)' },
         { key: 'pH', color: '#fb7185', label: 'pH', rightAxis: true, minY: 5.5, maxY: 7.8 }
-      ]);
+      ], stageBands, peakGasMarker);
       drawHaldane(last.S2, last.D_ref, alpha);
     }
 
-    function drawLineChart(id, data, specs) {
+    function drawLineChart(id, data, specs, stageBands = null, peakMarker = null) {
       const cv = document.getElementById(id);
       const ctx = cv.getContext('2d');
       const W = cv.width, H = cv.height;
       ctx.clearRect(0, 0, W, H);
-      const pad = { l: 44, r: 44, t: 24, b: 26 };
+      const pad = { l: 44, r: 44, t: 30, b: 26 };
       const cw = W - pad.l - pad.r, ch = H - pad.t - pad.b;
+
+      const leftSpecs = specs.filter(s => !s.rightAxis);
+      const maxL = Math.max(1, ...data.flatMap(d => leftSpecs.map(s => d[s.key]))) * 1.15;
+      const tMax = data[data.length - 1].t || 1;
+
+      // Bandas de color por etapa de campaña (modo Transición 289 d)
+      if (stageBands) {
+        stageBands.forEach((b, i) => {
+          const x0 = pad.l + (b.t0 / tMax) * cw;
+          const x1 = pad.l + (Math.min(b.t1, tMax) / tMax) * cw;
+          ctx.fillStyle = b.fill;
+          ctx.fillRect(x0, pad.t, Math.max(0, x1 - x0), ch);
+
+          // Etiqueta de etapa en la parte inferior del área
+          ctx.fillStyle = b.text;
+          ctx.font = 'bold 10px sans-serif';
+          const cx = (x0 + x1) / 2;
+          ctx.textAlign = 'center';
+          ctx.fillText(b.label, cx, pad.t + ch - 6);
+          ctx.textAlign = 'left';
+
+          // Línea vertical en cada cambio de etapa (i > 0)
+          if (i > 0) {
+            ctx.save();
+            ctx.strokeStyle = b.line;
+            ctx.setLineDash([4, 3]);
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.moveTo(x0, pad.t);
+            ctx.lineTo(x0, pad.t + ch);
+            ctx.stroke();
+            ctx.restore();
+
+            ctx.fillStyle = b.text;
+            ctx.font = '9.5px monospace';
+            ctx.fillText(`d ${b.t0.toFixed(0)}`, x0 + 3, pad.t + 11);
+          }
+        });
+      }
 
       // Grid
       ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1;
@@ -463,10 +567,6 @@
         const y = pad.t + (ch * g) / 4;
         ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(W - pad.r, y); ctx.stroke();
       }
-
-      const leftSpecs = specs.filter(s => !s.rightAxis);
-      const maxL = Math.max(1, ...data.flatMap(d => leftSpecs.map(s => d[s.key]))) * 1.12;
-      const tMax = data[data.length - 1].t || 1;
 
       specs.forEach((s, idx) => {
         const minY = s.minY ?? 0;
@@ -483,8 +583,27 @@
 
         // Legend
         ctx.fillStyle = s.color; ctx.font = '11px sans-serif';
-        ctx.fillText('● ' + s.label, pad.l + idx * 140, 15);
+        ctx.fillText('● ' + s.label, pad.l + idx * 145, 16);
       });
+
+      // Marcador destacado del pico de transición B-2 -> B-4
+      if (peakMarker) {
+        const px = pad.l + (peakMarker.t / tMax) * cw;
+        const norm = Math.max(0, Math.min(1, peakMarker.val / (maxL || 1)));
+        const py = pad.t + ch * (1 - norm);
+        ctx.fillStyle = '#fbbf24';
+        ctx.beginPath();
+        ctx.arc(px, py, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.fillStyle = '#fde68a';
+        ctx.font = 'bold 10px sans-serif';
+        const tx = Math.min(px + 8, W - pad.r - 145);
+        ctx.fillText(peakMarker.label, tx, Math.max(pad.t + 22, py - 6));
+      }
 
       ctx.fillStyle = '#94a3b8'; ctx.font = '10px monospace';
       ctx.fillText(maxL.toFixed(0), 6, pad.t + 8);
@@ -522,17 +641,48 @@
       ctx.strokeStyle = '#fb7185'; ctx.setLineDash([6, 4]); ctx.lineWidth = 1.6;
       ctx.beginPath(); ctx.moveTo(pad.l, yWash); ctx.lineTo(W - pad.r, yWash); ctx.stroke();
       ctx.setLineDash([]);
-      ctx.fillStyle = '#fb7185'; ctx.font = '11px sans-serif';
-      ctx.fillText(`Tasa de lavado α·D + kd₂ = ${wash.toFixed(3)} d⁻¹`, pad.l + 10, Math.max(pad.t + 12, yWash - 6));
 
       // Punto actual
       const muCurr = P.mu2_max * currS2 / (P.Ks2 + currS2 + (currS2 * currS2) / P.Ki2);
       const px = pad.l + Math.min(1, currS2 / sMax) * cw;
       const py = pad.t + ch * (1 - muCurr / muMaxY);
+
+      // Etiqueta de lavado en el lado opuesto al punto de operación para evitar solapamientos
+      const washText = `Tasa de lavado α·D + kd₂ = ${wash.toFixed(3)} d⁻¹`;
+      const washOnRight = px < pad.l + cw * 0.55;
+      const washY = yWash < pad.t + 22 ? yWash + 14 : yWash - 6;
+      ctx.fillStyle = '#fb7185';
+      ctx.font = '11px sans-serif';
+      ctx.textAlign = washOnRight ? 'right' : 'left';
+      ctx.fillText(washText, washOnRight ? (W - pad.r - 4) : (pad.l + 10), washY);
+      ctx.textAlign = 'left';
+
+      // Marcador del punto de operación con etiqueta con fondo para máxima legibilidad
       ctx.fillStyle = '#34d399';
       ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 11px sans-serif';
-      ctx.fillText(`Operación (S₂=${currS2.toFixed(1)} mM)`, Math.min(px + 10, W - 160), Math.max(pad.t + 14, py - 8));
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1.5; ctx.stroke();
+
+      const opText = `Operación (S₂ = ${currS2.toFixed(1)} mM)`;
+      ctx.font = 'bold 11px sans-serif';
+      const tw = ctx.measureText(opText).width;
+      const boxW = tw + 12;
+      const boxH = 20;
+      let bx = px + 12;
+      if (bx + boxW > W - pad.r) bx = px - boxW - 12;
+      let by = py - boxH - 8;
+      if (by < pad.t + 2) by = py + 10;
+      if (by + boxH > pad.t + ch - 2) by = pad.t + ch - boxH - 4;
+
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.90)';
+      ctx.strokeStyle = 'rgba(52, 211, 153, 0.65)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.roundRect ? ctx.roundRect(bx, by, boxW, boxH, 5) : ctx.rect(bx, by, boxW, boxH);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillText(opText, bx + 6, by + 13.5);
 
       ctx.fillStyle = '#94a3b8'; ctx.font = '10px monospace';
       ctx.fillText('0 mM', pad.l, H - 8);
@@ -557,7 +707,7 @@
 
     ['sl-D', 'sl-S1', 'sl-alpha', 'sl-Z'].forEach(id => {
       document.getElementById(id).addEventListener('input', () => {
-        if (currentMode === 'ANUAL') {
+        if (currentMode === 'ANUAL' && (id === 'sl-D' || id === 'sl-S1')) {
           currentMode = 'B-2';
           document.querySelectorAll('.preset-btn').forEach(b => b.classList.toggle('active', b.dataset.camp === 'B-2'));
         }
