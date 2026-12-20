@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tuberías, Bombas y Transporte — TFG Biorrefinería Oleícola</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('tfg-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg-page: #F4EFE6;
+      --bg-surface: #FAF7F2;
+      --bg-subtle: #EAE1D3;
+      --bg-contrast: #181615;
+      --ink-contrast: #F5F0E8;
+      --border: #D8CCBA;
+      --ink-primary: #181615;
+      --ink-body: #332E2A;
+      --ink-muted: #6E655C;
+      --accent: #C2593F;
+      --accent-soft: rgba(194, 89, 63, 0.11);
+      --warn: #B4691E;
+      --warn-soft: rgba(180, 105, 30, 0.12);
+      --ok: #2E6F52;
+      --ok-soft: rgba(46, 111, 82, 0.12);
+      --font-display: 'Newsreader', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+    html[data-theme="dark"] {
+      --bg-page: #141210;
+      --bg-surface: #1D1A17;
+      --bg-subtle: #27231F;
+      --bg-contrast: #24201C;
+      --ink-contrast: #F5F0E8;
+      --border: #38322C;
+      --ink-primary: #F5F0E8;
+      --ink-body: #DDD5C9;
+      --ink-muted: #A3988C;
+      --accent: #DF7356;
+      --accent-soft: rgba(223, 115, 86, 0.16);
+      --warn: #E6A147;
+      --warn-soft: rgba(230, 161, 71, 0.15);
+      --ok: #52B788;
+      --ok-soft: rgba(82, 183, 136, 0.15);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-page);
+      color: var(--ink-body);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    .accent-rail { position: fixed; inset: 0 auto 0 0; width: 5px; background: var(--accent); z-index: 40; }
+    .shell { max-width: 1160px; margin: 0 auto; padding: 24px 24px 56px 32px; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      flex-wrap: wrap; padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 24px;
+    }
+    .top-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--bg-surface); color: var(--ink-primary);
+      text-decoration: none; font-family: var(--font-sans); font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #FAF7F2; }
+    .btn-primary:hover { background: var(--bg-contrast); border-color: var(--bg-contrast); color: var(--ink-contrast); }
+
+    h1 { font-family: var(--font-display); font-size: clamp(1.65rem, 3vw, 2.3rem); color: var(--ink-primary); margin-bottom: 6px; line-height: 1.15; }
+    .subtitle { color: var(--ink-muted); font-size: 0.94rem; margin-bottom: 18px; max-width: 72ch; }
+
+    .status-banner {
+      background: var(--warn-soft); border: 1px solid var(--warn); border-left: 4px solid var(--warn);
+      border-radius: 10px; padding: 12px 16px; margin-bottom: 22px; font-size: 0.88rem; color: var(--ink-primary);
+    }
+    .status-banner strong { color: var(--warn); }
+
+    .cat-tabs {
+      display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px;
+      background: var(--bg-surface); border: 1px solid var(--border); padding: 6px; border-radius: 12px;
+    }
+    .cat-tab {
+      border: none; background: transparent; color: var(--ink-muted); padding: 8px 14px;
+      border-radius: 8px; font-family: var(--font-sans); font-size: 0.84rem; font-weight: 600; cursor: pointer;
+    }
+    .cat-tab.active { background: var(--bg-contrast); color: var(--ink-contrast); }
+
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } .shell { padding: 16px 14px 48px 20px; } }
+
+    .card {
+      background: var(--bg-surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 18px 20px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+    .tag {
+      font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600; padding: 3px 9px;
+      border-radius: 999px; background: var(--bg-contrast); color: var(--ink-contrast);
+    }
+    .pill-pend {
+      font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600; padding: 3px 9px;
+      border-radius: 999px; background: var(--warn-soft); color: var(--warn); text-transform: uppercase;
+    }
+    .pill-ok {
+      font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600; padding: 3px 9px;
+      border-radius: 999px; background: var(--ok-soft); color: var(--ok); text-transform: uppercase;
+    }
+    .card h2 { font-family: var(--font-display); font-size: 1.2rem; color: var(--ink-primary); line-height: 1.25; }
+    .card p { font-size: 0.88rem; color: var(--ink-muted); }
+    .eq-box {
+      background: var(--bg-subtle); border: 1px solid var(--border); border-left: 3px solid var(--accent);
+      border-radius: 8px; padding: 10px 12px; overflow-x: auto; font-size: 0.92rem; color: var(--ink-primary);
+    }
+    .meta-list { list-style: none; display: grid; gap: 5px; font-size: 0.83rem; }
+    .meta-list li { padding: 5px 9px; border-radius: 6px; background: var(--bg-page); border: 1px solid var(--border); }
+    .meta-list code { font-family: var(--font-mono); color: var(--accent); font-weight: 600; }
+    .icon-sun { display: none; } .icon-moon { display: block; }
+    html[data-theme="dark"] .icon-sun { display: block; } html[data-theme="dark"] .icon-moon { display: none; }
+  </style>
+</head>
+<body>
+  <div class="accent-rail" aria-hidden="true"></div>
+  <div class="shell">
+    <header class="topbar">
+      <div class="top-left">
+        <a class="btn btn-primary" href="../../index.html">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          <span>Portal TFG</span>
+        </a>
+        <a class="btn" href="./auditoria_equipos.html">Auditoría de Equipos (49)</a>
+      </div>
+      <button type="button" class="btn" id="theme-toggle">
+        <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <span id="theme-label">Modo oscuro</span>
+      </button>
+    </header>
+
+    <h1>Tuberías, Bombas, Compresores y Transporte de Sólidos</h1>
+    <p class="subtitle">Módulo de dimensionamiento hidráulico, neumático y de manejo mecánico de sólidos de la Biorrefinería Oleícola (líneas de proceso, bombeo, compresión de biogás, cintas, tornillos sinfín y elevadores).</p>
+
+    <div class="status-banner">
+      <strong>Módulo en desarrollo:</strong> las ecuaciones base y criterios de diseño ya están estructurados, pero los resultados numéricos definitivos de pérdidas de carga, potencias de bombeo y selección de catálogo quedan <strong>pendientes de medir las longitudes reales de tubería ($L$), accesorios ($\sum K$) y cotas geométricas ($\Delta z$)</strong> sobre el plano de implantación / modelo 3D.
+    </div>
+
+    <div class="cat-tabs" role="tablist">
+      <button class="cat-tab active" data-cat="all">Todos los sistemas</button>
+      <button class="cat-tab" data-cat="solidos">Transporte de Sólidos</button>
+      <button class="cat-tab" data-cat="tuberias">Tuberías</button>
+      <button class="cat-tab" data-cat="bombas">Bombas</button>
+      <button class="cat-tab" data-cat="compresores">Compresores y Soplantes</button>
+    </div>
+
+    <main id="cards-grid" class="grid"></main>
+  </div>
+
+  <script>
+    const ITEMS = [
+      {
+        cat: 'solidos',
+        tag: 'CT-01',
+        status: 'parcial',
+        statusLabel: 'Ancho calculado · Pendiente L y Δz',
+        title: 'Cinta Transportadora Principal de Biomasa (Alimentación a I-01 / Pretratamiento)',
+        desc: 'Transporta biomasa bruta en las 3 campañas bajo el electroimán I-01. El ancho normalizado ya está justificado por ISO 5048 para la campaña gobernante B-2 (hoja de olivo).',
+        latex: String.raw`Q_v = \frac{\dot{m}_{01} f_{\text{sd}}}{\rho_{\text{ap}}} = 135{,}3\text{ m}^3/\text{h}, \quad A_{\text{req}} = 0{,}0376\text{ m}^2 \implies B_c = 1000\text{ mm}`,
+        bullets: [
+          '<code>Cálculo cerrado:</code> B_c = 1000 mm, v = 1,0 m/s, artesa 20°, h_lecho ≈ 90 mm (coherente con I-01).',
+          '<code>Pendiente de layout:</code> longitud L (m) y desnivel Δz (m) para calcular potencia motriz ISO 5048.'
+        ]
+      },
+      {
+        cat: 'solidos',
+        tag: 'TS-01..04',
+        status: 'pendiente',
+        statusLabel: 'Pendiente longitudes',
+        title: 'Tornillos Sinfín de Biomasa Molida, Torta WIS y Lignina',
+        desc: 'Transporte cerrado estanco para biomasa seca hacia R-01, torta WIS de F-01 a R-02, pulpa de F-02 a R-03 y lignina hacia caldera Q-01 / silo SL-04.',
+        latex: String.raw`Q_v = 60\,\frac{\pi}{4}(D^2 - d^2)\,p\,n\,\varphi, \qquad P_{\text{el}} = \frac{\dot{m}\,g\,(L\,f_{\text{mat}} + \Delta z)}{3600\,\eta}`,
+        bullets: [
+          '<code>Criterio CEMA:</code> grado de llenado φ = 0,30–0,45 según abrasividad y humedad de la biomasa.',
+          '<code>Pendiente:</code> longitud L, ángulo de inclinación θ y factor de material CEMA por tramo.'
+        ]
+      },
+      {
+        cat: 'solidos',
+        tag: 'EC-01',
+        status: 'pendiente',
+        statusLabel: 'Pendiente caudal descarga',
+        title: 'Elevador de Cangilones (Carga de Silos SL-01, H = 15 m)',
+        desc: 'Elevación vertical de hueso de aceituna (B-1) desde tolva de recepción de camiones hasta cabeza de la batería de 3 silos SL-01.',
+        latex: String.raw`P_{\text{el}} = \frac{\dot{m}_{\text{carga}}\,g\,H_{\text{elev}}}{3600\,\eta_{\text{mec}}}\,f_{\text{arranque}}`,
+        bullets: [
+          '<code>Dato conocido:</code> altura de silos H = 15,0 m (SL-01), ρ_ap = 700 kg/m³.',
+          '<code>Pendiente:</code> caudal pico de descarga de camiones (t/h) y altura total con distribuidor superior.'
+        ]
+      },
+      {
+        cat: 'tuberias',
+        tag: 'LIN-PROC',
+        status: 'pendiente',
+        statusLabel: 'Pendiente isométrico',
+        title: 'Tuberías de Proceso (Líquidos, Slurries, Etanol y Vinazas)',
+        desc: 'Dimensionamiento de diámetros nominales (DN) y pérdidas de carga por fricción y accesorios en las 179 corrientes del PFD/P&ID.',
+        latex: String.raw`D = \sqrt{\frac{4\,Q}{\pi\,v}}, \qquad \Delta P = \left(f\frac{L}{D} + \sum K\right)\frac{\rho v^2}{2}`,
+        bullets: [
+          '<code>Velocidades de diseño:</code> líquidos 1,5–2,5 m/s · slurries 1,5–2,0 m/s · vapor 25–40 m/s · biogás 15–20 m/s.',
+          '<code>Pendiente:</code> tabla de longitudes L, codos/válvulas ΣK, Schedule y material por línea (Alloy 20 / AISI 316L / CS).'
+        ]
+      },
+      {
+        cat: 'bombas',
+        tag: 'P-01..XX',
+        status: 'pendiente',
+        statusLabel: 'Pendiente H_man y NPSH',
+        title: 'Bombas Centrífugas, de Slurry (Cavidad Progresiva) y Dosificadoras',
+        desc: 'Impulsión de hidrolizados, disolvente Organosolv, slurries de alta viscosidad (R-01, R-02, R-03), vinazas y dosificación de H₂SO₄, NH₃ y enzimas.',
+        latex: String.raw`H_{\text{man}} = \Delta z + \frac{\Delta P}{\rho g} + h_f, \qquad P_{\text{el}} = \frac{\rho g Q H_{\text{man}}}{\eta_b\,\eta_m}, \qquad \text{NPSH}_d > \text{NPSH}_r + 0{,}5\text{ m}`,
+        bullets: [
+          '<code>Selección por fluido:</code> centrífugas químicas ISO 2858 para líquidos; cavidad progresiva / lobulares para slurries.',
+          '<code>Pendiente:</code> longitudes, cotas Δz y pérdidas en intercambiadores/filtros para cerrar H_man y curva de catálogo.'
+        ]
+      },
+      {
+        cat: 'compresores',
+        tag: 'K-01 / BL-01',
+        status: 'pendiente',
+        statusLabel: 'Pendiente P_desc y pérdidas',
+        title: 'Compresor de Biogás (8 bar a A-02A/B) y Soplantes de Aire',
+        desc: 'Compresión del biogás generado en DA-01 hasta 8 bar para el sistema Water Scrubbing, más soplantes de combustión (Q-01), secado (S-01) y aire de instrumentos.',
+        latex: String.raw`P_{\text{el}} = \frac{\dot{m}\,R\,T_1}{\eta_{\text{is}}\,\eta_m}\,\frac{\gamma}{\gamma - 1}\left[\left(\frac{P_2}{P_1}\right)^{\frac{\gamma-1}{\gamma}} - 1\right]`,
+        bullets: [
+          '<code>Dato conocido:</code> relación de compresión biogás P₂/P₁ ≈ 8 bar / 1,05 bar en A-02A/B; caudal acoplado a DA-01.',
+          '<code>Pendiente:</code> pérdidas de carga en línea de biogás, refrigeración intermedia y selección de compresor de tornillo/anillo líquido.'
+        ]
+      }
+    ];
+
+    function render(cat) {
+      const grid = document.getElementById('cards-grid');
+      const list = cat === 'all' ? ITEMS : ITEMS.filter(i => i.cat === cat);
+      grid.innerHTML = list.map((it, idx) => `
+        <article class="card">
+          <div class="card-head">
+            <span class="tag">${it.tag}</span>
+            <span class="${it.status === 'parcial' ? 'pill-ok' : 'pill-pend'}">${it.statusLabel}</span>
+          </div>
+          <h2>${it.title}</h2>
+          <p>${it.desc}</p>
+          <div class="eq-box" id="eq-${idx}"></div>
+          <ul class="meta-list">${it.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+        </article>
+      `).join('');
+
+      const renderMath = () => {
+        if (!window.katex) return;
+        list.forEach((it, idx) => {
+          const el = document.getElementById('eq-' + idx);
+          if (el) window.katex.render(it.latex, el, { displayMode: true, throwOnError: false });
+        });
+      };
+      if (window.katex) renderMath();
+      else window.addEventListener('load', renderMath, { once: true });
+    }
+
+    document.querySelectorAll('.cat-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cat-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        render(btn.dataset.cat);
+      });
+    });
+
+    const root = document.documentElement;
+    const tBtn = document.getElementById('theme-toggle');
+    const tLbl = document.getElementById('theme-label');
+    const sync = (t) => { if (tLbl) tLbl.textContent = t === 'dark' ? 'Modo claro' : 'Modo oscuro'; };
+    sync(root.getAttribute('data-theme') || 'light');
+    tBtn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      sync(next);
+      try { localStorage.setItem('tfg-theme', next); } catch (e) {}
+    });
+
+    render('all');
+  </script>
+</body>
+</html>
