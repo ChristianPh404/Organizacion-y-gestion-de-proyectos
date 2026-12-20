@@ -17,7 +17,7 @@ Este archivo define las reglas de arquitectura, mantenimiento y calidad que **cu
 El agente **lee** estas fuentes para extraer conocimiento, pero **NUNCA las modifica ni las borra**:
 1. `F:\universidad\4º\proyectos\Organizacion y gestion de proyectos\TFG\Articulos\` — Artículos científicos base del estudio de mercado y proceso.
 2. `F:\universidad\4º\proyectos\Organizacion y gestion de proyectos\TFG\Estudio_de_Mercado\Datos_y_Fuentes_Oficiales\` — AICA, MAPA, MITECO, CORES, DOUE, SABI, MIEA.
-3. `F:\universidad\Mi_TFG\` — Libros de bioetanol, bioprocesos (Shijie Liu), control, GEKKO, `Seminario2`, transcripciones de tutorías y `library.bib`. *(Nota crítica: `Mi_TFG\plano\Fatima.dwg` es una copia antigua; el plano maestro activo está en `4º\proyectos\Organizacion y gestion de proyectos\Planos_DWG\Fatima.dwg`.)*
+3. `F:\universidad\Mi_TFG\` — Libros de bioetanol, bioprocesos (Shijie Liu), control, GEKKO, `Seminario2`, transcripciones de tutorías y `library.bib`. *(Nota crítica: `Mi_TFG\plano\TFG.dwg` es una copia antigua; el plano maestro activo está en `4º\proyectos\Organizacion y gestion de proyectos\Planos_DWG\TFG.dwg`.)*
 4. `F:\universidad\libros_auxiliares_para_tfg\` — Manuales de referencia (Turton, Seborg, Storch de Gracia, Al-Malah Aspen Plus, Himmelblau, Rice & Do, SCADA Security, Six Sigma).
 5. `F:\universidad\TFG\Programacion\` — Código fuente Python y bases de datos SQLite del motor de cálculo hidráulico, vapor y bombas.
 
@@ -30,8 +30,8 @@ El agente es el **propietario del mantenimiento** de esta carpeta. Aquí el cono
   - `log.md`: registro cronológico *append-only* de ingestas, consultas archivadas y pasadas de *lint*.
 
 ### Capa 3 — Entregables Oficiales del TFG (Salida)
-Memorias LaTeX (`estudio_mercado2.tex`, `estudio_localizacion.tex`, `estudio_implantacion.tex`), planos CAD (`Planos_DWG\Fatima.dwg`) y SCADA 3D (`SCADA_Biorrefineria\`).
-- **Regla de oro editorial:** Las memorias LaTeX **nunca** mencionan nombres de archivos locales internos (como `Fatima.dwg` o nombres de pestañas CAD) ni referencias a esta wiki.
+Memorias LaTeX (`estudio_mercado2.tex`, `estudio_localizacion.tex`, `estudio_implantacion.tex`), planos CAD (`Planos_DWG\TFG.dwg`) y SCADA 3D (`SCADA_Biorrefineria\`).
+- **Regla de oro editorial:** Las memorias LaTeX **nunca** mencionan nombres de archivos locales internos (como `TFG.dwg` o nombres de pestañas CAD) ni referencias a esta wiki.
 
 ---
 

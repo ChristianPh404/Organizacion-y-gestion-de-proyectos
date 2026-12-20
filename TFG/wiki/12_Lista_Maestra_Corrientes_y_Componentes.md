@@ -4,7 +4,7 @@ area: proceso
 estado: activo
 actualizado: 2026-11-29
 fuentes:
-  - "Planos_DWG/Fatima.dwg (MPRE y D_bloques)"
+  - "Planos_DWG/TFG.dwg (MPRE y D_bloques)"
   - "Estudio_de_Mercado/estudio_mercado2.tex"
   - "Memoria_ingenieria_y_mercado.md"
   - "TFG/wiki/10_Ingesta_Seminario2_y_Reactores.md"

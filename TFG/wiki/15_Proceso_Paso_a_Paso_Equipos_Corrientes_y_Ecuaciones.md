@@ -4,7 +4,7 @@ area: proceso
 estado: verificado
 actualizado: 2026-12-07
 fuentes:
-  - "Planos_DWG/Fatima.dwg (MPRE y D_bloques)"
+  - "Planos_DWG/TFG.dwg (MPRE y D_bloques)"
   - "F:\\universidad\\TFG\\Programacion\\diseno_equipos.py"
   - "F:\\universidad\\TFG\\Programacion\\cinetica_y_destilacion.py"
   - "TFG/TOMO1/generar_capitulo7_tex.py"

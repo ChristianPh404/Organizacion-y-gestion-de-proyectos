@@ -31,7 +31,7 @@ actualizado: 2026-12-12
 - **Acciones aplicadas / pendientes:**
   - [x] Separar **Sala de Control Central (Área 10, `400 m²`)** y **Laboratorio de Control de Calidad e I+D (Área 11, `700 m²`)** en el Apartado 5.5 del Tomo I (14 actividades SLP, matriz 14 × 14 y nuevo diagrama triangular).
   - [ ] **Tomo II (Planos — Implantación):** Actualizar los planos CAD de Interrelación de Actividades, Interrelación de Espacios e Implantación General para reflejar las 14 actividades separadas.
-  - [ ] **Tomo I (Apartado 5.2):** Exportar la pestaña `D_bloques` de `Fatima.dwg` a `TOMO1/figuras/D_bloques.pdf` para que se inserte automáticamente.
+  - [ ] **Tomo I (Apartado 5.2):** Exportar la pestaña `D_bloques` de `TFG.dwg` a `TOMO1/figuras/D_bloques.pdf` para que se inserte automáticamente.
 
 ---
 

@@ -10,3 +10,7 @@
 *.toc
 .vscode/
 TFG/.agents/
+# AutoCAD cache de bloques y copias de seguridad
+.blocksMetadata/
+*.bak
+*_backup_*.dwg

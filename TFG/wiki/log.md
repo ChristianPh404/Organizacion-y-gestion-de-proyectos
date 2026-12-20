@@ -4,7 +4,7 @@
 
 ## [2026-11-24] milestone | Creación inicial del Segundo Cerebro (00..07)
 - Creadas las 7 páginas base de la wiki sintetizando Estudio de Mercado (`estudio_mercado2.pdf`), Localización (`estudio_localizacion.pdf`), Implantación SLP (`estudio_implantacion.pdf`), `Base_Conocimiento_Proceso_PID.md`, `Memoria_ingenieria_y_mercado.md`, `contexto_proyecto.md`, `Plan_Modificaciones_AutoCAD_TFG.xlsx` y `SCADA_Biorrefineria`.
-- Aplicadas las 9 acciones técnicas (`ACC-01..ACC-09`) en las pestañas `MPRE` y `D_bloques` de `Fatima.dwg`.
+- Aplicadas las 9 acciones técnicas (`ACC-01..ACC-09`) en las pestañas `MPRE` y `D_bloques` de `TFG.dwg`.
 
 ## [2026-11-25] milestone | Cierre de Estudio de Implantación y pulido de MPRE/D_bloques
 - Corregido el conflicto `biblatex` vs `thebibliography` en `estudio_implantacion.tex`; compilado limpio a 13 páginas con diagrama triangular cerrado y DNI actualizado.
@@ -15,7 +15,7 @@
 - Escaneadas y catalogadas tres carpetas externas de fuentes crudas (`raw`): `F:\universidad\Mi_TFG` (42 archivos), `F:\universidad\TFG\Programacion` (23 archivos) y `F:\universidad\libros_auxiliares_para_tfg` (20 archivos), creando `08_Biblioteca_y_Fuentes_Externas.md` y `09_Motor_Calculo_Python_y_Bases_Datos.md`.
 - **Lint inicial detectado:**
   1. **Discrepancia de horas operativas anuales:** `estudio_mercado2.tex` y `01_Mercado_y_Capacidad.md` emplean $8.000\text{ h/año}$ ($15,00\text{ t b.s./h}$), mientras que `estudio_implantacion.tex` menciona $6.936\text{ h/año}$ ($17,30\text{ t b.s./h}$). Pendiente armonizar en la memoria final del TFG.
-  2. **Duplicado de plano CAD:** existe una copia antigua de `Fatima.dwg` en `F:\universidad\Mi_TFG\plano\Fatima.dwg`; documentada alerta para usar siempre `4º\proyectos\Organizacion y gestion de proyectos\Planos_DWG\Fatima.dwg`.
+  2. **Duplicado de plano CAD:** existe una copia antigua de `TFG.dwg` en `F:\universidad\Mi_TFG\plano\TFG.dwg`; documentada alerta para usar siempre `4º\proyectos\Organizacion y gestion de proyectos\Planos_DWG\TFG.dwg`.
   3. **Tooling revisado:** `Graphify` no está instalado aún (recomendado instalar vía `uv tool install graphifyy` / `pipx`); `Hermes Agent` evaluado como opcional para automatización 24/7 en Obsidian.
 
 ## [2026-11-29] ingest | Ingesta de Seminario2 y transcripciones + instalación de Graphify

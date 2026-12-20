@@ -1,6 +1,6 @@
 # Contexto de Equipos Incorporados y Modificaciones del Proceso (Extraído del antiguo Apartado 1.3)
 
-> **Nota de trazabilidad:** Este bloque se conserva como referencia técnica interna para mantener la coherencia entre el Diagrama de Flujo (PFD), el P&ID (`Fatima.dwg`) y la implantación física en parcela de la **Biorrefinería Oleícola por Vía Enzimática y Organosolv** ($120.000\text{ t b.s./año}$, P.I. San Isidro, Loja).
+> **Nota de trazabilidad:** Este bloque se conserva como referencia técnica interna para mantener la coherencia entre el Diagrama de Flujo (PFD), el P&ID (`TFG.dwg`) y la implantación física en parcela de la **Biorrefinería Oleícola por Vía Enzimática y Organosolv** ($120.000\text{ t b.s./año}$, P.I. San Isidro, Loja).
 
 ## Equipos nuevos y modificaciones críticas integrados en la distribución en planta
 

@@ -37,7 +37,7 @@ fuentes:
 | Apartado | Contenido | Estado | Ficha Maestra / Herramienta |
 | :---: | :--- | :---: | :--- |
 | **5.1** | **Descripción del proceso seleccionado** | 🟢 Definido | [03_Ingenieria_Proceso_y_Balances.md](03_Ingenieria_Proceso_y_Balances.md), [10_Ingesta_Seminario2_y_Reactores.md](10_Ingesta_Seminario2_y_Reactores.md) |
-| **5.2** | **Diagrama de bloques del proceso** | 🟢 Cerrado | [04_Planos_AutoCAD_y_Modificaciones.md](04_Planos_AutoCAD_y_Modificaciones.md) (`D_bloques` en `Fatima.dwg`) |
+| **5.2** | **Diagrama de bloques del proceso** | 🟢 Cerrado | [04_Planos_AutoCAD_y_Modificaciones.md](04_Planos_AutoCAD_y_Modificaciones.md) (`D_bloques` en `TFG.dwg`) |
 | **5.3** | **Balances de materia y energía globales y por unidad** | 🟡 En curso | [12_Lista_Maestra_Corrientes_y_Componentes.md](12_Lista_Maestra_Corrientes_y_Componentes.md) (Corrientes `01..46`, doble base química) |
 | **5.4** | **Diseño de equipos** | 🟡 En curso | [13_Formulario_Ecuaciones_de_Diseno.md](13_Formulario_Ecuaciones_de_Diseno.md), [10_Ingesta_Seminario2_y_Reactores.md](10_Ingesta_Seminario2_y_Reactores.md) (reactores, flash, centrífugas, columnas, intercambiadores, ASME VIII) |
 | **5.5** | **Implantación y distribución de equipos e instalaciones** | 🟢 Cerrado | [02_Localizacion_y_Parcela_Loja.md](02_Localizacion_y_Parcela_Loja.md), [11_Datos_Maestros_Mercado_Localizacion_Implantacion.md](11_Datos_Maestros_Mercado_Localizacion_Implantacion.md) (`estudio_implantacion.pdf`, 13 áreas SLP) |
@@ -60,7 +60,7 @@ fuentes:
 
 ## TOMO II — Planos
 
-Gestionados en `F:\universidad\4º\proyectos\Organizacion y gestion de proyectos\Planos_DWG\Fatima.dwg` (ver [04_Planos_AutoCAD_y_Modificaciones.md](04_Planos_AutoCAD_y_Modificaciones.md)):
+Gestionados en `F:\universidad\4º\proyectos\Organizacion y gestion de proyectos\Planos_DWG\TFG.dwg` (ver [04_Planos_AutoCAD_y_Modificaciones.md](04_Planos_AutoCAD_y_Modificaciones.md)):
 1. **Situación y Emplazamiento** (Granada / P.I. San Isidro, Loja — Parcela `0032503VG0103C0000QR`).
 2. **Distribución en Planta / Implantación General** (`auxiliares` $\to$ `plano_implantacion_parcela.pdf`, 13 áreas SLP, viales, 6 pasos de cebra, `P.R.E.`).
 3. **Diagrama de Bloques (`D_bloques`)** — Cerrado con `ACC-01..09`.

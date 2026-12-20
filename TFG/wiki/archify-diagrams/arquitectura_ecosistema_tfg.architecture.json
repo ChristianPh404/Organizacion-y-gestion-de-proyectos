@@ -79,9 +79,9 @@
       "id": "autocad_dwg",
       "type": "frontend",
       "label": "Planos AutoCAD",
-      "sublabel": "Fatima.dwg (MPRE)",
+      "sublabel": "TFG.dwg (MPRE)",
       "tag": "D_bloques / PFD",
-      "explanation": "Plano maestro Fatima.dwg con pestañas D_bloques, MPRE, Flujo, P&D, Actividades y Espacios. Sincronizado con el inventario de 44 equipos, tags nativos de silos/depósitos (SL-01..06, TK-01..08) y 5 capas limpias."
+      "explanation": "Plano maestro TFG.dwg con pestañas D_bloques, MPRE, Flujo, P&D, Actividades y Espacios. Sincronizado con el inventario de 44 equipos, tags nativos de silos/depósitos (SL-01..06, TK-01..08) y 5 capas limpias."
     },
     {
       "id": "scada_3d",

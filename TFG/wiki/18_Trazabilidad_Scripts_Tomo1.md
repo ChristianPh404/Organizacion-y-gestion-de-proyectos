@@ -19,7 +19,7 @@ actualizado: 2026-12-13
 | :--- | :--- | :--- |
 | **Cap. 3 (Tamaño y Mercado)** | Series MAPA/AICA, precios, escenarios `B-1..B-5*`, `15.672 t/año` | `Estudio_de_Mercado/estudio_mercado2.tex` |
 | **Cap. 4 (Localización)** | Matrices ponderadas, Brown–Gibson, sensibilidad, INE/EPA | `Localizacion/estudio_localizacion.tex` |
-| **Cap. 5.2 (Diagrama de Bloques)** | Figura 5.1 vectorial en página A3 apaisada | `TOMO1/figuras/diagrama_bloques_tikz.tex` (basado en `F:\universidad\4º\proyectos\plano\Diagrama_de_bloques.pdf` y `Planos_DWG/Fatima.dwg`) |
+| **Cap. 5.2 (Diagrama de Bloques)** | Figura 5.1 vectorial en página A3 apaisada | `TOMO1/figuras/diagrama_bloques_tikz.tex` (basado en `F:\universidad\4º\proyectos\plano\Diagrama_de_bloques.pdf` y `Planos_DWG/TFG.dwg`) |
 | **Cap. 5.3 (Tablas 5.2, 5.3, 5.4)** | Balances globales `B-1`, `B-2`, `B-4`, corrientes clave y demandas térmicas | `F:\universidad\TFG\Programacion\diseno_equipos.py` (`calcular_red_corrientes_campana`, `dimensionar_equipos_campana`) |
 | **Cap. 5.5 (Implantación SLP)** | 14 áreas (`24.500 m²`), matriz y diagrama triangular | `Implantacion/estudio_implantacion.tex` + `TOMO1/figuras/diagrama_triangular_14_actividades.pdf` |
 | **Anexo 7.1 (Balances por Unidad)** | 32 unidades, balances de materia/energía y tabla maestra de corrientes | `TOMO1/anexo7_1_balances.tex` (generado originalmente por `TOMO1/generar_capitulo7_tex.py` sobre `tfg.db`) |
@@ -42,7 +42,7 @@ actualizado: 2026-12-13
 ## 3. Sincronización de Inventario Completo (`44 Equipos`), `MPRE` (AutoCAD) y SCADA 3D
 
 - **Base SQLite (`F:\universidad\TFG\Programacion\tfg.db`):** actualizada mediante `diseno_equipos.py` y consultable en tablas interactivas con `ver_calculos_tfg.py` (30 equipos de proceso + 14 silos/depósitos `SL-01..06`, `TK-01..08`; composiciones másicas y molares en `composicion_detallada_corrientes`, balances por especie en `balance_componentes_equipos` e interfaz `interfaz_chemcad_corrientes`).
-- **Plano AutoCAD (`Planos_DWG/Fatima.dwg`, pestaña `MPRE`):**
+- **Plano AutoCAD (`Planos_DWG/TFG.dwg`, pestaña `MPRE`):**
   - Rombos límite de batería sustituidos por silos/depósitos con **tags nativos en atributos de bloque** y sus equipos de transporte (`CT-01A/B/C`, `P-01`, `P-08`, `P-27..P-32`, `J-03..J-05`).
   - Tabla `Equipos` depurada al estilo de `Flujo` por familias (`SL-XX`, `TK-XX`, 31 filas) y capas reducidas a 5 capas activas en `MPRE` (24 totales tras `PurgeAll`).
   - **Pendiente para paso final a PFD / P&ID:**

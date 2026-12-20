@@ -13,7 +13,7 @@ fuentes: ["F:\\universidad\\Mi_TFG", "F:\\universidad\\libros_auxiliares_para_tf
 > **Regla `raw` (Karpathy LLM Wiki):** Estas carpetas son fuentes primarias inmutables. Este catálogo permite a cualquier agente localizar el libro o artículo exacto sin escanear el disco completo.
 
 > [!WARNING] Alerta de archivo duplicado en `Mi_TFG\plano\`
-> En `F:\universidad\Mi_TFG\plano\Fatima.dwg` existe una **copia antigua** del plano. El archivo maestro actualizado (con `MPRE`, `D_bloques`, `Actividades`, `Espacios` y `auxiliares`) es siempre `F:\universidad\4º\proyectos\Organizacion y gestion de proyectos\Planos_DWG\Fatima.dwg`.
+> En `F:\universidad\Mi_TFG\plano\TFG.dwg` existe una **copia antigua** del plano. El archivo maestro actualizado (con `MPRE`, `D_bloques`, `Actividades`, `Espacios` y `auxiliares`) es siempre `F:\universidad\4º\proyectos\Organizacion y gestion de proyectos\Planos_DWG\TFG.dwg`.
 
 ---
 

@@ -1,6 +1,6 @@
 # Base de Conocimiento de Ingeniería del Proceso, Normativa y P&ID (TFG)
 
-Este documento centraliza todas las normas, bases de diseño cinético, balances de materia y especificaciones técnicas para la elaboración, verificación y trazado del Diagrama de Flujo (PFD) y Diagrama de Tuberías e Instrumentación (P&ID) en AutoCAD (`Fatima.dwg`).
+Este documento centraliza todas las normas, bases de diseño cinético, balances de materia y especificaciones técnicas para la elaboración, verificación y trazado del Diagrama de Flujo (PFD) y Diagrama de Tuberías e Instrumentación (P&ID) en AutoCAD (`TFG.dwg`).
 
 ---
 
@@ -73,7 +73,7 @@ Datos cinéticos y de operación extraídos de:
 
 ---
 
-## 3. Estado de Cajetines y Pestañas en AutoCAD (`Fatima.dwg`)
+## 3. Estado de Cajetines y Pestañas en AutoCAD (`TFG.dwg`)
 
 * **Espacio Papel (*Paper Space* / Layouts):** Contiene el cajetín normalizado ISO 7200 con campos de entidad (`UNIVERSIDAD DE GRANADA`), título de proyecto y autor (`CHRISTIAN PÉREZ HITA`). **Queda protegido sin modificaciones.**
 * **Espacio Modelo (*Model Space*):** Contiene los bloques de equipos, tuberías y lazos de instrumentación donde se incorporan las mejoras topológicas.
