@@ -65,7 +65,7 @@
       min-height: 100vh;
     }
     .accent-rail { position: fixed; inset: 0 auto 0 0; width: 5px; background: var(--accent); z-index: 40; }
-    .shell { max-width: 1160px; margin: 0 auto; padding: 24px 24px 56px 32px; }
+    .shell { max-width: 1220px; margin: 0 auto; padding: 24px 24px 64px 32px; }
     .topbar {
       display: flex; justify-content: space-between; align-items: center; gap: 12px;
       flex-wrap: wrap; padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 24px;
@@ -81,7 +81,7 @@
     .btn-primary:hover { background: var(--bg-contrast); border-color: var(--bg-contrast); color: var(--ink-contrast); }
 
     h1 { font-family: var(--font-display); font-size: clamp(1.65rem, 3vw, 2.3rem); color: var(--ink-primary); margin-bottom: 6px; line-height: 1.15; }
-    .subtitle { color: var(--ink-muted); font-size: 0.94rem; margin-bottom: 18px; max-width: 72ch; }
+    .subtitle { color: var(--ink-muted); font-size: 0.94rem; margin-bottom: 18px; max-width: 78ch; }
 
     .status-banner {
       background: var(--warn-soft); border: 1px solid var(--warn); border-left: 4px solid var(--warn);
@@ -99,8 +99,13 @@
     }
     .cat-tab.active { background: var(--bg-contrast); color: var(--ink-contrast); }
 
-    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-    @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } .shell { padding: 16px 14px 48px 20px; } }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 26px; }
+    .span-2 { grid-column: span 2; }
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: 1fr; }
+      .span-2 { grid-column: span 1; }
+      .shell { padding: 16px 14px 48px 20px; }
+    }
 
     .card {
       background: var(--bg-surface); border: 1px solid var(--border); border-radius: 12px;
@@ -119,15 +124,40 @@
       font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600; padding: 3px 9px;
       border-radius: 999px; background: var(--ok-soft); color: var(--ok); text-transform: uppercase;
     }
-    .card h2 { font-family: var(--font-display); font-size: 1.2rem; color: var(--ink-primary); line-height: 1.25; }
+    .card h2 { font-family: var(--font-display); font-size: 1.22rem; color: var(--ink-primary); line-height: 1.25; }
     .card p { font-size: 0.88rem; color: var(--ink-muted); }
     .eq-box {
       background: var(--bg-subtle); border: 1px solid var(--border); border-left: 3px solid var(--accent);
-      border-radius: 8px; padding: 10px 12px; overflow-x: auto; font-size: 0.92rem; color: var(--ink-primary);
+      border-radius: 8px; padding: 11px 14px; overflow-x: auto; font-size: 0.92rem; color: var(--ink-primary);
     }
+    .ref-line {
+      font-size: 0.8rem; color: var(--ink-muted); border-top: 1px dashed var(--border); padding-top: 8px;
+    }
+    .ref-line b { color: var(--accent); }
     .meta-list { list-style: none; display: grid; gap: 5px; font-size: 0.83rem; }
-    .meta-list li { padding: 5px 9px; border-radius: 6px; background: var(--bg-page); border: 1px solid var(--border); }
+    .meta-list li { padding: 6px 10px; border-radius: 6px; background: var(--bg-page); border: 1px solid var(--border); }
     .meta-list code { font-family: var(--font-mono); color: var(--accent); font-weight: 600; }
+
+    .section-title {
+      font-family: var(--font-display); font-size: 1.4rem; color: var(--ink-primary);
+      padding-left: 12px; border-left: 4px solid var(--accent); margin: 28px 0 14px;
+    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+    th {
+      font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase;
+      color: var(--ink-muted); background: var(--bg-subtle); white-space: nowrap;
+    }
+    td code { font-family: var(--font-mono); color: var(--accent); font-size: 0.8rem; }
+    details.method-details {
+      background: var(--bg-page); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px;
+    }
+    details.method-details summary {
+      cursor: pointer; font-weight: 600; font-size: 0.84rem; color: var(--ink-primary);
+    }
+    details.method-details p { margin-top: 8px; font-size: 0.84rem; color: var(--ink-body); }
+
     .icon-sun { display: none; } .icon-moon { display: block; }
     html[data-theme="dark"] .icon-sun { display: block; } html[data-theme="dark"] .icon-moon { display: none; }
   </style>
@@ -142,6 +172,7 @@
           <span>Portal TFG</span>
         </a>
         <a class="btn" href="./auditoria_equipos.html">Auditoría de Equipos (49)</a>
+        <a class="btn" href="./auditoria_control.html">Lazos de Control (P&amp;ID)</a>
       </div>
       <button type="button" class="btn" id="theme-toggle">
         <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -151,76 +182,228 @@
     </header>
 
     <h1>Tuberías, Bombas, Compresores y Transporte de Sólidos</h1>
-    <p class="subtitle">Módulo de dimensionamiento hidráulico, neumático y de manejo mecánico de sólidos de la Biorrefinería Oleícola (líneas de proceso, bombeo, compresión de biogás, cintas, tornillos sinfín y elevadores).</p>
+    <p class="subtitle">Metodología hidráulica, compresible y mecánica completa para el dimensionamiento de líneas de proceso (líquidos, slurries, vapor y biogás), cálculo de factor de fricción y accesorios, velocidades de diseño tabuladas, bombeo, compresión y manejo de sólidos.</p>
 
     <div class="status-banner">
-      <strong>Módulo en desarrollo:</strong> las ecuaciones base y criterios de diseño ya están estructurados, pero los resultados numéricos definitivos de pérdidas de carga, potencias de bombeo y selección de catálogo quedan <strong>pendientes de medir las longitudes reales de tubería ($L$), accesorios ($\sum K$) y cotas geométricas ($\Delta z$)</strong> sobre el plano de implantación / modelo 3D.
+      <strong>Estado del módulo:</strong> toda la metodología de cálculo, ecuaciones referenciadas y tablas de diseño (velocidades, rugosidades ε y coeficientes K de accesorios) están cerradas. Los resultados línea a línea quedan <strong>pendientes de medir longitudes reales (L), accesorios (ΣK) y cotas (Δz)</strong> en el trazado final de tuberías / modelo 3D.
     </div>
 
     <div class="cat-tabs" role="tablist">
       <button class="cat-tab active" data-cat="all">Todos los sistemas</button>
-      <button class="cat-tab" data-cat="solidos">Transporte de Sólidos</button>
-      <button class="cat-tab" data-cat="tuberias">Tuberías</button>
+      <button class="cat-tab" data-cat="tuberias">Tuberías (Líquidos, Gases y Slurries)</button>
       <button class="cat-tab" data-cat="bombas">Bombas</button>
       <button class="cat-tab" data-cat="compresores">Compresores y Soplantes</button>
+      <button class="cat-tab" data-cat="solidos">Transporte de Sólidos</button>
     </div>
 
     <main id="cards-grid" class="grid"></main>
+
+    <!-- TABLAS DE REFERENCIA OBLIGATORIAS PARA TUBERÍAS -->
+    <section id="piping-tables">
+      <h2 class="section-title">Tablas de Diseño Hidráulico y Criterios Bibliográficos (Tuberías)</h2>
+
+      <div class="grid">
+        <!-- Tabla 1: Velocidades de diseño -->
+        <div class="card span-2">
+          <div class="card-head">
+            <h2>1. Velocidades de Diseño Recomendadas por Servicio y Procedencia</h2>
+            <span class="tag">Criterio de selección de DN</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Fluido / Servicio en la Biorrefinería</th>
+                  <th>Velocidad recomendada</th>
+                  <th>ΔP orientativa</th>
+                  <th>Criterio físico limitante</th>
+                  <th>Referencia bibliográfica</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>Agua y disoluciones diluidas (impulsión bombas)</b></td>
+                  <td><code>1,5 – 3,0 m/s</code></td>
+                  <td>0,20 – 0,50 bar/100 m</td>
+                  <td>Equilibrio coste tubería vs. potencia de bombeo</td>
+                  <td>Towler &amp; Sinnott (2022) Cap. 5; Couper et al. (2012)</td>
+                </tr>
+                <tr>
+                  <td><b>Aspiración de bombas (succión)</b></td>
+                  <td><code>0,5 – 1,2 m/s</code></td>
+                  <td>0,05 – 0,15 bar/100 m</td>
+                  <td>Evitar cavitación (maximizar NPSH disponible)</td>
+                  <td>Ludwig's Applied Process Design, Vol. 1; Crane TP-410</td>
+                </tr>
+                <tr>
+                  <td><b>Líquidos orgánicos inflamables (Etanol Organosolv / Bioetanol)</b></td>
+                  <td><code>1,0 – 2,0 m/s</code></td>
+                  <td>0,15 – 0,35 bar/100 m</td>
+                  <td>Limitar electricidad estática (zona ATEX)</td>
+                  <td>NFPA 77; Towler &amp; Sinnott Cap. 5</td>
+                </tr>
+                <tr>
+                  <td><b>Ácido sulfúrico 98 % (TK-01 → R-01)</b></td>
+                  <td><code>0,6 – 1,2 m/s</code></td>
+                  <td>&lt; 0,20 bar/100 m</td>
+                  <td>Evitar erosión-corrosión de la capa pasiva</td>
+                  <td>Perry's Chemical Engineers' Handbook, Cap. 6 y 25</td>
+                </tr>
+                <tr>
+                  <td><b>Slurries lignocelulósicos (R-01, R-02, R-03, vinazas con sólidos)</b></td>
+                  <td><code>1,5 – 2,2 m/s</code></td>
+                  <td>0,30 – 0,70 bar/100 m</td>
+                  <td>Superar velocidad crítica de deposición <i>v<sub>c</sub></i> sin abrasión excesiva</td>
+                  <td>Wasp et al. (1977); Perry Cap. 6 (Solid-Liquid Flow)</td>
+                </tr>
+                <tr>
+                  <td><b>Vapor saturado de proceso (3 bar y 25 bar desde Q-01)</b></td>
+                  <td><code>25 – 40 m/s</code></td>
+                  <td>0,10 – 0,30 bar/100 m</td>
+                  <td>Ruido, erosión por gotas y golpe de ariete</td>
+                  <td>Spirax Sarco Steam Engineering; Crane TP-410</td>
+                </tr>
+                <tr>
+                  <td><b>Biogás / Biometano baja presión (DA-01 → K-01, 1–1,1 bar)</b></td>
+                  <td><code>10 – 18 m/s</code></td>
+                  <td>&lt; 0,02 bar/100 m</td>
+                  <td>Baja presión disponible en campana UASB (25 mbar)</td>
+                  <td>DVGW / DWA-M 361; Couper et al. (2012)</td>
+                </tr>
+                <tr>
+                  <td><b>Biogás / Biometano a presión (K-01 → A-02A/B, 8 bar) y aire comprimido</b></td>
+                  <td><code>15 – 25 m/s</code></td>
+                  <td>0,05 – 0,15 bar/100 m</td>
+                  <td>Pérdida de carga aceptable y número de Mach <i>Ma</i> &lt; 0,2</td>
+                  <td>Perry Cap. 6; GPSA Engineering Data Book</td>
+                </tr>
+                <tr>
+                  <td><b>Humos de combustión caldera Q-01 (180 °C, conductos CY-01/FM-01)</b></td>
+                  <td><code>14 – 20 m/s</code></td>
+                  <td>1 – 2 Pa/m</td>
+                  <td>Evitar sedimentación de cenizas volantes (&gt; 14 m/s)</td>
+                  <td>Perry Cap. 17; ASHRAE Fundamentals</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tabla 2: Rugosidades absolutas -->
+        <div class="card">
+          <div class="card-head">
+            <h2>2. Rugosidad Absoluta (ε) por Material</h2>
+            <span class="tag">Colebrook–White / Moody</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Material de tubería</th><th>ε (mm)</th><th>Uso en planta</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>AISI 316L / Alloy 20 (estirado/soldado)</td><td><code>0,015</code></td><td>Hidrólisis, Organosolv, EtOH, fermentación</td></tr>
+                <tr><td>Acero al carbono comercial nuevo (Sch 40)</td><td><code>0,045</code></td><td>Vapor, condensados, agua fría, aire</td></tr>
+                <tr><td>Acero al carbono con corrosión moderada</td><td><code>0,150</code></td><td>Verificación conservadora de fin de vida útil</td></tr>
+                <tr><td>HDPE / PVC / PP industrial</td><td><code>0,0015 – 0,007</code></td><td>EDARI, agua bruta, dosificación reactivos fríos</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="ref-line"><b>Referencia:</b> Moody (1944), <i>Trans. ASME</i>; Crane Technical Paper No. 410, p. A-23; Perry Cap. 6.</div>
+        </div>
+
+        <!-- Tabla 3: Coeficientes K de accesorios -->
+        <div class="card">
+          <div class="card-head">
+            <h2>3. Pérdidas Localizadas en Accesorios (K y L<sub>e</sub>/D)</h2>
+            <span class="tag">Crane TP-410</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Accesorio / Válvula</th><th>L<sub>e</sub> / D</th><th>K típico (turbulento)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Codo 90° radio largo (R/D = 1,5)</td><td><code>14 – 20</code></td><td><code>0,25 – 0,35</code></td></tr>
+                <tr><td>Codo 90° estándar (R/D = 1,0)</td><td><code>30</code></td><td><code>0,45 – 0,60</code></td></tr>
+                <tr><td>Codo 45° estándar</td><td><code>16</code></td><td><code>0,25 – 0,30</code></td></tr>
+                <tr><td>Te — flujo directo / flujo por ramal</td><td><code>20 / 60</code></td><td><code>0,35 / 1,00</code></td></tr>
+                <tr><td>Válvula de compuerta o bola (100 % abierta)</td><td><code>8 / 3</code></td><td><code>0,15 / 0,06</code></td></tr>
+                <tr><td>Válvula de mariposa (abierta)</td><td><code>35 – 45</code></td><td><code>0,60 – 0,80</code></td></tr>
+                <tr><td>Válvula de globo / control (abierta)</td><td><code>340</code></td><td><code>5,0 – 6,5</code></td></tr>
+                <tr><td>Válvula de retención (clapeta)</td><td><code>50 – 100</code></td><td><code>1,0 – 2,0</code></td></tr>
+                <tr><td>Entrada brusca / Salida a depósito</td><td><code>—</code></td><td><code>0,50 / 1,00</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="ref-line"><b>Referencia:</b> Crane Co. (2013), <i>Flow of Fluids Through Valves, Fittings, and Pipe (TP-410)</i>, cap. 2 y apéndice A; Hooper (1981) método 2-K para <i>Re</i> bajos.</div>
+        </div>
+      </div>
+    </section>
   </div>
 
   <script>
     const ITEMS = [
       {
-        cat: 'solidos',
-        tag: 'CT-01',
-        status: 'parcial',
-        statusLabel: 'Ancho calculado · Pendiente L y Δz',
-        title: 'Cinta Transportadora Principal de Biomasa (Alimentación a I-01 / Pretratamiento)',
-        desc: 'Transporta biomasa bruta en las 3 campañas bajo el electroimán I-01. El ancho normalizado ya está justificado por ISO 5048 para la campaña gobernante B-2 (hoja de olivo).',
-        latex: String.raw`Q_v = \frac{\dot{m}_{01} f_{\text{sd}}}{\rho_{\text{ap}}} = 135{,}3\text{ m}^3/\text{h}, \quad A_{\text{req}} = 0{,}0376\text{ m}^2 \implies B_c = 1000\text{ mm}`,
-        bullets: [
-          '<code>Cálculo cerrado:</code> B_c = 1000 mm, v = 1,0 m/s, artesa 20°, h_lecho ≈ 90 mm (coherente con I-01).',
-          '<code>Pendiente de layout:</code> longitud L (m) y desnivel Δz (m) para calcular potencia motriz ISO 5048.'
-        ]
-      },
-      {
-        cat: 'solidos',
-        tag: 'TS-01..04',
+        cat: 'tuberias',
+        span2: true,
+        tag: 'TUB-LIQ',
         status: 'pendiente',
-        statusLabel: 'Pendiente longitudes',
-        title: 'Tornillos Sinfín de Biomasa Molida, Torta WIS y Lignina',
-        desc: 'Transporte cerrado estanco para biomasa seca hacia R-01, torta WIS de F-01 a R-02, pulpa de F-02 a R-03 y lignina hacia caldera Q-01 / silo SL-04.',
-        latex: String.raw`Q_v = 60\,\frac{\pi}{4}(D^2 - d^2)\,p\,n\,\varphi, \qquad P_{\text{el}} = \frac{\dot{m}\,g\,(L\,f_{\text{mat}} + \Delta z)}{3600\,\eta}`,
+        statusLabel: 'Metodología cerrada · Pendiente L y K',
+        title: 'Tuberías de Líquidos Incompresibles y Diámetro Óptimo Económico',
+        desc: 'Aplicable a agua, hidrolizados C5, etanol Organosolv, bioetanol, vinazas clarificadas y reactivos. El diámetro inicial se fija con la tabla de velocidades recomendadas (o diámetro óptimo económico) y se verifica la caída de presión total por Darcy–Weisbach.',
+        latex: String.raw`D = \sqrt{\frac{4\,Q}{\pi\,v}}, \qquad \Delta P_{\text{tot}} = \rho g \Delta z + \left(f\,\frac{L}{D} + \sum K_i\right)\frac{\rho v^2}{2}, \qquad Re = \frac{\rho v D}{\mu}`,
         bullets: [
-          '<code>Criterio CEMA:</code> grado de llenado φ = 0,30–0,45 según abrasividad y humedad de la biomasa.',
-          '<code>Pendiente:</code> longitud L, ángulo de inclinación θ y factor de material CEMA por tramo.'
-        ]
-      },
-      {
-        cat: 'solidos',
-        tag: 'EC-01',
-        status: 'pendiente',
-        statusLabel: 'Pendiente caudal descarga',
-        title: 'Elevador de Cangilones (Carga de Silos SL-01, H = 15 m)',
-        desc: 'Elevación vertical de hueso de aceituna (B-1) desde tolva de recepción de camiones hasta cabeza de la batería de 3 silos SL-01.',
-        latex: String.raw`P_{\text{el}} = \frac{\dot{m}_{\text{carga}}\,g\,H_{\text{elev}}}{3600\,\eta_{\text{mec}}}\,f_{\text{arranque}}`,
-        bullets: [
-          '<code>Dato conocido:</code> altura de silos H = 15,0 m (SL-01), ρ_ap = 700 kg/m³.',
-          '<code>Pendiente:</code> caudal pico de descarga de camiones (t/h) y altura total con distribuidor superior.'
-        ]
+          '<code>Régimen laminar (Re &lt; 2100):</code> ecuación exacta de Hagen–Poiseuille, f = 64 / Re.',
+          '<code>Régimen turbulento (Re &gt; 4000):</code> Colebrook–White (1939) implícita o aproximación explícita de Haaland (1983, error &lt; 1,5 %): 1/√f = −1,8·log₁₀[(ε/(3,7D))^1,11 + 6,9/Re].',
+          '<code>Accesorios (codos, válvulas, tes):</code> método Crane TP-410 (K_i = f_T·(L_e/D)_i) o método 2-K de Hooper (K = K₁/Re + K_∞(1 + 1/D_in)) para fluidos viscosos.'
+        ],
+        details: 'En la selección de diámetro nominal (DN según ASME B36.10M / B36.19M) se comprueba también el diámetro óptimo económico de Peters & Timmerhaus / Sinnott & Towler: D_opt ≈ 0,363·Q^0,45·ρ^0,13 (acero al carbono) o 0,293·Q^0,45·ρ^0,13 (acero inoxidable), minimizando la suma de amortización de tubería y coste eléctrico de bombeo.',
+        ref: 'Darcy–Weisbach; Colebrook (1939); Haaland (1983), J. Fluids Eng.; Crane TP-410; Towler & Sinnott (2022) Cap. 5.'
       },
       {
         cat: 'tuberias',
-        tag: 'LIN-PROC',
+        span2: true,
+        tag: 'TUB-GAS',
         status: 'pendiente',
-        statusLabel: 'Pendiente isométrico',
-        title: 'Tuberías de Proceso (Líquidos, Slurries, Etanol y Vinazas)',
-        desc: 'Dimensionamiento de diámetros nominales (DN) y pérdidas de carga por fricción y accesorios en las 179 corrientes del PFD/P&ID.',
-        latex: String.raw`D = \sqrt{\frac{4\,Q}{\pi\,v}}, \qquad \Delta P = \left(f\frac{L}{D} + \sum K\right)\frac{\rho v^2}{2}`,
+        statusLabel: 'Criterio compresible cerrado · Pendiente L',
+        title: 'Tuberías de Gases y Vapores: Criterio Incompresible vs. Isotermo vs. Adiabático (Fanno)',
+        desc: 'Aplicable a vapor de 25/3 bar (Q-01), biogás (DA-01 → K-01), biometano a 8 bar (A-02A/B → M-01), aire y humos. El modelo matemático depende de la relación de caída de presión ΔP/P₁ y del aislamiento térmico de la línea:',
+        latex: String.raw`\text{1) Si } \frac{\Delta P}{P_1} < 0{,}10:\ \Delta P \approx \left(f\frac{L}{D} + \sum K\right)\frac{\bar{\rho} v^2}{2} \qquad \text{2) Isotermo (gas ideal): } P_1^2 - P_2^2 = \frac{G^2 R T}{M}\left(f\frac{L}{D} + \sum K + 2\ln\frac{P_1}{P_2}\right)`,
         bullets: [
-          '<code>Velocidades de diseño:</code> líquidos 1,5–2,5 m/s · slurries 1,5–2,0 m/s · vapor 25–40 m/s · biogás 15–20 m/s.',
-          '<code>Pendiente:</code> tabla de longitudes L, codos/válvulas ΣK, Schedule y material por línea (Alloy 20 / AISI 316L / CS).'
-        ]
+          '<code>Caso 1 — ΔP/P₁ &lt; 10 % (la mayoría de líneas de planta):</code> la densidad varía poco y Darcy–Weisbach con densidad media ρ̄ (o densidad de entrada) tiene un error inferior al 2 %.',
+          '<code>Caso 2 — Flujo isotermo (ΔP/P₁ ≥ 10 %, líneas largas sin aislar, ej. biogás/aire):</code> el gas intercambia calor con el ambiente manteniendo T ≈ cte; se usa la ecuación isotérmica con flujo másico específico G = ṁ/A y se verifica Ma = v/√(γRT/M) &lt; 0,3 (límite sónico isotermo Ma_máx = 1/√γ).',
+          '<code>Caso 3 — Flujo adiabático de Fanno (líneas cortas aisladas de vapor / venteos / válvulas PSV):</code> Q = 0, caída de temperatura por expansión Joule–Thomson/aceleración y verificación de flujo sónico bloqueado (Ma = 1) mediante tablas o ecuaciones de Fanno (f·L_máx/D).'
+        ],
+        details: 'En la biorrefinería, las líneas de vapor de 25 y 3 bar van aisladas térmicamente (se diseñan para ΔP/P₁ &lt; 5 % con v = 25–40 m/s, verificando flujo compresible adiabático solo en descargas de PSV y líneas flash V-101). Las líneas de biogás a baja presión (25 mbar) son largas y a temperatura ambiente → régimen isotermo con ΔP estrictamente limitada (&lt; 5 mbar) para no presurizar la campana de DA-01.',
+        ref: 'Perry’s Chemical Engineers’ Handbook (9ª ed.), Cap. 6 (Compressible Flow: Isothermal & Adiabatic Fanno); Crane TP-410 Cap. 1 y 3; Shapiro (1953).'
+      },
+      {
+        cat: 'tuberias',
+        tag: 'TUB-SLURRY',
+        status: 'pendiente',
+        statusLabel: 'Pendiente reología y L',
+        title: 'Tuberías de Slurries Lignocelulósicos (Velocidad Crítica de Deposición)',
+        desc: 'Las líneas de biomasa húmeda (R-01 → E-04 → F-01, R-02 y R-03) transportan suspensiones con 12–20 % de sólidos insolubles (comportamiento pseudoplástico Herschel–Bulkley).',
+        latex: String.raw`v > v_c = F_L \sqrt{2\,g\,D\,\left(\frac{\rho_s - \rho_l}{\rho_l}\right)}, \qquad \Delta P_{\text{slurry}} = f_{\text{ap}}\,\frac{L}{D}\,\frac{\rho_m v^2}{2}`,
+        bullets: [
+          '<code>Criterio anti-sedimentación:</code> operar siempre por encima de la velocidad crítica de Durand (v_c ≈ 1,2–1,5 m/s) y por debajo de 2,2 m/s para evitar erosión en codos.',
+          '<code>Accesorios especiales:</code> codos de radio largo (R/D ≥ 3–5), válvulas de paso total (bola/pinch) y conexiones de lavado (flushing) en paradas.'
+        ],
+        ref: 'Durand (1953); Wasp, Kenny & Gandhi (1977), Solid-Liquid Flow Slurry Pipeline Transportation; Perry Cap. 6.'
+      },
+      {
+        cat: 'tuberias',
+        tag: 'FRIC-EPS',
+        status: 'ok',
+        statusLabel: 'Ecuación cerrada',
+        title: 'Cálculo Exacto del Factor de Fricción de Darcy (f) y Rugosidad (ε)',
+        desc: 'El factor de fricción de Darcy–Weisbach (f = 4·f_Fanning) se calcula mediante Colebrook–White (iterativo) o Haaland (explícito) a partir del número de Reynolds y la rugosidad relativa ε/D.',
+        latex: String.raw`\frac{1}{\sqrt{f}} = -2\log_{10}\!\left(\frac{\varepsilon / D}{3{,}7} + \frac{2{,}51}{Re\sqrt{f}}\right) \approx -1{,}8\log_{10}\!\left[\left(\frac{\varepsilon / D}{3{,}7}\right)^{1{,}11} + \frac{6{,}9}{Re}\right]`,
+        bullets: [
+          '<code>Conversión Fanning vs. Darcy:</code> se usa exclusivamente factor de Darcy (f_D = 4·f_F) para coherencia directa con ΔP = f·(L/D)·(ρv²/2).',
+          '<code>Rugosidad relativa ε/D:</code> tomada de la Tabla 2 inferior según material de cada línea (AISI 316L, Alloy 20, CS o HDPE).'
+        ],
+        ref: 'Colebrook (1939), J. Inst. Civil Eng.; Moody (1944); Haaland (1983); Churchill (1977).'
       },
       {
         cat: 'bombas',
@@ -229,40 +412,75 @@
         statusLabel: 'Pendiente H_man y NPSH',
         title: 'Bombas Centrífugas, de Slurry (Cavidad Progresiva) y Dosificadoras',
         desc: 'Impulsión de hidrolizados, disolvente Organosolv, slurries de alta viscosidad (R-01, R-02, R-03), vinazas y dosificación de H₂SO₄, NH₃ y enzimas.',
-        latex: String.raw`H_{\text{man}} = \Delta z + \frac{\Delta P}{\rho g} + h_f, \qquad P_{\text{el}} = \frac{\rho g Q H_{\text{man}}}{\eta_b\,\eta_m}, \qquad \text{NPSH}_d > \text{NPSH}_r + 0{,}5\text{ m}`,
+        latex: String.raw`H_{\text{man}} = \Delta z + \frac{P_2 - P_1}{\rho g} + h_{f,\text{lin}} + h_{f,\text{acc}}, \qquad P_{\text{el}} = \frac{\rho g Q H_{\text{man}}}{\eta_b\,\eta_m}, \qquad \text{NPSH}_d > \text{NPSH}_r + 0{,}5\text{ m}`,
         bullets: [
-          '<code>Selección por fluido:</code> centrífugas químicas ISO 2858 para líquidos; cavidad progresiva / lobulares para slurries.',
-          '<code>Pendiente:</code> longitudes, cotas Δz y pérdidas en intercambiadores/filtros para cerrar H_man y curva de catálogo.'
-        ]
+          '<code>Selección por fluido:</code> centrífugas químicas ISO 2858 / ASME B73.1 para líquidos; cavidad progresiva (Seepex/Netzsch) para slurries fibrosos; membrana dosificadora para H₂SO₄/enzimas.',
+          '<code>Pendiente:</code> longitudes L, cotas Δz y pérdidas de equipos (E-04, F-01, A-01) para cerrar H_man y punto de operación en curva de catálogo.'
+        ],
+        ref: 'Karassik et al., Pump Handbook (4ª ed.); Towler & Sinnott Cap. 5; ISO 2858 / Hydraulic Institute.'
       },
       {
         cat: 'compresores',
         tag: 'K-01 / BL-01',
         status: 'pendiente',
-        statusLabel: 'Pendiente P_desc y pérdidas',
+        statusLabel: 'Pendiente pérdidas línea',
         title: 'Compresor de Biogás (8 bar a A-02A/B) y Soplantes de Aire',
-        desc: 'Compresión del biogás generado en DA-01 hasta 8 bar para el sistema Water Scrubbing, más soplantes de combustión (Q-01), secado (S-01) y aire de instrumentos.',
-        latex: String.raw`P_{\text{el}} = \frac{\dot{m}\,R\,T_1}{\eta_{\text{is}}\,\eta_m}\,\frac{\gamma}{\gamma - 1}\left[\left(\frac{P_2}{P_1}\right)^{\frac{\gamma-1}{\gamma}} - 1\right]`,
+        desc: 'Compresión del biogás generado en DA-01 desde ~1,02 bar hasta 8 bar para el Water Scrubbing, más soplantes de combustión (Q-01), secado (S-01) y aire de instrumentos.',
+        latex: String.raw`P_{\text{el}} = \frac{\dot{m}\,R\,T_1}{\eta_{\text{is}}\,\eta_m\,M}\,\frac{\gamma}{\gamma - 1}\left[\left(\frac{P_2}{P_1}\right)^{\frac{\gamma-1}{\gamma}} - 1\right], \qquad T_2 = T_1\left[1 + \frac{1}{\eta_{\text{is}}}\left(\left(\frac{P_2}{P_1}\right)^{\frac{\gamma-1}{\gamma}} - 1\right)\right]`,
         bullets: [
-          '<code>Dato conocido:</code> relación de compresión biogás P₂/P₁ ≈ 8 bar / 1,05 bar en A-02A/B; caudal acoplado a DA-01.',
-          '<code>Pendiente:</code> pérdidas de carga en línea de biogás, refrigeración intermedia y selección de compresor de tornillo/anillo líquido.'
-        ]
+          '<code>Dato conocido:</code> relación de compresión biogás P₂/P₁ ≈ 8 / 1,02 ≈ 7,8 (requiere 2 etapas con intercooler o compresor de tornillo refrigerado por aceite/agua para limitar T₂ &lt; 130 °C).',
+          '<code>Pendiente:</code> pérdidas de carga en línea de aspiración/descarga y selección de catálogo (compresor ATEX Zona 1).'
+        ],
+        ref: 'GPSA Engineering Data Book Cap. 13 (Compressors); Perry Cap. 10; Couper et al. (2012).'
+      },
+      {
+        cat: 'solidos',
+        tag: 'CT-01',
+        status: 'ok',
+        statusLabel: 'Ancho cerrado · Pendiente L y Δz',
+        title: 'Cinta Transportadora Principal de Biomasa (Alimentación a I-01 / Pretratamiento)',
+        desc: 'Transporta biomasa bruta en las 3 campañas bajo el electroimán I-01. El ancho normalizado de 1000 mm está justificado por ISO 5048 para la campaña gobernante B-2 (hoja de olivo, ρ_ap = 250 kg/m³).',
+        latex: String.raw`Q_v = \frac{\dot{m}_{01} f_{\text{sd}}}{\rho_{\text{ap}}} = 135{,}3\text{ m}^3/\text{h}, \quad A_{\text{req}} = \frac{Q_v}{3600\,v} = 0{,}0376\text{ m}^2 \implies B_c = 1000\text{ mm}`,
+        bullets: [
+          '<code>Cálculo cerrado:</code> B_c = 1000 mm, v = 1,0 m/s, artesa 20°, h_lecho ≈ 90 mm (coherente con h_susp = 200 mm en I-01).',
+          '<code>Pendiente de layout:</code> longitud L y desnivel Δz para calcular fuerza tangencial y potencia motriz según ISO 5048 / DIN 22101.'
+        ],
+        ref: 'ISO 5048 / DIN 22101 (Continuous mechanical handling equipment — Belt conveyors); CEMA 7ª ed.'
+      },
+      {
+        cat: 'solidos',
+        tag: 'TS-01..04 / EC-01',
+        status: 'pendiente',
+        statusLabel: 'Pendiente longitudes L y θ',
+        title: 'Tornillos Sinfín (Biomasa, WIS, Lignina) y Elevador de Cangilones (SL-01)',
+        desc: 'Transporte estanco por tornillo sinfín entre equipos de proceso (evitando dispersión de polvo ATEX) y elevador de cangilones de 15 m para carga de los silos SL-01.',
+        latex: String.raw`Q_{v,\text{sinfín}} = 60\,\frac{\pi}{4}(D^2 - d^2)\,p\,n\,\varphi, \qquad P_{\text{el}} = \frac{\dot{m}\,g\,(L\,f_{\text{mat}} + \Delta z)}{3600\,\eta}`,
+        bullets: [
+          '<code>Criterio CEMA 350:</code> grado de llenado φ = 0,30–0,45 y factor de material f_mat según abrasividad/humedad.',
+          '<code>Pendiente:</code> longitudes L, inclinación θ por tramo y caudal pico de descarga de camiones para EC-01.'
+        ],
+        ref: 'CEMA Book No. 350 (Screw Conveyors for Bulk Materials); Perry Cap. 21.'
       }
     ];
 
     function render(cat) {
       const grid = document.getElementById('cards-grid');
+      const tablesSec = document.getElementById('piping-tables');
+      if (tablesSec) tablesSec.style.display = (cat === 'all' || cat === 'tuberias') ? 'block' : 'none';
+
       const list = cat === 'all' ? ITEMS : ITEMS.filter(i => i.cat === cat);
       grid.innerHTML = list.map((it, idx) => `
-        <article class="card">
+        <article class="card ${it.span2 ? 'span-2' : ''}">
           <div class="card-head">
             <span class="tag">${it.tag}</span>
-            <span class="${it.status === 'parcial' ? 'pill-ok' : 'pill-pend'}">${it.statusLabel}</span>
+            <span class="${it.status === 'ok' ? 'pill-ok' : 'pill-pend'}">${it.statusLabel}</span>
           </div>
           <h2>${it.title}</h2>
           <p>${it.desc}</p>
           <div class="eq-box" id="eq-${idx}"></div>
           <ul class="meta-list">${it.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+          ${it.details ? `<details class="method-details"><summary>Criterio de aplicación en la biorrefinería</summary><p>${it.details}</p></details>` : ''}
+          <div class="ref-line"><b>Referencias:</b> ${it.ref}</div>
         </article>
       `).join('');
 
