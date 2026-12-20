@@ -36,6 +36,8 @@
       --accent-soft: rgba(194, 89, 63, 0.10);
       --ok: #2E6F52;
       --ok-soft: rgba(46, 111, 82, 0.10);
+      --warn: #B4691E;
+      --warn-soft: rgba(180, 105, 30, 0.12);
       --shadow-sm: 0 1px 2px rgba(24, 22, 21, 0.05);
       --shadow-md: 0 10px 26px rgba(24, 22, 21, 0.08);
       --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
@@ -63,6 +65,8 @@
       --accent-soft: rgba(223, 115, 86, 0.14);
       --ok: #52B788;
       --ok-soft: rgba(82, 183, 136, 0.14);
+      --warn: #E6A147;
+      --warn-soft: rgba(230, 161, 71, 0.15);
       --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.28);
       --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.36);
     }
@@ -443,6 +447,100 @@
       padding: 3px 9px;
       border-radius: 999px;
       white-space: nowrap;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .status-pill::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    .st-ok { background: var(--ok-soft); color: var(--ok); }
+    .st-wip { background: var(--warn-soft); color: var(--warn); }
+    .st-pend { background: var(--bg-subtle); color: var(--ink-muted); }
+
+    /* Panel Estado / Hoja de ruta para el tutor */
+    .roadmap-box {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      margin-bottom: 40px;
+      box-shadow: var(--shadow-sm);
+    }
+    .roadmap-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .roadmap-head h2 {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      color: var(--ink-primary);
+      margin: 0;
+    }
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .roadmap-col {
+      background-color: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+    .roadmap-col.col-ok { border-top: 3px solid var(--ok); }
+    .roadmap-col.col-wip { border-top: 3px solid var(--warn); }
+    .roadmap-col.col-pend { border-top: 3px solid var(--border-strong); }
+    .roadmap-col h3 {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin: 0 0 10px;
+    }
+    .roadmap-col.col-ok h3 { color: var(--ok); }
+    .roadmap-col.col-wip h3 { color: var(--warn); }
+    .roadmap-col.col-pend h3 { color: var(--ink-muted); }
+    .roadmap-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 6px;
+      font-size: 0.84rem;
+      color: var(--ink-body);
+    }
+    .roadmap-list li {
+      padding-left: 12px;
+      position: relative;
+    }
+    .roadmap-list li::before {
+      content: "·";
+      position: absolute;
+      left: 0;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    @media (max-width: 900px) {
+      .roadmap-grid { grid-template-columns: 1fr; }
     }
 
     .card-title {
@@ -856,6 +954,7 @@
 
       <div class="topbar-actions">
         <nav class="quick-nav" aria-label="Navegación rápida">
+          <a href="#estado">Estado</a>
           <a href="#simulacion">Simulación</a>
           <a href="#conocimiento">Diagramas</a>
           <a href="#documentacion">Memoria y Planos</a>
@@ -912,6 +1011,43 @@
     </section>
 
     <main>
+      <!-- ESTADO DEL PROYECTO / GUÍA PARA REVISIÓN DEL TUTOR -->
+      <section class="roadmap-box" id="estado" aria-labelledby="sec-estado">
+        <div class="roadmap-head">
+          <h2 id="sec-estado">Estado del Proyecto · Guía para Revisión del Tutor</h2>
+          <span class="section-meta">Avance y pendientes (TO-DO)</span>
+        </div>
+        <div class="roadmap-grid">
+          <div class="roadmap-col col-ok">
+            <h3>Fijo · Listo para revisión</h3>
+            <ul class="roadmap-list">
+              <li><b>Tomo I (Memoria):</b> Capítulos 1 a 4 fijos (Cap. 5 prácticamente cerrado).</li>
+              <li><b>Planos 01, 02 y 04:</b> Situación, Emplazamiento e Implantación general.</li>
+              <li><b>Diagrama de bloques / flujo</b> interactivo de la biorrefinería.</li>
+              <li><b>Simulador AM2 (DA-01):</b> modelo dinámico 6 EDOs y transición 289 d.</li>
+            </ul>
+          </div>
+          <div class="roadmap-col col-wip">
+            <h3>En proceso · Borrador revisable</h3>
+            <ul class="roadmap-list">
+              <li><b>Auditoría de Equipos (49):</b> pendiente validación final de balances en <b>ChemCAD</b>.</li>
+              <li><b>Tuberías, Bombas y Transporte:</b> metodología cerrada; faltan longitudes L y accesorios K.</li>
+              <li><b>Lazos de Control (P&amp;ID):</b> esquemas ISA 5.1 base; faltan recortes definitivos del P&amp;ID.</li>
+              <li><b>SCADA 3D, Segundo Cerebro y Plano 06 PDF:</b> actualización final tras cierre de ChemCAD y <code>Fatima.dwg</code>.</li>
+            </ul>
+          </div>
+          <div class="roadmap-col col-pend">
+            <h3>Pendiente (TO-DO)</h3>
+            <ul class="roadmap-list">
+              <li><b>Plano 05:</b> Equipo detallado (Biorreactor).</li>
+              <li><b>Plano 07:</b> P&amp;ID definitivo de planta.</li>
+              <li><b>Plano 08 y 09:</b> Tuberías/bombas y Red de abastecimiento.</li>
+              <li><b>Tomo I (capítulos finales):</b> cierre tras validación ChemCAD e hidráulica.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
       <!-- SECCIÓN 01: Operación y Simulación -->
       <section class="section" id="simulacion" aria-labelledby="sec-simulacion">
         <div class="section-head">
@@ -930,7 +1066,7 @@
                     <path d="M2 12l10 5 10-5" />
                   </svg>
                 </div>
-                <span class="card-tag">SCADA · 3D Interactivo</span>
+                <span class="status-pill st-wip">SCADA 3D · En proceso</span>
               </div>
               <h3 class="card-title">Sistema SCADA 3D de la Biorrefinería</h3>
               <p class="card-desc">Visualización y monitorización tridimensional de la planta completa, equipos principales, campañas de operación y variables de proceso en tiempo real.</p>
@@ -952,7 +1088,7 @@
                     <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
                   </svg>
                 </div>
-                <span class="card-tag">Balances · Diseño</span>
+                <span class="status-pill st-wip">En revisión · ChemCAD</span>
               </div>
               <h3 class="card-title">Auditoría Interactiva de Equipos y Balances</h3>
               <p class="card-desc">Ecuaciones de dimensionamiento, código fuente de cálculo, corrientes IN/OUT y balances de materia y energía por campaña.</p>
@@ -973,7 +1109,7 @@
                     <path d="M4 17h16M4 12h10l3-5h3M7 17v3M17 17v3" />
                   </svg>
                 </div>
-                <span class="card-tag">Hidráulica · En desarrollo</span>
+                <span class="status-pill st-wip">En proceso · Pendiente L y K</span>
               </div>
               <h3 class="card-title">Tuberías, Bombas, Compresores y Transporte de Sólidos</h3>
               <p class="card-desc">Ecuaciones base y fichas de cintas transportadoras, tornillos sinfín, elevadores, líneas de proceso, bombas y compresores (pendiente longitudes L y accesorios K).</p>
@@ -995,7 +1131,7 @@
                     <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
                   </svg>
                 </div>
-                <span class="card-tag">ISA 5.1 · P&amp;ID</span>
+                <span class="status-pill st-wip">En proceso · ISA 5.1</span>
               </div>
               <h3 class="card-title">Lazos de Control e Instrumentación (P&amp;ID)</h3>
               <p class="card-desc">Estrategias de control por equipo (ML-01A, R-01, R-02, Z-01, DA-01, Q-01…), enclavamientos SIS y visor listo para recortes del P&amp;ID / Tomo I.</p>
@@ -1016,7 +1152,7 @@
                     <path d="M3 12h4l3-9 4 18 3-9h4" />
                   </svg>
                 </div>
-                <span class="card-tag">6 EDOs · Digestor DA-01</span>
+                <span class="status-pill st-ok">Fijo · Revisable</span>
               </div>
               <h3 class="card-title">Simulador Interactivo AM2 — Digestor DA-01</h3>
               <p class="card-desc">Laboratorio dinámico de las 6 ecuaciones diferenciales (acidogénesis, inhibición Haldane por VFA, pH, biogás y lavado) por campaña y transición anual de 289 días.</p>
@@ -1064,7 +1200,7 @@
           <a class="index-card" href="./TFG/wiki/archify-diagrams/flujo_proceso_biorrefineria.html">
             <span class="index-num carbon">03</span>
             <div>
-              <h3>Flujo de Proceso de la Biorrefinería</h3>
+              <h3>Flujo de Proceso de la Biorrefinería <span class="status-pill st-ok" style="margin-left:6px;vertical-align:middle;">Fijo</span></h3>
               <p>Diagrama interactivo de las líneas B-1/B-2/B-4, reactores R-01/R-02, PSSF, destilación y digestor UASB AM2.</p>
             </div>
             <svg class="index-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1100,7 +1236,7 @@
                   <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
                   <polyline points="14 2 14 8 20 8" />
                 </svg>
-                <span>PDF disponible</span>
+                <span>Cap. 1–4 fijos · Cap. 5 casi cerrado</span>
               </span>
               <h3 style="margin-top: 14px;">Tomo I — Memoria del Proyecto</h3>
               <p>Memoria técnica completa compilada en LaTeX con bases de diseño, balances, implantación y criterios normativos.</p>
@@ -1144,7 +1280,7 @@
               <a class="plan-item" href="./TFG/Implantacion/Diagrama.pdf" target="_blank" rel="noopener">
                 <div class="plan-top">
                   <span class="plan-code">PLANO 03</span>
-                  <span class="plan-status">PDF</span>
+                  <span class="plan-status" style="color:var(--warn);">En proceso</span>
                 </div>
                 <span class="plan-name">Distribución en planta</span>
               </a>
@@ -1168,7 +1304,7 @@
               <a class="plan-item" href="./Servicios_Basicos_Agua/Doc/Fotos/D-flujo.pdf" target="_blank" rel="noopener">
                 <div class="plan-top">
                   <span class="plan-code">PLANO 06</span>
-                  <span class="plan-status">PDF</span>
+                  <span class="plan-status" style="color:var(--warn);">En proceso</span>
                 </div>
                 <span class="plan-name">Diagrama de flujo</span>
               </a>
