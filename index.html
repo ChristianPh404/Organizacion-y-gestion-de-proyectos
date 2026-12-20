@@ -940,6 +940,357 @@
         scroll-behavior: auto !important;
       }
     }
+
+    /* Botones de Sugerencias y Revisión del Tutor en barra superior */
+    .btn-feedback {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
+      white-space: nowrap;
+    }
+    .btn-feedback svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+    .btn-feedback:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .btn-feedback.btn-review {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FAF7F2;
+    }
+    .btn-feedback.btn-review:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #FAF7F2;
+    }
+
+    /* Modales editoriales de Sugerencias y Revisión */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(20, 18, 16, 0.62);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-dialog {
+      width: 100%;
+      max-width: 620px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-surface);
+      color: var(--ink-body);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
+      overflow: hidden;
+    }
+    .modal-dialog.modal-wide {
+      max-width: 780px;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 18px 22px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-page);
+    }
+    .modal-header h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      color: var(--ink-primary);
+      line-height: 1.25;
+    }
+    .modal-header p {
+      margin: 4px 0 0;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+    .modal-close {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .modal-close:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .modal-body {
+      padding: 18px 22px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .modal-footer {
+      padding: 14px 22px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-page);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .form-field.full {
+      grid-column: 1 / -1;
+    }
+    .form-field label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-page);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      outline: none;
+    }
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      border-color: var(--accent);
+    }
+    .form-field textarea {
+      min-height: 105px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #FAF7F2;
+      border: 1px solid var(--accent);
+      padding: 8px 15px;
+      border-radius: 8px;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-strong);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .form-status {
+      font-size: 0.82rem;
+      font-weight: 600;
+      min-height: 1.2em;
+    }
+    .form-status.ok { color: var(--ok); }
+    .form-status.err { color: var(--accent); }
+
+    /* Checklist Revisión del Tutor */
+    .rev-summary {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+    }
+    .rev-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .rev-pill {
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+    }
+    .rev-pill.ok { background: var(--ok-soft); color: var(--ok); border-color: var(--ok); }
+    .rev-pill.bad { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+    .rev-bar {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      overflow: hidden;
+      display: flex;
+    }
+    .rev-bar-ok { background: var(--ok); height: 100%; transition: width 0.2s ease; }
+    .rev-bar-bad { background: var(--accent); height: 100%; transition: width 0.2s ease; }
+    .rev-group-title {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin: 6px 0 4px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--border);
+    }
+    .rev-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .rev-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+      background: var(--bg-page);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .rev-item.state-ok {
+      border-color: var(--ok);
+      background: var(--ok-soft);
+    }
+    .rev-item.state-bad {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .rev-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .rev-label {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: var(--ink-primary);
+    }
+    .rev-code {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      min-width: 72px;
+      flex-shrink: 0;
+    }
+    .rev-btns {
+      display: flex;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .rev-toggle {
+      padding: 4px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--ink-muted);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .rev-toggle.t-ok:hover,
+    .rev-toggle.t-ok.active {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #fff;
+    }
+    .rev-toggle.t-bad:hover,
+    .rev-toggle.t-bad.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .rev-note-input {
+      width: 100%;
+      margin-top: 7px;
+      padding: 6px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 0.81rem;
+      display: none;
+    }
+    .rev-item.state-bad .rev-note-input,
+    .rev-note-input.has-text {
+      display: block;
+    }
+    @media (max-width: 600px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .rev-row { flex-direction: column; align-items: flex-start; }
+      .btn-feedback span { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -959,6 +1310,21 @@
           <a href="#conocimiento">Diagramas</a>
           <a href="#documentacion">Memoria y Planos</a>
         </nav>
+
+        <button type="button" class="btn-feedback" id="open-suggest-btn" title="Enviar una sugerencia o errata">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+          </svg>
+          <span>Sugerencias</span>
+        </button>
+
+        <button type="button" class="btn-feedback btn-review" id="open-review-btn" title="Panel de revisión del índice para el tutor">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 11l3 3L22 4" />
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+          </svg>
+          <span>Revisión Tutor</span>
+        </button>
 
         <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Cambiar entre modo claro y modo oscuro">
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1344,6 +1710,123 @@
     </footer>
   </div>
 
+  <!-- MODAL 1: SUGERENCIAS (COMPAÑEROS / REVISORES) -->
+  <div class="modal-backdrop" id="modal-suggest" role="dialog" aria-modal="true" aria-labelledby="suggest-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h2 id="suggest-title">Buzón de Sugerencias</h2>
+          <p>Indica cualquier mejora, errata, idea o duda sobre el TFG o el portal web.</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="modal-suggest" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="sug-name">Tu nombre (opcional)</label>
+            <input type="text" id="sug-name" placeholder="Ej. Laura / Compañero UGR" />
+          </div>
+          <div class="form-field">
+            <label for="sug-role">Perfil</label>
+            <select id="sug-role">
+              <option value="Compañero/a">Compañero/a</option>
+              <option value="Tutor/a / Profesor/a">Tutor/a / Profesor/a</option>
+              <option value="Revisión externa">Revisión externa</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="sug-section">Apartado</label>
+            <select id="sug-section">
+              <option value="Portal general">Portal general</option>
+              <option value="Tomo I — Memoria Técnica">Tomo I — Memoria Técnica</option>
+              <option value="Plano 06 — Diagrama de Flujo">Plano 06 — Diagrama de Flujo</option>
+              <option value="Planos de Localización / Implantación">Planos de Localización / Implantación</option>
+              <option value="SCADA 3D">SCADA 3D</option>
+              <option value="Auditoría de Equipos (50)">Auditoría de Equipos (50)</option>
+              <option value="Simulador AM2 (DA-01)">Simulador AM2 (DA-01)</option>
+              <option value="Auditoría Transporte / Control P&ID">Auditoría Transporte / Control P&amp;ID</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="sug-type">Tipo de comentario</label>
+            <select id="sug-type">
+              <option value="Mejora / Idea">Mejora / Idea</option>
+              <option value="Errata / Dato">Errata / Dato</option>
+              <option value="Diseño / Claridad">Diseño / Claridad</option>
+              <option value="Duda técnica">Duda técnica</option>
+            </select>
+          </div>
+          <div class="form-field full">
+            <label for="sug-msg">Sugerencia o comentario</label>
+            <textarea id="sug-msg" placeholder="Describe qué mejorarías, qué errata has visto o qué echarías en falta..."></textarea>
+          </div>
+        </div>
+        <div class="form-status" id="sug-status" role="status" aria-live="polite"></div>
+      </div>
+      <div class="modal-footer">
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="sug-copy">Copiar texto</button>
+          <button type="button" class="btn-secondary" id="sug-mailto">Abrir correo</button>
+        </div>
+        <button type="button" class="btn-primary" id="sug-send">Enviar sugerencia</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: REVISIÓN DEL TUTOR (CHECKLIST DEL ÍNDICE DEL TFG) -->
+  <div class="modal-backdrop" id="modal-review" role="dialog" aria-modal="true" aria-labelledby="review-title">
+    <div class="modal-dialog modal-wide">
+      <div class="modal-header">
+        <div>
+          <h2 id="review-title">Revisión del Tutor — Índice del TFG</h2>
+          <p>Marca cada apartado como <b>✔ Correcto</b> o <b>✖ A corregir</b> (puedes añadir una nota por apartado y comentarios generales abajo). El progreso se guarda automáticamente en este navegador.</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="modal-review" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="rev-tutor">Nombre del tutor/a (opcional)</label>
+            <input type="text" id="rev-tutor" placeholder="Ej. Prof. / Tutor TFG" />
+          </div>
+          <div class="form-field">
+            <label for="rev-date">Fecha de revisión</label>
+            <input type="date" id="rev-date" />
+          </div>
+        </div>
+
+        <div class="rev-summary">
+          <div class="rev-pills">
+            <span class="rev-pill ok" id="rev-count-ok">✔ 0 correctos</span>
+            <span class="rev-pill bad" id="rev-count-bad">✖ 0 a corregir</span>
+            <span class="rev-pill" id="rev-count-pend">— 0 pendientes</span>
+          </div>
+          <button type="button" class="btn-secondary" id="rev-reset" style="padding:4px 10px;font-size:0.76rem;">Reiniciar marcas</button>
+          <div class="rev-bar" aria-hidden="true">
+            <div class="rev-bar-ok" id="rev-bar-ok" style="width:0%"></div>
+            <div class="rev-bar-bad" id="rev-bar-bad" style="width:0%"></div>
+          </div>
+        </div>
+
+        <div id="rev-checklist-container"></div>
+
+        <div class="form-field full">
+          <label for="rev-comments">Cambios solicitados y comentarios generales del tutor</label>
+          <textarea id="rev-comments" placeholder="Indica aquí cualquier cambio general, corrección prioritaria o comentario adicional para la siguiente versión..."></textarea>
+        </div>
+        <div class="form-status" id="rev-status" role="status" aria-live="polite"></div>
+      </div>
+      <div class="modal-footer">
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="rev-copy">Copiar informe</button>
+          <button type="button" class="btn-secondary" id="rev-download">Descargar .md</button>
+          <button type="button" class="btn-secondary" id="rev-mailto">Abrir correo</button>
+        </div>
+        <button type="button" class="btn-primary" id="rev-send">Enviar revisión por correo</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function () {
       var root = document.documentElement;
@@ -1389,6 +1872,369 @@
           });
         });
       }
+
+      /* =====================================================================
+         SISTEMA DE SUGERENCIAS Y REVISIÓN DEL TUTOR (Correo directo + Informe)
+         ===================================================================== */
+      var OWNER_EMAIL = 'pphchristiann@gmail.com';
+      var FORMSUBMIT_URL = 'https://formsubmit.co/ajax/' + OWNER_EMAIL;
+      var STORAGE_KEY = 'tfg-tutor-review-v1';
+
+      var REVIEW_GROUPS = [
+        {
+          title: 'Tomo I — Memoria Técnica (tomo1_memoria.pdf)',
+          items: [
+            { id: 'cap1', code: 'Cap. 1', title: 'Justificación (sector oleícola, marco regulatorio y economía circular)' },
+            { id: 'cap2', code: 'Cap. 2', title: 'Objeto y Alcance del Proyecto' },
+            { id: 'cap3', code: 'Cap. 3', title: 'Tamaño del Proyecto y Estudio de Mercado (120.000 t b.s./año, OGP)' },
+            { id: 'cap4', code: 'Cap. 4', title: 'Localización y Parcela Industrial (P.I. San Isidro, Loja · 24.637 m²)' },
+            { id: 'cap5_proc', code: 'Cap. 5.1–5.3', title: 'Estudio Técnico: Proceso, Diagrama de Bloques y Balances' },
+            { id: 'cap5_eq', code: 'Cap. 5.4', title: 'Diseño y Selección de Equipos Principales (50 equipos)' },
+            { id: 'cap5_imp', code: 'Cap. 5.5', title: 'Implantación y Distribución en Planta (14 áreas SLP, protocolo SL-03)' },
+            { id: 'cap5_aux', code: 'Cap. 5.6–5.7', title: 'Servicios Auxiliares, Tuberías, Bombeo y Lazos de Control P&ID' }
+          ]
+        },
+        {
+          title: 'Anexos de Cálculo',
+          items: [
+            { id: 'anexo71', code: 'Anexo 7.1', title: 'Balances de Materia y Energía por Campaña (B-1, B-2, B-4)' },
+            { id: 'anexo72', code: 'Anexo 7.2', title: 'Diseño Detallado de Equipos (50 fichas, Q-01/Q-02, CTW-01)' }
+          ]
+        },
+        {
+          title: 'Planos del Proyecto',
+          items: [
+            { id: 'pl_01_02', code: 'Planos 01–02', title: 'Situación y Emplazamiento (A3, Loja)' },
+            { id: 'pl_03_04', code: 'Planos 03–04', title: 'Distribución en Planta e Implantación General' },
+            { id: 'pl_06', code: 'Plano 06', title: 'Diagrama de Flujo de Proceso (Diagrama_de_flujo.pdf)' },
+            { id: 'pl_rest', code: 'Planos 05, 7–9', title: 'Equipo detallado, P&ID, Tuberías y Red (pendientes de cierre)' }
+          ]
+        },
+        {
+          title: 'Módulos Web Interactivos',
+          items: [
+            { id: 'web_scada', code: 'SCADA 3D', title: 'Gemelo digital interactivo de planta' },
+            { id: 'web_eq', code: 'Auditoría Eq.', title: 'Auditoría de 50 Equipos y Corrientes por Campaña' },
+            { id: 'web_am2', code: 'Simulador AM2', title: 'Laboratorio dinámico de digestión anaerobia DA-01 (6 EDOs)' },
+            { id: 'web_trans', code: 'Transp. / P&ID', title: 'Auditoría de Transporte y Lazos de Control ISA 5.1' }
+          ]
+        }
+      ];
+
+      function openModal(id) {
+        var el = document.getElementById(id);
+        if (el) el.classList.add('open');
+      }
+      function closeModal(id) {
+        var el = document.getElementById(id);
+        if (el) el.classList.remove('open');
+      }
+
+      var openSugBtn = document.getElementById('open-suggest-btn');
+      var openRevBtn = document.getElementById('open-review-btn');
+      if (openSugBtn) openSugBtn.addEventListener('click', function () { openModal('modal-suggest'); });
+      if (openRevBtn) openRevBtn.addEventListener('click', function () { openModal('modal-review'); });
+
+      document.querySelectorAll('[data-close-modal]').forEach(function (b) {
+        b.addEventListener('click', function () { closeModal(b.getAttribute('data-close-modal')); });
+      });
+      document.querySelectorAll('.modal-backdrop').forEach(function (bg) {
+        bg.addEventListener('click', function (e) {
+          if (e.target === bg) bg.classList.remove('open');
+        });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          closeModal('modal-suggest');
+          closeModal('modal-review');
+        }
+      });
+
+      function copyToClipboard(text, statusEl, okMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            statusEl.className = 'form-status ok';
+            statusEl.textContent = okMsg;
+          }).catch(function () {
+            statusEl.className = 'form-status err';
+            statusEl.textContent = 'No se pudo copiar automáticamente; usa Descargar o Abrir correo.';
+          });
+        } else {
+          statusEl.className = 'form-status err';
+          statusEl.textContent = 'Portapapeles no disponible en este navegador.';
+        }
+      }
+
+      function sendViaFormSubmit(subject, bodyText, extraFields, btnEl, statusEl) {
+        btnEl.disabled = true;
+        statusEl.className = 'form-status';
+        statusEl.textContent = 'Enviando por correo...';
+        var payload = Object.assign({
+          _subject: subject,
+          _template: 'box',
+          _captcha: 'false',
+          mensaje: bodyText
+        }, extraFields || {});
+
+        fetch(FORMSUBMIT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(payload)
+        })
+          .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); })
+          .then(function (res) {
+            btnEl.disabled = false;
+            if (res.ok && (res.data.success === 'true' || res.data.success === true)) {
+              statusEl.className = 'form-status ok';
+              statusEl.textContent = '✔ Enviado correctamente al correo de Christian. ¡Muchas gracias!';
+            } else {
+              statusEl.className = 'form-status err';
+              statusEl.textContent = 'No se pudo completar el envío automático. Puedes usar «Abrir correo» o «Copiar».';
+            }
+          })
+          .catch(function () {
+            btnEl.disabled = false;
+            statusEl.className = 'form-status err';
+            statusEl.textContent = 'Sin conexión con el servicio de correo. Usa «Abrir correo» o «Copiar».';
+          });
+      }
+
+      /* --- Modal 1: Sugerencias --- */
+      function buildSuggestionText() {
+        var name = (document.getElementById('sug-name').value || 'Anónimo').trim();
+        var role = document.getElementById('sug-role').value;
+        var section = document.getElementById('sug-section').value;
+        var type = document.getElementById('sug-type').value;
+        var msg = (document.getElementById('sug-msg').value || '').trim();
+        return [
+          'SUGERENCIA PORTAL TFG — BIORREFINERÍA OLEÍCOLA',
+          '==============================================',
+          'Autor: ' + name + ' (' + role + ')',
+          'Apartado: ' + section,
+          'Tipo: ' + type,
+          '',
+          'Comentario:',
+          msg
+        ].join('\n');
+      }
+
+      var sugStatus = document.getElementById('sug-status');
+      document.getElementById('sug-copy').addEventListener('click', function () {
+        if (!document.getElementById('sug-msg').value.trim()) {
+          sugStatus.className = 'form-status err';
+          sugStatus.textContent = 'Escribe primero una sugerencia.';
+          return;
+        }
+        copyToClipboard(buildSuggestionText(), sugStatus, '✔ Sugerencia copiada al portapapeles.');
+      });
+      document.getElementById('sug-mailto').addEventListener('click', function () {
+        if (!document.getElementById('sug-msg').value.trim()) {
+          sugStatus.className = 'form-status err';
+          sugStatus.textContent = 'Escribe primero una sugerencia.';
+          return;
+        }
+        var subj = '[TFG Sugerencia] ' + document.getElementById('sug-section').value + ' — ' + document.getElementById('sug-type').value;
+        window.location.href = 'mailto:' + OWNER_EMAIL + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(buildSuggestionText());
+      });
+      document.getElementById('sug-send').addEventListener('click', function () {
+        var msgEl = document.getElementById('sug-msg');
+        if (!msgEl.value.trim()) {
+          sugStatus.className = 'form-status err';
+          sugStatus.textContent = 'Escribe primero una sugerencia antes de enviar.';
+          return;
+        }
+        var subj = '[TFG Sugerencia] ' + document.getElementById('sug-section').value + ' (' + document.getElementById('sug-type').value + ')';
+        sendViaFormSubmit(subj, buildSuggestionText(), {
+          autor: document.getElementById('sug-name').value || 'Anónimo',
+          perfil: document.getElementById('sug-role').value,
+          apartado: document.getElementById('sug-section').value,
+          tipo: document.getElementById('sug-type').value
+        }, this, sugStatus);
+      });
+
+      /* --- Modal 2: Revisión del Tutor --- */
+      var revState = { tutor: '', date: new Date().toISOString().slice(0, 10), marks: {}, notes: {}, comments: '' };
+      try {
+        var savedRev = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        if (savedRev && typeof savedRev === 'object') {
+          revState = Object.assign(revState, savedRev);
+        }
+      } catch (e) {}
+
+      function saveRevState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(revState)); } catch (e) {}
+      }
+
+      var revTutorEl = document.getElementById('rev-tutor');
+      var revDateEl = document.getElementById('rev-date');
+      var revCommentsEl = document.getElementById('rev-comments');
+      var revStatusEl = document.getElementById('rev-status');
+
+      revTutorEl.value = revState.tutor || '';
+      revDateEl.value = revState.date || new Date().toISOString().slice(0, 10);
+      revCommentsEl.value = revState.comments || '';
+
+      revTutorEl.addEventListener('input', function () { revState.tutor = this.value; saveRevState(); });
+      revDateEl.addEventListener('change', function () { revState.date = this.value; saveRevState(); });
+      revCommentsEl.addEventListener('input', function () { revState.comments = this.value; saveRevState(); });
+
+      function updateRevSummary() {
+        var total = 0, ok = 0, bad = 0;
+        REVIEW_GROUPS.forEach(function (g) {
+          g.items.forEach(function (it) {
+            total++;
+            if (revState.marks[it.id] === 'ok') ok++;
+            else if (revState.marks[it.id] === 'bad') bad++;
+          });
+        });
+        var pend = total - ok - bad;
+        document.getElementById('rev-count-ok').textContent = '✔ ' + ok + ' correctos';
+        document.getElementById('rev-count-bad').textContent = '✖ ' + bad + ' a corregir';
+        document.getElementById('rev-count-pend').textContent = '— ' + pend + ' pendientes';
+        document.getElementById('rev-bar-ok').style.width = ((ok / total) * 100).toFixed(1) + '%';
+        document.getElementById('rev-bar-bad').style.width = ((bad / total) * 100).toFixed(1) + '%';
+      }
+
+      function renderRevChecklist() {
+        var container = document.getElementById('rev-checklist-container');
+        container.innerHTML = '';
+        REVIEW_GROUPS.forEach(function (group) {
+          var hdr = document.createElement('div');
+          hdr.className = 'rev-group-title';
+          hdr.textContent = group.title;
+          container.appendChild(hdr);
+
+          var list = document.createElement('div');
+          list.className = 'rev-list';
+          group.items.forEach(function (it) {
+            var st = revState.marks[it.id] || '';
+            var note = revState.notes[it.id] || '';
+            var itemEl = document.createElement('div');
+            itemEl.className = 'rev-item' + (st === 'ok' ? ' state-ok' : st === 'bad' ? ' state-bad' : '');
+
+            var row = document.createElement('div');
+            row.className = 'rev-row';
+
+            var lbl = document.createElement('div');
+            lbl.className = 'rev-label';
+            lbl.innerHTML = '<span class="rev-code">' + it.code + '</span><span>' + it.title + '</span>';
+
+            var btns = document.createElement('div');
+            btns.className = 'rev-btns';
+
+            var bOk = document.createElement('button');
+            bOk.type = 'button';
+            bOk.className = 'rev-toggle t-ok' + (st === 'ok' ? ' active' : '');
+            bOk.textContent = '✔ Correcto';
+            bOk.addEventListener('click', function () {
+              revState.marks[it.id] = revState.marks[it.id] === 'ok' ? '' : 'ok';
+              saveRevState();
+              renderRevChecklist();
+            });
+
+            var bBad = document.createElement('button');
+            bBad.type = 'button';
+            bBad.className = 'rev-toggle t-bad' + (st === 'bad' ? ' active' : '');
+            bBad.textContent = '✖ A corregir';
+            bBad.addEventListener('click', function () {
+              revState.marks[it.id] = revState.marks[it.id] === 'bad' ? '' : 'bad';
+              saveRevState();
+              renderRevChecklist();
+            });
+
+            btns.appendChild(bOk);
+            btns.appendChild(bBad);
+            row.appendChild(lbl);
+            row.appendChild(btns);
+            itemEl.appendChild(row);
+
+            var noteInput = document.createElement('input');
+            noteInput.type = 'text';
+            noteInput.className = 'rev-note-input' + (note ? ' has-text' : '');
+            noteInput.placeholder = 'Nota rápida de corrección para ' + it.code + ' (opcional)...';
+            noteInput.value = note;
+            noteInput.addEventListener('input', function () {
+              revState.notes[it.id] = this.value;
+              saveRevState();
+            });
+            itemEl.appendChild(noteInput);
+
+            list.appendChild(itemEl);
+          });
+          container.appendChild(list);
+        });
+        updateRevSummary();
+      }
+
+      function buildReviewReport() {
+        var lines = [
+          '# INFORME DE REVISIÓN DEL TUTOR — TFG BIORREFINERÍA OLEÍCOLA',
+          '- **Tutor/a:** ' + (revState.tutor || 'No indicado'),
+          '- **Fecha:** ' + (revState.date || new Date().toISOString().slice(0, 10)),
+          ''
+        ];
+        REVIEW_GROUPS.forEach(function (g) {
+          lines.push('## ' + g.title);
+          g.items.forEach(function (it) {
+            var st = revState.marks[it.id];
+            var icon = st === 'ok' ? '[✔ CORRECTO]' : st === 'bad' ? '[✖ A CORREGIR]' : '[— PENDIENTE]';
+            lines.push('- ' + icon + ' **' + it.code + '** — ' + it.title);
+            if (revState.notes[it.id] && revState.notes[it.id].trim()) {
+              lines.push('  - Nota: ' + revState.notes[it.id].trim());
+            }
+          });
+          lines.push('');
+        });
+        lines.push('## Cambios solicitados y comentarios generales');
+        lines.push((revState.comments || '').trim() || '(Sin comentarios generales adicionales)');
+        return lines.join('\n');
+      }
+
+      renderRevChecklist();
+
+      document.getElementById('rev-reset').addEventListener('click', function () {
+        if (!confirm('¿Reiniciar todas las marcas y notas de la revisión actual?')) return;
+        revState.marks = {};
+        revState.notes = {};
+        revState.comments = '';
+        revCommentsEl.value = '';
+        saveRevState();
+        renderRevChecklist();
+        revStatusEl.className = 'form-status';
+        revStatusEl.textContent = 'Revisión reiniciada.';
+      });
+
+      document.getElementById('rev-copy').addEventListener('click', function () {
+        copyToClipboard(buildReviewReport(), revStatusEl, '✔ Informe de revisión copiado al portapapeles.');
+      });
+
+      document.getElementById('rev-download').addEventListener('click', function () {
+        var report = buildReviewReport();
+        var blob = new Blob([report], { type: 'text/markdown;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'Revision_Tutor_TFG_' + (revState.date || 'informe') + '.md';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        revStatusEl.className = 'form-status ok';
+        revStatusEl.textContent = '✔ Informe descargado en formato Markdown (.md).';
+      });
+
+      document.getElementById('rev-mailto').addEventListener('click', function () {
+        var subj = '[TFG Revisión Tutor] ' + (revState.date || '');
+        window.location.href = 'mailto:' + OWNER_EMAIL + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(buildReviewReport());
+      });
+
+      document.getElementById('rev-send').addEventListener('click', function () {
+        var subj = '[TFG Revisión Tutor] ' + (revState.tutor || 'Tutor') + ' (' + (revState.date || '') + ')';
+        sendViaFormSubmit(subj, buildReviewReport(), {
+          tutor: revState.tutor || 'No indicado',
+          fecha: revState.date || ''
+        }, this, revStatusEl);
+      });
     })();
   </script>
 </body>
