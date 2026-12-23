@@ -43,5 +43,6 @@
 
 ---
 
-## 3. Feedback Docente OGP y Futuras Implementaciones
+## 3. Feedback Docente OGP, TODO / Revisiones y Futuras Implementaciones
+- Consultar [20_TODO_Revisiones_y_Guia_5_Tomos.md](20_TODO_Revisiones_y_Guia_5_Tomos.md) (**TODO/revisiones abiertas**, qué aprovechar de `Proyecto biomasa/` y `BAT Villarino` para los 5 Tomos, normativa andaluza y EsIA guía en Andalucía).
 - Consultar la ficha específica [16_Futuras_Mejoras_y_Feedback_Docente.md](16_Futuras_Mejoras_y_Feedback_Docente.md) (comentarios oficiales de Mercado, Localización e Implantación, mejoras de planos Tomo II y skills opcionales de defensa/revisión final).

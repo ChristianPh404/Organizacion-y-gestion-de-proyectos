@@ -12,6 +12,7 @@
 
 | Nº | Página de la Wiki | Qué encontrarás aquí |
 | :---: | :--- | :--- |
+| **20** | [**TODO / Revisiones y Guía de Aprovechamiento (5 Tomos)**](20_TODO_Revisiones_y_Guia_5_Tomos.md) | **Lista maestra de `TODO`/revisiones del TFG** (CAD, SCADA, pre-entrega) + qué extraer de `Proyecto biomasa/` y `BAT Villarino` para los Tomos I–V, normativa andaluza actualizada y referencias reales de EsIA. |
 | **19** | [**Simulación CFD del Biorreactor PSSF (`BF-02`)**](19_Simulacion_CFD_Biorreactor_PSSF.md) | **Guía práctica Autodesk CFD / ANSYS Fluent:** datos geométricos de `BF-02` ($9+1\times 436{,}2\text{ m}^3$), reología *Herschel-Bulkley*, límites de viscosidad, mallado de región rotativa y métricas de mezcla/cizallamiento. |
 | **18** | [**Trazabilidad Interna: Scripts Python, `tfg.db`, CAD (`MPRE`) y Tomo I**](18_Trazabilidad_Scripts_Tomo1.md) | **Mapa maestro de trazabilidad (`48 equipos`):** enlace exacto entre `diseno_equipos.py`, `ver_calculos_tfg.py`, `tfg.db` (composiciones másicas/molares y ChemCAD), `TFG.dwg` (`MPRE`) y las secciones/anexos del Tomo I entregable. |
 | **17** | [**Parámetros, Ecuaciones y Modelos de Simulación (Literatura)**](17_Parametros_Ecuaciones_Simulacion_Literatura.md) | **Manual auditable de simulación (Python + ChemCAD):** NRTL/SRK, reacciones y conversiones exactas (`Humbird 2011`, `Jafari-Gohargan 2026`), las 6 columnas, cinéticas (`Saeman`, `Chrastil`/`Cuevas 2021`, `Kadam 2004`, `Veloso 2026`), diseño de agitación sin cizalla, digestor UASB + **ADM1 (26 estados)** y referencias clicables. |

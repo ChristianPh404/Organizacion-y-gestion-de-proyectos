@@ -1,0 +1,963 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noindentfirst,es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.0cm,top=2.2cm,bottom=2.2cm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{multicol}
+\usepackage{adjustbox}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usepackage{hyperref}
+
+\addto\captionsspanish{
+  \renewcommand{\contentsname}{Índice}
+}
+
+% Paleta institucional inspirada en el seminario (UGR)
+\definecolor{ugrnavy}{HTML}{1F4E79}
+\definecolor{ugrblue}{HTML}{2E6DA4}
+\definecolor{ugrolive}{HTML}{5E7D28}
+\definecolor{ugrcrimson}{HTML}{9E2A2B}
+\definecolor{ugramber}{HTML}{B45309}
+\definecolor{softbg}{HTML}{F4F6F9}
+\definecolor{softred}{HTML}{FDF2F2}
+\definecolor{softgreen}{HTML}{F2F7EC}
+\definecolor{softamber}{HTML}{FFFBEB}
+\definecolor{bordergray}{HTML}{CBD5E1}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=ugrnavy,
+  urlcolor=ugrblue,
+  citecolor=ugrnavy,
+  pdftitle={Seminario: Revisión de ESS, EGRCD y EsIA},
+  pdfauthor={Christian Pérez Hita}
+}
+
+% Formato de títulos
+\titleformat{\section}
+  {\Large\bfseries\color{ugrnavy}}
+  {\thesection.}{0.5em}{}[\vspace{-0.15em}{\color{ugrnavy}\titlerule}]
+\titleformat{\subsection}
+  {\large\bfseries\color{ugrblue}}
+  {\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{ugrolive}}
+  {\thesubsubsection.}{0.4em}{}
+
+% Encabezados y pies de página
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{gray}Organización y Gestión de Proyectos · UGR}
+\fancyhead[R]{\footnotesize\color{gray}Seminario: Revisión de ESS, EGRCD y EsIA}
+\fancyfoot[L]{\footnotesize\color{gray}3.ª caldera biomasa (Burgos) · BAT Villarino (Salamanca)}
+\fancyfoot[R]{\footnotesize\color{gray}Página \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% Cajas editoriales
+\newtcolorbox{hallazgo}[1][Hallazgo crítico / Deficiencia detectada]{
+  enhanced, breakable,
+  colback=softred, colframe=ugrcrimson,
+  fonttitle=\bfseries\small, coltitle=white,
+  colbacktitle=ugrcrimson,
+  title={#1},
+  left=8pt, right=8pt, top=6pt, bottom=6pt,
+  boxrule=0.7pt, arc=2pt,
+  before skip=6pt, after skip=6pt
+}
+
+\newtcolorbox{evidencia}[1][Evidencia documental]{
+  enhanced, breakable,
+  colback=softbg, colframe=ugrnavy,
+  fonttitle=\bfseries\small, coltitle=white,
+  colbacktitle=ugrnavy,
+  title={#1},
+  left=8pt, right=8pt, top=6pt, bottom=6pt,
+  boxrule=0.7pt, arc=2pt,
+  before skip=6pt, after skip=6pt
+}
+
+\newtcolorbox{mejora}[1][Propuesta de mejora justificada]{
+  enhanced, breakable,
+  colback=softgreen, colframe=ugrolive,
+  fonttitle=\bfseries\small, coltitle=white,
+  colbacktitle=ugrolive,
+  title={#1},
+  left=8pt, right=8pt, top=6pt, bottom=6pt,
+  boxrule=0.7pt, arc=2pt,
+  before skip=6pt, after skip=6pt
+}
+
+\newtcolorbox{nota}[1][Observación técnica]{
+  enhanced, breakable,
+  colback=softamber, colframe=ugramber,
+  fonttitle=\bfseries\small, coltitle=white,
+  colbacktitle=ugramber,
+  title={#1},
+  left=8pt, right=8pt, top=6pt, bottom=6pt,
+  boxrule=0.7pt, arc=2pt,
+  before skip=6pt, after skip=6pt
+}
+
+\newcommand{\badgeok}{\colorbox{softgreen}{\textcolor{ugrolive}{\scriptsize\bfseries CUMPLE}}}
+\newcommand{\badgebad}{\colorbox{softred}{\textcolor{ugrcrimson}{\scriptsize\bfseries NO CUMPLE}}}
+\newcommand{\badgewarn}{\colorbox{softamber}{\textcolor{ugramber}{\scriptsize\bfseries PARCIAL}}}
+\newcommand{\badgeder}{\colorbox{softred}{\textcolor{ugrcrimson}{\scriptsize\bfseries DEROGADA}}}
+\newcommand{\badgenoap}{\colorbox{softred}{\textcolor{ugrcrimson}{\scriptsize\bfseries NO APLICA}}}
+\newcommand{\badgevig}{\colorbox{softgreen}{\textcolor{ugrolive}{\scriptsize\bfseries VIGENTE}}}
+\newcommand{\badgevigmod}{\colorbox{softamber}{\textcolor{ugramber}{\scriptsize\bfseries VIGENTE*}}}
+
+\setlength{\parskip}{4pt}
+\setlist[itemize]{itemsep=2pt, topsep=3pt, parsep=0pt}
+\setlist[enumerate]{itemsep=2pt, topsep=3pt, parsep=0pt}
+
+\begin{document}
+
+%==============================================================================
+% PORTADA
+%==============================================================================
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+  \thispagestyle{empty}
+  \begin{tikzpicture}[remember picture, overlay]
+    \fill[ugrnavy] (current page.north west) rectangle ([yshift=-2.8cm]current page.north east);
+    \fill[ugrolive] ([yshift=-2.8cm]current page.north west) rectangle ([yshift=-3.05cm]current page.north east);
+    \fill[ugrnavy] (current page.south west) rectangle ([yshift=1.4cm]current page.south east);
+  \end{tikzpicture}
+
+  \vspace*{-0.9cm}
+  {\color{white}\large\bfseries UNIVERSIDAD DE GRANADA\\[0.2em]
+  \normalsize\normalfont Facultad de Ciencias · Grado en Ingeniería Química}
+
+  \vspace{3.0cm}
+  {\color{ugrnavy}\small\bfseries\MakeUppercase{Organización y Gestión de Proyectos · Seminario}}
+
+  \vspace{0.6cm}
+  \noindent{\Huge\bfseries\color{ugrnavy} Revisión crítica de ESS, EGRCD y EsIA}\\[0.3em]
+  \noindent{\Large\color{ugrblue} Parte I: Proyecto industrial de biomasa · Parte II: Expediente ambiental MITECO}
+
+  \vspace{0.8cm}
+  \begin{tcolorbox}[colback=softbg, colframe=bordergray, boxrule=0.8pt, arc=3pt, left=14pt, right=14pt, top=11pt, bottom=11pt]
+    {\small\bfseries\color{ugrnavy}PARTE I — PROYECTO DE CONSTRUCCIÓN AUDITADO:}\\[0.25em]
+    {\normalsize\bfseries ``Adecuación para instalación de tercera caldera de biomasa en la central de generación de la red de calor situada en el Pol.\ Ind.\ de Villalonquéjar, Burgos''}\\
+    {\footnotesize Redactor: Alpha Syltec Ingeniería S.L.P. (Imanol Pérez García) \quad|\quad Promotor: SOMACYL, S.A. \quad|\quad Marzo de 2022}\\[0.65em]
+    {\small\bfseries\color{ugrolive}PARTE II — EXPEDIENTE AMBIENTAL ANALIZADO (MITECO):}\\[0.25em]
+    {\normalsize\bfseries ``Documento Ambiental del sistema de almacenamiento de energía BAT Villarino'' (Villarino de los Aires, Salamanca)}\\
+    {\footnotesize Promotor: Iberenova Promociones, S.A.U. \quad|\quad Redactor: Ingenieros Dachary y Cámara, S.L. \quad|\quad Noviembre de 2025}
+  \end{tcolorbox}
+
+  \vspace{1.2cm}
+  \renewcommand{\arraystretch}{1.45}
+  \begin{tabular}{@{}p{4.6cm}p{10.5cm}@{}}
+    \toprule
+    \textbf{\color{ugrnavy}Asignatura:} & Organización y Gestión de Proyectos \\
+    \textbf{\color{ugrnavy}Actividad:} & Seminario: Revisión de ESS y EGRCD y búsqueda de EsIA profesionales (Partes I y II) \\
+    \textbf{\color{ugrnavy}Estudiante:} & Christian Pérez Hita \\
+    \textbf{\color{ugrnavy}Entrega:} & PRADO (documento único en formato PDF) \\
+    \textbf{\color{ugrnavy}Fecha:} & 23 de diciembre de 2026 \\
+    \bottomrule
+  \end{tabular}
+
+  \vfill
+  \begin{center}
+    {\color{ugrnavy}\footnotesize\textbf{Alcance de este documento:} resolución íntegra de la \textbf{Parte I} (diapositivas 1 a 6) y la \textbf{Parte II} (diapositivas 7 a 9) del seminario, incluyendo la declaración de transparencia sobre el uso de Inteligencia Artificial Generativa.}
+  \end{center}
+  \vspace{0.8cm}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+%==============================================================================
+% ÍNDICE
+%==============================================================================
+\tableofcontents
+\newpage
+
+%==============================================================================
+% SECCIÓN 1: AUTORÍA Y PROMOTOR
+%==============================================================================
+\section{Autoría del proyecto y promotor o titular de la instalación}
+
+De acuerdo con la portada general (\texttt{Indice global y memoria.pdf}, p.~1), el apartado \textit{1.1. Agentes} de la Memoria Constructiva (p.~9 del PDF / p.~1 de~37) y el apartado \textit{2. Datos generales} del Estudio de Seguridad y Salud (\texttt{ESS.pdf}, p.~5 de~179), se identifican los agentes principales del proyecto:
+
+\begin{table}[H]
+\centering
+\caption{Identificación de autoría y promotor/titular del proyecto revisado.}
+\label{tab:agentes}
+\adjustbox{max width=\textwidth}{%
+\renewcommand{\arraystretch}{1.26}
+\setlength{\tabcolsep}{6pt}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{10.9cm}@{}}
+\toprule
+\textbf{Rol / Agente} & \textbf{Datos extraídos del proyecto} \\
+\midrule
+\textbf{Autor del proyecto} & \textbf{Imanol Pérez García} (DNI/NIF: \texttt{70255267L}). \\
+\textbf{Titulación y colegiación} & \textbf{Ingeniero Técnico Industrial}, n.\textsuperscript{o} de colegiado \textbf{3298} --- IngenierosVA (\textbf{COGITIVA}, Colegio Oficial de Graduados e Ingenieros Técnicos Industriales de Valladolid). \\
+\textbf{Empresa redactora} & \textbf{Alpha Syltec Ingeniería S.L.P.} (CIF: \texttt{B-47668447}), C/ Santiago López González, 9 --- 47197 Valladolid. Correo: \texttt{administracion@syltec.es}. \\
+\textbf{Firma y fecha} & Portada fechada en \textit{Valladolid, marzo de 2022}. Firma digital electrónica registrada el \textbf{08/04/2022 a las 13:58:18 +02:00}. \\
+\midrule
+\textbf{Promotor / Titular} & \textbf{SOMACYL, S.A.} (\textit{Sociedad Pública de Infraestructuras y Medio Ambiente de Castilla y León, S.A.}), CIF: \texttt{A-47600754}. Domicilio: Cañada Real, 306 (Edificio PRAE), 47008 Valladolid. Tfno.: \texttt{983 36 28 88}. Correo: \texttt{info@somacyl.es}. \\
+\textbf{Representante del promotor} & \textbf{José Manuel Jiménez Blázquez} (DNI/NIF: \texttt{07853373T}). \\
+\textbf{Emplazamiento de la obra} & C/ López Bravo, 78 (acceso operativo por C/ Merindad de Ubierna, 3), Pol. Ind. de Villalonquéjar, 09001 Burgos. Ref.\ catastral: \texttt{7308004VM3970N0001YJ} (parcela de $151.378\text{ m}^2$; edificación existente de $3.700\text{ m}^2$; zona reformada de $321\text{ m}^2$). \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{nota}[Inconsistencias formales menores detectadas en los agentes]
+  \begin{itemize}
+    \item En la Memoria Constructiva (p.~9) la sociedad de ingeniería figura como \textit{Alpha Syltec Ingeniería S.L.P.} y en el ESS (p.~5) como \textit{Alpha Syltec Ingeniería, SL}.
+    \item En \texttt{EGRCD.pdf} (p.~3) solo se indica la denominación desarrollada del promotor sin incluir el CIF ni el representante legal.
+    \item La documentación revisada está firmada digitalmente por el técnico redactor, pero no consta en los tomos inspeccionados el sello de \textbf{visado colegial} (obligatorio en proyectos de ejecución de obra cuando proceda según el RD~1000/2010).
+  \end{itemize}
+\end{nota}
+
+%==============================================================================
+% SECCIÓN 2: OBJETO, NECESIDAD, PEM, PEC Y PLAZO
+%==============================================================================
+\section{Objeto del proyecto, necesidad de ejecución, PEM, PEC y plazo}
+
+\subsection{Objeto del proyecto y necesidad de su ejecución}
+Según los apartados \textit{1.2. Antecedentes}, \textit{1.4. Proyectos previos} y \textit{1.5. Información previa} de la Memoria Constructiva (\texttt{Indice global y memoria.pdf}, pp.~10--14 del PDF / pp.~2--6 de~37):
+
+\begin{itemize}
+  \item \textbf{Objeto:} Definir espacial y constructivamente las modificaciones necesarias en la central térmica de generación con biomasa existente para la \textbf{instalación de una tercera caldera de biomasa} (caldera de aceite térmico de parrilla fija de \textbf{$4{,}9\text{ MW}$}), un nuevo silo de alimentación de biocombustible, el foso y losa pilotada de sustentación, cerramientos y estructuras auxiliares, y las instalaciones hidráulica, eléctrica y de protección contra incendios asociadas.
+  \item \textbf{Por qué es necesaria su ejecución:} La central contaba inicialmente con una caldera de aceite térmico de $4{,}81\text{ MW}$ (procedente de la antigua Cogeneración BIOCEN, adquirida al $100\%$ por SOMACYL en diciembre de 2016) y una segunda caldera de agua sobrecalentada de $8{,}30\text{ MW}$ (total $13{,}1\text{ MW}$), dando servicio a L'Oréal, UBISA, Edscha, Lennox y, recientemente, Maniplastic. Ante la conexión prevista de \textbf{nuevas industrias} —como \textbf{INCARSA} (Exp.~7/2022/OPU)— y la construcción de un \textbf{nuevo ramal principal} al otro lado de la calle López Bravo (Exp.~22/2021/OPU), resulta necesario ampliar la potencia térmica instalada mediante la tercera caldera para cubrir la nueva demanda calorífica de la red de distrito.
+\end{itemize}
+
+\subsection{PEM, PEC y plazo previsto de ejecución}
+Los importes económicos se han verificado directamente en el resumen general de \texttt{PRESUPUESTO.pdf} (p.~283) y se contrastan con \texttt{ESS.pdf} (p.~5):
+
+\begin{table}[H]
+\centering
+\caption{Resumen económico y plazo del proyecto (\texttt{PRESUPUESTO.pdf}, p.~283; \texttt{ESS.pdf}, p.~5).}
+\label{tab:presupuesto_global}
+\adjustbox{max width=\textwidth}{%
+\renewcommand{\arraystretch}{1.24}
+\setlength{\tabcolsep}{5pt}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Concepto / Capítulo} & \textbf{Importe (€)} & \textbf{\% s/ PEM} \\
+\midrule
+Cap.\ 01 — Instalación de producción: biomasa (\textit{01.01 Equipos: 1.037.260,88 €}) & 1.250.680,26 & 85,81\% \\
+Cap.\ 02 — Obra civil: adecuación a sala de calderas & 196.078,61 & 13,45\% \\
+Cap.\ 03 — Gestión de residuos (RCD) & 3.265,61 & \textbf{0,22\%} \\
+Cap.\ 04 — Control de calidad & 2.168,16 & 0,15\% \\
+Cap.\ 05 — Legalizaciones & 3.016,98 & 0,21\% \\
+Cap.\ 06 — Seguridad y salud & 2.244,77 & \textbf{0,15\%} \\
+\midrule
+\textbf{Presupuesto de Ejecución Material (PEM)} & \textbf{1.457.454,39} & \textbf{100,00\%} \\
+Gastos generales (13\%) & 189.469,07 & 13,00\% \\
+Beneficio industrial (6\%) & 87.447,26 & 6,00\% \\
+\midrule
+\textbf{Presupuesto de Ejecución por Contrata (PEC, sin IVA)} & \textbf{1.734.370,72} & \textbf{119,00\%} \\
+\textit{IVA aplicable (21\% sobre PEC — omitido en el resumen del proyecto)} & \textit{364.217,85} & \textit{24,99\%} \\
+\textit{Presupuesto Base de Licitación (PBL real con IVA, no consignado)} & \textit{2.098.588,57} & \textit{143,99\%} \\
+\midrule
+\textbf{Plazo previsto de ejecución de la obra} & \multicolumn{2}{r}{\textbf{5 meses} (\texttt{ESS.pdf}, pp.~5 y 11)} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{hallazgo}[Errores terminológicos y de coherencia detectados en el presupuesto y el plazo]
+  \begin{itemize}
+    \item \textbf{Confusión PEC vs.\ PBL (IVA omitido):} En \texttt{PRESUPUESTO.pdf} (p.~283) se etiqueta la cifra de $1.734.370{,}72\text{ €}$ como \textit{``Presupuesto Base de Licitación''} sin incluir el IVA (infringiendo el art.~100 de la Ley~9/2017, LCSP, dado que SOMACYL es sociedad pública). Sin embargo, en \texttt{ESS.pdf} (p.~5) esa misma cifra aparece correctamente denominada \textit{``Presupuesto de ejecución por contrata''}.
+    \item \textbf{Incoherencia en la duración de la obra:} Tanto en \texttt{ESS.pdf} (pp.~5 y 11) como en el alquiler de casetas (\texttt{06.01.01--03}) se considera un plazo de \textbf{5 meses}, pero las partidas de formación y comité de seguridad (\texttt{06.07.01} y \texttt{06.07.02}, \texttt{PRESUPUESTO.pdf} p.~280) están presupuestadas para \textbf{6 meses}.
+  \end{itemize}
+\end{hallazgo}
+
+%==============================================================================
+% SECCIÓN 3: REVISIÓN CRÍTICA DEL ESS
+%==============================================================================
+\section{Revisión crítica del Estudio de Seguridad y Salud (ESS)}
+
+%------------------------------------------------------------------------------
+\subsection{a) ¿ESS o EBSS? Justificación conforme al artículo 4 del RD~1627/1997}
+
+El proyecto incluye correctamente un \textbf{Estudio de Seguridad y Salud (ESS)} completo (213 páginas en \texttt{ESS.pdf}; 179 páginas numeradas internamente más pliego específico, planos y anexos), \textbf{no} un Estudio Básico (EBSS). Conforme al \textbf{artículo~4.1 del Real Decreto~1627/1997}, de 24 de octubre, es obligatorio elaborar un ESS cuando concurra \textbf{cualquiera} de los siguientes supuestos:
+
+\begin{table}[H]
+\centering
+\caption{Comprobación de los umbrales del art.~4.1 del RD~1627/1997 para el proyecto revisado.}
+\label{tab:art4}
+\adjustbox{max width=\textwidth}{%
+\renewcommand{\arraystretch}{1.24}
+\setlength{\tabcolsep}{5pt}
+\small
+\begin{tabular}{@{}p{5.0cm}p{3.8cm}p{4.3cm}c@{}}
+\toprule
+\textbf{Supuesto del art.~4.1 (RD 1627/1997)} & \textbf{Umbral reglamentario} & \textbf{Valor en el proyecto} & \textbf{¿Se supera?} \\
+\midrule
+a) Presupuesto de Ejecución por Contrata (PEC) & $\ge 450.759{,}08\text{ €}$ \newline ($75\text{ MPTA}$) & \textbf{1.734.370,72 €} \newline ($3{,}85\times$ el umbral) & \textbf{SÍ} \\
+b) Duración estimada y plantilla simultánea & $> 30$ días laborables \textbf{y} $> 20$ trab.\ simultáneos & $5$ meses ($\approx 105$ días lab.), pero $10$ trab.\ medios & NO \\
+c) Volumen total de mano de obra estimado & $> 500$ días (jornadas-hombre) & $10\text{ trab.} \times 800\text{ h} / 8\text{ h/día}$ $= \mathbf{1.000\text{ días}}$ ($2{,}0\times$) & \textbf{SÍ} \\
+d) Obras de túneles, galerías, conducciones subterráneas y presas & Cualquier magnitud & No aplica (obra en sala existente con foso y micropilotes) & NO \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\noindent\textbf{Conclusión:} Al superarse ampliamente los apartados \textbf{a)} y \textbf{c)} (basta con incumplir uno solo), es \textbf{legalmente obligatorio un ESS} y la decisión documental es correcta (\badgeok). No obstante, la Memoria del ESS (\texttt{ESS.pdf}, pp.~5--6) \textbf{no justifica explícitamente} la elección mediante la cita expresa del artículo~4.1 del RD~1627/1997 (\badgewarn).
+
+%------------------------------------------------------------------------------
+\subsection{b) Autoría, promotor y coordinadores}
+
+\begin{itemize}
+  \item \textbf{Promotor de la obra:} SOMACYL, S.A. (\texttt{ESS.pdf}, p.~5).
+  \item \textbf{Proyectista:} Alpha Syltec Ingeniería, SL / Imanol Pérez García, Ingeniero Técnico Industrial, col.\ n.\textsuperscript{o} 3298 --- IngenierosVA.
+  \item \textbf{Autor del Estudio de Seguridad y Salud:} Imanol Pérez García (mismo técnico redactor del proyecto).
+  \item \textbf{Coordinador en materia de seguridad y salud (CSS) durante la elaboración del proyecto:} El documento declara literalmente \textit{``No ha sido necesaria dicha intervención''} (\texttt{ESS.pdf}, p.~5).
+  \item \textbf{Coordinador de seguridad y salud (CSS) durante la ejecución de la obra:} No se identifica nombramiento en esta fase (el promotor deberá designarlo obligatoriamente antes del inicio si interviene más de una empresa, subcontrata o autónomo, conforme al art.~3.2 del RD~1627/1997).
+\end{itemize}
+
+\begin{hallazgo}[Valoración crítica sobre la ausencia de CSS en fase de proyecto (art.~3.1 RD~1627/1997)]
+  Según el art.~3.1 del RD~1627/1997, cuando en la elaboración del proyecto intervengan \textbf{varios proyectistas}, el promotor está obligado a designar un CSS en fase de proyecto. Aunque la firma de todo el documento recae en un único ingeniero (Imanol Pérez García), la envergadura multidisciplinar de la obra (obra civil con micropilotes, caldera de aceite térmico de $4{,}9\text{ MW}$, alta presión/temperatura, baja tensión y PCI) hace recomendable verificar si en la práctica participaron distintos especialistas/ingenierías externas. Además, en fase de ejecución (\textbf{al menos 14 oficios declarados} en aptdo.~4.7) será \textbf{estrictamente obligatorio} designar un CSS en fase de ejecución.
+\end{hallazgo}
+
+%------------------------------------------------------------------------------
+\subsection{c) Índice del Estudio de Seguridad y Salud}
+
+El documento \texttt{ESS.pdf} presenta un índice general en su página~2 y un índice interno de la Memoria en su página~4. A continuación se reproduce su estructura real, señalando las anomalías detectadas:
+
+\begin{evidencia}[Estructura real del ESS (\texttt{ESS.pdf}, pp.~2 y 4)]
+\small
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item \textbf{MEMORIA} (p.~3; índice propio en p.~4):
+    \begin{itemize}
+      \item 1.\ Antecedentes (p.~5) · 2.\ Datos generales (p.~5) · 3.\ Objeto (p.~5).
+      \item 4.\ Proceso constructivo y datos de interés para la prevención (pp.~7--10): 4.1 Eficacia preventiva; 4.2 Lugar; 4.3 Linderos; 4.4 Climatología; 4.5 Interferencias; 4.6 Unidades de construcción; 4.7 Oficios; 4.8 Medios auxiliares; 4.9 Maquinaria; 4.10 Instalaciones de obra; 4.11 Medidas preventivas por fases; 4.12 Cálculo mensual del n.\textsuperscript{o} medio de trabajadores.
+      \item 5.\ Instalaciones provisionales: servicios higiénicos y vestuarios (p.~11).
+      \item 6.\ Fases críticas para la prevención (p.~12).
+      \item 7.\ Identificación inicial de riesgos y evaluación de la eficacia (p.~12): 7.1 Zonas con riesgos especiales.
+      \item 8.\ Protección colectiva (p.~12) · 9.\ EPIs (p.~13) · [10.1 Señalización vial y de riesgos, p.~14] · [11.1--11.4 Primeros auxilios, medicina y evacuación, p.~15].
+      \item 12.\ Presencia y consideraciones del recurso preventivo (p.~16).
+      \item \textit{[Salto de numeración en índice: omite el apartado 13, que sí existe en p.~16 con texto residual de plantilla Word].}
+      \item 14.\ Identificación de riesgos para previsibles trabajos posteriores (p.~17).
+      \item 15.\ Sistema de control del nivel de SyS (p.~17) · 16.\ Formación e información (p.~18).
+    \end{itemize}
+    \textbf{Anexos a la Memoria:} Anexo I (Actividades, p.~19); Anexo II (Oficios, p.~29); Anexo III (Medios auxiliares, p.~48); Anexo IV (Maquinaria, p.~58); Anexo V (Instalaciones, p.~68); Anexo VI (Inst.\ provisionales, p.~75); Anexo VII (Prot.\ colectivas, p.~78); Anexo VIII (Contra incendios, p.~88).
+  \item \textbf{PLIEGO DE CONDICIONES} (p.~92):
+    \begin{itemize}
+      \item Anexo I: Procedimientos de trabajo seguro de obligado cumplimiento (p.~126).
+      \item Anexo II: Condiciones técnicas específicas de Seguridad y Salud (paginación reiniciada: \textit{``pág.\ 1''}).
+    \end{itemize}
+  \item \textbf{MEDICIONES Y PRESUPUESTO} (paginación reiniciada: \textit{``pág.\ 20''} — en realidad solo contiene una línea de remisión).
+  \item \textbf{PLANOS} (paginación reiniciada: \textit{``pág.\ 22''} — índice de 8 planos \texttt{SS01--SS07} y \texttt{GR01}).
+\end{enumerate}
+\end{evidencia}
+
+\begin{hallazgo}[Deficiencias formales y de control de calidad en el índice del ESS]
+  \begin{itemize}
+    \item \textbf{Reinicio y desorden de paginación:} El índice general anuncia p.~92 para el Pliego y p.~126 para el Anexo I, pero repentinamente reinicia la numeración en p.~1 (Anexo II), p.~20 (Presupuesto) y p.~22 (Planos), rompiendo la trazabilidad global del tomo (que físicamente tiene 213 páginas).
+    \item \textbf{Omisiones y erratas tipográficas:} Aparecen \textit{``ANEXO VIDENTIFICACIÓN''} y \textit{``ANEXO VIIDENTIFICACIÓN''} sin espacio; se omite el aptdo.~13 del índice de Memoria; la p.~16 conserva \textbf{instrucciones sin borrar de un software/plantilla en Word} (\textit{``Utilizando el programa, una vez generado en Word... Cópielos coherentemente''}); en el aptdo.~10 y 11 faltan encabezados principales y se repite \textit{``10.1''} dos veces; y en el índice del Anexo I del Pliego (\texttt{ESS.pdf}, p.~127) aparece duplicado el aptdo.\ 5.1 y 5.2 (\textit{``Escaleras de mano con capacidad de desplazamiento''}).
+    \item \textbf{Sección 6 incompleta:} Promete \textit{``el siguiente diagrama crítico de riesgos''} (\texttt{ESS.pdf}, p.~12), pero \textbf{no incluye ningún diagrama}.
+  \end{itemize}
+\end{hallazgo}
+
+%------------------------------------------------------------------------------
+\subsection{d) Tipos de riesgos analizados y análisis detallado de uno elegido}
+
+El ESS analiza riesgos organizados en \textbf{8 anexos de fichas} (evaluados con probabilidad \textit{R/P/C}, consecuencias \textit{L/G/Mo} y calificación \textit{T/To/M/I/In}): \textbf{Actividades} (Anexo I: albañilería, chimeneas y conductos, falsos techos, instalaciones provisionales, montaje de estructuras metálicas, organización de obra y reposición de servicios), \textbf{Oficios} (Anexo II), \textbf{Medios auxiliares} (Anexo III), \textbf{Maquinaria} (Anexo IV), \textbf{Instalaciones} (Anexo V), \textbf{Instalaciones provisionales} (Anexo VI), \textbf{Protecciones colectivas} (Anexo VII) y \textbf{Contra incendios} (Anexo VIII).
+
+\subsubsection*{Caso seleccionado: \textbf{Actividad 2.5 — Montaje de estructuras metálicas} (\texttt{ESS.pdf}, p.~26)}
+
+\begin{table}[H]
+\centering
+\caption{Trazabilidad documental completa de la actividad \textit{Montaje de estructuras metálicas} en el ESS.}
+\label{tab:riesgo_elegido}
+\adjustbox{max width=\textwidth}{%
+\renewcommand{\arraystretch}{1.24}
+\setlength{\tabcolsep}{5pt}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.6cm}p{11.6cm}@{}}
+\toprule
+\textbf{Elemento exigido} & \textbf{Evidencia encontrada y valoración crítica} \\
+\midrule
+\textbf{Procedimiento de trabajo seguro} & Localizado en el Pliego de Condiciones, Anexo~I, aptdo.\ \textbf{1.4} (\texttt{ESS.pdf}, pp.~134--135 internos / pp.~136--137 del PDF). Regula: acopio de perfilería sobre tablones de reparto; acceso seguro y orden/limpieza; guiado de cargas suspendidas con dos cuerdas y 3 operarios; prohibición de elevar nueva altura sin soldadura definitiva; prohibición de trepar por la estructura; uso de ``guindola de soldador'' y cuerdas de circulación; y prevención en soldadura/oxicorte en altura (botellas en carro vertical, recogepinzas y mantas ignífugas). \\
+\textbf{Riesgos evaluados} & Se listan \textbf{17 riesgos} (\texttt{ESS.pdf}, p.~26): caídas a distinto nivel (\textit{To}), trepar por platabandas (\textit{To}), caídas al mismo nivel (\textit{To}), desplome (\textit{T}), ceder sin soldar (\textit{T}), objetos desprendidos (\textit{T}), cargas suspendidas en grúa (\textit{T}), atrapamientos (\textit{To}), golpes por objetos pesados/herramientas (\textit{To}), sobreesfuerzos (\textit{To}), contactos térmicos (\textit{T}), contactos eléctricos (\textit{T}), incendios (\textit{T}), \textbf{patologías no traumáticas (\textit{M — no evitado})}, \textbf{intoxicación por inhalación de vapores (\textit{M — no evitado})} y \textbf{explosiones (¡sin calificación marcada!)}. \\
+\textbf{Diseño preventivo y EPIs} & Botas de seguridad, casco, cinturón de seguridad, delantal de seguridad, faja, filtro, gafas, guantes, manguitos, pantalla de soldador, polainas y ropa de trabajo. Señalización de riesgos en el trabajo. \\
+\textbf{Protección colectiva} & Anclajes especiales, cuerdas, eslingas de seguridad, extintores de incendios y redes de seguridad. \\
+\midrule
+\textbf{¿Localizada en PLANO?} & \badgewarn\ Solo aparecen láminas \textbf{genéricas} (\textit{Plataformas elevadoras y suspensión de cargas} y \textit{Protecciones colectivas y andamios}, ambas rotuladas \texttt{ESS\_01}). \textbf{NO} existe un plano específico de montaje estructural ni de ubicación de anclajes, redes, grúa o zona de acopio de perfiles en la nave. \\
+\textbf{¿Localizada en PLIEGO?} & \badgeok\ Sí, desarrollada en el Anexo~I, aptdo.~1.4 (\textit{Montaje de estructuras metálicas}) y 2.10--2.11 (\textit{Montador de estructura metálica} y \textit{Soldador}). \\
+\textbf{¿Localizada en PRESUPUESTO?} & \badgebad\ \textbf{Incompleto/incoherente:} en Cap.~\texttt{06.03} solo se presupuestan tapa de pozo, barandillas de zanja/castillete, pasarela y valla metálica ($244{,}95\text{ €}$). \textbf{NO se presupuestan redes de seguridad, ni líneas de vida/cuerdas de circulación, ni eslingas, ni anclajes especiales, ni ``guindola de soldador'', ni mantas ignífugas.} Sí figuran EPIs de soldador (\texttt{06.04.02, 03, 14, 18, 22}) y extintores (\texttt{06.05.07--08}), pero a precios irreales (p.\ ej., guantes de soldador a $0{,}25\text{ €}$). \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+%------------------------------------------------------------------------------
+\subsection{e) Plazo de duración de la obra y número medio de trabajadores}
+
+De acuerdo con \texttt{ESS.pdf} (pp.~5 y 10--12):
+\begin{itemize}
+  \item \textbf{Plazo de duración de la obra:} \textbf{5 meses}.
+  \item \textbf{Número medio de trabajadores:} \textbf{9,30 $\to$ redondeado a 10 trabajadores} (\texttt{ESS.pdf}, p.~11).
+\end{itemize}
+
+\noindent\textbf{Verificación del cálculo del ESS (\texttt{ESS.pdf}, p.~11):}
+\begin{align*}
+  C_{\text{MO}} &= 0{,}09584 \times 1.457.454{,}39\text{ €} = 139.686{,}41\text{ €}, \\
+  N_{\text{medio}} &= \frac{139.686{,}41\text{ €}}{800\text{ h/trab.} \times 18{,}80\text{ €/h}} = 9{,}29 \approx \mathbf{10\text{ trabajadores}}.
+\end{align*}
+
+\begin{hallazgo}[Adecuación de instalaciones provisionales, protecciones colectivas e individuales]
+  \begin{itemize}
+    \item \textbf{Ausencia de curva mensual real:} El título del aptdo.~4.12 promete un \textit{``cálculo mensual [...] mes a mes''}, pero solo ofrece una media global constante de $10$ trabajadores sin identificar \textbf{puntas de plantilla} (críticas cuando coincidan micropilotes, estructura, montaje de caldera y electricidad).
+    \item \textbf{Explicación del porcentaje de MO ($9{,}58\%$):} Aunque sobre el PEM total parece muy bajo, el suministro industrial de la caldera (\texttt{01.01 Equipos biomasa}: $1.037.260{,}88\text{ €}$) supone el $71{,}2\%$ del PEM. Sobre el resto del PEM ($420.193{,}51\text{ €}$), la mano de obra equivale al $\mathbf{33{,}24\%}$, un valor mucho más razonable (dato que el ESS debería haber aclarado).
+    \item \textbf{Insuficiencia de dotación y presupuesto:} Aunque el \textit{número} de taquillas ($10$), cascos ($10$) y botas ($10$) cuadra con $10$ operarios medios, el capítulo \texttt{06.01 Higiene y bienestar} suma solo \textbf{$927{,}24\text{ €}$ para 5 meses} ($\mathbf{18{,}54\text{ €}}$/trabajador$\cdot$mes), con $1$ sola percha, $1$ portarrollos, $1$ espejo y $1$ jabonera. Además, las \textbf{protecciones colectivas ($244{,}95\text{ €}$)} e \textbf{individuales ($264{,}52\text{ €}$)} resultan claramente insuficientes e irreales (falta además stock de reserva para visitas/puntas y reposición).
+  \end{itemize}
+\end{hallazgo}
+
+%------------------------------------------------------------------------------
+\subsection{f) Agentes químicos/biológicos de especial gravedad y trabajos del Anexo II}
+
+Según el aptdo.~\textit{7.1. Localización e identificación de zonas donde se realizan trabajos que implican riesgos especiales} (\texttt{ESS.pdf}, p.~12), el ESS únicamente enumera tres entradas genéricas: \textit{Albañilería}, \textit{Chimeneas y conductos de ventilación} y \textit{Falsos techos de cartón yeso, fibra de vidrio y fibra de madera}.
+
+\begin{itemize}
+  \item \textbf{¿Existen trabajos con exposición a agentes químicos o biológicos de especial gravedad?}
+    \begin{itemize}
+      \item \textbf{Agentes químicos:} El ESS \textbf{no declara explícitamente} ningún riesgo químico de especial gravedad en el aptdo.~7.1; sin embargo, en la propia obra sí existen exposiciones relevantes: \textbf{humos metálicos y gases de soldadura/oxicorte} (calificados como \textit{Moderado} por inhalación de vapores en \texttt{2.5}), \textbf{polvo respirable/sílice} en corte y demolición de solera de hormigón (\texttt{02.02.01--02}), \textbf{fibras minerales/fibra de vidrio}, \textbf{vapores de disolventes/pinturas} (coherente con el código LER \texttt{14 06 03*} y \texttt{08 01 11*} marcados en el EGRCD), y el riesgo asociado al \textbf{aceite térmico} y posibles fluidos/productos de una central en funcionamiento.
+      \item \textbf{Agentes biológicos:} \textbf{No se evalúan} ni se mencionan. Al ejecutarse la obra dentro de una \textbf{central térmica de biomasa en explotación} (con silos de astilla forestal), debería haberse valorado al menos el posible polvo orgánico/esporas fúngicas y el riesgo de \textit{Legionella} si existiesen circuitos húmedos cercanos.
+    \end{itemize}
+  \item \textbf{Localización de trabajos del Anexo II del RD~1627/1997 en los planos:}
+    \begin{itemize}
+      \item Trabajos reales del Anexo II presentes en el proyecto y \textbf{omitidos o no localizados} en el ESS:
+        \begin{enumerate}
+          \item \textbf{Sepultamiento / caída en excavaciones y pozos:} ejecución de un \textbf{foso de $3{,}00\text{ m}$ de profundidad} ($79{,}50\text{ m}^2$) y \textbf{19 micropilotes} (\texttt{02.02.03--04}).
+          \item \textbf{Caída de altura ($> 2\text{ m}$):} desmontaje y montaje de \textbf{cubierta y paneles fotovoltaicos} (Memoria aptdo.~2.2.7), montaje de silo, estructura metálica y chimenea.
+          \item \textbf{Exposición a agentes químicos particulares:} soldadura en altura, manipulación de pinturas/disolventes y aceites térmicos.
+          \item \textbf{Proximidad a instalaciones eléctricas en tensión / planta en servicio:} la central vecina permanece conectada al centro de transformación y a la red de calor.
+        \end{enumerate}
+      \item \textbf{¿Están localizados en los planos?} \badgebad\ \textbf{NO.} Ninguno de los 8 planos del ESS señala ni delimita sobre la planta las zonas de riesgo especial del Anexo~II (ni foso, ni cubierta/fotovoltaica, ni espacios confinados del silo).
+    \end{itemize}
+\end{itemize}
+
+%------------------------------------------------------------------------------
+\subsection{g) Planos del ESS: implantación, detalles, interferencias y medibilidad}
+
+En el índice de planos del ESS (\texttt{ESS.pdf}, p.~205 del PDF / p.~23 de~23) figuran \textbf{8 planos}, que se reproducen en las pp.~206--213 del PDF:
+
+\begin{table}[H]
+\centering
+\caption{Relación de planos incluidos en \texttt{ESS.pdf} y auditoría de código, escala y contenido.}
+\label{tab:planos_ess}
+\adjustbox{max width=\textwidth}{%
+\renewcommand{\arraystretch}{1.22}
+\setlength{\tabcolsep}{4pt}
+\footnotesize
+\begin{tabular}{@{}cllcc p{5.0cm}@{}}
+\toprule
+\textbf{Pág.} & \textbf{Cód.\ índice} & \textbf{Cód.\ cajetín} & \textbf{Escala} & \textbf{Tipo} & \textbf{Título y deficiencias detectadas} \\
+\midrule
+206 & \texttt{SS01} & \texttt{ESS\_01} & S/E & Situación & Situación y hospitales (HUBU: 11 min/5,1 km; C.S.\ Las Huelgas: 11 min/5,6 km). \textit{Error: tel.\ Cruz Roja con prefijo 987 (León) en vez de 947 (Burgos).} \\
+207 & \texttt{SS02} & \texttt{ESS\_01} & 1/2000 & Detalle gen. & Elementos de cerramiento y balizamiento. Genérico sin acotar en obra. \\
+208 & \texttt{SS03} & \texttt{ESS\_01} & 1/2000 & Detalle gen. & Plataformas elevadoras y suspensión de cargas. \\
+209 & \texttt{SS04} & \texttt{ESS\_01} & 1/2000 & Detalle gen. & Protecciones colectivas y andamios. \\
+210 & \texttt{SS05} & \texttt{ESS\_01} & 1/2000 & Detalle gen. & Trabajos eléctricos y en proximidad (``5 reglas de oro''). \\
+211 & \texttt{SS06} & \texttt{ESS\_01} & 1/2000 & Detalle gen. & Señalización de seguridad (catálogo estándar). \\
+212 & \texttt{SS07} & \texttt{ESS\_01} & 1/2000 & Detalle gen. & Equipos de protección individual (catálogo estándar). \\
+213 & \texttt{GR01} & \texttt{ESS\_01} & 1/200 & Implantación & Gestión de residuos y acopios: \textit{solo un rectángulo ``ZONA DE ACOPIO'' y tres bloques ``ZONA DE RESIDUOS'' sin cotas ni fracciones.} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{¿Los planos se corresponden con el índice?} \badgebad\ \textbf{No en su codificación:} el índice los numera \texttt{SS01--SS07} y \texttt{GR01}, pero \textbf{los 8 cajetines llevan exactamente el mismo código \texttt{ESS\_01}} y los planos de detalles genéricos indican una escala absurda (\texttt{1/2000}).
+  \item \textbf{¿Están definidas las interferencias en memoria, planos y pliego?}
+    \begin{itemize}
+      \item \textit{Memoria} (aptdo.~4.5, pp.~7--8): incluye una tabla muy escueta (\textit{accesos rodados: calles urbanas; líneas eléctricas enterradas: BT; transformadores: CT de la finca; agua: Aguas de Burgos; alcantarillado: saneamiento; líneas aéreas y gas: no se aprecian}). No menciona la \textbf{red de calor en servicio} ni las \textbf{calderas existentes operativas}.
+      \item \textit{Planos:} \textbf{NO} se grafían las interferencias (acometida eléctrica enterrada, CT, red de calor, tuberías de agua/saneamiento, accesos de camiones y zonas peatonales separadas).
+      \item \textit{Pliego:} contiene recomendaciones genéricas (``5 reglas de oro'', reposición de servicios), sin vinculación a la parcela real.
+    \end{itemize}
+  \item \textbf{¿Se pueden medir y verificar las protecciones sobre plano?} \badgebad\ \textbf{NO.} Falta un \textbf{plano real de implantación de Seguridad y Salud} donde aparezcan casetas de vestuario/aseo/comedor/oficina, vallado perimetral acotado (para comprobar los $50\text{ m}$ presupuestados), puerta peatonal, cuadro eléctrico provisional, toma de tierra, extintores, botiquín, punto de reunión, rutas de evacuación y ubicación de barandillas, redes y andamios.
+\end{itemize}
+
+%------------------------------------------------------------------------------
+\subsection{h) Presupuesto de Seguridad y Salud y porcentaje sobre el PEM}
+
+El ESS \textbf{no contiene mediciones ni presupuesto propios}: la página~21 del bloque final (\texttt{ESS.pdf}, p.~203) se limita a una única frase: \textit{``El presupuesto de seguridad y salud de la obra queda definido en el presupuesto del proyecto de ejecución''}, lo que \textbf{incumple el artículo~5.2.d) del RD~1627/1997}, que exige que el ESS incorpore su propio \textbf{presupuesto} valorando las unidades previstas.
+
+No obstante, en el Capítulo~\textbf{06} de \texttt{PRESUPUESTO.pdf} (pp.~270--280 y resumen p.~283) sí figuran las partidas desglosadas:
+
+\begin{table}[H]
+\centering
+\caption{Desglose del Capítulo 06 (Seguridad y Salud) en \texttt{PRESUPUESTO.pdf} (pp.~270--280 y 283).}
+\label{tab:pres_sys}
+\adjustbox{max width=\textwidth}{%
+\renewcommand{\arraystretch}{1.22}
+\setlength{\tabcolsep}{5pt}
+\small
+\begin{tabular}{@{}clr r@{}}
+\toprule
+\textbf{Subcap.} & \textbf{Denominación} & \textbf{Importe (€)} & \textbf{\% s/ Cap.\ 06} \\
+\midrule
+06.01 & Higiene y bienestar (casetas 5 meses, taquillas, limpieza) & 927,24 & 41,31\% \\
+06.02 & Señalización (\textit{incluye erróneamente chalecos reflectantes 06.02.08}) & 71,74 & 3,20\% \\
+06.03 & Protecciones colectivas (tapa pozo, barandillas, pasarela, valla, puerta) & 244,95 & 10,91\% \\
+06.04 & Protecciones individuales (EPIs) & 264,52 & 11,78\% \\
+06.05 & Instalaciones varias (acometidas, puesta a tierra, cuadro, extintores) & 293,62 & 13,08\% \\
+06.06 & Medicina preventiva (2 botiquines + 10 reconocimientos médicos) & 254,74 & 11,35\% \\
+06.07 & Formación y seguridad (\textit{calculado para 6 meses, no 5}) & 187,96 & 8,37\% \\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{TOTAL CAPÍTULO 06 — SEGURIDAD Y SALUD}} & \textbf{2.244,77} & \textbf{100,00\%} \\
+\multicolumn{2}{@{}l}{\textbf{Porcentaje sobre el PEM ($1.457.454{,}39\text{ €}$)}} & \multicolumn{2}{r}{\textbf{0,154\% $\approx$ 0,15\%}} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{¿Se pueden comprobar las unidades y mediciones?} \textbf{Parcialmente} en \texttt{PRESUPUESTO.pdf} (sí existen códigos, unidades, cantidades y precios unitarios), pero \textbf{no} en el propio \texttt{ESS.pdf}, y tampoco es posible validar geométricamente las mediciones por falta de plano acotado.
+  \item \textbf{Errores y desactualizaciones graves en el Cap.~06:}
+    \begin{itemize}
+      \item \textbf{Porcentaje muy insuficiente:} \textbf{$0{,}15\%$} del PEM total (o $0{,}53\%$ si se excluye el suministro de equipos \texttt{01.01}), muy lejos de los valores habituales de obra industrial ($1{,}5\text{--}2{,}5\%$ del PEM).
+      \item \textbf{Precios unitarios irreales / de banco muy antiguo:} botas de seguridad a $7{,}00\text{ €}$, guantes de soldador a $0{,}25\text{ €}$, casco a $0{,}57\text{ €}$, gafas antiempañables a $0{,}19\text{ €}$, arnés dorsal a $1{,}76\text{ €}$, reconocimiento médico completo a $18{,}70\text{ €}$, acometida eléctrica a $34{,}01\text{ €}$, alquiler mensual de caseta de aseo a $50{,}48\text{ €}$ (con transporte de 150 km incluido).
+      \item \textbf{Normativa obsoleta en partidas:} se cita repetidamente el \textbf{RD~1407/1992} (derogado por el \textbf{Reglamento (UE) 2016/425}), la antigua \textbf{MI-BT-039} (sustituida por la \textbf{ITC-BT-18} del REBT, RD~842/2002) y la norma \textbf{EN-3:1996} (sustituida por la serie \textbf{UNE-EN~3-7}).
+      \item \textbf{Partidas mal clasificadas y omitidas:} los chalecos reflectantes (\texttt{06.02.08}) van en \textit{Señalización} en lugar de \textit{EPIs}; \texttt{06.07} valora $6$ meses frente a $5$ de obra; y faltan medios esenciales (andamios, plataformas elevadoras, redes, líneas de vida, guindola, señalización luminosa y recursos preventivos).
+    \end{itemize}
+\end{itemize}
+
+\begin{mejora}[Mejoras prioritarias para el ESS]
+  Incluir mediciones y presupuesto autónomos dentro del propio tomo del ESS actualizados a precios reales de mercado (del orden de $18.000\text{--}30.000\text{ €}$); actualizar las referencias al Reglamento (UE)~2016/425 y REBT vigente; corregir los códigos \texttt{ESS\_01} por \texttt{SS01--SS07}/\texttt{GR01}; añadir un \textbf{plano real de implantación} acotado con zonas Anexo~II y servicios afectados; eliminar el texto residual de Word y la partida de \textit{Instalación de gas}; y corregir los riesgos no evitados/sin calificar de la ficha~2.5.
+\end{mejora}
+
+%==============================================================================
+% SECCIÓN 4: REVISIÓN CRÍTICA DEL EGRCD
+%==============================================================================
+\section{Revisión crítica del Estudio de Gestión de Residuos (EGRCD)}
+
+%------------------------------------------------------------------------------
+\subsection{a) Actualización normativa del EGRCD}
+
+El documento \texttt{EGRCD.pdf} (14 páginas; elaborado en marzo de 2022) cita legislación \textbf{parcialmente obsoleta en el momento de su redacción} y \textbf{claramente derogada en la actualidad (2026)}, además de una norma autonómica de \textbf{otra comunidad autónoma}. La Tabla~\ref{tab:normativa_egrcd} resume cada referencia y su normativa vigente:
+
+\begin{table}[H]
+\centering
+\caption{Auditoría de actualización normativa en \texttt{EGRCD.pdf} (pp.~3--5, 11 y 14).}
+\label{tab:normativa_egrcd}
+\adjustbox{max width=\textwidth}{%
+\renewcommand{\arraystretch}{1.24}
+\setlength{\tabcolsep}{4pt}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.2cm}c >{\raggedright\arraybackslash}p{5.5cm}>{\raggedright\arraybackslash}p{3.0cm}@{}}
+\toprule
+\textbf{Norma citada en EGRCD} & \textbf{Estado actual} & \textbf{Referencia vigente aplicable} & \textbf{Ubicación / Nota} \\
+\midrule
+Ley~10/1998, de residuos & \badgeder & \textbf{Ley~7/2022}, de 8 de abril, de residuos y suelos contaminados para una economía circular & p.~5 (ya derogada en 2011) \\
+Ley~22/2011, de residuos y suelos contaminados & \badgeder & \textbf{Ley~7/2022}, de 8 de abril (BOE núm.~85) & pp.~3 y 13 (vigente en mar.\ 2022; derogada en abr.\ 2022) \\
+Orden MAM/304/2002 (\textit{y errata ``MAM/204/2002'' en p.~4}) & \badgeder & \textbf{Decisión 2014/955/UE} (LER consolidada) y \textbf{Ley~7/2022} (Anexos~II y III, operaciones R/D) & pp.~3, 4, 5 y 12 (Anejo~2 sustituido en 2014) \\
+RD~833/1988 (Reglamento de residuos tóxicos y peligrosos) & \badgeder & \textbf{Ley~7/2022} (Disp.\ derogatoria única) y \textbf{RD~553/2020} (traslados de residuos) & p.~13 (derogado en abr.\ 2022) \\
+RD~1481/2001 (eliminación mediante depósito en vertedero) & \badgeder & \textbf{RD~646/2020}, de 7 de julio, por el que se regula la eliminación mediante depósito en vertedero & p.~13 (ya derogada en jul.\ 2020) \\
+RD~782/1998 (envases y residuos de envases) & \badgeder & \textbf{RD~1055/2022}, de 27 de diciembre, de envases y residuos de envases & p.~13 (vigente en mar.\ 2022; derogado en dic.\ 2022) \\
+\textbf{Orden 2690/2006 CAM} (Comunidad de Madrid) & \badgenoap & \textbf{No aplica en Burgos.} Normativa autonómica de Castilla y León: \textbf{Decreto~5/2023}, de 4 de mayo (RCD en CyL), junto con \textbf{RD~208/2022} (garantías financieras) & p.~14 (error de copia-pega territorial) \\
+RD~105/2008 (producción y gestión de RCD) & \badgevigmod & \textbf{Vigente}, pero debe aplicarse conjuntamente con la \textbf{Ley~7/2022} (art.~30: separación obligatoria en origen y demolición selectiva) & pp.~3, 7, 11 y 13 \\
+RD~679/2006 (aceites industriales usados) & \badgevig & \textbf{Vigente} (con modificaciones parciales posteriores) & p.~13 \\
+RD~396/2006 (trabajos con amianto) & \badgevig & \textbf{Vigente} & p.~11 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\noindent\textit{Nota adicional:} En el apartado de documentación (p.~13) también se alude a la antigua notificación previa con 10 días y al antiguo ``Documento de Control y Seguimiento'', que fueron sustituidos por el \textbf{RD~553/2020} (Documento de Identificación de residuos y procedimiento telemático e-SIR).
+
+%------------------------------------------------------------------------------
+\subsection{b) Códigos LER y peligrosidad de los residuos incluidos en el proyecto}
+
+En las tablas de \texttt{EGRCD.pdf} (pp.~8--10) se marcan con una ``X'' únicamente los siguientes códigos LER como generables en obra:
+
+\begin{table}[H]
+\centering
+\caption{Códigos LER marcados con ``X'' en \texttt{EGRCD.pdf} (pp.~8--10) y verificación de peligrosidad.}
+\label{tab:ler}
+\adjustbox{max width=\textwidth}{%
+\renewcommand{\arraystretch}{1.10}
+\setlength{\tabcolsep}{3.5pt}
+\footnotesize
+\begin{tabular}{@{}l >{\raggedright\arraybackslash}p{5.5cm} c >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{3.5cm}@{}}
+\toprule
+\textbf{LER} & \textbf{Descripción en el proyecto} & \textbf{Peligrosidad} & \textbf{Destino declarado} & \textbf{\shortstack[l]{Observación\\crítica}} \\
+\midrule
+\rowcolor{softbg}\multicolumn{5}{@{}l}{\textbf{Nivel I — Tierras y pétreos de excavación}} \\
+17 05 04 & Tierras y piedras distintas de 17 05 03 & No pelig. & Restauración / Verted. & Correcto \\
+\rowcolor{softbg}\multicolumn{5}{@{}l}{\textbf{Nivel II — Naturaleza no pétrea}} \\
+17 02 01 & Madera & No pelig. & Gestor RNPs & Correcto \\
+17 04 01 & Cobre, bronce, latón & No pelig. & Gestor RNPs & Correcto \\
+17 04 02 & Aluminio & No pelig. & Gestor RNPs & Correcto \\
+17 04 05 & Hierro y acero & No pelig. & Gestor RNPs & Correcto \\
+17 04 06 & Estaño & No pelig. & Gestor RNPs & Correcto \\
+\textbf{17 04 06} & \textit{Metales mezclados} & No pelig. & Gestor RNPs & \textcolor{ugrcrimson}{\textbf{ERROR: es 17 04 07}} \\
+17 04 11 & Cables distintos de 17 04 10 & No pelig. & Gestor RNPs & Correcto \\
+20 01 01 & Papel y cartón & No pelig. & Gestor RNPs & Mejor envases: 15 01 01 \\
+17 02 03 & Plástico & No pelig. & Gestor RNPs & Mejor envases: 15 01 02 \\
+17 02 02 & Vidrio & No pelig. & Gestor RNPs & Correcto \\
+17 08 02 & Materiales a base de yeso ($\neq$ 17 08 01) & No pelig. & Gestor RNPs & Correcto \\
+\rowcolor{softbg}\multicolumn{5}{@{}l}{\textbf{Nivel II — Naturaleza pétrea}} \\
+01 04 08 & Residuos de grava y rocas trituradas & No pelig. & Planta RCD & De minería (mejor 17 01) \\
+01 04 09 & Residuos de arena y arcilla & No pelig. & Planta RCD & De minería \\
+17 01 01 & Hormigón & No pelig. & Planta RCD & Correcto \\
+17 01 07 & Mezclas de hormigón, ladrillos, tejas y cerámicos & No pelig. & Planta RCD & Correcto \\
+\textbf{17 09 04} & RCD mezclados distintos de 17 09 01/02/03 & No pelig. & \textit{(Destino en blanco)} & \textcolor{ugrcrimson}{\textbf{Duplicado en p.~10}} \\
+\rowcolor{softbg}\multicolumn{5}{@{}l}{\textbf{Nivel II — Basuras y potencialmente peligrosos}} \\
+20 02 01 & Residuos biodegradables & No pelig. & Planta RSU & Correcto \\
+\textbf{17 03 03*} & \textbf{Alquitrán de hulla y productos alquitranados} & \textbf{Peligroso (*)} & Gestor RPs & \textcolor{ugrcrimson}{\textbf{Incongruente (sin asfalto)}} \\
+\textbf{15 01 10*} & Envases vacíos contaminados con SP & \textbf{Peligroso (*)} & Gestor RPs & Falta asterisco (*) \\
+\textbf{08 01 11*} & Sobrantes de pintura o barnices con SP & \textbf{Peligroso (*)} & Gestor RPs & Falta asterisco (*) \\
+\textbf{14 06 03*} & Sobrantes de disolventes no halogenados & \textbf{Peligroso (*)} & Gestor RPs & Falta asterisco (*) \\
+\textbf{15 01 11*} & Aerosoles vacíos / envases metálicos con SP & \textbf{Peligroso (*)} & Gestor RPs & Falta asterisco (*) \\
+\textbf{17 09 04} & RCD mezclados distintos de 17 09 01/02/03 & No pelig. & Restauración / Verted. & \textcolor{ugrcrimson}{\textbf{Duplicado mal ubicado}} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{hallazgo}[Errores clave en códigos LER y peligrosidad]
+  \begin{enumerate}
+    \item \textbf{Omisión sistemática del asterisco ``*''} que identifica legalmente los residuos peligrosos conforme a la Decisión~2014/955/UE.
+    \item \textbf{Código duplicado/erróneo:} \texttt{17 04 06} se repite dos veces en p.~8 (los metales mezclados corresponden a \textbf{\texttt{17 04 07}}).
+    \item \textbf{Residuo peligroso incongruente:} se marca \textbf{\texttt{17 03 03*}} (\textit{alquitrán de hulla}), cuando en la tabla de p.~7 el asfalto es $0\text{ t}$ y en p.~8 no se marca el código \texttt{17 03 02}.
+    \item \textbf{Duplicidad contradictoria:} \texttt{17 09 04} (no peligroso) aparece marcado tanto en \textit{Piedra} (p.~9, sin destino indicado) como al final de \textit{Potencialmente peligrosos} (p.~10).
+    \item \textbf{Residuos reales omitidos:} no se marcan posibles residuos de \textbf{paneles fotovoltaicos} desmontados (RAEE, \texttt{16 02 14} / \texttt{20 01 36}) ni \textbf{aislamientos de lana/fibra de vidrio} (\texttt{17 06 04}).
+  \end{enumerate}
+\end{hallazgo}
+
+%------------------------------------------------------------------------------
+\subsection{c) Comprobación del cálculo de toneladas y m\textsuperscript{3} de dos corrientes}
+
+Se seleccionan y verifican paso a paso \textbf{dos corrientes representativas}: una de Nivel~I (excavación) y otra de Nivel~II (ladrillos/cerámicos). Además, se detecta previamente un \textbf{error de superficie}: \texttt{EGRCD.pdf} (p.~6) toma $S = \mathbf{231\text{ m}^2}$ ($V = 231 \times 0{,}10 = 23{,}1\text{ m}^3 \to 34{,}5\text{ t}$), mientras que \texttt{ESS.pdf} (p.~7) fija la zona reformada en $\mathbf{321\text{ m}^2}$ (inversión de dígitos: $321 \times 0{,}10 = 32{,}1\text{ m}^3 \to 48{,}15\text{ t}$). Por si fuera poco, las tablas de Nivel~II de p.~7 suman $\mathbf{73{,}63\text{ t}}$ ($\mathbf{62{,}97\text{ m}^3}$), más del \textbf{doble} de las $34{,}5\text{ t}$ de la cabecera.
+
+\subsubsection*{Corriente 1 — RCD Nivel I: Tierras y pétreos de excavación (\texttt{17 05 04})}
+\begin{itemize}
+  \item \textbf{Datos declarados en \texttt{EGRCD.pdf} (p.~6):} $V = 153\text{ m}^3$, densidad tipo $d = 1{,}50\text{ t/m}^3$, masa declarada $= \mathbf{74\text{ t}}$.
+  \item \textbf{Comprobación aritmética:}
+    \[
+      m_{\text{calc}} = V \cdot d = 153\text{ m}^3 \times 1{,}50\text{ t/m}^3 = \mathbf{229{,}50\text{ t}} \quad \neq \; 74\text{ t} \quad (\text{error de } -155{,}50\text{ t},\; -67{,}8\%).
+    \]
+  \item \textbf{Cotejo con mediciones reales del proyecto (\texttt{PRESUPUESTO.pdf}):}
+    \begin{itemize}
+      \item Partida \texttt{02.01.03} (\textit{Excavación explanación}, p.~229): $125{,}00\text{ m}^3$.
+      \item Partida \texttt{02.02.03} (\textit{Excavación foso, encepados y arqueta}, p.~231): $265{,}69\text{ m}^3$.
+      \item \textbf{Volumen real en banco:} $V_{\text{real}} = 125{,}00 + 265{,}69 = \mathbf{390{,}69\text{ m}^3}$ $\Rightarrow$ $m_{\text{real}} = 390{,}69 \times 1{,}50 = \mathbf{586{,}04\text{ t}}$ (sin contar siquiera un factor de esponjamiento del $20\text{--}25\%$). El EGRCD omite \textbf{$237{,}69\text{ m}^3$ ($60{,}8\%$)} de excavación real.
+    \end{itemize}
+\end{itemize}
+
+\subsubsection*{Corriente 2 — RCD Nivel II: Ladrillos, azulejos y otros cerámicos (\texttt{17 01 07})}
+\begin{itemize}
+  \item \textbf{Datos declarados en \texttt{EGRCD.pdf} (p.~7):} porcentaje en peso $= 38{,}17\%$, densidad tipo $d = 1{,}50\text{ t/m}^3$, masa declarada $= 28{,}11\text{ t}$, volumen declarado $= 18{,}74\text{ m}^3$.
+  \item \textbf{Comprobación aritmética sobre el total implícito de Nivel~II ($M_{\text{II}} = 26{,}91 + 42{,}38 + 4{,}34 = 73{,}63\text{ t}$):}
+    \[
+      m_{\text{calc}} = 73{,}63\text{ t} \times 0{,}3817 = \mathbf{28{,}10\text{ t}} \;\;(\approx 28{,}11\text{ t, correcto}),
+      \qquad
+      V_{\text{calc}} = \frac{28{,}11\text{ t}}{1{,}50\text{ t/m}^3} = \mathbf{18{,}74\text{ m}^3} \;\;(\text{exacto}).
+    \]
+  \item \textbf{Comprobación crítica de coherencia:} La multiplicación interna de la tabla sí es correcta, pero parte de una masa total oculta de $73{,}63\text{ t}$ (que corresponde a una ratio típica de $\sim 0{,}1\text{--}0{,}15\text{ t/m}^2$ para una obra de $\sim 500\text{--}700\text{ m}^2$, \textbf{incoherente} con las $34{,}5\text{ t}$ indicadas en la p.~6 y con una reforma de $321\text{ m}^2$ industrial donde además se demuele una solera de hormigón armado de $79{,}50\text{ m}^2$, no tabiquería cerámica de vivienda).
+\end{itemize}
+
+\begin{nota}[Comprobación rápida adicional: Madera (\texttt{17 02 01})]
+  En la misma tabla (p.~7): $9{,}64\% \times 73{,}63\text{ t} = 7{,}10\text{ t}$ y $7{,}10 / 0{,}60 = 11{,}83\text{ m}^3$ (declarado $11{,}84\text{ m}^3$, cuadra internamente). La incoherencia no está en la división $m/d$ de Nivel~II, sino en el origen no justificado del total $73{,}63\text{ t}$ frente a $34{,}5\text{ t}$ y en el error grave de Nivel~I ($74\text{ t}$ vs.\ $229{,}5\text{ t}$ / $586\text{ t}$ reales).
+\end{nota}
+
+%------------------------------------------------------------------------------
+\subsection{d) Prevención y demolición selectiva}
+
+Los apartados \textit{3. Medidas de prevención de residuos} (\texttt{EGRCD.pdf}, pp.~4--5) y \textit{8.3. Derribo y demolición} (p.~12) recogen \textbf{únicamente directrices genéricas} (ajustar pedidos a mediciones, reducir embalajes, devolver palés, planificar entregas, retirar primero residuos peligrosos y elementos reutilizables).
+
+\begin{hallazgo}[Falta de adaptación real a la obra y a la Ley~7/2022]
+  \begin{itemize}
+    \item No se menciona \textbf{ninguna unidad real de demolición ni desmontaje} del proyecto: corte y demolición de la solera de hormigón armado del foso (\texttt{02.02.01--02}, $79{,}50\text{ m}^2$), demolición del apoyo exterior (\texttt{02.01.01}, $24\text{ m}$), descabezado de $19$ micropilotes (\texttt{02.02.05}) ni el \textbf{desmontaje de cubierta y paneles fotovoltaicos} (Memoria aptdo.~2.2.7).
+    \item Tampoco incluye el \textbf{plan de retirada previa de sustancias peligrosas} ni el estudio de reutilización de las tierras de excavación (\texttt{02.01.03} y \texttt{02.02.03}), incumpliendo el enfoque específico de demolición selectiva reforzado por la \textbf{Ley~7/2022}.
+    \item En la p.~5 existe una errata menor (\textit{``in agotar''} por \textit{``sin agotar''}) y el texto no concreta objetivos cuantitativos de valorización (mín.\ $70\%$ en peso para RCD no peligrosos conforme al art.~18 de la Ley~7/2022).
+  \end{itemize}
+\end{hallazgo}
+
+%------------------------------------------------------------------------------
+\subsection{e) Separación y almacenamiento en obra}
+
+El apartado \textit{5. Separación de residuos} (\texttt{EGRCD.pdf}, p.~7) cita los umbrales del \textbf{art.~5.5 del RD~105/2008} y concluye textualmente: \textit{``Dadas las características de la obra, se superan las cantidades indicadas''}. Al contrastar esa afirmación con las propias toneladas declaradas en la tabla superior de esa misma página:
+
+\begin{table}[H]
+\centering
+\caption{Comprobación de los umbrales de separación obligatoria (art.~5.5 RD~105/2008) frente a \texttt{EGRCD.pdf} (p.~7).}
+\label{tab:separacion}
+\adjustbox{max width=\textwidth}{%
+\renewcommand{\arraystretch}{1.20}
+\setlength{\tabcolsep}{6pt}
+\small
+\begin{tabular}{@{}lrrcc@{}}
+\toprule
+\textbf{Fracción} & \textbf{Umbral RD 105/2008} & \textbf{Estimación EGRCD} & \textbf{¿Supera umbral?} & \textbf{Separación obligatoria*} \\
+\midrule
+Hormigón & 80,0 t & 10,47 t & NO & Sí (Ley 7/2022) \\
+Ladrillo, tejas y cerámicos & 40,0 t & 28,11 t & NO & Sí (Ley 7/2022) \\
+Metal & 2,0 t & 3,85 t & \textbf{SÍ} & Sí \\
+Madera & 1,0 t & 7,10 t & \textbf{SÍ} & Sí \\
+Vidrio & 1,0 t & 0,19 t & NO & Sí (Ley 7/2022) \\
+Plástico & 0,5 t & 5,79 t & \textbf{SÍ} & Sí \\
+Papel y cartón & 0,5 t & 6,73 t & \textbf{SÍ} & Sí \\
+\bottomrule
+\end{tabular}%
+}
+\par\vspace{2pt}{\footnotesize *Nota: Aunque solo 4 de 7 fracciones superaban los antiguos umbrales del RD~105/2008, con la entrada en vigor de la \textbf{Ley~7/2022} (art.~30.2) la clasificación en origen de RCD (madera, fracciones minerales, metales, vidrio, plástico y yeso) pasa a ser obligatoria con carácter general en obras de construcción y demolición.}
+\end{table}
+
+Respecto al \textbf{almacenamiento} (pp.~7--8 y 12), el EGRCD da normas adecuadas pero puramente teóricas (zonas señalizadas, envases etiquetados con LER y pictograma, lona de cubrición fuera de horario, no sobrecargar contenedores), \textbf{sin especificar}: número de contenedores por fracción, capacidad unitaria, superficie ocupada, cubetos antiderrames para RPs, protección bajo techo frente a lluvia ni punto limpio de obra.
+
+%------------------------------------------------------------------------------
+\subsection{f) Planos y planificación}
+
+\begin{itemize}
+  \item \textbf{Planos en el EGRCD:} \badgebad\ \texttt{EGRCD.pdf} (14 páginas) \textbf{no contiene ningún plano}, pese a que su propia introducción (p.~3) enumera expresamente los \textit{``PLANOS de las instalaciones previstas para el almacenamiento, manejo, separación...''} como contenido obligatorio (art.~4.1.e del RD~105/2008).
+  \item \textbf{Plano localizado en otro tomo:} Existe un único plano denominado \textit{Gestión de residuos y acopios} al final del tomo del ESS (\texttt{ESS.pdf}, p.~213; listado como \texttt{GR01} pero rotulado \texttt{ESS\_01}, escala $1/200$). En él únicamente aparecen un rectángulo vacío etiquetado \textit{``ZONA DE ACOPIO''} y tres rectángulos sombreados etiquetados \textit{``ZONA DE RESIDUOS''}, \textbf{sin cotas, sin dimensiones, sin distribución por códigos LER, sin zona cubierta/impermeabilizada para residuos peligrosos y sin recorrido de camiones}.
+  \item \textbf{Planificación / cronograma:} \badgebad\ \textbf{Inexistente.} No se incluye ningún diagrama de Gantt ni previsión temporal de generación y retirada de residuos por fases de obra (excavación/demolición, obra civil, montaje de caldera/silo y acabados).
+\end{itemize}
+
+%------------------------------------------------------------------------------
+\subsection{g) Presupuesto de RCD, duplicidades y porcentaje sobre el PEM}
+
+En \texttt{PRESUPUESTO.pdf} (Capítulo~\textbf{03}, p.~265) el desglose real de las unidades presupuestadas es el siguiente:
+
+\begin{table}[H]
+\centering
+\caption{Capítulo 03 (Gestión de Residuos) en \texttt{PRESUPUESTO.pdf} (p.~265) frente a \texttt{EGRCD.pdf} (p.~14).}
+\label{tab:pres_rcd}
+\adjustbox{max width=\textwidth}{%
+\renewcommand{\arraystretch}{1.22}
+\setlength{\tabcolsep}{4.5pt}
+\small
+\begin{tabular}{@{}clp{5.5cm}rrr@{}}
+\toprule
+\textbf{Cód.} & \textbf{Ud.} & \textbf{Descripción resumida} & \textbf{Medición} & \textbf{Precio (€)} & \textbf{Importe (€)} \\
+\midrule
+03.01 & ud & Alquiler contenedor RCD $8\text{ m}^3$ (\textit{solo no peligrosos}) & 11,00 & 28,23 & 310,53 \\
+03.02 & $\text{m}^3$ & Clasificación manual de RCD en fracciones a pie de obra & 62,96 & 8,37 & 526,98 \\
+03.03 & ud & Transporte $<50\text{ km}$ contenedor RCD $8\text{ m}^3$ (\textit{sin canon}) & 11,00 & 25,87 & 284,57 \\
+03.04 & $\text{m}^3$ & Transporte de tierras de excavación a vertedero ($<10\text{ km}$, \textit{con canon}) & 153,00 & 14,01 & 2.143,53 \\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{TOTAL CAPÍTULO 03 — GESTIÓN DE RESIDUOS}} & \textbf{3.265,61} \\
+\multicolumn{5}{@{}l}{\textbf{Porcentaje sobre el PEM ($1.457.454{,}39\text{ €}$)}} & \textbf{0,224\% $\approx$ 0,22\%} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{hallazgo}[Errores graves de coherencia, omisiones y posibles duplicidades]
+  \begin{enumerate}
+    \item \textbf{Contradicción conceptual en los $8{,}37\text{ €/m}^3$:} En \texttt{EGRCD.pdf} (p.~14) los $527{,}0\text{ €}$ ($62{,}97\text{ m}^3 \times 8{,}37\text{ €/m}^3$) se presentan como \textit{``Precio gestión en Planta / Vestedero [sic] / Cantera / Gestor''}, mientras que en \texttt{PRESUPUESTO.pdf} (\texttt{03.02}) esa misma cantidad corresponde a \textit{``Clasificación a pie de obra con medios manuales''}. Por tanto, \textbf{el canon de admisión/tratamiento en planta autorizada para los $62{,}97\text{ m}^3$ de RCD Nivel~II NO está presupuestado}.
+    \item \textbf{Etiquetas intercambiadas en \texttt{EGRCD.pdf} (p.~14):} En p.~7, \textit{No pétrea} = $31{,}15\text{ m}^3$ y \textit{Pétrea} = $25{,}47\text{ m}^3$; en p.~14 aparecen \textbf{al revés} (\textit{Pétrea} = $31{,}15\text{ m}^3$ y \textit{No pétrea} = $25{,}47\text{ m}^3$). Además, se aplica el mismo precio irreal de \textbf{$8{,}37\text{ €/m}^3$ a los residuos potencialmente peligrosos} ($6{,}35\text{ m}^3$), cuando su gestión por gestor autorizado cuesta varios órdenes de magnitud más, y \textbf{no hay contenedores ni recogida para RPs}.
+    \item \textbf{Posibles duplicidades con el Cap.~02 (Obra civil):} Las partidas \texttt{02.01.01} (\textit{demolición apoyo}), \texttt{02.02.02} (\textit{demolición solera $79{,}50\text{ m}^2$}), \texttt{02.02.04} (\textit{micropilotes}) y \texttt{02.02.05} (\textit{descabezado de $19$ micropilotes}) ya incluyen en su descripción la \textit{``carga mecánica/manual de escombros sobre camión o contenedor''}, por lo que debe delimitarse contractualmente para evitar doble pago o vacíos respecto al Cap.~03.
+    \item \textbf{Infraestimación de la excavación y falta de valorización:} El Cap.~03 presupuesta únicamente $153\text{ m}^3$ de tierras a vertedero (frente a los \textbf{$390{,}69\text{ m}^3$ reales} del Cap.~02, un déficit de $237{,}69\text{ m}^3$ sin contabilizar canon ni transporte). Además, la partida \texttt{03.04} asume vertedero directo sin estudiar la posible reutilización o valorización.
+    \item \textbf{Referencia de fianza errónea:} Cita la \textit{``Orden 2690/2006 CAM''} (límites $40\text{--}60.000\text{ €}$ de Madrid) en un proyecto ubicado en Burgos (Castilla y León), y contiene la errata \textit{``Vestedero''}.
+  \end{enumerate}
+\end{hallazgo}
+
+\begin{mejora}[Mejoras justificadas para el EGRCD]
+  Actualizar íntegramente el marco normativo (Ley~7/2022, Decisión~2014/955/UE, RD~646/2020, RD~1055/2022, RD~553/2020 y normativa de Castilla y León); unificar la superficie a $321\text{ m}^2$ y corregir las mediciones de Nivel~I ($390{,}69\text{ m}^3$ en banco $\times$ esponjamiento); corregir los códigos LER (\texttt{17 04 07}, asteriscos ``*'', eliminar \texttt{17 03 03*} y duplicidad de \texttt{17 09 04}, añadir RAEE fotovoltaicos); incluir el \textbf{canon de planta RCD y la gestión específica de RPs} en el Cap.~03; incorporar \textbf{plano propio acotado} dentro de \texttt{EGRCD.pdf} y \textbf{cronograma de retiradas}; y aclarar las fronteras con las partidas de carga del Cap.~02 para evitar duplicidades.
+\end{mejora}
+
+%==============================================================================
+% PARTE II: BÚSQUEDA Y REVISIÓN CRÍTICA DE UN EXPEDIENTE REAL (MITECO)
+%==============================================================================
+\newpage
+\section{Parte II: Búsqueda y revisión crítica de un expediente ambiental real (BAT Villarino)}
+
+Se analiza el expediente estatal descargado del portal de evaluación ambiental del MITECO correspondiente al \textbf{Documento Ambiental (DA) del sistema de almacenamiento de energía ``BAT Villarino''} (\texttt{Documento ambiental\_20260115\_002.pdf}, 399 páginas, fechado en noviembre de 2025 y redactado por \textit{Ingenieros Dachary y Cámara, S.L.}), ubicado en el término municipal de Villarino de los Aires (Salamanca), con una superficie vallada de $8.912\text{ m}^2$ (perímetro $448\text{ m}$) y línea subterránea de media tensión de $30\text{ kV}$ hasta la \texttt{SET FV Villarino}.
+
+%------------------------------------------------------------------------------
+\subsection{1) Procedimiento, razón jurídica y documentos facilitados}
+
+\begin{itemize}
+  \item \textbf{Procedimiento ambiental:} \textbf{Evaluación de Impacto Ambiental Simplificada}, que concluye con la emisión del correspondiente \textbf{Informe de Impacto Ambiental (IIA)} (\texttt{DA}, p.~6 interna / p.~16 del PDF).
+  \item \textbf{Razón jurídica:} De acuerdo con la \textbf{Ley~21/2013}, de 9 de diciembre, de evaluación ambiental —modificada por el \textbf{RD~445/2023}, de 13 de junio—, el proyecto se encuadra en el \textbf{Anexo~II, Grupo~4 (Industria energética), letra~n)}: \textit{``Almacenamiento energético stand-alone a través de baterías electroquímicas o con cualquier tecnología de carácter hibridado con instalaciones de energía eléctrica''}. La competencia recae en la \textbf{Administración General del Estado} en virtud de la \textbf{Ley~24/2013} del Sector Eléctrico y del \textbf{RD-ley~23/2020}, que equipara las instalaciones de almacenamiento que vierten a la red a instalaciones de generación a efectos competenciales.
+  \item \textbf{Documentos facilitados:} En el procedimiento simplificado no existe formalmente fase de información pública obligatoria como en el ordinario (art.~36), sino fase de \textbf{consultas a las Administraciones públicas afectadas y a las personas interesadas} (art.~46 de la Ley~21/2013), poniéndose a disposición pública el \textbf{Documento Ambiental (DA)} completo (Memoria de 20 capítulos + 6 anexos técnicos: legislación, alternativas, vulnerabilidad, sinergias, estudio de gestión de residuos del Proyecto Técnico Administrativo y estudio de campos electromagnéticos + 5 planos).
+\end{itemize}
+
+%------------------------------------------------------------------------------
+\subsection{2) Promotor, Órgano Sustantivo y Órgano Ambiental}
+
+\begin{table}[H]
+\centering
+\caption{Agentes institucionales y promotor del expediente \textit{BAT Villarino}.}
+\label{tab:agentes_bat}
+\adjustbox{max width=\textwidth}{%
+\renewcommand{\arraystretch}{1.24}
+\setlength{\tabcolsep}{6pt}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{11.2cm}@{}}
+\toprule
+\textbf{Figura legal} & \textbf{Identificación en el expediente} \\
+\midrule
+\textbf{Promotor} & \textbf{Iberenova Promociones, S.A.U.} (CIF: \texttt{A82104001}), C/ Tomás Redondo, 1, 28033 Madrid (\texttt{DA}, p.~8 interna). \\
+\textbf{Órgano Sustantivo} & \textbf{Administración General del Estado} --- \textbf{Ministerio para la Transición Ecológica y el Reto Demográfico (MITECO)}, a través de la \textbf{Dirección General de Política Energética y Minas (DGPEM)} (competente en autorización de instalaciones eléctricas de almacenamiento estatales, con tramitación territorial en el Área de Industria y Energía de la Subdelegación del Gobierno en Salamanca). \\
+\textbf{Órgano Ambiental} & \textbf{Ministerio para la Transición Ecológica y el Reto Demográfico (MITECO)} --- \textbf{Dirección General de Calidad y Evaluación Ambiental} (Subdirección General de Evaluación Ambiental). \\
+\textbf{Equipo redactor} & \textit{Ingenieros Dachary y Cámara, S.L.} (2 Ingenieros Técnicos Forestales, 1 Graduada en Ciencias Ambientales y 1 Graduada en Geografía y Ordenación del Territorio; \texttt{DA}, p.~2 del PDF). \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+%------------------------------------------------------------------------------
+\subsection{3) Contenido del estudio encontrado (índice y comprobación de completitud)}
+
+El índice del Documento Ambiental (\texttt{DA}, pp.~3--9 del PDF) consta de \textbf{20 capítulos, 6 anexos y 5 planos}:
+
+\begin{evidencia}[Índice completo del Documento Ambiental \textit{BAT Villarino}]
+\small
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\arabic*.-}, leftmargin=2.1em]
+  \item Objetivo de la memoria descriptiva (p.~1)
+  \item Alcance y metodología (p.~9)
+  \item Estudio de alternativas y justificación de la implantación (p.~12)
+  \item Descripción básica del proyecto de almacenamiento (p.~14)
+  \item Modificación de la subestación existente ``ST FV Villarino'' (p.~50)
+  \item Repercusiones de la actividad (p.~54)
+  \item Cambio climático. Reducción de emisiones (p.~64)
+  \item Principales características ambientales (p.~78)
+  \item Vulnerabilidad ante riesgos de accidentes graves o catástrofes (p.~125)
+  \item Efectos sinérgicos y acumulativos (p.~128)
+  \item Repercusiones en la Red Natura 2000 (p.~131)
+  \item Identificación y evaluación de impactos ambientales (p.~138)
+  \item Descripción y valoración de impactos ambientales (p.~144)
+  \item Medidas de preservación de los valores y recursos existentes (p.~180)
+  \item Valoración del impacto residual o real (p.~190)
+  \item Plan de desmantelamiento (p.~193)
+  \item Plan de seguimiento ambiental en obra (PSA) (p.~198)
+  \item Conclusiones (p.~217)
+  \item Bibliografía y documentación (p.~220)
+  \item Equipo redactor (p.~222)
+\end{enumerate}
+\end{multicols}
+\noindent\textbf{Anexos:} Anexo~1: Legislación aplicable · Anexo~2: Estudio de alternativas · Anexo~3: Estudio de vulnerabilidad · Anexo~4: Estudio de sinergias · Anexo~5: Estudio de residuos · Anexo~6: Estudio de campos electromagnéticos.\\
+\textbf{Planos:} Plano~1: Emplazamiento general (E.~1:25.000) · Plano~2A: Implantación sobre topográfico (E.~1:500) · Plano~2B: Implantación sobre ortofotomapa (E.~1:500) · Plano~3: Figuras de Interés Ambiental (E.~1:10.000) · Plano~4: Vegetación y usos del suelo (E.~1:10.000).
+\end{evidencia}
+
+\noindent\textbf{Comprobación de completitud (art.~45 de la Ley~21/2013):} El índice es \textbf{notablemente completo} (\badgeok) y cubre todos los apartados exigibles a un Documento Ambiental (motivación, descripción, alternativas, inventario, vulnerabilidad, sinergias, Red Natura~2000, impactos, medidas, desmantelamiento y seguimiento). Como aspectos mejorables se observan: (i)~la \textbf{ausencia de presupuesto ambiental} para medidas y seguimiento; (ii)~que el seguimiento ambiental (Cap.~17) solo abarca la \textbf{fase de obra} y no la explotación; y (iii)~un pequeño error de maquetación en las cabeceras (\textit{``CSFVDOCUMENTO AMBIENTAL''}) y un epígrafe heredado de un proyecto fotovoltaico (\textit{4.2.1. Descripción del módulo fotovoltaico}).
+
+%------------------------------------------------------------------------------
+\subsection{4) Análisis de alternativas y de la alternativa cero}
+
+\textbf{Sí}, se analizan tanto la \textbf{alternativa cero} como \textbf{tres alternativas de emplazamiento} (Cap.~3, pp.~12--13 internas, y monográfico completo en el \textbf{Anexo~2}, pp.~252--273 del PDF):
+
+\begin{itemize}
+  \item \textbf{Alternativa 0 (no actuación):} Analizada y descartada porque impediría almacenar excedentes de generación renovable, reduciría la flexibilidad de la red eléctrica y retrasaría los objetivos de descarbonización del PNIEC.
+  \item \textbf{Alternativas de ubicación (Alternativas 1, 2 y 3):} Todas situadas en Villarino de los Aires (Salamanca), en el entorno de la \texttt{SET FV Villarino}, comparadas mediante matriz multicriterio de factores técnicos, ambientales y sociales (proximidad a la subestación y red de caminos, distancia a espacios protegidos Red Natura~2000 —$3{,}14\text{--}3{,}40\text{ km}$—, distancia al núcleo más cercano \textit{Cabeza de Framontanos} —$1{,}7\text{--}1{,}9\text{ km}$—, ausencia de yacimientos arqueológicos y ocupación de suelo agrícola sin arbolado).
+  \item \textbf{Alternativa seleccionada:} \textbf{Alternativa~1}, por ser la más próxima a la subestación existente (minimizando la longitud de zanja y afección de la línea subterránea de $30\text{ kV}$), situarse sobre terreno agrícola exento de vegetación natural y presentar la mayor puntuación global de idoneidad. \textit{(Crítica: no se comparan alternativas tecnológicas de baterías ni variantes de trazado de la evacuación).}
+\end{itemize}
+
+%------------------------------------------------------------------------------
+\subsection{5) Dos cadenas de impacto seleccionadas}
+
+A partir de los Capítulos~13 (valoración de impacto potencial, p.~178 interna), 14 (medidas, pp.~180--189) y 15 (valoración de impacto residual, p.~190), se trazan dos cadenas completas:
+
+\begin{table}[H]
+\centering
+\caption{Trazabilidad completa de dos cadenas de impacto del Documento Ambiental \textit{BAT Villarino}.}
+\label{tab:cadenas_impacto}
+\adjustbox{max width=\textwidth}{%
+\renewcommand{\arraystretch}{1.24}
+\setlength{\tabcolsep}{4.5pt}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{2.0cm}c>{\raggedright\arraybackslash}p{3.9cm}c@{}}
+\toprule
+\textbf{Acción} & \textbf{Aspecto ambiental} & \textbf{Factor receptor} & \textbf{\shortstack{Impacto\\inicial}} & \textbf{Medida preventiva / correctora} & \textbf{\shortstack{Impacto\\residual}} \\
+\midrule
+\textbf{Cadena 1 (Obras):} Excavación, movimiento de tierras, carga y tránsito de maquinaria & Emisión difusa de polvo y partículas ($\text{PM}_{10}/\text{PM}_{2{,}5}$) & Atmósfera (calidad del aire) y entorno & \textbf{Compatible} & Riego periódico de caminos y tajos; límite de velocidad a $20\text{ km/h}$; cubrición de cajas con lonas; horario estrictamente diurno (prohibido 23:00--07:00) & \textbf{No significativo} \\
+\midrule
+\textbf{Cadena 2 (Obras y explot.):} Operación/manten.\ de maquinaria y equipos con aceites o químicos & Posibles fugas o vertidos accidentales de sustancias peligrosas & Suelo (y aguas subterráneas por infiltración) & \textbf{Compatible} & Mantenimiento fuera de obra o sobre zona impermeabilizada con cubetos; kits antiderrames; retirada de tierras contaminadas (\texttt{LER 17 05 03*}) por gestor autorizado & \textbf{No significativo} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+%------------------------------------------------------------------------------
+\subsection{6) Medidas preventivas y correctoras incluidas}
+
+El Capítulo~14 (\texttt{DA}, pp.~180--189 internas) ordena las medidas por fase y factor ambiental, complementadas por el Plan de Desmantelamiento (Cap.~16):
+
+\begin{itemize}
+  \item \textbf{Fase de construcción (aptdo.~14.2):}
+    \begin{itemize}
+      \item \textit{Atmósfera y ruido (14.2.1):} anclaje de maquinaria con amortiguadores/silenciadores, alejamiento de instalaciones auxiliares, límite de $20\text{ km/h}$, horario diurno (sin trabajos de 23:00 a 07:00) y riegos periódicos antipolvo.
+      \item \textit{Geología y suelos (14.2.2):} retirada selectiva y acopio de tierra vegetal, prevención de erosión y compactación, impermeabilización de parques de maquinaria y respuesta inmediata ante derrames.
+      \item \textit{Hidrología (14.2.3):} respeto de la red de drenaje natural, prohibición de vertidos a cauces y balsas de decantación para limpieza de cubas.
+      \item \textit{Vegetación y fauna (14.2.4--14.2.5):} jalonamiento estricto de la zona de obra para preservar vegetación natural, respeto de épocas de cría y minimización de molestias por ruido y tráfico.
+      \item \textit{Paisaje, patrimonio y residuos (14.2.6--14.2.9):} integración paisajística del vallado y envolventes, control arqueológico preventivo, segregación de residuos por LER y entrega a gestores autorizados.
+    \end{itemize}
+  \item \textbf{Fase de explotación (aptdo.~14.3):} mantenimiento preventivo de equipos para minimizar emisiones/ruido, control de cubetos y suelos frente a fugas, protección de drenajes, conservación del apantallamiento/paisaje y gestión controlada de residuos (incluidas celdas de baterías dañadas).
+  \item \textbf{Fase de desmantelamiento (Cap.~16):} retirada integral de contenedores de baterías y cimentaciones, reciclaje y gestión como residuo peligroso de las baterías al final de su vida útil y restauración morfológica y edáfica del terreno.
+\end{itemize}
+
+%------------------------------------------------------------------------------
+\subsection{7) Plan de Vigilancia / Seguimiento Ambiental (PSA)}
+
+El Capítulo~17 (\textit{Plan de Seguimiento Ambiental en Obra — PSA}, pp.~198--216 internas) define un sistema de control basado en fichas de indicadores con objetivos, actuaciones, lugar de inspección, umbrales admisibles, medidas correctoras, responsable (\textit{recurso ambiental designado en obra}) y registro documental:
+
+\begin{itemize}
+  \item \textbf{Fase de replanteo (17.2.3):} incluye un \textit{informe de seguimiento previo al inicio de obra} y dos fichas troncales: \texttt{FR1} (control de replanteo y jalonamiento) y \texttt{FR2} (ubicación de instalaciones auxiliares, acopio de residuos y calidad de aguas en balsas de decantación).
+  \item \textbf{Fase de obras (17.2.4):} abarca \textbf{14 controles sistemáticos} desde el Acta de Replanteo hasta la Recepción (emisión de polvo, revisión de maquinaria, horario diurno, drenaje superficial, delimitación de obra, tierra vegetal, almacenamiento y control de sustancias peligrosas, mantenimiento de maquinaria, gestión de residuos, limpieza de cubas de hormigón, protección de fauna, vegetación natural, vías/accesos \texttt{FOI.1}, reposición de servicios \texttt{FOI.2} y desmantelamiento/limpieza final \texttt{FOJ.1}).
+\end{itemize}
+
+\begin{hallazgo}[Limitaciones críticas detectadas en el PSA]
+  \begin{enumerate}
+    \item \textbf{Falta vigilancia en fase de explotación y desmantelamiento:} El Cap.~17 se limita al periodo de obras, omitiendo controles acústicos en operación (refrigeración de baterías e inversores), seguimiento de incidencias térmicas/vertidos y vigilancia del desmantelamiento final.
+    \item \textbf{Periodicidad indefinida:} En numerosas fichas del PSA la frecuencia de inspección queda abierta con la fórmula genérica \textit{``se establecerá en función del acuerdo entre el promotor y administración competente''}, restando exigibilidad operativa.
+  \end{enumerate}
+\end{hallazgo}
+
+%------------------------------------------------------------------------------
+\subsection{8) Valoración económica de las actuaciones ambientales}
+
+\begin{itemize}
+  \item \textbf{Medidas preventivas/correctoras y PSA (Cap.~14, 16 y 17):} \badgebad\ \textbf{NO están valoradas económicamente.} En toda la Memoria del Documento Ambiental no aparece ningún cuadro de precios ni capítulo presupuestario que cuantifique el coste de las medidas de protección de atmósfera, suelos, fauna, paisaje, restauración final o del recurso ambiental del PSA para su incorporación directa al proyecto de construcción.
+  \item \textbf{Estudio de Gestión de Residuos (Anexo~5):} \badgewarn\ Es el \textbf{único apartado con valoración económica} (\texttt{DA}, pp.~379--381 del PDF, firmado el 30/07/2025 por Luis Trijueque Alosete, col.~8410 COIIM), ascendiendo a un PEM de \textbf{$23.121{,}17\text{ €}$} (con precios unitarios realistas de mercado: p.\ ej., $1.329{,}51\text{ €/m}^3$ para tierras contaminadas \texttt{17 05 03*} o $48{,}98\text{ €/m}^3$ para RAEE \texttt{20 01 36}, aunque con una errata ortográfica en el texto en letra: \textit{``VIENTITRES MIL''}).
+\end{itemize}
+
+\begin{mejora}[Recomendación para la integración en el proyecto constructivo]
+  Para garantizar la ejecutabilidad real en obra, el proyecto constructivo definitivo debería incorporar un \textbf{capítulo independiente de Medidas Ambientales y Plan de Vigilancia Ambiental} que valore, además de los $23.121{,}17\text{ €}$ de residuos, el jalonamiento, riegos antipolvo, balsas de decantación, cubetos, seguimiento arqueológico, asistencia ambiental de obra y la provisión financiera del plan de desmantelamiento y reciclaje de baterías.
+\end{mejora}
+
+%==============================================================================
+% DECLARACIÓN SOBRE EL USO DE INTELIGENCIA ARTIFICIAL GENERATIVA
+%==============================================================================
+\newpage
+\section*{Declaración sobre el Uso de Inteligencia Artificial Generativa}
+\addcontentsline{toc}{section}{Declaración sobre el Uso de Inteligencia Artificial Generativa}
+
+En cumplimiento de las directrices de integridad académica y transparencia de la Universidad de Granada (UGR) para la elaboración de trabajos técnicos y prácticas de grado, el autor declara el uso de herramientas de Inteligencia Artificial Generativa (\textit{Gemini} de Google) exclusivamente como asistente de apoyo durante la elaboración, auditoría documental y edición del presente informe de seminario.
+
+El análisis crítico, la verificación de los documentos originales del proyecto industrial y del expediente ambiental del MITECO, la comprobación normativa y las conclusiones técnicas han sido supervisados y validados por el autor. La asistencia de esta herramienta se ha limitado estrictamente a:
+\begin{enumerate}
+    \item \textbf{Extracción y contraste documental:} Apoyo en la localización sistemática de datos, códigos LER, mediciones, partidas presupuestarias y epígrafes dentro de los tomos PDF del proyecto de biomasa y del Documento Ambiental \textit{BAT Villarino}.
+    \item \textbf{Auditoría y comprobación aritmética:} Verificación de cálculos de mano de obra, porcentajes sobre PEM, toneladas y volúmenes de RCD, y consistencia cruzada entre Memoria, ESS, EGRCD y Presupuesto.
+    \item \textbf{Maquetación y revisión ortotipográfica en \LaTeX:} Estructuración visual homogénea de tablas, cajas de hallazgos y estilo técnico para asegurar la claridad expositiva del entregable.
+\end{enumerate}
+
+El autor asume la plena responsabilidad sobre la exactitud, originalidad y rigor académico del contenido final de esta entrega.
+
+\vspace{4.0em}
+\noindent\begin{tabular*}{\linewidth}{@{}l @{\extracolsep{\fill}} r@{}}
+\textbf{Firma del Estudiante:} & \textbf{Fecha:} 23/12/2026 \\[2.8em]
+\hline
+\rule{0pt}{1.4em}Christian Pérez Hita & \\
+DNI: 49559419P &
+\end{tabular*}
+
+\end{document}
