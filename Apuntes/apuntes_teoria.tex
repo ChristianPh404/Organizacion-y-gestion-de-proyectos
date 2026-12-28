@@ -1,0 +1,64 @@
+\documentclass{report}
+
+\input{preamble}
+\input{macros}
+\input{letterfonts}
+
+\usepackage{multicol}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{adjustbox}
+\usepackage{pdflscape}
+\usepackage{caption}
+\usepackage{multirow}
+\usepackage{eurosym}
+\DeclareUnicodeCharacter{20AC}{\euro}
+
+\addto\captionsspanish{
+  \renewcommand{\contentsname}{Índice}
+  \renewcommand{\chaptername}{Tema}
+}
+
+\definecolor{darkgreen}{rgb}{0,0.6,0}
+
+\title{\Huge{\textbf{Organización y Gestión de Proyectos}}\\[0.4cm]\Large{Apuntes de Teoría y Claves para Exámenes Tipo Test}\\[0.2cm]\normalsize{4.\textsuperscript{o} Grado en Ingeniería Química --- Universidad de Granada}}
+\author{\Large{Christian Pérez Hita}}
+\date{\today}
+
+\begin{document}
+\spanishdeactivate{.<>}
+\setcounter{tocdepth}{3}
+\maketitle
+\newpage
+\pdfbookmark[section]{\contentsname}{contenidos}
+
+\tableofcontents
+\pagebreak
+
+% ==============================================================================
+% BLOQUE I: EMPRESA, PROYECTO, ESTUDIOS PREVIOS E INGENIERÍA DE PROYECTOS
+% ==============================================================================
+\input{Temas/tema01_empresa}
+\input{Temas/tema03_proyecto}
+\input{Temas/tema04_viabilidad}
+\input{Temas/tema05_evaluacion_economica}
+\input{Temas/tema05_ingenieria_proyectos}
+
+% ==============================================================================
+% BLOQUE II: DOCUMENTOS CLÁSICOS DEL PROYECTO (UNE 157001)
+% ==============================================================================
+\input{Temas/tema06_memoria}
+\input{Temas/tema07_planos}
+\input{Temas/tema08_pliego}
+\input{Temas/tema09_presupuesto}
+
+% ==============================================================================
+% BLOQUE III: ESTUDIOS CON ENTIDAD PROPIA, ACTIVIDAD PROFESIONAL Y GESTIÓN
+% ==============================================================================
+\input{Temas/tema10_ess}
+\input{Temas/tema11_egrcd}
+\input{Temas/tema12_esia}
+\input{Temas/tema13_atribuciones}
+\input{Temas/tema14_gestion_proyectos}
+
+\end{document}

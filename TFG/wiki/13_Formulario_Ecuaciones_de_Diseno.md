@@ -119,7 +119,7 @@ fuentes:
 
 ## 4. Hidráulica, Tuberías y Bombas *(Motor Python `F:\universidad\TFG\Programacion`)*
 
-*(Implementado directamente en `Calculo.py`, `Calculo_gas.py`, `Calculo_vapor.py` y `modelo_bomba.py` — ver [09_Motor_Calculo_Python_y_Bases_Datos.md](09_Motor_Calculo_Python_y_Bases_Datos.md))*
+*(Implementado directamente en `Calculo.py`, `Calculo_tuberias_y_bombas.py`, `transport_selector.py`, `Vapor.py` y `modelo_bomba.py` — ver [09_Motor_Calculo_Python_y_Bases_Datos.md](09_Motor_Calculo_Python_y_Bases_Datos.md))*
 
 - **Balance de energía mecánica (Bernoulli generalizado):**
   $$\frac{P_1}{\rho g} + \frac{v_1^2}{2g} + z_1 + H_B = \frac{P_2}{\rho g} + \frac{v_2^2}{2g} + z_2 + h_f + \sum h_s$$
@@ -130,8 +130,12 @@ fuentes:
 - **Factor de fricción de Colebrook-White (resuelto por método de Brent en `Calculo.py`):**
   $$\frac{1}{\sqrt{f}} = -2 \log_{10}\!\left(\frac{\varepsilon / D}{3,7} + \frac{2,51}{Re \sqrt{f}}\right)$$
 
-- **Flujo isotermo de gas compresible (biogás `27`, $\text{CO}_2$ `30`, biometano `31` en `Calculo_gas.py`):**
-  $$P_1^2 - P_2^2 = \frac{G^2 R T}{M} \left(f \frac{L}{D} + 2 \ln\frac{P_1}{P_2}\right)$$
+- **Flujo isotermo de gas compresible (`Calculo.py`, `tipo_fluido="gas"`, solo válido en tuberías sin aislar/enterradas, $|T-T_{\text{amb}}|\le 15\text{ K}$, $L/D$ grande y baja presión, verificando $Ma < 1/\sqrt{\gamma}$):**
+  $$P_1^2 - P_2^2 = G^2 \frac{R T Z}{M} \left(f \frac{L}{D} + 2 \ln\frac{P_1}{P_2}\right)$$
+
+- **Flujo compresible no isotermo / adiabático y válvulas (`Calculo.py`: `integrar_gas_no_isotermo` y `calcular_linea_gas_por_tramos`):**
+  - En tuberías aisladas ($U_{\text{ext}} \approx 0$), cortas o con $|T - T_{\text{amb}}| > 15\text{ K}$ se integran las EDOs acopladas de $dP/dx$ y $dT/dx$ (fricción, aceleración, gravedad, efecto Joule–Thomson $\mu_{JT}$ y transferencia térmica $U_{\text{ext}}\pi D(T-T_{\text{amb}})$) verificando bloqueo sónico ($Ma < 1$).
+  - En válvulas reguladoras/reductoras se corta el tramo y se aplica expansión rápida **isoentálpica** ($\Delta T = -\mu_{JT}\Delta P$) antes de continuar el tramo siguiente.
 
 - **Potencia de bombeo y cavitación ($\text{NPSH}$):**
   $$\dot{W}_{\text{eje}} = \frac{\rho \, g \, Q \, H_B}{\eta_{\text{bomba}}} \qquad ; \qquad \text{NPSH}_d = \frac{P_{\text{asp}} - P_v(T)}{\rho g} + z_{\text{asp}} - h_{f,\text{asp}} \ge \text{NPSH}_r + 0,5\text{ m}$$

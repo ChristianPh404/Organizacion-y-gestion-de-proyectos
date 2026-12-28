@@ -1,0 +1,128 @@
+\chapter{Gestión de Proyectos y Planificación de Trabajos}
+\label{cap:tema14}
+
+\section{Conceptos generales, restricciones y competencias}
+
+Es fundamental distinguir entre el \textbf{proyecto} (único en momento, localización y entorno) y la \textbf{gestión del proyecto} (la parte común a todos los proyectos y, por tanto, sistematizable).
+
+\dfn{Tres conceptos que no deben confundirse}{
+\begin{itemize}
+  \item \textbf{Proyecto técnico}: documentación que define y justifica una solución de ingeniería (memoria, planos, pliego y presupuesto).
+  \item \textbf{Proyecto como iniciativa}: esfuerzo temporal que produce entregables, resultados y beneficios bajo restricciones y un contexto dado (a diferencia de procesos/operaciones, que son continuos y repetitivos).
+  \item \textbf{Gestión del proyecto}: coordinación de personas, trabajo, recursos, decisiones y cambios (planificación, ejecución, seguimiento y control) para alcanzar los objetivos de plazo, presupuesto y calidad.
+\end{itemize}
+}
+
+Según la metodología \textbf{PM\textsuperscript{2} de la Comisión Europea}, un proyecto es una estructura organizacional temporal para crear un producto o servicio singular con \textbf{6 características}: (1) esfuerzo temporal, (2) recursos limitados, (3) realizado por personas, (4) resultado único, (5) elaboración progresiva y (6) objetivos definidos. Su propósito es generar \textbf{entregables (\textit{outputs})} que produzcan \textbf{resultados (\textit{outcomes})} y \textbf{beneficios (\textit{benefits})} medibles.
+
+\subsection{Restricciones, éxito e interesados}
+
+\begin{itemize}
+  \item \textbf{Restricciones interdependientes}: alcance, plazo, coste, calidad, recursos y riesgos, condicionados por el contexto.
+  \item \textbf{Éxito de la gestión vs.\ éxito del proyecto}: el éxito de la gestión implica cumplir alcance, plazo, coste, calidad, seguridad y riesgos; el \textbf{éxito del proyecto} exige además resultados, beneficios, valor, aceptación y capacidad real de operación (una planta acabada en plazo y presupuesto fracasa si no alcanza pureza, capacidad o rentabilidad).
+  \item \textbf{Interesados (\textit{stakeholders})}: promotor, ingeniería, contratistas, suministradores, operación y administración tienen intereses distintos que requieren comunicación y negociación.
+  \item \textbf{Competencias del \textit{Project Manager}}: se agrupan en \textbf{Perspectiva} (estrategia, gobernanza, cumplimiento), \textbf{Práctica} (alcance, plazo, coste, riesgos, cambios) y \textbf{Personas} (liderazgo, comunicación, negociación, equipo). Las \textbf{habilidades sociales (\textit{social skills})} determinan en la mayoría de los casos el éxito o fracaso.
+\end{itemize}
+
+\section{Metodologías de gestión de proyectos}
+
+Las metodologías (PMM) evitan «reinventar la rueda» sistematizando \textbf{qué} hacer, \textbf{quién}, \textbf{cómo} y \textbf{cuándo}. Los proyectos se articulan en \textbf{5 grupos de procesos} que se solapan y pueden repetirse en distintas fases: \textbf{Iniciación} (autorizar y definir objetivos), \textbf{Planificación} (cómo lograrlo), \textbf{Ejecución} (realizar y coordinar), \textbf{Seguimiento y control} (medir, comparar y corregir) y \textbf{Cierre} (aceptar, documentar y finalizar).
+
+\begin{table}[htbp]
+\centering
+\caption{Diferencia entre metodología, estándar, cuerpo de conocimiento, competencias y herramienta.}
+\label{tab:t14_metodologias}
+\adjustbox{max width=\textwidth}{%
+\begin{tabular}{p{3.4cm}p{4.6cm}p{6.8cm}}
+\toprule
+\textbf{Tipo} & \textbf{Ejemplos} & \textbf{Función principal} \\
+\midrule
+Metodología & PM\textsuperscript{2}, PRINCE2 & Define procesos, roles y artefactos concretos. \\
+Estándar / guía & ISO 21502 & Proporciona orientación general. \\
+Cuerpo de conocimiento & PMBOK Guide (PMI) & Recoge principios, dominios y prácticas. \\
+Modelo de competencias & IPMA ICB4 & Define competencias profesionales del director. \\
+Certificación & PMP, CAPM, IPMA, PRINCE2 & Acreditación personal profesional. \\
+Herramienta & ProjectLibre, MS Project & Software de planificación y control. \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Gestión del alcance y Estructura de Descomposición (EDT / WBS)}
+
+La planificación sigue una cadena lógica iterativa: \textbf{Requisitos $\to$ Entregables / EDT $\to$ Actividades $\to$ Dependencias y recursos $\to$ Cronograma $\to$ Presupuesto $\to$ Seguimiento}.
+
+La \textbf{Gestión del Alcance} garantiza incluir \textbf{todo (y únicamente todo)} el trabajo requerido mediante 5 pasos: (1) recopilar requisitos (verificables mediante \textbf{criterios de aceptación}), (2) definir el alcance, (3) crear la EDT/WBS, (4) verificar el alcance y (5) controlar el alcance. Debe distinguirse entre:
+\begin{itemize}
+  \item \textbf{Alcance del producto}: características y prestaciones técnicas de la instalación (capacidad, pureza, seguridad, emisiones, disponibilidad).
+  \item \textbf{Alcance del proyecto}: trabajo necesario y su organización para entregar dicho producto (ingeniería, compras, montaje, pruebas, cierre).
+\end{itemize}
+
+\dfn{EDT / EDP (\textit{Work Breakdown Structure}, WBS)}{
+Descomposición jerárquica del alcance del proyecto en \textbf{entregables y paquetes de trabajo} (NO es una lista cronológica de tareas). Representa el \textbf{100\,\% del alcance aprobado}: todo trabajo no incluido en la EDT queda fuera del alcance. Los paquetes de trabajo permiten asignar responsables, presupuestos y criterios de aceptación.
+}
+
+\section{Gestión del tiempo: redes de precedencias (CPM), holguras y Gantt}
+
+Comprende 5 procesos: (1) definir actividades, (2) estimar duración (\textbf{previa asignación de recursos}), (3) ordenar actividades (vínculos), (4) desarrollar cronograma (ruta crítica) y (5) controlar cronograma (línea base).
+
+\begin{itemize}
+  \item \textbf{Recursos y duración (relación no lineal)}: hay tareas \textbf{condicionadas por esfuerzo} (añadir cuadrillas reduce plazo hasta un límite), \textbf{no condicionadas} (curado, fabricación, permisos, pruebas físicas) y con \textbf{riesgo de saturación} (más recursos generan interferencias y menor productividad).
+  \item \textbf{Tipos de dependencias}: \textbf{obligatorias} (limitaciones físicas inherentes), \textbf{discrecionales} (decididas por el equipo) y \textbf{externas} (licencias, legislación).
+  \item \textbf{Relaciones de precedencia con desfase $\lambda$}: \textbf{FP ($\lambda$)} (Fin-Principio), \textbf{PP ($\lambda$)} (Principio-Principio) y \textbf{FF ($\lambda$)} (Fin-Fin).
+\end{itemize}
+
+\subsection{Cálculo de redes de precedencias, camino crítico y holguras}
+
+En una red de precedencias (nodos = actividades, flechas = relaciones):
+\begin{itemize}
+  \item \textbf{Primera pasada (hacia adelante, fechas tempranas $E$)}: se aplican FP ($E_k = E_j + \lambda_{jk}$), PP ($E_k = E_i + \lambda_{ik}$) y FF ($E_l = E_j + \lambda_{jl}$), adoptando en cada nodo el \textbf{valor mayor} ($\text{máx}$).
+  \item \textbf{Segunda pasada (hacia atrás, fechas tardías $L$)}: desde el plazo final se aplican FP ($L_j = L_k - \lambda_{kj}$), PP ($L_i = L_k - \lambda_{ki}$) y FF ($L_j = L_l - \lambda_{lj}$), adoptando en cada nodo el \textbf{valor menor} ($\text{mín}$).
+\end{itemize}
+
+\dfn{Camino crítico y holguras}{
+\begin{itemize}
+  \item \textbf{Camino crítico}: secuencia de actividades críticas (\textbf{holgura total igual a cero}) que determina la \textbf{duración mínima calculada} del proyecto. Puede haber varios y puede cambiar. Para acortar el plazo global hay que actuar sobre la ruta crítica (reducir actividades con holgura no acorta el proyecto).
+  \item \textbf{Holgura Total ($H_T$)}: tiempo que una actividad puede retrasarse \textbf{sin retrasar la fecha final} del proyecto: $H_T = L_j - E_i - t_{ij}$.
+  \item \textbf{Holgura Libre ($H_L$)}: tiempo que puede retrasarse \textbf{sin desplazar el inicio temprano del sucesor}.
+\end{itemize}
+}
+
+Para actividades no críticas con un retraso $r$: si $r \le H_L$ no tiene efecto; si $H_L < r \le H_T$ afecta al sucesor pero \textbf{no} a la fecha final; si $r > H_T$ retrasa la terminación final del proyecto en $(r - H_T)$.
+
+\nt{\textbf{Diagrama de Gantt y línea base:} El Gantt representa actividades, duraciones, hitos y fechas en calendario, pero \textbf{no sustituye} a la red de precedencias ni al análisis de recursos. La \textbf{línea base} es el cronograma aprobado frente al cual se mide el desempeño real.}
+
+\section{Gestión del coste, valor ganado y cierre del proyecto}
+
+La gestión del coste consta de 3 procesos: (1) \textbf{Estimar los costos}, (2) \textbf{Determinar el presupuesto} (sumar paquetes + contingencias $\to$ \textbf{línea base de coste}) y (3) \textbf{Controlar los costos}.
+
+\begin{itemize}
+  \item \textbf{Coste $\neq$ Precio}: el beneficio o margen comercial \textbf{no es un coste de ejecución}; los impuestos se presentan por separado.
+  \item \textbf{Dos ejes de clasificación (no excluyentes)}: \textbf{directos / indirectos} (posibilidad de imputación al objeto de coste) y \textbf{fijos / variables} (variación con el volumen de actividad). Un coste puede ser directo y fijo simultáneamente.
+  \item \textbf{Estructura económica}: costes directos + costes indirectos + \textbf{contingencia} (riesgos identificados) + \textbf{reserva de gestión} (incertidumbre no identificada) + margen/beneficio + impuestos.
+\end{itemize}
+
+\subsection{Control de costes: Valor Ganado (PV, EV, AC)}
+
+En control de proyectos, \textbf{gastar menos de lo previsto no demuestra que el proyecto vaya bien} (puede deberse simplemente a retraso en el avance). A una fecha de control se comparan tres magnitudes:
+\begin{itemize}
+  \item \textbf{Valor Planificado (PV)}: valor presupuestado del trabajo que \textbf{debía estar realizado}.
+  \item \textbf{Valor Ganado (EV)}: valor presupuestado del trabajo \textbf{realmente realizado}.
+  \item \textbf{Coste Real (AC)}: coste \textbf{efectivamente incurrido} por el trabajo realizado.
+\end{itemize}
+
+\subsection{Cierre del proyecto}
+
+La puesta en marcha \textbf{no equivale por sí sola al cierre completo}. El cierre exige 10 actuaciones: (1) aceptación formal, (2) lista de pendientes, (3) pruebas de prestaciones, (4) documentación \textit{as built}, (5) manuales y formación, (6) garantías, (7) cierre contractual y económico, (8) liberación de recursos, (9) lecciones aprendidas y (10) revisión de beneficios.
+
+\imp{\textbf{Claves de Tipo Test (Tema 14):}
+\begin{itemize}
+  \item \textbf{Proyecto} = esfuerzo temporal y único; \textbf{gestión de proyectos} = parte común y sistematizable. \textbf{Éxito de gestión} (plazo/coste) $\neq$ \textbf{éxito del proyecto} (beneficios/capacidad operativa).
+  \item \textbf{5 grupos de procesos}: Iniciación, Planificación, Ejecución, Seguimiento y control, Cierre (se solapan). \textbf{PM\textsuperscript{2}/PRINCE2} = metodologías; \textbf{ISO 21502} = estándar; \textbf{PMBOK} = cuerpo de conocimiento; \textbf{IPMA ICB4} = competencias.
+  \item \textbf{Alcance del producto} (prestaciones) vs.\ \textbf{Alcance del proyecto} (trabajo). La \textbf{EDT/WBS} descompone \textbf{entregables} (NO tareas cronológicas) y representa el \textbf{100\,\%} del alcance aprobado.
+  \item \textbf{Red de precedencias (CPM)}: 1.\textsuperscript{a} pasada (tempranas $E$) toma el \textbf{mayor} ($\text{máx}$); 2.\textsuperscript{a} pasada (tardías $L$) toma el \textbf{menor} ($\text{mín}$). Relaciones: \textbf{FP, PP y FF}.
+  \item \textbf{Camino crítico}: actividades con \textbf{$H_T = 0$}; determina la duración mínima. Reducir tareas fuera de la ruta crítica \textbf{no acorta} el proyecto. Si retraso $> H_T$, el proyecto se retrasa en $(\text{retraso} - H_T)$.
+  \item \textbf{Costes}: directos/indirectos y fijos/variables \textbf{no son excluyentes}. \textbf{Contingencia} = riesgos identificados; \textbf{reserva de gestión} = incertidumbre no identificada; \textbf{beneficio $\neq$ coste}.
+  \item \textbf{Control (Valor Ganado)}: \textbf{PV} (presupuestado previsto), \textbf{EV} (presupuestado ejecutado), \textbf{AC} (gasto real). Gastar menos de lo previsto no garantiza buen desempeño.
+  \item La \textbf{puesta en marcha} no equivale al \textbf{cierre completo} (requiere aceptación formal, \textit{as built}, cierre contractual y lecciones aprendidas).
+\end{itemize}}

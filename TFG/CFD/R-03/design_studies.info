@@ -1,0 +1,7 @@
+<cfd_design_studies user_name="chris" version="27.0.69">
+ <design_study folder="F:/universidad/4º/proyectos/Organizacion y gestion de proyectos/TFG/CFD/R-03" instance_id="id_not_defined" name="R-03" study_id="8e5fe73b-46cd-4bc2-aeb5-04d8f7069be4">
+  <design launcher_type="CP_ASM_ACIS7" lock_status="false" model_id="R-03_CFD.cfdsmt" name="Design 1">
+   <analysis name="R03_HerschelBulkley_18rpm"/>
+  </design>
+ </design_study>
+</cfd_design_studies>

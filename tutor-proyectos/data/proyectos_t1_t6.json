@@ -1174,5 +1174,1083 @@
     ],
     "answer": 1,
     "exp": "Los márgenes de diseño (factores de sobredimensionamiento, típicamente 10–20%) garantizan que el equipo opere con seguridad ante fluctuaciones de caudal o ensuciamiento."
+  },
+  {
+    "id": "p_t4_101",
+    "topic": "Tema 4: Evaluación Económica",
+    "source": "Examen PRADO Moodle",
+    "q": "La metodología BAT (Best Available Technologies / MTD) se utiliza para introducir en los estudios previos:",
+    "options": [
+      "La variable económica.",
+      "La variable social.",
+      "Ninguna es correcta.",
+      "Principalmente la variable ambiental."
+    ],
+    "answer": 3,
+    "exp": "Las Mejores Técnicas Disponibles (BAT/MTD) se emplean principalmente para integrar la variable ambiental y la prevención de la contaminación desde los estudios previos."
+  },
+  {
+    "id": "p_t2_101",
+    "topic": "Tema 2: Introducción al Proyecto",
+    "source": "Examen Tipo Test (PRIMERO)",
+    "q": "En un proyecto de I + D + i realizado en una empresa, ¿Quién redacta el proyecto?",
+    "options": [
+      "Una empresa externa",
+      "Una certificadora acreditadora por ENAC",
+      "El proyectista del departamento de I + D + i",
+      "El ministerio de economía"
+    ],
+    "answer": 2,
+    "exp": "Respuesta oficial marcada en examen (Tema 2: Introducción al Proyecto): El proyectista del departamento de I + D + i."
+  },
+  {
+    "id": "p_t1_101",
+    "topic": "Tema 1: Organización y Empresa",
+    "source": "Examen Tipo Test (PRIMERO)",
+    "q": "Un imbornal es:",
+    "options": [
+      "Un elemento de evacuación de agua residual",
+      "Un elemento de evacuación de agua pluvial",
+      "Un elemento de evacuación de agua industrial",
+      "A y C son ciertas"
+    ],
+    "answer": 1,
+    "exp": "Respuesta oficial marcada en examen (Tema 1: Organización y Empresa): Un elemento de evacuación de agua pluvial."
+  },
+  {
+    "id": "p_t3_101",
+    "topic": "Tema 3: Estudios Previos y Viabilidad",
+    "source": "Examen Tipo Test (PRIMERO)",
+    "q": "El enfoque inicial de grandes proyectos de inversión industrial se desarrolla:",
+    "options": [
+      "En los estudios económicos para determinar su viabilidad",
+      "En los estudios previos para determinar la rentabilidad",
+      "En los estudios financieros para determinar la inversión",
+      "En los estudios técnicos para determinar la localización y área de influencia"
+    ],
+    "answer": 0,
+    "exp": "Respuesta oficial marcada en examen (Tema 3: Estudios Previos y Viabilidad): En los estudios económicos para determinar su viabilidad."
+  },
+  {
+    "id": "p_t1_102",
+    "topic": "Tema 1: Organización y Empresa",
+    "source": "Examen Tipo Test (PRIMERO)",
+    "q": "Las decisiones estratégicas en una empresa son adoptadas por:",
+    "options": [
+      "El nivel ejecutivo",
+      "El nivel operativo",
+      "El nivel intermedio",
+      "El nivel directivo"
+    ],
+    "answer": 3,
+    "exp": "Respuesta oficial marcada en examen (Tema 1: Organización y Empresa): El nivel directivo."
+  },
+  {
+    "id": "p_t1_103",
+    "topic": "Tema 1: Organización y Empresa",
+    "source": "Examen Tipo Test (PRIMERO)",
+    "q": "La relación entre los elementos activos y pasivos de una empresa se establece en:",
+    "options": [
+      "Los elementos tangibles de la empresa",
+      "Los elementos financieros de la empresa",
+      "La organización de la empresa",
+      "Los elementos técnicos de la empresa"
+    ],
+    "answer": 2,
+    "exp": "Respuesta oficial marcada en examen (Tema 1: Organización y Empresa): La organización de la empresa."
+  },
+  {
+    "id": "p_t1_104",
+    "topic": "Tema 1: Organización y Empresa",
+    "source": "Examen Tipo Test (PRIMERO)",
+    "q": "Los procesos que se realizan bajo pedido o que no requieren continuidad en el tiempo se engloban dentro de:",
+    "options": [
+      "Procesos continuos",
+      "Procesos a demanda Las descargas sin publicidad se realizan con las coins a64b0469ff35958ef4ab887a898bd50bdfbbe91a-5342332",
+      "Procesos discontinuos",
+      "Procesos en línea"
+    ],
+    "answer": 2,
+    "exp": "Respuesta oficial marcada en examen (Tema 1: Organización y Empresa): Procesos discontinuos."
+  },
+  {
+    "id": "p_t1_105",
+    "topic": "Tema 1: Organización y Empresa",
+    "source": "Examen Tipo Test (PRIMERO)",
+    "q": "El alumbrado de emergencia diseña de acuerdo con:",
+    "options": [
+      "Cogido técnico de edificación 314/2014",
+      "Reglamento de alta tensión 325/2006",
+      "Reglamento electrónico de baja tensión 842/2002. ITC-BT-28",
+      "Ninguna es cierta"
+    ],
+    "answer": 2,
+    "exp": "Respuesta oficial marcada en examen (Tema 1: Organización y Empresa): Reglamento electrónico de baja tensión 842/2002. ITC-BT-28."
+  },
+  {
+    "id": "p_t1_106",
+    "topic": "Tema 1: Organización y Empresa",
+    "source": "Examen Tipo Test (PRIMERO)",
+    "q": "El alumbrado de emergencia debe funcionar, en caso de avería de instalación general, durante un tiempo mínimo:",
+    "options": [
+      "15 min",
+      "30 min",
+      "45 min",
+      "1 h"
+    ],
+    "answer": 3,
+    "exp": "Respuesta oficial marcada en examen (Tema 1: Organización y Empresa): 1 h."
+  },
+  {
+    "id": "p_t1_107",
+    "topic": "Tema 1: Organización y Empresa",
+    "source": "Examen Tipo Test (PRIMERO)",
+    "q": "Número de empleados que tiene una gran empresa:",
+    "options": [
+      "250",
+      "Mas de 250",
+      "Menos de 250",
+      "Entre 50-250"
+    ],
+    "answer": 1,
+    "exp": "Respuesta oficial marcada en examen (Tema 1: Organización y Empresa): Mas de 250."
+  },
+  {
+    "id": "p_t6_101",
+    "topic": "Tema 6: Proyecto Técnico y Memoria",
+    "source": "Examen Tipo Test (PRIMERO)",
+    "q": "Documento que recoge las alternativas técnicas del proyecto",
+    "options": [
+      "Los anexos",
+      "La memoria descriptiva",
+      "Viabilidad",
+      "B y C son ciertas"
+    ],
+    "answer": 2,
+    "exp": "Respuesta oficial marcada en examen (Tema 6: Proyecto Técnico y Memoria): Viabilidad."
+  },
+  {
+    "id": "p_t1_108",
+    "topic": "Tema 1: Organización y Empresa",
+    "source": "Examen Tipo Test (PRIMERO)",
+    "q": "En el caso de construcción de una planta industrial, ¿Qué documento es de",
+    "options": [
+      "Normas tecnológicas de la edificación",
+      "Código técnico de la edificación",
+      "Reglamento de baja tensión",
+      "A y b son ciertas"
+    ],
+    "answer": 3,
+    "exp": "Respuesta oficial marcada en examen (Tema 1: Organización y Empresa): A y b son ciertas."
+  },
+  {
+    "id": "p_t2_102",
+    "topic": "Tema 2: Introducción al Proyecto",
+    "source": "Examen Tipo Test (PRIMERO)",
+    "q": "La aprobación de cualquier modificación del proyecto corresponde a:",
+    "options": [
+      "El contratista",
+      "El promotor",
+      "La organización",
+      "El proyectista"
+    ],
+    "answer": 3,
+    "exp": "Respuesta oficial marcada en examen (Tema 2: Introducción al Proyecto): El proyectista."
+  },
+  {
+    "id": "p_t1_109",
+    "topic": "Tema 1: Organización y Empresa",
+    "source": "Examen Tipo Test (PRIMERO)",
+    "q": "La mejor ubicación para las plantas que producen químicos a granel son:",
+    "options": [
+      "Cerca de los puntos de venta",
+      "Cerca de la fuente de materia prima principal",
+      "Cerca de mano de obra abundante",
+      "Todas son ciertas"
+    ],
+    "answer": 1,
+    "exp": "Respuesta oficial marcada en examen (Tema 1: Organización y Empresa): Cerca de la fuente de materia prima principal."
+  },
+  {
+    "id": "p_t2_103",
+    "topic": "Tema 2: Introducción al Proyecto",
+    "source": "Examen Tipo Test (PRIMERO)",
+    "q": "Un proyecto complementario es aquel destinado a:",
+    "options": [
+      "Instalación y servicios generales",
+      "Infraestructura",
+      "Reposiciones y modificaciones",
+      "Todas son ciertas"
+    ],
+    "answer": 3,
+    "exp": "Respuesta oficial marcada en examen (Tema 2: Introducción al Proyecto): Todas son ciertas."
+  },
+  {
+    "id": "p_t2_104",
+    "topic": "Tema 2: Introducción al Proyecto",
+    "source": "Examen Tipo Test (PRIMERO)",
+    "q": "En un proyecto de I + D + i ¿Quién realiza el proceso de certificación?",
+    "options": [
+      "El ministerio de industria Las descargas sin publicidad se realizan con las coins a64b0469ff35958ef4ab887a898bd50bdfbbe91a-5342332",
+      "Una certificadora acreditada por ENAC",
+      "El proyectista del departamento de I + D + i",
+      "La empresa que realiza el proyecto Las descargas sin publicidad se realizan con las coins a64b0469ff35958ef4ab887a898bd50bdfbbe91a-5342332"
+    ],
+    "answer": 1,
+    "exp": "Respuesta oficial marcada en examen (Tema 2: Introducción al Proyecto): Una certificadora acreditada por ENAC."
+  },
+  {
+    "id": "p_t1_110",
+    "topic": "Tema 1: Organización y Empresa",
+    "source": "Recopilatorio Examen T1",
+    "q": "Un elemento pasivo de la empresa es:",
+    "options": [
+      "La organización de la empresa y las ideas.",
+      "La suma de los activos y el capital circulante.",
+      "Los elementos técnicos y financieros.",
+      "Todas las anteriores son correctas."
+    ],
+    "answer": 2,
+    "exp": "Los elementos técnicos y financieros son el capital/patrimonio"
+  },
+  {
+    "id": "p_t1_111",
+    "topic": "Tema 1: Organización y Empresa",
+    "source": "Recopilatorio Examen T1",
+    "q": "Tipos de sociedades:",
+    "options": [
+      "Civiles y comerciales.",
+      "Públicas y privadas.",
+      "Civiles, comunidad de bienes y mercantiles.",
+      "Ninguna de las anteriores es correcta."
+    ],
+    "answer": 2,
+    "exp": "Formas comunes de asociación"
+  },
+  {
+    "id": "p_t1_112",
+    "topic": "Tema 1: Organización y Empresa",
+    "source": "Recopilatorio Examen T1",
+    "q": "Tareas que realiza un directivo:",
+    "options": [
+      "Cómo se va a renovar la gestión de compras de la empresa, cuál va a ser el etiquetado, redactar un proyecto I+D, cómo se va a vender el producto.",
+      "Impagos, cámara de clientes, orden de realización de las tareas.",
+      "Apertura de una nueva fábrica, toneladas a producir, acuerdo internacional con otra fábrica.",
+      "Ninguna de las anteriores es correcta."
+    ],
+    "answer": 2,
+    "exp": "Grandes decisiones a largo plazo"
+  },
+  {
+    "id": "p_t1_113",
+    "topic": "Tema 1: Organización y Empresa",
+    "source": "Recopilatorio Examen T1",
+    "q": "Clases de procesos de producción según la gama de productos:",
+    "options": [
+      "Producción simple o múltiple.",
+      "Producción simple o común.",
+      "Producción simple o completa.",
+      "Ninguna de las anteriores es correcta."
+    ],
+    "answer": 0,
+    "exp": "Variedad de productos"
+  },
+  {
+    "id": "p_t1_114",
+    "topic": "Tema 1: Organización y Empresa",
+    "source": "Recopilatorio Examen T1",
+    "q": "Si una empresa tiene un proceso tipo \"BA BAB CMC CMC\", ¿cómo se clasifica su distribución?",
+    "options": [
+      "Centralizada.",
+      "Descentralizada por secciones/procesos.",
+      "En línea.",
+      "En punto fijo."
+    ],
+    "answer": 1,
+    "exp": "Indica que el producto se mueve por secciones según la necesidad"
+  },
+  {
+    "id": "p_t1_115",
+    "topic": "Tema 1: Organización y Empresa",
+    "source": "Recopilatorio Examen T1",
+    "q": "Para el sistema de control de calidad debemos conocer:",
+    "options": [
+      "Clases de bienes de equipo e instalaciones necesarias.",
+      "Costes fijos o costes indirectos.",
+      "Indicadores, parámetros, estándares de seguimiento.",
+      "Ninguna de las anteriores es correcta."
+    ],
+    "answer": 2,
+    "exp": "Los estándares son la base del control"
+  },
+  {
+    "id": "p_t1_116",
+    "topic": "Tema 1: Organización y Empresa",
+    "source": "Recopilatorio Examen T1",
+    "q": "El término comercial se refiere exclusivamente a:",
+    "options": [
+      "Ventas y compras.",
+      "Producción y ventas.",
+      "Ventas.",
+      "Ninguna de las anteriores es correcta."
+    ],
+    "answer": 0,
+    "exp": "Tradicionalmente, el ciclo comercial implica comprar para vender"
+  },
+  {
+    "id": "p_t2_105",
+    "topic": "Tema 2: Introducción al Proyecto",
+    "source": "Recopilatorio Examen T2",
+    "q": "¿Qué tipo de morfología general presentan el contrato de obras y la fuerza legal?",
+    "options": [
+      "Informativo",
+      "Vinculante",
+      "Todas las anteriores son correctas.",
+      "Ninguna de las anteriores es correcta."
+    ],
+    "answer": 1,
+    "exp": "Los contratos obligan legalmente a las partes"
+  },
+  {
+    "id": "p_t2_106",
+    "topic": "Tema 2: Introducción al Proyecto",
+    "source": "Recopilatorio Examen T2",
+    "q": "Tipos de proyecto de inversión:",
+    "options": [
+      "Proyecto de ejecución material",
+      "Implantación",
+      "Proyecto de gestión de residuos",
+      "Proyecto de expansión"
+    ],
+    "answer": 3,
+    "exp": "Inversión para aumentar la capacidad existente"
+  },
+  {
+    "id": "p_t2_107",
+    "topic": "Tema 2: Introducción al Proyecto",
+    "source": "Recopilatorio Examen T2",
+    "q": "Responsables de que un proyecto se lleve a cabo (Pregunta tipo A):",
+    "options": [
+      "El promotor, la organización, el proyectista el contratista y los beneficiarios",
+      "El promotor, el proyectista, el contratista y los beneficiarios",
+      "El promotor, el proyectista, el contratista, los beneficiarios y la organización",
+      "Ninguna de las anteriores"
+    ],
+    "answer": 2,
+    "exp": "Lista completa de agentes responsables"
+  },
+  {
+    "id": "p_t2_108",
+    "topic": "Tema 2: Introducción al Proyecto",
+    "source": "Recopilatorio Examen T2",
+    "q": "¿Quién es el empresario de un proyecto?",
+    "options": [
+      "El promotor",
+      "El contratista",
+      "El proyectista",
+      "La organización"
+    ],
+    "answer": 0,
+    "exp": "El promotor es el \"dueño\" del negocio o inversión"
+  },
+  {
+    "id": "p_t2_109",
+    "topic": "Tema 2: Introducción al Proyecto",
+    "source": "Recopilatorio Examen T2",
+    "q": "Tipos de promotores:",
+    "options": [
+      "Internos o externos",
+      "Públicos o mixtos",
+      "Públicos o privados",
+      "Ninguna de las anteriores es correcta."
+    ],
+    "answer": 2,
+    "exp": "Pueden ser administraciones o particulares"
+  },
+  {
+    "id": "p_t2_110",
+    "topic": "Tema 2: Introducción al Proyecto",
+    "source": "Recopilatorio Examen T2",
+    "q": "La dirección facultativa de la obra tiene responsabilidad:",
+    "options": [
+      "Técnica y civil",
+      "Civil",
+      "Técnica, civil y penal",
+      "No tiene ninguna responsabilidad"
+    ],
+    "answer": 2,
+    "exp": "Tienen responsabilidad total sobre la seguridad y legalidad de la obra"
+  },
+  {
+    "id": "p_t2_111",
+    "topic": "Tema 2: Introducción al Proyecto",
+    "source": "Recopilatorio Examen T2",
+    "q": "¿Cuál de las siguientes afirmaciones es cierta con respecto a las patentes, licencias y know-how?",
+    "options": [
+      "Las patentes protegen ideas y conceptos, mientras que las licencias otorgan el derecho de uso de una tecnologia existente.",
+      "Las licencias son una forma de proteger la propiedad intelectual, mientras que las patentes se utilizan para compartir información libremente.",
+      "El know-how se refiere exclusivamente a la propiedad intelectual de una empresa, mientras que las patentes y licencias son términos intercambiables.",
+      "Las patentes protegen el know-how de una empresa, y las licencias permiten a otras empresas copiar libremente esa tecnología."
+    ],
+    "answer": 0,
+    "exp": "Definición legal estándar de propiedad industrial"
+  },
+  {
+    "id": "p_t2_112",
+    "topic": "Tema 2: Introducción al Proyecto",
+    "source": "Recopilatorio Examen T2",
+    "q": "Partes de un proyecto:",
+    "options": [
+      "Viabilidad y proyecto de ejecución material",
+      "Viabilidad y memoria descriptiva y justificativa",
+      "Memoria y anexos",
+      "Memoria, anexos, servicios auxiliares y planos"
+    ],
+    "answer": 0,
+    "exp": "Diferencia entre el estudio previo y el documento final de obra"
+  },
+  {
+    "id": "p_t2_113",
+    "topic": "Tema 2: Introducción al Proyecto",
+    "source": "Recopilatorio Examen T2",
+    "q": "Documentos del proyecto de ejecución:",
+    "options": [
+      "Memoria y anexos presupuesto, impacto ambiental y seguridad y salud",
+      "Memoria y anexos, planos, impacto ambiental y seguridad y salud",
+      "Memoria y anexos, planos, pliego de condiciones y presupuesto",
+      "Ninguna de las anteriores es correcta."
+    ],
+    "answer": 2,
+    "exp": "Componentes clásicos de un proyecto visado"
+  },
+  {
+    "id": "p_t2_114",
+    "topic": "Tema 2: Introducción al Proyecto",
+    "source": "Recopilatorio Examen T2",
+    "q": "Documentos del proyecto con entidad propia:",
+    "options": [
+      "pliego de condiciones y presupuesto",
+      "presupuesto e impacto ambiental",
+      "impacto ambiental y seguridad y salud",
+      "Ninguna de las anteriores es correcta."
+    ],
+    "answer": 2,
+    "exp": "Documentos que a menudo requieren aprobación de organismos distintos"
+  },
+  {
+    "id": "p_t2_115",
+    "topic": "Tema 2: Introducción al Proyecto",
+    "source": "Recopilatorio Examen T2",
+    "q": "¿Cuál de las siguientes actividades NO suele llevar a cabo la ingenieria básica en el diseño de una planta quimica?",
+    "options": [
+      "Identificación de materias primas y productos finales",
+      "Determinación de la ubicación geográfica de la planta",
+      "Desarrollo detallado de planos de construcción",
+      "Estimación preliminar de costos de inversión"
+    ],
+    "answer": 2,
+    "exp": "Los planos detallados pertenecen a la ingeniería de detalle"
+  },
+  {
+    "id": "p_t2_116",
+    "topic": "Tema 2: Introducción al Proyecto",
+    "source": "Recopilatorio Examen T2",
+    "q": "Estudios previos a la hora de realizar un proyecto:",
+    "options": [
+      "Estudio de mercado, estudio técnico y estudio económico financiero",
+      "Estudio de mercado y estudio económico financiero",
+      "Estudio de mercado, estudio técnico y estudio de localización",
+      "Ninguna de las anteriores es correcta."
+    ],
+    "answer": 0,
+    "exp": "El \"trípode\" necesario para saber si un proyecto es viable"
+  },
+  {
+    "id": "p_t2_117",
+    "topic": "Tema 2: Introducción al Proyecto",
+    "source": "Recopilatorio Examen T2",
+    "q": "Qué planteamiento presenta un estudio técnico:",
+    "options": [
+      "Señalar el mejor emplazamiento y localización",
+      "Establecer el proceso a seguir y diseñarlo",
+      "Dimensiones técnicas",
+      "a y b son correctas"
+    ],
+    "answer": 3,
+    "exp": "Define el \"dónde\" y el \"cómo\" fabricar"
+  },
+  {
+    "id": "p_t2_118",
+    "topic": "Tema 2: Introducción al Proyecto",
+    "source": "Recopilatorio Examen T2",
+    "q": "Qué previsión hay que tomar a la hora de realizar un estudio económico:",
+    "options": [
+      "5 años",
+      "10 años",
+      "15 años",
+      "Ninguna de las anteriores es correcta."
+    ],
+    "answer": 1,
+    "exp": "Periodo estándar para analizar la rentabilidad de una inversión"
+  },
+  {
+    "id": "p_t3_102",
+    "topic": "Tema 3: Estudios Previos y Viabilidad",
+    "source": "Recopilatorio Examen T3",
+    "q": "Los materiales que se producen en grandes cantidades y a costes bajos se deben localizar por:",
+    "options": [
+      "Materias primas",
+      "Por puntos de venta",
+      "Mano de obra",
+      "Transporte"
+    ],
+    "answer": 0,
+    "exp": "Similar a la anterior; la cercanía al recurso reduce el coste logístico"
+  },
+  {
+    "id": "p_t3_103",
+    "topic": "Tema 3: Estudios Previos y Viabilidad",
+    "source": "Recopilatorio Examen T3",
+    "q": "El tamaño de un proyecto depende de: (Pregunta tipo B)",
+    "options": [
+      "Capacidad de producción",
+      "Mercado y disponibilidad de insumos",
+      "Localización de la planta y tecnología empleada",
+      "Todas las anteriores son correctas"
+    ],
+    "answer": 3,
+    "exp": "Engloba todos los factores que limitan o potencian la capacidad"
+  },
+  {
+    "id": "p_t3_104",
+    "topic": "Tema 3: Estudios Previos y Viabilidad",
+    "source": "Recopilatorio Examen T3",
+    "q": "¿En qué partes se divide el estudio de viabilidad?",
+    "options": [
+      "Estudio económico y financiero",
+      "estudio de mercado y económico",
+      "Estudio de mercado, económico y financiero",
+      "Antecedentes, estudio de mercado, estudio técnico y estudio económico-financiero"
+    ],
+    "answer": 3,
+    "exp": "Es la estructura completa para evaluar si el proyecto debe seguir adelante"
+  },
+  {
+    "id": "p_t3_105",
+    "topic": "Tema 3: Estudios Previos y Viabilidad",
+    "source": "Recopilatorio Examen T3",
+    "q": "El sector en donde se estudia:",
+    "options": [
+      "En la oferta",
+      "En la demanda",
+      "En la oferta y la demanda",
+      "En ningún lado"
+    ],
+    "answer": 2,
+    "exp": "El sector se analiza viendo quién vende —oferta— y quién compra —demanda—"
+  },
+  {
+    "id": "p_t3_106",
+    "topic": "Tema 3: Estudios Previos y Viabilidad",
+    "source": "Recopilatorio Examen T3",
+    "q": "Si se hace una distribución por equipos y servicios la distribución se llama:",
+    "options": [
+      "Distribución por proceso",
+      "Implantación",
+      "Distribución en peine",
+      "Distribución por proceso cíclico"
+    ],
+    "answer": 0,
+    "exp": "Se agrupan máquinas similares en departamentos o talleres"
+  },
+  {
+    "id": "p_t3_107",
+    "topic": "Tema 3: Estudios Previos y Viabilidad",
+    "source": "Recopilatorio Examen T3",
+    "q": "Si inicialmente tenemos la distribución de la izquierda y al ampliar la industria, pasamos a tener una distribución como la de la derecha (crecimiento a lo largo de un eje), decimos que es una distribución:",
+    "options": [
+      "Centralizada",
+      "Descentralizada",
+      "Especular",
+      "Espinal"
+    ],
+    "answer": 2,
+    "exp": "la ampliación crea una simetría en espejo respecto al eje central para duplicar la capacidad aprovechando áreas comunes"
+  },
+  {
+    "id": "p_t5_101",
+    "topic": "Tema 5: Ingeniería de Proyectos",
+    "source": "Recopilatorio Examen T5",
+    "q": "En un diagrama de flujo (PFD), las líneas de las corrientes principales deben ser:",
+    "options": [
+      "Más gruesas que las líneas de las corrientes secundarias.",
+      "De igual grosor que todas las demás líneas.",
+      "Líneas discontinuas de color rojo.",
+      "No se representan líneas, solo flechas."
+    ],
+    "answer": 0,
+    "exp": "Resalta visualmente el camino principal del proceso"
+  },
+  {
+    "id": "p_t5_102",
+    "topic": "Tema 5: Ingeniería de Proyectos",
+    "source": "Recopilatorio Examen T5",
+    "q": "Las líneas en un diagrama de flujo se dibujan:",
+    "options": [
+      "Las líneas más gruesas en las corrientes principales y más finas en las menos.",
+      "Todas iguales.",
+      "Según dicta la norma ISO 2300.",
+      "Por colores según orden de importancia."
+    ],
+    "answer": 0,
+    "exp": "Criterio de dibujo industrial para evitar confusión"
+  },
+  {
+    "id": "p_t5_103",
+    "topic": "Tema 5: Ingeniería de Proyectos",
+    "source": "Recopilatorio Examen T5",
+    "q": "En un diagrama de flujo, ¿cómo se enumeran las corrientes?",
+    "options": [
+      "Las corrientes se definen de arriba abajo y de izquierda a derecha.",
+      "Las corrientes se definen de abajo a arriba y de derecha a izquierda.",
+      "Las corrientes se definen de abajo a arriba y de izquierda a derecha.",
+      "Las corrientes se definen de arriba abajo y de derecha a izquierda."
+    ],
+    "answer": 0,
+    "exp": "Pregunta idéntica a la anterior"
+  },
+  {
+    "id": "p_t5_104",
+    "topic": "Tema 5: Ingeniería de Proyectos",
+    "source": "Recopilatorio Examen T5",
+    "q": "Diferencia entre el diagrama DFP y DPI:",
+    "options": [
+      "En el diagrama de DFP se habla de tuberías y en el DPI no.",
+      "En el diagrama de DPI se incluyen las tuberías y en el de DFP no.",
+      "En ambos diagramas se incluyen las tuberías.",
+      "Ninguna de las anteriores es correcta."
+    ],
+    "answer": 1,
+    "exp": "El DPI añade válvulas, instrumentación y dimensiones de tubería"
+  },
+  {
+    "id": "p_t5_105",
+    "topic": "Tema 5: Ingeniería de Proyectos",
+    "source": "Recopilatorio Examen T5",
+    "q": "Donde se localiza el cajetín en un DPF:",
+    "options": [
+      "En la parte superior del plano izquierda.",
+      "En la parte inferior del plano a la izquierda.",
+      "En medio.",
+      "Donde queramos."
+    ],
+    "answer": 1,
+    "exp": "Ubicación para que sea visible al doblar el plano"
+  },
+  {
+    "id": "p_t5_106",
+    "topic": "Tema 5: Ingeniería de Proyectos",
+    "source": "Recopilatorio Examen T5",
+    "q": "Un proyecto de construcción de un puente es un:",
+    "options": [
+      "Proyecto de objeto material único.",
+      "Proyecto de objeto material múltiple.",
+      "Proyecto de objeto inmaterial múltiple.",
+      "Proyecto de objeto inmaterial único."
+    ],
+    "answer": 0,
+    "exp": "Físico y se construye una sola vez"
+  },
+  {
+    "id": "p_t5_107",
+    "topic": "Tema 5: Ingeniería de Proyectos",
+    "source": "Recopilatorio Examen T5",
+    "q": "Definición de proyecto industrial:",
+    "options": [
+      "Combinación de todos los recursos necesarios, reunidos en una organización temporal, para la transformación de una idea en una realidad industrial.",
+      "Combinación de todos los recursos necesarios, reunidos en una organización permanente, para la transformación de una idea en una realidad industrial.",
+      "Todas las anteriores son correctas.",
+      "Ninguna de las anteriores es correcta."
+    ],
+    "answer": 0,
+    "exp": "Si fuera permanente, sería gestión de operaciones, no proyecto"
+  },
+  {
+    "id": "p_t5_108",
+    "topic": "Tema 5: Ingeniería de Proyectos",
+    "source": "Recopilatorio Examen T5",
+    "q": "Los planos del proyecto deben de expresar:",
+    "options": [
+      "Localización y equipos de todo el proyecto.",
+      "La ingeniería del proyecto.",
+      "(No especificado en el texto).",
+      "Ninguna de las anteriores es correcta."
+    ],
+    "answer": 1,
+    "exp": "Son el documento gráfico que define la ingeniería"
+  },
+  {
+    "id": "p_t5_109",
+    "topic": "Tema 5: Ingeniería de Proyectos",
+    "source": "Recopilatorio Examen T5",
+    "q": "Tipos de Pliego de condiciones:",
+    "options": [
+      "Índole técnica, facultativa, económica y legal.",
+      "Índole técnica, social, facultativa y económica.",
+      "Índole técnica, económica, ambiental y legal.",
+      "Ninguna de las anteriores es correcta."
+    ],
+    "answer": 0,
+    "exp": "Los cuatro pilares normativos de un contrato de obra"
+  },
+  {
+    "id": "p_t6_102",
+    "topic": "Tema 6: Proyecto Técnico y Memoria",
+    "source": "Recopilatorio Examen T6",
+    "q": "Para usos industriales generales en una planta química, el voltaje suele ser:",
+    "options": [
+      "Sistemas trifásicos de 400 V.",
+      "Sistemas monofásicos de 220 V.",
+      "Alta tensión de 11.000 V.",
+      "Sistemas de corriente continua de 24 V."
+    ],
+    "answer": 0,
+    "exp": "400 V: estándar trifásico industrial"
+  },
+  {
+    "id": "p_t6_103",
+    "topic": "Tema 6: Proyecto Técnico y Memoria",
+    "source": "Recopilatorio Examen T6",
+    "q": "¿Cuál es uno de los Anexos Económicos y Administrativos de un proyecto?",
+    "options": [
+      "Anexos de Conocimiento del Entorno.",
+      "Anexos de Estudios Previos.",
+      "Estudio de Seguridad y Salud.",
+      "Anexos de Diseño y cálculo."
+    ],
+    "answer": 2,
+    "exp": "ESS: documento con presupuesto y gestión propia"
+  },
+  {
+    "id": "p_t6_104",
+    "topic": "Tema 6: Proyecto Técnico y Memoria",
+    "source": "Recopilatorio Examen T6",
+    "q": "¿Cuál es el factor determinante en el diseño de una red de abastecimiento de agua?",
+    "options": [
+      "El color de la tubería.",
+      "La ubicación de los grifos.",
+      "El diámetro de la conducción (para asegurar caudal y presión).",
+      "La profundidad de la zanja."
+    ],
+    "answer": 2,
+    "exp": "Abastecimiento: diámetro garantiza presión y caudal"
+  },
+  {
+    "id": "p_t6_105",
+    "topic": "Tema 6: Proyecto Técnico y Memoria",
+    "source": "Recopilatorio Examen T6",
+    "q": "El alumbrado de emergencia se divide principalmente en:",
+    "options": [
+      "Alumbrado de confort y de trabajo.",
+      "Alumbrado de evacuación y alumbrado antipánico.",
+      "Alumbrado de señalización y exterior.",
+      "Alumbrado de alta y baja intensidad."
+    ],
+    "answer": 1,
+    "exp": "Funciones: evacuación segura y evitar pánico"
+  },
+  {
+    "id": "p_t6_106",
+    "topic": "Tema 6: Proyecto Técnico y Memoria",
+    "source": "Recopilatorio Examen T6",
+    "q": "Según el Reglamento de Baja Tensión, ¿qué parámetros son críticos para el cálculo de conductores?",
+    "options": [
+      "Solo el color del aislante.",
+      "La caída de tensión y la intensidad máxima admisible.",
+      "El tipo de bombilla y el interruptor.",
+      "La altura del techo."
+    ],
+    "answer": 1,
+    "exp": "Cálculo por calentamiento y pérdida de voltaje"
+  },
+  {
+    "id": "p_t6_107",
+    "topic": "Tema 6: Proyecto Técnico y Memoria",
+    "source": "Recopilatorio Examen T6",
+    "q": "Cuál es la más correcta:",
+    "options": [
+      "La memoria descriptiva contiene los cálculos de los equipos.",
+      "La memoria descriptiva contiene los cálculos de tuberías.",
+      "La memoria descriptiva contiene información de equipos y tuberías.",
+      "La memoria descriptiva contiene información de la viabilidad."
+    ],
+    "answer": 2,
+    "exp": "Memoria: solo describe, no calcula"
+  },
+  {
+    "id": "p_t6_108",
+    "topic": "Tema 6: Proyecto Técnico y Memoria",
+    "source": "Recopilatorio Examen T6",
+    "q": "Las alternativas del proceso se recogen en:",
+    "options": [
+      "El estudio de viabilidad.",
+      "La memoria justificativa.",
+      "El estudio de mercado.",
+      "La memoria descriptiva."
+    ],
+    "answer": 3,
+    "exp": "Memoria: explica la elección del proceso"
+  },
+  {
+    "id": "p_t6_109",
+    "topic": "Tema 6: Proyecto Técnico y Memoria",
+    "source": "Recopilatorio Examen T6",
+    "q": "¿Cuáles de los siguientes equipos se deben ser diseñados ya que no existen prefabricados?",
+    "options": [
+      "Bombas, reactores y válvulas.",
+      "Bombas y columnas de destilación.",
+      "Reactores, columnas de destilación e intercambiadores de calor.",
+      "Reactores, columnas de destilación, intercambiadores de calor y bombas."
+    ],
+    "answer": 2,
+    "exp": "Reactores y columnas: diseño único a medida"
+  },
+  {
+    "id": "p_t6_110",
+    "topic": "Tema 6: Proyecto Técnico y Memoria",
+    "source": "Recopilatorio Examen T6",
+    "q": "Las hojas de especificación:",
+    "options": [
+      "Deben cumplirse a rajatabla.",
+      "No sirven para mucho.",
+      "Los IQ solo deben hacerle caso sólo a los cálculos de los caudales.",
+      "Ninguna de las anteriores es cierta."
+    ],
+    "answer": 0,
+    "exp": "Base legal para el pedido al fabricante"
+  },
+  {
+    "id": "p_t6_111",
+    "topic": "Tema 6: Proyecto Técnico y Memoria",
+    "source": "Recopilatorio Examen T6",
+    "q": "Lo más importante en una red de saneamiento es:",
+    "options": [
+      "El diámetro.",
+      "La presión.",
+      "La caída de presión.",
+      "Todas las anteriores."
+    ],
+    "answer": 2,
+    "exp": "Saneamiento: la pendiente es lo más crítico"
+  },
+  {
+    "id": "p_t6_112",
+    "topic": "Tema 6: Proyecto Técnico y Memoria",
+    "source": "Recopilatorio Examen T6",
+    "q": "¿Qué es lo más importante para decidir si la red de saneamiento es separativa o no?",
+    "options": [
+      "Grado de contaminación.",
+      "Localización.",
+      "La implantación.",
+      "La red de desagüe."
+    ],
+    "answer": 0,
+    "exp": "Contaminación química impide red mixta"
+  },
+  {
+    "id": "p_t6_113",
+    "topic": "Tema 6: Proyecto Técnico y Memoria",
+    "source": "Recopilatorio Examen T6",
+    "q": "Qué debes considerar a la hora de iluminar una habitación interior:",
+    "options": [
+      "Iluminación natural: ventanas.",
+      "Iluminación artificial.",
+      "Proyectores.",
+      "Todas las anteriores son correctas."
+    ],
+    "answer": 3,
+    "exp": "Suma de luz natural y artificial"
+  },
+  {
+    "id": "p_t6_114",
+    "topic": "Tema 6: Proyecto Técnico y Memoria",
+    "source": "Recopilatorio Examen T6",
+    "q": "Qué dice el Real decreto 842/2002 en el que se aprueba el RBT:",
+    "options": [
+      "Caída de tensión.",
+      "Intensidad máxima admisible.",
+      "La tensión máxima admisible.",
+      "La a y la b son correctas."
+    ],
+    "answer": 3,
+    "exp": "REBT: verifica caída V e Intensidad"
+  },
+  {
+    "id": "p_t6_115",
+    "topic": "Tema 6: Proyecto Técnico y Memoria",
+    "source": "Recopilatorio Examen T6",
+    "q": "¿Cuáles son los valores de Alta tensión?",
+    "options": [
+      "10.000 V-125.000 V.",
+      "20-40 KW.",
+      "100-250 V.",
+      "3000-6000 V."
+    ],
+    "answer": 0,
+    "exp": "Rango estándar de transporte industrial"
+  },
+  {
+    "id": "p_t6_116",
+    "topic": "Tema 6: Proyecto Técnico y Memoria",
+    "source": "Recopilatorio Examen T6",
+    "q": "En el análisis de la oferta está compuesta por:",
+    "options": [
+      "estudio del producto, precio, competencia.",
+      "estudio del producto, sector y competencia.",
+      "estudio del producto y sector.",
+      "Ninguna de las anteriores es correcta."
+    ],
+    "answer": 1,
+    "exp": "Análisis de producto, sector y rivales"
+  },
+  {
+    "id": "p_t6_117",
+    "topic": "Tema 6: Proyecto Técnico y Memoria",
+    "source": "Recopilatorio Examen T6",
+    "q": "La capacidad de diseño es:",
+    "options": [
+      "Tasa de producción máxima teórica que se puede alcanzar.",
+      "Producción máxima posible que el sistema humano y técnico puede generar trabajando de forma integrada.",
+      "La tasa de producción en un lapso teniendo en cuenta todas las posibles contingencias relacionadas con producción venta.",
+      "Ninguna de las anteriores es correcta."
+    ],
+    "answer": 0,
+    "exp": "Máximo teórico del fabricante"
+  },
+  {
+    "id": "p_t6_118",
+    "topic": "Tema 6: Proyecto Técnico y Memoria",
+    "source": "Recopilatorio Examen T6",
+    "q": "Métodos de cálculo de la capacidad óptima:",
+    "options": [
+      "Método lange, modelo de máxima utilidad, determinación de la masa critica.",
+      "Método lange, modelo de máxima utilidad, determinación de la masa maxima.",
+      "Método lange, modelo de máxima utilidad, determinación de la masa.",
+      "Ninguna de las anteriores es correcta."
+    ],
+    "answer": 0,
+    "exp": "Método Lange: optimización de costes"
+  },
+  {
+    "id": "p_t6_119",
+    "topic": "Tema 6: Proyecto Técnico y Memoria",
+    "source": "Recopilatorio Examen T6",
+    "q": "Qué criterios determinan la localización de la planta:",
+    "options": [
+      "criterios económicos, institucionales, estratégicos, de marketing.",
+      "criterios económicos, institucionales, estratégicos, viabiliables.",
+      "criterios económicos, institucionales, estratégicos, emocionales.",
+      "Ninguna de las anteriores es correcta."
+    ],
+    "answer": 0,
+    "exp": "Factores de rentabilidad y mercado"
+  },
+  {
+    "id": "p_t6_120",
+    "topic": "Tema 6: Proyecto Técnico y Memoria",
+    "source": "Recopilatorio Examen T6",
+    "q": "Métodos de evaluación de localización:",
+    "options": [
+      "métodos de evaluación de factores cuantificables, por puntos y de Brow y Gibson.",
+      "métodos de evaluación de factores no cuantificables, por puntos y de Brow y Rauw.",
+      "métodos de evaluación de factores no cuantificables, por puntos y de Brow y Gibson.",
+      "Ninguna de las anteriores es correcta."
+    ],
+    "answer": 2,
+    "exp": "Método Brown-Gibson: une datos objetivos y subjetivos"
+  },
+  {
+    "id": "p_t6_121",
+    "topic": "Tema 6: Proyecto Técnico y Memoria",
+    "source": "Recopilatorio Examen T6",
+    "q": "Tipos de distribución en planta:",
+    "options": [
+      "posición fija(singular), por proceso o por producto.",
+      "posición móvil, por proceso o por producto.",
+      "posición fija, por proceso o por equipo.",
+      "Ninguna de las anteriores es correcta."
+    ],
+    "answer": 0,
+    "exp": "Fija, por proceso y por producto"
+  },
+  {
+    "id": "p_t6_122",
+    "topic": "Tema 6: Proyecto Técnico y Memoria",
+    "source": "Recopilatorio Examen T6",
+    "q": "Cuando el producto es demasiado grande o engorroso para moverlo utilizamos una distribución de posición:",
+    "options": [
+      "Distribución por producto.",
+      "Distribución por proceso.",
+      "Distribución fija.",
+      "Ninguna de las anteriores es correcta."
+    ],
+    "answer": 2,
+    "exp": "Producto estático; máquinas se mueven hacia él"
+  },
+  {
+    "id": "p_t6_123",
+    "topic": "Tema 6: Proyecto Técnico y Memoria",
+    "source": "Recopilatorio Examen T6",
+    "q": "Márgenes de diseño también son denominados:",
+    "options": [
+      "Dimensionamiento.",
+      "Sobredimensionamiento.",
+      "Panificados.",
+      "Ninguna de las anteriores es correcta."
+    ],
+    "answer": 1,
+    "exp": "Es el factor de seguridad que se aplica sobre el cálculo teórico para absorber variaciones en el proceso"
+  },
+  {
+    "id": "p_t6_124",
+    "topic": "Tema 6: Proyecto Técnico y Memoria",
+    "source": "Recopilatorio Examen T6",
+    "q": "División de tramos:",
+    "options": [
+      "Línea comprendida entre la planta y el exterior.",
+      "Línea comprendida entre la planta y los equipos.",
+      "Línea comprendida entre dos equipos consecutivos.",
+      "Ninguna de las anteriores es correcta."
+    ],
+    "answer": 2,
+    "exp": "En ingeniería de tuberías, un tramo se define técnicamente como la conexión entre dos puntos o equipos sucesivos"
+  },
+  {
+    "id": "p_t6_125",
+    "topic": "Tema 6: Proyecto Técnico y Memoria",
+    "source": "Recopilatorio Examen T6",
+    "q": "¿De qué depende que haya una red pública o separativa?",
+    "options": [
+      "Del tipo de suministro.",
+      "De las condiciones de dimensionado de la planta.",
+      "Según donde esté situada la planta.",
+      "Ninguna de las anteriores es correcta."
+    ],
+    "answer": 0,
+    "exp": "Son los parámetros de diseño hidráulico necesarios para asegurar que el agua llegue con presión y caudal suficiente"
+  },
+  {
+    "id": "p_t6_126",
+    "topic": "Tema 6: Proyecto Técnico y Memoria",
+    "source": "Recopilatorio Examen T6",
+    "q": "Elementos de protección:",
+    "options": [
+      "Interruptor magnético, interruptor diferencial y puesta a tierra.",
+      "Interruptor magnético, estructuras metálicas y puesta a tierra.",
+      "Tomas de corriente, bombas y elementos metálicos y estructuras metálicas.",
+      "Ninguna de las anteriores es correcta."
+    ],
+    "answer": 2,
+    "exp": "Depende de la normativa municipal y la infraestructura de alcantarillado disponible en la zona donde se ubica la planta"
   }
 ]

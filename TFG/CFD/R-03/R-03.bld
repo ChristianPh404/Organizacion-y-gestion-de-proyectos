@@ -1,0 +1,167 @@
+<template_study>
+ <study_name>R-03</study_name>
+ <active_config></active_config>
+ <new_mode>1</new_mode>
+ <template_design>
+  <design_name>Design 1</design_name>
+  <config_name>R-03_CFD</config_name>
+  <cadfile_name>C:/Users/chris/AppData/Local/Temp/Autodesk CFD 2027/R-03_CFD\R-03_CFD.cfdsmt</cadfile_name>
+  <config_update>0</config_update>
+  <cad_launcher>CP_ASM_ACIS7</cad_launcher>
+  <cad_model>CP_ASM_ACIS7</cad_model>
+  <length_unit>0</length_unit>
+  <cloned_from></cloned_from>
+  <template_scenario>
+   <scenario_name>R03_HerschelBulkley_18rpm</scenario_name>
+   <template_setting>
+    <setting_name>2 R-03-slurry</setting_name>
+    <setting_type>8</setting_type>
+    <assigned_material>
+     <id>0</id>
+     <database></database>
+     <part_count>0</part_count>
+     <is_referenced>false</is_referenced>
+     <material type="fluid">
+      <name>R-03-slurry</name>
+      <read_only>false</read_only>
+      <units>CGS</units>
+      <source></source>
+      <property type="density">
+       <variation type="constant">
+        <value units="kg/m3">1050</value>
+       </variation>
+      </property>
+      <property type="viscosity">
+       <variation type="herschel_buckley">
+        <zero_strain units="pa">15</zero_strain>
+        <exp>0.42</exp>
+        <coef units="pa">2</coef>
+       </variation>
+      </property>
+      <property type="conductivity">
+       <variation type="constant">
+        <value units="w/cm-k">0.006</value>
+       </variation>
+      </property>
+      <property type="specific_heat">
+       <variation type="constant">
+        <value units="j/g-k">3.58</value>
+       </variation>
+      </property>
+      <property type="compressibility">
+       <property type="ratio_specific_heats">
+        <variation type="constant">
+         <value>0</value>
+        </variation>
+       </property>
+      </property>
+      <property type="emissivity">
+       <variation type="constant">
+        <value units="none">0</value>
+       </variation>
+      </property>
+      <property type="roughness">
+       <variation type="constant">
+        <value units="cm">0</value>
+       </variation>
+      </property>
+      <property type="phase">
+       <variation type="phase_vapor">
+        <vapor_press units="dyne/cm2">0</vapor_press>
+       </variation>
+      </property>
+      <color>85,170,0</color>
+      <gas_const units="m2/s2-K">287.05</gas_const>
+      <vapor_pressure units="Pa">0</vapor_pressure>
+      <phase>gas</phase>
+     </material>
+     <material_environment fixed_value="yes" pressure_units="pa" reference_pressure="101325" reference_temperature="293" temperature_units="kelvin" use_external="yes"/>
+     <material_suppress>0</material_suppress>
+     <tag_names>Part1.Body1^!CFD_VOLUME-1~~</tag_names>
+    </assigned_material>
+   </template_setting>
+   <template_setting>
+    <setting_name></setting_name>
+    <setting_type>9</setting_type>
+    <meshmacro_node>
+     <macro_type>1</macro_type>
+     <macro_ison>1</macro_ison>
+     <macro_isSynch>1</macro_isSynch>
+     <tag_names></tag_names>
+    </meshmacro_node>
+   </template_setting>
+   <template_setting>
+    <setting_name>Iterations</setting_name>
+    <setting_type>10</setting_type>
+    <setting_content>
+     <content_name></content_name>
+     <content_type>10</content_type>
+     <content_value>8~~300</content_value>
+    </setting_content>
+   </template_setting>
+   <template_setting>
+    <setting_name>Flow</setting_name>
+    <setting_type>10</setting_type>
+    <setting_content>
+     <content_name></content_name>
+     <content_type>10</content_type>
+     <content_value>1~~1</content_value>
+    </setting_content>
+   </template_setting>
+   <template_setting>
+    <setting_name>Heat transfer</setting_name>
+    <setting_type>10</setting_type>
+    <setting_content>
+     <content_name></content_name>
+     <content_type>10</content_type>
+     <content_value>5~~0</content_value>
+    </setting_content>
+   </template_setting>
+   <template_setting>
+    <setting_name>Compressible</setting_name>
+    <setting_type>10</setting_type>
+    <setting_content>
+     <content_name></content_name>
+     <content_type>10</content_type>
+     <content_value>2~~0</content_value>
+    </setting_content>
+   </template_setting>
+   <template_setting>
+    <setting_name>Turbulence</setting_name>
+    <setting_type>10</setting_type>
+    <setting_content>
+     <content_name></content_name>
+     <content_type>10</content_type>
+     <content_value>3~~1~100~0.05~1</content_value>
+    </setting_content>
+   </template_setting>
+   <template_setting>
+    <setting_name>Advection</setting_name>
+    <setting_type>10</setting_type>
+    <setting_content>
+     <content_name></content_name>
+     <content_type>10</content_type>
+     <content_value>4~~17</content_value>
+    </setting_content>
+   </template_setting>
+   <template_setting>
+    <setting_name>Gravity</setting_name>
+    <setting_type>10</setting_type>
+    <setting_content>
+     <content_name></content_name>
+     <content_type>10</content_type>
+     <content_value>6~~0~0~0~0</content_value>
+    </setting_content>
+   </template_setting>
+   <template_setting>
+    <setting_name>Radiation</setting_name>
+    <setting_type>10</setting_type>
+    <setting_content>
+     <content_name></content_name>
+     <content_type>10</content_type>
+     <content_value>7~~0</content_value>
+    </setting_content>
+   </template_setting>
+  </template_scenario>
+ </template_design>
+</template_study>

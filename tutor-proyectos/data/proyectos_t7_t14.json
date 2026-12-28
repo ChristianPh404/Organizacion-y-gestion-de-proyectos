@@ -656,5 +656,607 @@
     ],
     "answer": 0,
     "exp": "EVM compara EV frente a PV (desviación de cronograma SV = EV − PV) y EV frente a AC (desviación de coste CV = EV − AC), permitiendo proyectar el coste y plazo finales."
+  },
+  {
+    "id": "p_t10_101",
+    "topic": "Tema 10: Seguridad y Salud (RD 1627/1997)",
+    "source": "Examen PRADO Moodle",
+    "q": "Según el Real Decreto 1627/1997 el Estudio de Seguridad y Salud completo:",
+    "options": [
+      "Es elaborado por el técnico competente designado por el promotor.",
+      "Debe presentar coherencia con el proyecto y contemplar todas las actividades que se van a realizar.",
+      "Contendrá como mínimo los documentos de Memoria descriptiva, Pliego de condiciones particulares, Planos, Mediciones y Presupuesto.",
+      "Todas son correctas."
+    ],
+    "answer": 3,
+    "exp": "El RD 1627/1997 establece que el ESS es redactado por técnico competente designado por el promotor, debe ser coherente con el proyecto y contener Memoria, Pliego, Planos, Mediciones y Presupuesto."
+  },
+  {
+    "id": "p_t11_101",
+    "topic": "Tema 11: Gestión de RCD (RD 105/2008)",
+    "source": "Examen PRADO Moodle",
+    "q": "Según el Real Decreto 105/2008 sobre gestión de RCD:",
+    "options": [
+      "Es obligación del poseedor incluir en el proyecto de construcción un Estudio de Gestión de Residuos de la Construcción y la Demolición.",
+      "El Estudio de Gestión de Residuos de la Construcción y la Demolición solamente se incluye en proyectos de promoción pública.",
+      "Es obligación del poseedor elaborar el Plan de Gestión de Residuos de la Construcción y la Demolición que será un documento contractual.",
+      "Ninguna es correcta."
+    ],
+    "answer": 2,
+    "exp": "Según el RD 105/2008, el productor incluye el EGRCD en el proyecto, mientras que es el poseedor (contratista) quien debe elaborar el Plan de Gestión de RCD (PGRCD), que pasa a ser documento contractual."
+  },
+  {
+    "id": "p_t11_102",
+    "topic": "Tema 11: Gestión de RCD (RD 105/2008)",
+    "source": "Examen PRADO Moodle",
+    "q": "El Estudio de Gestión de Residuos de la Construcción y la Demolición incluirá:",
+    "options": [
+      "Una estimación de la cantidad de residuos de la construcción y la demolición en toneladas y metros cúbicos.",
+      "El diseño de la gestión a realizar (medidas preventivas, operaciones de reutilización, valorización o eliminación y medidas para la separación).",
+      "Los planos de las instalaciones, las prescripciones técnicas y la valoración del coste previsto.",
+      "Todas son correctas."
+    ],
+    "answer": 3,
+    "exp": "El art. 4 del RD 105/2008 exige que el EGRCD contenga estimación en t y m³, medidas de prevención/separación/valorización, planos de instalaciones, prescripciones técnicas y valoración económica."
+  },
+  {
+    "id": "p_t12_101",
+    "topic": "Tema 12: Estudio Ambiental",
+    "source": "Examen PRADO Moodle",
+    "q": "El Estudio de Impacto Ambiental se incluye en los proyectos si:",
+    "options": [
+      "Es una exigencia legal por la administración con competencias en medio ambiente.",
+      "Es una exigencia de la planificación y ordenación del territorio.",
+      "Es una exigencia del promotor o decisión del proyectista.",
+      "Todas son correctas."
+    ],
+    "answer": 3,
+    "exp": "El EsIA se incorpora bien por imperativo legal ambiental o de ordenación del territorio, o bien por decisión/exigencia del promotor o del proyectista."
+  },
+  {
+    "id": "p_t10_102",
+    "topic": "Tema 10: Seguridad y Salud (RD 1627/1997)",
+    "source": "Examen PRADO Moodle",
+    "q": "En relación con la seguridad y salud en las obras de construcción:",
+    "options": [
+      "El estudio de seguridad y salud que se incluye en el proyecto es elaborado por el Coordinador de Seguridad y Salud durante la Fase del Proyecto y es contractual.",
+      "El plan de seguridad y salud preparado por el contratista y aprobado por el coordinador en materia de seguridad y salud durante la ejecución de la obra NO es contractual.",
+      "El plan de seguridad y salud preparado por el contratista y aprobado por el coordinador en materia de seguridad y salud durante la ejecución de la obra es contractual.",
+      "Ninguna es correcta."
+    ],
+    "answer": 2,
+    "exp": "El Plan de Seguridad y Salud (PSS) lo elabora el contratista, lo aprueba el coordinador de SyS en fase de ejecución y tiene pleno carácter contractual."
+  },
+  {
+    "id": "p_t12_102",
+    "topic": "Tema 12: Estudio Ambiental",
+    "source": "Examen PRADO Moodle",
+    "q": "En relación con el Estudio de Impacto Ambiental:",
+    "options": [
+      "Si el proyecto es promovido por el Estado, la legislación que se debe cumplir es la Ley 21/2013 de Evaluación Ambiental.",
+      "Si la legislación autonómica es más restrictiva que la estatal, siempre será de aplicación la autonómica.",
+      "Solamente será obligatorio incluirlo si el proyecto es de promoción pública.",
+      "Ninguna es correcta."
+    ],
+    "answer": 0,
+    "exp": "En proyectos de competencia/promoción estatal resulta de aplicación directa la Ley 21/2013 de Evaluación Ambiental."
+  },
+  {
+    "id": "p_t10_103",
+    "topic": "Tema 10: Seguridad y Salud (RD 1627/1997)",
+    "source": "Examen PRADO Moodle",
+    "q": "Los estudios con entidad propia en un proyecto de construcción (ESS, EGRCD y EsIA):",
+    "options": [
+      "Están siempre presentes en cualquier proyecto de construcción.",
+      "Solamente están presentes en aquellos proyectos de promoción pública.",
+      "Solamente están presentes en aquellos proyectos de promoción privada.",
+      "Estarán presentes en los proyectos en función de las exigencias legislativas y de las indicaciones del promotor."
+    ],
+    "answer": 3,
+    "exp": "Los estudios con entidad propia (ESS/EBSS, EGRCD, EsIA) se incorporan según las exigencias legales aplicables a cada obra y las indicaciones del promotor."
+  },
+  {
+    "id": "p_t10_104",
+    "topic": "Tema 10: Seguridad y Salud (RD 1627/1997)",
+    "source": "Examen PRADO Moodle",
+    "q": "En relación con la seguridad y salud y el Plan de Seguridad y Salud (PSS):",
+    "options": [
+      "El plan de seguridad y salud es elaborado por el promotor y lo aprueba el contratista.",
+      "El plan de seguridad y salud puede presentarse con disminución económica en relación al Estudio de Seguridad y Salud.",
+      "El plan de seguridad y salud nunca se puede modificar aunque haya cambios en obra, pues es un documento contractual.",
+      "Ninguna es correcta."
+    ],
+    "answer": 3,
+    "exp": "Todas las afirmaciones son falsas: el PSS lo redacta el contratista y lo aprueba el coordinador, no puede disminuir el importe ni la protección del ESS, y sí puede modificarse durante la obra con aprobación."
+  },
+  {
+    "id": "p_t11_103",
+    "topic": "Tema 11: Gestión de RCD (RD 105/2008)",
+    "source": "Examen PRADO Moodle",
+    "q": "Según el Real Decreto 105/2008, ¿cuál de las siguientes definiciones es correcta?",
+    "options": [
+      "Obra de construcción o demolición es la actividad consistente en la construcción, rehabilitación, reparación, reforma o demolición de un bien inmueble.",
+      "El poseedor de residuos de construcción y demolición es la persona física o jurídica titular de la licencia urbanística en una obra.",
+      "El productor es la persona física o jurídica que tenga en su poder los residuos de construcción y demolición como el constructor y los subcontratistas.",
+      "Ninguna es correcta."
+    ],
+    "answer": 0,
+    "exp": "La definición exacta del art. 2 del RD 105/2008 es la (a); las opciones (b) y (c) invierten las definiciones de productor (titular de la licencia/promotor) y poseedor (constructor/subcontratista)."
+  },
+  {
+    "id": "p_t7_101",
+    "topic": "Tema 7: Los Planos",
+    "source": "Examen Tipo Test (PRIMERO)",
+    "q": "La cota de un plano indica:",
+    "options": [
+      "Valor de la altura de un punto o de una curva respecto a un plano fijo",
+      "Medida de cualquier dimensionamiento reflejada en los planos",
+      "A y b son ciertas",
+      "Ninguna es cierta"
+    ],
+    "answer": 2,
+    "exp": "Respuesta oficial marcada en examen (Tema 7: Los Planos): A y b son ciertas."
+  },
+  {
+    "id": "p_t9_101",
+    "topic": "Tema 9: Mediciones y Presupuesto",
+    "source": "Examen Tipo Test (PRIMERO)",
+    "q": "Para el diseño de un reactor indique la afirmación más correcta:",
+    "options": [
+      "Su diseño se encarga a una empresa certificadora",
+      "Se diseñan de acuerdo con las especificaciones de catálogo de fabricante",
+      "Se diseñan siguiendo los criterios del Taylor Made como elemento especial para un proceso particular",
+      "A y B son ciertas"
+    ],
+    "answer": 2,
+    "exp": "Respuesta oficial marcada en examen (Tema 9: Mediciones y Presupuesto): Se diseñan siguiendo los criterios del Taylor Made como elemento especial para un proceso particular."
+  },
+  {
+    "id": "p_t7_102",
+    "topic": "Tema 7: Los Planos",
+    "source": "Examen Tipo Test (PRIMERO)",
+    "q": "Documentos que tienen carácter vinculante:",
+    "options": [
+      "Memoria y anexos, planos, pliego de condiciones y presupuesto.",
+      "Planos, pliego de condiciones y presupuesto",
+      "Plano, pliego de condiciones y mediciones del presupuesto",
+      "Planos, pliego de condiciones y seguridad y salud"
+    ],
+    "answer": 2,
+    "exp": "Respuesta oficial marcada en examen (Tema 7: Los Planos): Plano, pliego de condiciones y mediciones del presupuesto."
+  },
+  {
+    "id": "p_t8_101",
+    "topic": "Tema 8: Pliego de Condiciones",
+    "source": "Examen Tipo Test (PRIMERO)",
+    "q": "¿Dónde es conveniente instalar la unidad de producción al objeto de acercar el producto a sus consumidores? Se podrá contestar y desarrollar en:",
+    "options": [
+      "Estudio de mercado",
+      "En el pliego de condiciones",
+      "En los antecedentes de la memoria",
+      "En el estudio técnico de alternativas"
+    ],
+    "answer": 0,
+    "exp": "Respuesta oficial marcada en examen (Tema 8: Pliego de Condiciones): Estudio de mercado."
+  },
+  {
+    "id": "p_t9_102",
+    "topic": "Tema 9: Mediciones y Presupuesto",
+    "source": "Examen Tipo Test (PRIMERO)",
+    "q": "Las hojas de especificaciones recogen la siguiente información:",
+    "options": [
+      "Resultados del dimensionamiento de superficies de planta",
+      "Resultados técnicos del diseño de equipos",
+      "Resultados del estudio de mercado y localización",
+      "Todas las anteriores"
+    ],
+    "answer": 1,
+    "exp": "Respuesta oficial marcada en examen (Tema 9: Mediciones y Presupuesto): Resultados técnicos del diseño de equipos."
+  },
+  {
+    "id": "p_t7_103",
+    "topic": "Tema 7: Los Planos",
+    "source": "Examen Tipo Test (PRIMERO)",
+    "q": "De los siguientes planos, ¿Cuál no es obligatorio?",
+    "options": [
+      "Acotado de planta",
+      "Bombas y tuberías",
+      "Implantación",
+      "Plano de servicios generales de la planta a64b0469ff35958ef4ab887a898bd50bdfbbe91a-5342332"
+    ],
+    "answer": 3,
+    "exp": "Respuesta oficial marcada en examen (Tema 7: Los Planos): Plano de servicios generales de la planta a64b0469ff35958ef4ab887a898bd50bdfbbe91a-5342332."
+  },
+  {
+    "id": "p_t12_103",
+    "topic": "Tema 12: Estudio Ambiental",
+    "source": "Examen Tipo Test (PRIMERO)",
+    "q": "La numeración de las corrientes en el diagrama de flujo de proceso se realiza:",
+    "options": [
+      "De arriba abajo y de izquierda a derecha",
+      "De abajo a arriba y de derecha a izquierda",
+      "Siguiendo la dirección del flujo de proceso principal",
+      "Según el orden alfabético de las materias primas"
+    ],
+    "answer": 0,
+    "exp": "Respuesta oficial marcada en examen (Tema 12: Estudio Ambiental): De arriba abajo y de izquierda a derecha."
+  },
+  {
+    "id": "p_t7_104",
+    "topic": "Tema 7: Los Planos",
+    "source": "Examen Tipo Test (PRIMERO)",
+    "q": "Según la norma de UNE 157001 de criterios generales de elaboración de proyectos, en caso de discrepancia, si el autor no especifica el orden de prioridad de los documentos dicho orden sería:",
+    "options": [
+      "Memoria/planos/pliego de condiciones/presupuesto",
+      "Memorias/presupuesto/pliego de condiciones/planos",
+      "Planos/Pliego de condiciones /Presupuesto/Memoria",
+      "Planos/Memoria/Pliego de condiciones/Presupuesto"
+    ],
+    "answer": 2,
+    "exp": "Respuesta oficial marcada en examen (Tema 7: Los Planos): Planos/Pliego de condiciones /Presupuesto/Memoria."
+  },
+  {
+    "id": "p_t12_104",
+    "topic": "Tema 12: Estudio Ambiental",
+    "source": "Examen Tipo Test (PRIMERO)",
+    "q": "¿qué información no suele aparecer en un diagrama de flujo?",
+    "options": [
+      "Los servicios de seguridad",
+      "Los servicios auxiliares",
+      "Los servicios de instrumentación",
+      "Los servicios de proceso"
+    ],
+    "answer": 1,
+    "exp": "Respuesta oficial marcada en examen (Tema 12: Estudio Ambiental): Los servicios auxiliares."
+  },
+  {
+    "id": "p_t7_105",
+    "topic": "Tema 7: Los Planos",
+    "source": "Examen Tipo Test (PRIMERO)",
+    "q": "El diagrama adjunto representa detalles típicos de un:",
+    "options": [
+      "Plano de implantación",
+      "Diagrama isométrico",
+      "Alzado de planta",
+      "Diagrama de flujo"
+    ],
+    "answer": 0,
+    "exp": "Respuesta oficial marcada en examen (Tema 7: Los Planos): Plano de implantación."
+  },
+  {
+    "id": "p_t12_105",
+    "topic": "Tema 12: Estudio Ambiental",
+    "source": "Examen Tipo Test (PRIMERO)",
+    "q": "¿Cuáles son las responsabilidades de la dirección facultativa de la obra?",
+    "options": [
+      "Responsabilidad técnica subsidiaria",
+      "Responsabilidad civil y penal",
+      "Responsabilidad técnica",
+      "B y C son ciertas"
+    ],
+    "answer": 3,
+    "exp": "Respuesta oficial marcada en examen (Tema 12: Estudio Ambiental): B y C son ciertas."
+  },
+  {
+    "id": "p_t12_106",
+    "topic": "Tema 12: Estudio Ambiental",
+    "source": "Examen Tipo Test (PRIMERO)",
+    "q": "La representación gráfica de una organización se recoge en:",
+    "options": [
+      "Una representación funcional",
+      "Un diagrama de distribución",
+      "Un diagrama piramidal",
+      "Los organigramas"
+    ],
+    "answer": 3,
+    "exp": "Respuesta oficial marcada en examen (Tema 12: Estudio Ambiental): Los organigramas."
+  },
+  {
+    "id": "p_t7_106",
+    "topic": "Tema 7: Los Planos",
+    "source": "Examen Tipo Test (PRIMERO)",
+    "q": "Fases en el desarrollo de un proyecto",
+    "options": [
+      "Memoria, presupuesto, planos y pliego de condiciones",
+      "Estudios de viabilidad, diseño básico, diseño de detalle, construcción y puesta en marcha",
+      "Experimentación, ingeniería básica y detalle",
+      "Idea, experimentación, desarrollo, escalado y construcción"
+    ],
+    "answer": 1,
+    "exp": "Respuesta oficial marcada en examen (Tema 7: Los Planos): Estudios de viabilidad, diseño básico, diseño de detalle, construcción y puesta en marcha."
+  },
+  {
+    "id": "p_t12_107",
+    "topic": "Tema 12: Estudio Ambiental",
+    "source": "Examen Tipo Test (PRIMERO)",
+    "q": "En el diseño de una red de saneamiento de agua, ¿Cuál es factor determinante para decidir si la red de saneamiento es separativa o no?",
+    "options": [
+      "El caudal de las aguas contaminantes",
+      "El diámetro de las canalizaciones",
+      "La contaminación de las aguas residuales",
+      "La localización de la planta"
+    ],
+    "answer": 3,
+    "exp": "Respuesta oficial marcada en examen (Tema 12: Estudio Ambiental): La localización de la planta."
+  },
+  {
+    "id": "p_t12_108",
+    "topic": "Tema 12: Estudio Ambiental",
+    "source": "Examen Tipo Test (PRIMERO)",
+    "q": "La simbología de los equipos de los diagramas de flujo de proceso corresponde a:",
+    "options": [
+      "La indicada en la normativa ISO 14000",
+      "La indicada en la normativa ISO 10628",
+      "La indicada en el BS 1553",
+      "B y C son ciertas a64b0469ff35958ef4ab887a898bd50bdfbbe91a-5342332"
+    ],
+    "answer": 3,
+    "exp": "Respuesta oficial marcada en examen (Tema 12: Estudio Ambiental): B y C son ciertas a64b0469ff35958ef4ab887a898bd50bdfbbe91a-5342332."
+  },
+  {
+    "id": "p_t7_107",
+    "topic": "Tema 7: Los Planos",
+    "source": "Examen Tipo Test (PRIMERO)",
+    "q": "Señale la afirmación correcta:",
+    "options": [
+      "Ninguna de las anteriores",
+      "Los planos no tienen carácter vinculante",
+      "Los planos son el único documento que no llega a nivel de obra",
+      "Los planos son realizados por el contratista"
+    ],
+    "answer": 0,
+    "exp": "Respuesta oficial marcada en examen (Tema 7: Los Planos): Ninguna de las anteriores."
+  },
+  {
+    "id": "p_t12_109",
+    "topic": "Tema 12: Estudio Ambiental",
+    "source": "Examen Tipo Test (PRIMERO)",
+    "q": "El código de identificación de equipos en un diagrama de flujo debe ser:",
+    "options": [
+      "Numérico",
+      "Una letra seguida de varios dígitos",
+      "Un digito seguido de varias letras",
+      "Varias letras según la identificación de tuberías"
+    ],
+    "answer": 1,
+    "exp": "Respuesta oficial marcada en examen (Tema 12: Estudio Ambiental): Una letra seguida de varios dígitos."
+  },
+  {
+    "id": "p_t9_103",
+    "topic": "Tema 9: Mediciones y Presupuesto",
+    "source": "Examen Tipo Test (PRIMERO)",
+    "q": "En el diseño de equipos de un proyecto técnico, un ingeniero químico debe",
+    "options": [
+      "Cumplimentar la parte técnica de las hojas de especificación",
+      "Cumplimentar totalmente las hojas de especificación",
+      "Solo poner el nombre del equipo y el caudal en las hojas de especificación",
+      "No tiene que intervenir en la realización de las hojas de especificación si son equipos particulares"
+    ],
+    "answer": 1,
+    "exp": "Respuesta oficial marcada en examen (Tema 9: Mediciones y Presupuesto): Cumplimentar totalmente las hojas de especificación."
+  },
+  {
+    "id": "p_t7_108",
+    "topic": "Tema 7: Los Planos",
+    "source": "Recopilatorio Examen T7",
+    "q": "¿Qué documento es el único que llega habitualmente al nivel de obra?",
+    "options": [
+      "El Presupuesto detallado.",
+      "Los Planos.",
+      "La Memoria Descriptiva.",
+      "El Pliego de Condiciones Administrativas."
+    ],
+    "answer": 1,
+    "exp": "Los operarios trabajan directamente sobre la imagen gráfica"
+  },
+  {
+    "id": "p_t7_109",
+    "topic": "Tema 7: Los Planos",
+    "source": "Recopilatorio Examen T7",
+    "q": "¿Cuál de las siguientes escalas está normalizada?",
+    "options": [
+      "1:250 y múltiplos de 10.",
+      "1:05 y múltiplos de 10.",
+      "1:125 y múltiplos de 10.",
+      "La a y la c son correctas."
+    ],
+    "answer": 3,
+    "exp": "Las series 1:2.5, 1:5 y 1:1.25 son estándares normalizados"
+  },
+  {
+    "id": "p_t7_110",
+    "topic": "Tema 7: Los Planos",
+    "source": "Recopilatorio Examen T7",
+    "q": "El plano que se muestra a continuación (referencia a plano de instalaciones eléctricas), es un plano:",
+    "options": [
+      "Isométrico.",
+      "De implantación.",
+      "De fuerza (eléctrico).",
+      "De localización."
+    ],
+    "answer": 3,
+    "exp": "muestra la distribución física de los equipos, maquinaria y espacios de trabajo dentro de los límites de la nave industrial"
+  },
+  {
+    "id": "p_t8_102",
+    "topic": "Tema 8: Pliego de Condiciones",
+    "source": "Recopilatorio Examen T8",
+    "q": "El Pliego de Condiciones establece:",
+    "options": [
+      "La representación gráfica de los equipos.",
+      "Las condiciones materiales, técnicas, económicas y administrativas de ejecución.",
+      "Solo el precio unitario de los materiales de construcción.",
+      "El currículum del ingeniero proyectista."
+    ],
+    "answer": 1,
+    "exp": "Regula la \"ley\" del contrato: técnica y economía"
+  },
+  {
+    "id": "p_t8_103",
+    "topic": "Tema 8: Pliego de Condiciones",
+    "source": "Recopilatorio Examen T8",
+    "q": "Según la norma UNE 157001, sobre los materiales, el Pliego debe incluir:",
+    "options": [
+      "Solo el precio de mercado en ese momento.",
+      "Listado completo, calidades mínimas exigidas y pruebas/ensayos a realizar.",
+      "El nombre del proveedor específico que debe suministrarlos.",
+      "La fianza que debe depositar el fabricante."
+    ],
+    "answer": 1,
+    "exp": "Exigencia UNE para garantizar la calidad recibida"
+  },
+  {
+    "id": "p_t8_104",
+    "topic": "Tema 8: Pliego de Condiciones",
+    "source": "Recopilatorio Examen T8",
+    "q": "El Pliego de Condiciones, como documento de un proyecto de construcción:",
+    "options": [
+      "Incluye siempre tanto el pliego de condiciones técnicas como administrativas, independientemente que el promotor sea público o privado.",
+      "Incluye siempre las condiciones relativas al perfil del contratista, el tipo de contrato y la forma de adjudicación.",
+      "Incluye siempre la forma de realizar ciertos trabajos, tipos de materiales o de maquinaria a instalar, recepciones de obras e instalaciones indicadas en el proyecto.",
+      "Todas son correctas."
+    ],
+    "answer": 3,
+    "exp": "Documento integral que cubre técnica, legalidad y ejecución"
+  },
+  {
+    "id": "p_t9_104",
+    "topic": "Tema 9: Mediciones y Presupuesto",
+    "source": "Recopilatorio Examen T9",
+    "q": "El presupuesto de ejecución por contrata (PEC) se obtiene:",
+    "options": [
+      "Sumando solo el IVA al Presupuesto de Ejecución Material (PEM).",
+      "Sumando al PEM los Gastos Generales (13%) y el Beneficio Industrial (6%).",
+      "Es el resultado directo de la suma de todas las unidades de obra.",
+      "Restando los impuestos al presupuesto final."
+    ],
+    "answer": 1,
+    "exp": "PEC = PEM + Gastos Generales + Beneficio Industrial"
+  },
+  {
+    "id": "p_t9_105",
+    "topic": "Tema 9: Mediciones y Presupuesto",
+    "source": "Recopilatorio Examen T9",
+    "q": "El capítulo de Seguridad y Salud en el presupuesto:",
+    "options": [
+      "Está incluido dentro de los precios unitarios de cada máquina.",
+      "Debe aparecer como un capítulo independiente dentro del PEM.",
+      "No se valora económicamente, es solo informativo.",
+      "Solo aparece en proyectos con presupuesto superior al millón de euros."
+    ],
+    "answer": 1,
+    "exp": "Obligatorio por ley tener presupuesto propio e independiente"
+  },
+  {
+    "id": "p_t10_105",
+    "topic": "Tema 10: Seguridad y Salud (RD 1627/1997)",
+    "source": "Recopilatorio Examen T10",
+    "q": "Es obligatorio un Estudio de Seguridad y Salud completo si:",
+    "options": [
+      "El presupuesto es menor a 450.000 €.",
+      "La duración es > 30 días laborables con > 20 trabajadores simultáneos.",
+      "El volumen de mano de obra es inferior a 500 días.",
+      "Siempre es obligatorio, independientemente del tamaño."
+    ],
+    "answer": 1,
+    "exp": "Umbral legal del RD 1627/1997 para estudio completo"
+  },
+  {
+    "id": "p_t10_106",
+    "topic": "Tema 10: Seguridad y Salud (RD 1627/1997)",
+    "source": "Recopilatorio Examen T10",
+    "q": "El Plan de Seguridad y Salud (PSS) es elaborado por:",
+    "options": [
+      "El promotor del proyecto.",
+      "El contratista (constructor).",
+      "El coordinador de seguridad en fase de proyecto.",
+      "El Ayuntamiento."
+    ],
+    "answer": 1,
+    "exp": "El contratista adapta el estudio a su forma de trabajar"
+  },
+  {
+    "id": "p_t10_107",
+    "topic": "Tema 10: Seguridad y Salud (RD 1627/1997)",
+    "source": "Recopilatorio Examen T10",
+    "q": "En el proyecto de obras de construcción:",
+    "options": [
+      "El Presupuesto de Ejecución por contrata no incluye el presupuesto de seguridad y salud de la obra.",
+      "El capítulo de seguridad y salud no aparece como un capítulo más en el Presupuesto de Ejecución Material de la obra.",
+      "El capítulo de seguridad y salud aparecerá de principio a fin en el plan de obra.",
+      "El Estudio de Seguridad y Salud de un proyecto de construcción no puede ser realizado por un técnico distinto al del resto del proyecto de construcción."
+    ],
+    "answer": 2,
+    "exp": "La seguridad debe estar presente durante toda la ejecución"
+  },
+  {
+    "id": "p_t11_104",
+    "topic": "Tema 11: Gestión de RCD (RD 105/2008)",
+    "source": "Recopilatorio Examen T11",
+    "q": "El coste previsto para la gestión de residuos (RCD):",
+    "options": [
+      "Lo asume la empresa de limpieza municipal.",
+      "Forma parte del PEM en un capítulo independiente.",
+      "Está incluido en los beneficios del contratista.",
+      "Solo se paga si se generan más de 100 toneladas."
+    ],
+    "answer": 1,
+    "exp": "Debe figurar con presupuesto propio en el PEM"
+  },
+  {
+    "id": "p_t12_110",
+    "topic": "Tema 12: Estudio Ambiental",
+    "source": "Recopilatorio Examen T12",
+    "q": "El Estudio de Impacto Ambiental (EsIA) es un documento que:",
+    "options": [
+      "Solo es necesario en proyectos de gran presupuesto.",
+      "Identifica, predice e interpreta los impactos ambientales de un proyecto.",
+      "Se realiza una vez terminada la obra para ver qué se ha roto.",
+      "Solo sirve para pagar tasas ecológicas."
+    ],
+    "answer": 1,
+    "exp": "Herramienta de prevención para evaluar daños al entorno"
+  },
+  {
+    "id": "p_t12_111",
+    "topic": "Tema 12: Estudio Ambiental",
+    "source": "Recopilatorio Examen T12",
+    "q": "La viabilidad técnica de un proyecto asegura que:",
+    "options": [
+      "El proyecto dará beneficios económicos.",
+      "Existen los conocimientos y la tecnología para llevarlo a cabo.",
+      "Cumple con toda la normativa de seguridad y salud.",
+      "El impacto ambiental es nulo."
+    ],
+    "answer": 1,
+    "exp": "Técnica = capacidad de ejecución tecnológica real"
+  },
+  {
+    "id": "p_t13_101",
+    "topic": "Tema 13: Actividad Profesional",
+    "source": "Recopilatorio Examen T13",
+    "q": "La diferencia entre un contrato público y uno privado reside en:",
+    "options": [
+      "La naturaleza del contrato.",
+      "La legislación que lo regula.",
+      "El procedimiento de resolución de conflictos.",
+      "Todas las anteriores son correctas."
+    ],
+    "answer": 3,
+    "exp": "Cambia la ley aplicable, los tribunales y el modo de adjudicación"
+  },
+  {
+    "id": "p_t13_102",
+    "topic": "Tema 13: Actividad Profesional",
+    "source": "Recopilatorio Examen T13",
+    "q": "¿En qué procedimiento de contratación la Administración elige al empresario tras consultar y negociar los términos del contrato con uno o varios candidatos?",
+    "options": [
+      "Abierto.",
+      "Restringido.",
+      "Negociado.",
+      "Ninguna de las anteriores."
+    ],
+    "answer": 2,
+    "exp": "En el procedimiento negociado, la Administración consulta y pacta condiciones con uno o varios candidatos antes de elegir"
   }
 ]

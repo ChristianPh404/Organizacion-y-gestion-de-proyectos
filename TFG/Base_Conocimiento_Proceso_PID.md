@@ -53,10 +53,11 @@ Datos cinéticos y de operación extraídos de:
    - Microorganismo: *Escherichia coli* SL100 (recombinante etanolgénica).
    - Condiciones: $T = 37^\circ\text{C}$, $\text{pH} = 6{,}5\text{--}7{,}0$, $t = 96\text{ h}$.
    - Rendimiento: $\approx 73\%$ del teórico ($\approx 75{,}5\text{ kg etanol / t hueso}$).
-2. **Presacarificación y Fermentación Simultánea (PSSF) en `BF-02`:**
+2. **Presacarificación y Fermentación Simultánea (PSSF, tren segregado `R-03` $\to$ `E-03` $\to$ `BF-02`):**
    - Enzima: *Cellic CTec2* ($40\text{ FPU/g sustrato}$ seco) + tampón citrato sódico $0{,}05\text{ M}$ ($\text{pH} = 4{,}8$).
-   - Presacarificación: $T = 50^\circ\text{C}$, $t = 4\text{ h}$.
-   - Fermentación SSF: Enfriamiento a $T = 35^\circ\text{C}$ mediante camisa/intercambiador; inóculo con $1\text{ g/L}$ de *Saccharomyces cerevisiae* "Ethanol Red", $t = 48\text{ h}$.
+   - Presacarificación en `R-03` ($2 \times 162\text{ m}^3$): $T = 50^\circ\text{C}$, $t = 4\text{ h}$, agitación de alto par ($0{,}45\text{ kW/m}^3$).
+   - Salto térmico dedicado en `E-03` ($1+1$ placas de canal ancho/espiral): enfriamiento rápido $50 \to 35^\circ\text{C}$ con disparo SIS `TAHH-401` a $42^\circ\text{C}$.
+   - Fermentación SSF en `BF-02` ($9+1 \times 436\text{ m}^3$): $T = 35^\circ\text{C}$, $t = 48\text{ h}$, inóculo de *Saccharomyces cerevisiae* "Ethanol Red" ($0{,}15\text{ kW/m}^3$).
    - Rendimiento: $\approx 86{,}8\text{ kg etanol / t hueso}$.
 * **Rendimiento Total Biorrefinería:** $\mathbf{162{,}3\text{ kg de Bioetanol / tonelada de hueso seco}}$.
 

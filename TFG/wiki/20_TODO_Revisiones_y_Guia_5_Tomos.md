@@ -2,7 +2,7 @@
 tipo: todo_revisiones
 area: gestion_tfg
 estado: activo
-actualizado: 2026-12-23
+actualizado: 2026-12-28
 fuentes:
   - "../../Revision_de_proyectos_y_busqueda_de_proyectos/seminario_revision_ess_egrcd.pdf"
   - "../../Revision_de_proyectos_y_busqueda_de_proyectos/Proyecto biomasa/"
@@ -29,6 +29,21 @@ fuentes:
 ### SCADA 3D y Simulación
 - [ ] Actualizar la escena 3D de `TFG/SCADA_Biorrefineria/index.html` cuando se cierren los balances en **ChemCAD** (sustituir caldera+turbina única antigua en `Q-01` por `Q-01` + `Q-02` + `CY-01`/`DS-01`/`FM-01` + `CTW-01`).
 - [ ] Probar el envío automático del formulario **FormSubmit** desde GitHub Pages (`Sugerencias` y `Revisión Tutor`) y pulsar *Activate Form* en `pphchristiann@gmail.com`.
+
+### Auditoría Interactiva de Citas (*Citations Viewer* — App de Escritorio Antigravity)
+- [ ] **Pendiente de abrir en la app de escritorio de Antigravity** *(en Antigravity IDE los enlaces `sidecar://` no son clicables ni abren el panel lateral)*.
+  - **Cómo abrirlo más adelante:**
+    1. Abrir esta misma conversación (`203f2cda-3544-44cf-b2a0-d13c0ba4f00f`) desde la **app de escritorio de Antigravity**.
+    2. Hacer clic en el enlace del panel: `sidecar://scientific-literature/citations_viewer/ui.html` (o pedir *"abre el Citations Viewer con la auditoría ya cargada"*).
+    3. Revisar las dos pestañas (**Bibliography** y **Claims**) y marcar con *Reviewed* cada referencia/afirmación contrastada.
+  - **Qué ya está ejecutado y guardado** en `C:\Users\chris\.gemini\antigravity\brain\203f2cda-3544-44cf-b2a0-d13c0ba4f00f\`:
+    - `manuscript.pdf` (`tomo1_memoria.pdf`, 142 pp.), `extraction.json` (73 referencias, 231 citas), `verification.json` y `fact_check.json` (255 afirmaciones comprobadas).
+    - **12 artículos completos** emparejados desde `TFG/Articulos/` y acceso abierto (`ref-25`, `ref-29`, `ref-36`, `ref-40`, `ref-42`, `ref-53`, `ref-56`, `ref-61`, `ref-62`, `ref-63`, `ref-64`, `ref-72`).
+    - Resultados: **45 `Supported`**, **54 `Inconclusive`** y **156 `No full text`** (libros, leyes y normas).
+  - **Qué queda por revisar en el visor:**
+    - Revisar manualmente las **54 afirmaciones `Inconclusive`** (en especial atribuciones en bloque como `75 % / 25 %` de poda en `Romero-García 2014`, radio `< 60 km` vs `65 km` en `Ronda 2027` y `N_teor = 30` en `Jafari-Gohargan 2026`).
+    - Subir desde el propio visor los PDFs que falten (p. ej., `Cuevas2021` ya corregido, `ref-13` Chrastil, `ref-65` Saeman) si se desea re-evaluarlos automáticamente.
+    - *(Opcional)* Re-ejecutar `check_existence.py` tras las correcciones de `Veloso2026` y `Cuevas2021` en `Referencias.bib` para confirmar que ambos pasan a `Correct`.
 
 ### Checklist de Revisión Pre-Entrega (Tomos I–V)
 - [ ] **Tomo I (`5.6` / `5.10` / `7.3` / `7.6`):** justificar `RD 809/2021` (`ITC EP-01`), `RSCIEI`, `REBT`/`ATEX` y `RD 1042/2017`.
@@ -81,3 +96,39 @@ fuentes:
 Para el EsIA autonómico (`Ley 7/2007 GICA` + `AAI`) de la biorrefinería oleícola:
 1. **Nuevo Complejo de Producción de Biocombustibles 2G (*Proyecto Verde / Andalucía Advanced Biofuels*) — Cepsa/Moeve y Bio-Oils en Palos de la Frontera (Huelva):** referencia directa para gran biorrefinería 2G (emisiones, agua recuperada, Red Natura 2000 y PVA).
 2. **Planta de Biometano de Alhendín (Granada, exp. `AAI/GR/114`)** y **Planta de Biometanización de Alcalá la Real (Jaén):** referencias cercanas en entorno olivarero (digestión anaerobia, *upgrading* de biogás, olores, lodos/digerido y tramitación andaluza).
+
+---
+
+## 4. Matriz Maestra de Validación y Trazabilidad del TFG
+
+> **Criterio de confianza:** Cada bloque técnico del TFG lleva su estado explícito para saber en todo momento qué está blindado frente al tribunal y qué depende de validación pendiente.
+> - **`VERIFICADO`**: cálculo cerrado + fuente primaria/normativa o software contrastado.
+> - **`PROVISIONAL`**: orden de magnitud o parámetro de literatura pendiente de contraste en ChemCAD / CFD / presupuesto real.
+> - **`PENDIENTE`**: bloque aún por redactar o modelar en Tomos II–V.
+
+| Bloque / Entregable | Estado | Fuente Primaria / Evidencia | Punto Débil o Acción para Cerrar |
+| :--- | :---: | :--- | :--- |
+| Balances de materia y energía (50 equipos, `B-1`/`B-2`/`B-4`) | **`VERIFICADO`** | `tfg.db`, `anexo7_1_balances.tex`, `auditoria_equipos.html` | Mantener `tfg.db` sincronizado tras validar columnas en ChemCAD. |
+| Dimensionamiento geométrico de equipos y envolvente `B-1`/`B-2`/`B-4` | **`VERIFICADO`** | `anexo7_2_diseno_equipos.tex`, `diseno_equipos.py` | Confirmar diámetros/áreas de `Z-01`, `Z-02`, `E-03`, `E-04`, `E-06` en ChemCAD. |
+| Implantación SLP en parcela catastral de Loja (`24.637,2 m²`) | **`VERIFICADO`** | `estudio_implantacion.tex`, `capitulo5_estudio_tecnico.tex` | Actualizar el plano gráfico de implantación con Áreas 2/7/8 reajustadas. |
+| Tren PSSF segregado (`R-03 → E-03 → BF-02`) y lazos P&ID | **`VERIFICADO`** | `capitulo5_estudio_tecnico.tex`, `anexo7_2_diseno_equipos.tex` | Completar simulaciones CFD de `R-03` y `BF-02` para confirmar mezcla y par. |
+| Reología Herschel-Bulkley y CFD hidrodinámico (`R-03`, `BF-02`) | **`PROVISIONAL`** | `TFG/CFD/*.sat`, `19_Simulacion_CFD_Biorreactor_PSSF.md` | Ejecutar corridas locales en Autodesk CFD 2027 y análisis de sensibilidad ($\tau_0, K, n$). |
+| Rigor termodinámico de columnas (`Z-01`, `Z-02`) e intercambiadores | **`PROVISIONAL`** | Fenske–Underwood–Gilliland / McCabe–Thiele (`Anexo 7.2`) | Validar perfiles etapa a etapa y $\Delta T_{\text{lm}}$ en **ChemCAD** (NRTL/UNIQUAC). |
+| Planos constructivos AutoCAD (`Tomo II`) | **`PROVISIONAL`** | `Diagrama_de_flujo.pdf`, `TFG.dwg` | Aplicar `M-01 → Q-02`, `NÚMERO DE PLANO: 06` y unificar tags de pretratamiento. |
+| Pliego de Condiciones (`Tomo III`) | **`PENDIENTE`** | Guión en `14_Estructura_Maestra_5_Tomos_TFG.md` | Redactar usando cláusulas base de `Pliego de condiciones.pdf` sin normativa derogada. |
+| Presupuestos y Evaluación Económica (`Tomo IV`) | **`PENDIENTE`** | Guión en `14_Estructura_Maestra_5_Tomos_TFG.md` | Pedir/estimar partidas reales (PEC vs PBL, sin duplicar obra civil/RCD). |
+| ESS, EGRCD y EsIA Andaluz (`Tomo V`) | **`PENDIENTE`** | `seminario_revision_ess_egrcd.pdf`, `Ley 7/2007 GICA` | Aplicar checklist de la Sección 1 (presupuesto ESS propio, LER con `*`, planos acotados). |
+| Auditoría de citas y bibliografía (`Tomo I`) | **`PROVISIONAL`** | `Referencias.bib` + `Citations Viewer` (73 refs / 12 PDFs) | Corregidos `Veloso2026` y `Cuevas2021`; pendiente revisar las 54 afirmaciones `Inconclusive` en la app de Antigravity. |
+
+---
+
+## 5. Registro de Errores Corregidos y Acciones Preventivas
+
+| Fecha | Error / Inconsistencia Detectada | Acción Correctiva Aplicada | Regla Preventiva (`.agents/rules/tfg_invariantes.md`) |
+| :--- | :--- | :--- | :--- |
+| 2026-12 | Motor de biometano nombrado `M-01` (confusión con mezcladores `M-XX`). | Renombrado a **`Q-02`** en 12 archivos (Tomo I, auditorías, wiki). | `Q-02` congelado como código único de motores CHP; falta reflejar en `TFG.dwg`. |
+| 2026-12 | `CTW-01` agrupado implícitamente y `DA-01` (`6 × 2.455 m³`) excedía la huella original de Área 8. | Separado `CTW-01` como equipo 50 y reajustadas Áreas 2 (`4.400`), 7 (`3.000`) y 8 (`3.300 m²`) + protocolo anti-autoignición en poda (`6 m`). | Validar siempre huella neta + pasillos frente a la superficie asignada en `estudio_implantacion.tex`. |
+| 2026-12 | `E-03` citado como carcasa y tubos en Cap. 5 vs placas/espiral en Anexo 7.2; nota antigua con `50→35 °C` dentro de `BF-02`. | Corregido `E-03` a placas de canal ancho/espiral, unificado agitador de `R-03` y añadida justificación `R-03 → E-03 → BF-02`. | Tren PSSF segregado y tipología de `E-03` congelados como invariantes. |
+| 2026-12 | Separador decimal `.` en Autodesk CFD 2027 (Windows ES) convirtió `0.42` en `4,2E+01` (`42`). | Corregido a **`0,42`** (coma decimal) y añadidos `k` y $c_p$ positivos en `R-03-slurry`. | Verificar siempre la notación científica en el Material Editor de CFD antes de lanzar `Solve`. |
+| 2026-12 | 404 en GitHub Pages para `Diagrama_de_flujo.pdf` al no estar copiado en `pages.yml`. | Añadido `TFG/Diagramas/Diagrama_de_flujo.pdf` al workflow `.github/workflows/pages.yml`. | Todo PDF nuevo enlazado desde el portal debe añadirse a `pages.yml`. |
+| 2026-12 | `Veloso2026` con iniciales erróneas (`A. C. A.` en vez de `I. I. K.`) y `Cuevas2021` con título/revista/DOI erróneos en `Referencias.bib`. | Corregidos ambos en `Referencias.bib` contra los PDFs reales de `TFG/Articulos/` y recompilado `tomo1_memoria.pdf` (`biber=0`). | Validar siempre la bibliografía con `citation-checker` / *Citations Viewer* antes de cerrar cada tomo. |
