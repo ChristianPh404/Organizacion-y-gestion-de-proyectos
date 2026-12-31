@@ -1103,3 +1103,28 @@ Con independencia de la acción reguladora del DCS, el Sistema Instrumentado de 
     \item \textbf{Detección de gas combustible o fuga tóxica (\texttt{GDT} $> \SI{20}{\percent}$ LEL en Organosolv/Destilación/Biogás, o \texttt{AT-\ce{NH3}} $> \SI{25}{\text{ppm}}$ en \texttt{TK-02}):} Cierre de válvulas de corte de emergencia en fondos de tanques \texttt{TK-02}, \texttt{TK-05} y \texttt{TK-06A/B}, activación de cortinas de agua en la bala de amoníaco, parada de quemadores en \texttt{Q-01} y puesta en marcha de ventilación de emergencia ATEX.
     \item \textbf{Nivel muy alto en tanques APQ (\texttt{LAHH}) y fallo de llama o bajo nivel de agua en caldera \texttt{Q-01} (\texttt{LALL-604}):} Enclavamiento directo de parada de bombas de carga (\texttt{P-01}, \texttt{P-29}, \texttt{P-30}) para evitar reboses a cubeto, parada instantánea de la alimentación sólida en \texttt{Q-01} conforme a la ITC EP-1 y cierre rápido de la doble electroválvula de biometano (\texttt{SDV-606}) en los motores CHP \texttt{Q-02}.
 \end{enumerate}
+
+%------------------------------------------------------------------------------
+% TODO / PENDIENTE DE REVISIÓN (no mezclado con la redacción definitiva)
+%------------------------------------------------------------------------------
+\pendiente[TODO / PENDIENTE DE REVISIÓN --- Flexibilidad Térmica y Soportación de Tuberías]{
+\textbf{Estado:} Apartado pendiente de revisar y reubicar tras la Sección~\ref{sec:tuberias_bombas} (Clases de tubería, \texttt{ASME B31.3}) antes de la entrega final.
+
+\begin{itemize}
+    \item \textbf{Delimitación normativa:}
+    \begin{itemize}
+        \item \texttt{ASME B31.3} (\textit{Process Piping}, \S 319): diseño de tuberías de proceso, cribado de flexibilidad, tensiones sostenidas ($S_L \le S_h$) y rango de tensiones por expansión térmica ($S_E \le S_A$).
+        \item \texttt{API 610} / \texttt{ISO 13709} (Tabla~5): límites de fuerzas y momentos admisibles en las boquillas (\textit{nozzles}) de las bombas centrífugas críticas (Organosolv \texttt{R-02}, fondos calientes de \texttt{Z-01}/\texttt{Z-02} y alimentación de caldera BFW \texttt{TK-08} $\to$ \texttt{Q-01}).
+        \item \textbf{Nota europea (España):} compatibilidad con el \textbf{RD~809/2021} (\texttt{ITC EP-01}) y \texttt{EN~13480} / Directiva PED~2014/68/UE a efectos de legalización industrial.
+    \end{itemize}
+    \item \textbf{Cribado simplificado (\texttt{ASME B31.3 \S 319.4.1}):} verificar qué tramos cumplen $D\,y/(L-U)^2 \le 208{,}3\;\text{mm/m}^2$ y aislar las \textbf{líneas críticas}:
+    \begin{itemize}
+        \item \texttt{CL-VP}: vapor HP (\SI{25}{\bar} / \SI{224}{\celsius}) y LP (\SI{3}{\bar} / \SI{134}{\celsius}) en acero al carbono \texttt{A106 Gr.~B}.
+        \item \texttt{CL-OR}: \textit{Organosolv} (\texttt{R-02} $\to$ \texttt{V-101}, \SI{180}{\celsius} / \SI{18}{\bar}) en \texttt{AISI 316L} ($\alpha \approx 16{,}5 \times 10^{-6}\;\text{K}^{-1}$).
+        \item \texttt{CL-AC}: hidrólisis ácida (\texttt{R-01} $\to$ \texttt{E-04}, \SI{128}{\celsius}).
+        \item \texttt{CL-ET}: vapores y fondos calientes de \texttt{Z-01}/\texttt{Z-02} y regeneración \texttt{A-03A/B} (\SIrange{100}{115}{\celsius}).
+        \item \textit{No críticas:} líneas frías/templadas (\texttt{CL-SL}, \texttt{CL-BG}, agua de refrigeración), limitadas a comprobación de vano entre soportes.
+    \end{itemize}
+    \item \textbf{Desarrollo numérico para el Anexo~7.4:} incluir dilatación térmica libre $\Delta L = \alpha(T)\,L\,(T_{\text{máx}} - T_{\text{montaje}})$, trazado en L/Z o lira en U (\textit{expansion loop}), esquema de anclajes, guías axiales, patines deslizantes y soportes de muelle, y verificación de cargas en boquillas \texttt{API 610} en al menos una línea crítica.
+\end{itemize}
+}

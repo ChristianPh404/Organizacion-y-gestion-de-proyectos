@@ -2,7 +2,7 @@
 tipo: todo_revisiones
 area: gestion_tfg
 estado: activo
-actualizado: 2026-12-28
+actualizado: 2026-12-31
 fuentes:
   - "../../Revision_de_proyectos_y_busqueda_de_proyectos/seminario_revision_ess_egrcd.pdf"
   - "../../Revision_de_proyectos_y_busqueda_de_proyectos/Proyecto biomasa/"
@@ -46,6 +46,10 @@ fuentes:
     - *(Opcional)* Re-ejecutar `check_existence.py` tras las correcciones de `Veloso2026` y `Cuevas2021` en `Referencias.bib` para confirmar que ambos pasan a `Correct`.
 
 ### Checklist de Revisión Pre-Entrega (Tomos I–V)
+- [ ] **Tomo I — Nueva subsección pendiente (*Flexibilidad Térmica y Soportación de Tuberías*):** *(no mezclada todavía en `capitulo5_estudio_tecnico.tex`; revisar con calma antes de redactarla)*:
+  - Aclarar alcance normativo: **`ASME B31.3`** (proceso y flexibilidad §319), **`API 610` / `ISO 13709`** (cargas admisibles en boquillas de bombas centrífugas críticas, Tabla 5) y nota europea (`RD 809/2021` + `ITC EP-01` / `EN 13480` / `PED 2014/68/UE` para legalización en España).
+  - Cribado simplificado (`ASME B31.3 §319.4.1`): $D\,y/(L-U)^2 \le 208{,}3\;\text{mm/m}^2$ para separar líneas **críticas** (`CL-VP` vapor HP 25 bar / 224 °C y LP 3 bar / 134 °C; `CL-OR` Organosolv `R-02 → V-101` a 180 °C en `AISI 316L` con $\alpha \approx 16{,}5\times 10^{-6}\;\text{K}^{-1}$; `CL-AC` `R-01 → E-04` a 128 °C; `CL-ET` `Z-01`/`Z-02`/`A-03A/B` a 100–115 °C) de líneas frías/templadas (`CL-SL`, `CL-BG`, agua).
+  - Incluir en el **Anexo 7.4 (Tuberías y Bombas)** al menos un ejemplo numérico completo (dilatación libre $\Delta L = \alpha L \Delta T$, lira de dilatación en U / trazado L–Z, esfuerzos sostenidos $S_L \le S_h$ y de expansión $S_E \le S_A$, anclajes/guías/patines/muelles y comprobación en boquillas `API 610` de bombas calientes: Organosolv, fondos `Z-01`/`Z-02` y BFW `TK-08 → Q-01`).
 - [ ] **Tomo I (`5.6` / `5.10` / `7.3` / `7.6`):** justificar `RD 809/2021` (`ITC EP-01`), `RSCIEI`, `REBT`/`ATEX` y `RD 1042/2017`.
 - [ ] **Tomo II:** códigos de cajetín únicos e idénticos al índice; escalas reales; planos de obra incluidos.
 - [ ] **Tomo III (Pliego):** cláusulas de obra civil, caldera, BT/ATEX, PCI y pruebas OCA sin normativa derogada ni referencias a otras CCAA.
@@ -119,6 +123,7 @@ Para el EsIA autonómico (`Ley 7/2007 GICA` + `AAI`) de la biorrefinería oleíc
 | Presupuestos y Evaluación Económica (`Tomo IV`) | **`PENDIENTE`** | Guión en `14_Estructura_Maestra_5_Tomos_TFG.md` | Pedir/estimar partidas reales (PEC vs PBL, sin duplicar obra civil/RCD). |
 | ESS, EGRCD y EsIA Andaluz (`Tomo V`) | **`PENDIENTE`** | `seminario_revision_ess_egrcd.pdf`, `Ley 7/2007 GICA` | Aplicar checklist de la Sección 1 (presupuesto ESS propio, LER con `*`, planos acotados). |
 | Auditoría de citas y bibliografía (`Tomo I`) | **`PROVISIONAL`** | `Referencias.bib` + `Citations Viewer` (73 refs / 12 PDFs) | Corregidos `Veloso2026` y `Cuevas2021`; pendiente revisar las 54 afirmaciones `Inconclusive` en la app de Antigravity. |
+| Análisis de flexibilidad térmica de tuberías (`Cap. 5` / `Anexo 7.4`) | **`PENDIENTE`** | `ASME B31.3 §319`, `API 610`, `RD 809/2021` | Sin redactar aún en `capitulo5_estudio_tecnico.tex`; revisar cribado de `CL-VP`/`CL-OR`/`CL-AC`/`CL-ET` y ejemplo numérico de lira + boquillas. |
 
 ---
 

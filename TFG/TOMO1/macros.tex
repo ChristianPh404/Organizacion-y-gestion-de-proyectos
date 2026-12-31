@@ -86,3 +86,19 @@
 
 \newcommand{\sol}{\setlength{\parindent}{0cm}\textbf{\textit{Solution:}}\setlength{\parindent}{1cm} }
 \newcommand{\solve}[1]{\setlength{\parindent}{0cm}\textbf{\textit{Solución: }}\setlength{\parindent}{1cm}#1 \Qed}
+
+% Bloque destacado para apartados pendientes / TODO en revisión (eliminar o completar antes de la entrega final)
+\newtcolorbox{PendienteBox}[1][TODO / PENDIENTE DE REVISIÓN]{%
+    enhanced,
+    breakable,
+    colback=orange!8,
+    colframe=orange!80!black,
+    coltitle=white,
+    fonttitle=\bfseries\sffamily,
+    title={#1},
+    boxrule=0.8pt,
+    arc=2pt,
+    before skip=8pt,
+    after skip=8pt
+}
+\newcommand{\pendiente}[2][TODO / PENDIENTE DE REVISIÓN]{\begin{PendienteBox}[#1]#2\end{PendienteBox}}
